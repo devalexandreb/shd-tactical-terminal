@@ -1,0 +1,4149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070a0f">
+<meta name="description" content="SHD Tactical Terminal — builds meta, guias de raid, exóticos, loot da semana, vídeos e calculadora de DPS para The Division 2, em português e inglês. Criado por Alexandre (DEATHSTROKE).">
+<meta name="keywords" content="The Division 2, Division 2 builds, meta builds, Striker, Hunter's Fury, Hotshot, raid Dark Hours, Iron Horse, Paradise Lost, exóticos, Ouroboros, loot da semana, Escalada, vendedores, calculadora de DPS, SHD, DEATHSTROKE">
+<meta name="author" content="Alexandre">
+<meta name="creator" content="Alexandre">
+<meta name="publisher" content="Alexandre">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SHD Tactical Terminal">
+<meta property="og:title" content="SHD Tactical Terminal — The Division 2">
+<meta property="og:description" content="Builds meta, guias de raid, exóticos, loot da semana, vídeos do canal DEATHSTROKE e calculadora de DPS para The Division 2, em português e inglês.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SHD Tactical Terminal — The Division 2">
+<meta name="twitter:description" content="Meta builds, raid guides, exotics, weekly loot, DEATHSTROKE channel videos and a DPS calculator for The Division 2, in Portuguese and English.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070a0f'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23ff5500' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23ff5500'/%3E%3Cpath d='M32 2v12M32 50v12M2 32h12M50 32h12' stroke='%2300f0ff' stroke-width='5'/%3E%3C/svg%3E">
+<title>SHD Tactical Terminal — The Division 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a0f; --bg2:#0f1722; --panel:#0c131d; --panel2:#111c2a;
+  --line:#22334a; --line2:#2e435f;
+  --orange:#ff5500; --orange2:#ff8a3d; --cyan:#00f0ff; --cyan-dim:#0e7d8c;
+  --text:#dbe7f4; --muted:#8fa5bd; --dim:#5d728c;
+  --red:#ff3b4e; --green:#3dff8e; --gold:#ffc233; --purple:#c26bff;
+  --clip:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+  --clip-sm:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Rajdhani",system-ui,sans-serif;font-size:17px;line-height:1.45;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+body::before{ /* grid overlay */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(rgba(0,240,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,240,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+body::after{ /* scanlines */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply;
+}
+::selection{background:var(--orange);color:#fff}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:44px}
+a{color:var(--cyan)}
+.mono{font-family:"Share Tech Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+
+/* ---------- status bar ---------- */
+.statusbar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;
+  padding:8px 18px;background:rgba(7,10,15,.94);border-bottom:1px solid var(--line2);
+  font-family:"Share Tech Mono",monospace;font-size:12.5px;letter-spacing:.04em;
+  backdrop-filter:blur(6px);flex-wrap:wrap;
+}
+.statusbar .brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:16px;letter-spacing:.14em}
+.shd-mark{width:26px;height:26px;flex:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.statusbar .item{color:var(--muted);white-space:nowrap}
+.statusbar .item b{color:var(--cyan);font-weight:400}
+.statusbar .item.warn b{color:var(--orange2)}
+.statusbar .spacer{flex:1}
+.clock{color:#fff}
+.lang-toggle{display:flex;border:1px solid var(--line2);clip-path:var(--clip-sm);overflow:hidden}
+.lang-toggle button{background:var(--panel);border:0;color:var(--muted);font-family:"Share Tech Mono",monospace;font-size:13px;letter-spacing:.1em;padding:8px 16px;min-height:38px}
+.lang-toggle button:hover{color:#fff}
+.lang-toggle button.active{background:rgba(255,85,0,.85);color:#fff}
+@media(max-width:900px){.statusbar .hide-m{display:none}}
+
+/* ---------- layout ---------- */
+.layout{position:relative;z-index:1;display:grid;grid-template-columns:232px 1fr;max-width:1440px;margin:0 auto;min-height:calc(100vh - 45px)}
+.sidebar{
+  border-right:1px solid var(--line);padding:22px 14px;background:rgba(12,19,29,.55);
+  display:flex;flex-direction:column;gap:6px;position:sticky;top:45px;height:calc(100vh - 45px);
+}
+.side-label{font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--dim);padding:6px 10px 4px}
+.navbtn{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:11px 12px;font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:15.5px;letter-spacing:.06em;
+  clip-path:var(--clip-sm);transition:color .15s,background .15s;
+}
+.navbtn svg{width:19px;height:19px;flex:none}
+.navbtn:hover{color:#fff;background:var(--panel2)}
+.navbtn.active{color:#fff;background:linear-gradient(90deg,rgba(255,85,0,.28),rgba(255,85,0,.05));border-color:rgba(255,85,0,.55)}
+.navbtn.active svg{color:var(--orange2)}
+main{padding:26px 30px 60px;min-width:0}
+.screen{display:none;animation:fadein .25s ease}
+.screen.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line);padding:12px}
+  .side-label{display:none}
+  .navbtn{width:auto;flex:1 1 30%;justify-content:center;padding:10px 6px;font-size:14px}
+    main{padding:18px 14px 50px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- shared ---------- */
+h1,h2,h3{font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;margin:0;color:#fff}
+.kicker{font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.26em;color:var(--orange2);text-transform:uppercase}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head h2{font-size:clamp(28px,4vw,40px);letter-spacing:.04em;text-transform:uppercase;line-height:1.05}
+.sec-head p{color:var(--muted);max-width:560px;margin:6px 0 0;font-size:16.5px}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);clip-path:var(--clip);padding:20px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:"Share Tech Mono",monospace;font-size:11.5px;letter-spacing:.1em;padding:3px 9px;border:1px solid var(--line2);color:var(--cyan);text-transform:uppercase}
+.tag.orange{color:var(--orange2);border-color:rgba(255,85,0,.6)}
+.tag.gold{color:var(--gold);border-color:rgba(255,194,51,.55)}
+.tag.red{color:var(--red);border-color:rgba(255,59,78,.55)}
+.tag.green{color:var(--green);border-color:rgba(61,255,142,.5)}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;border:1px solid var(--orange);
+  background:linear-gradient(90deg,rgba(255,85,0,.9),rgba(255,85,0,.65));color:#fff;
+  font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:11px 20px;clip-path:var(--clip-sm);text-decoration:none;font-size:15px;
+}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:transparent;border-color:var(--cyan-dim);color:var(--cyan)}
+.btn.ghost:hover{border-color:var(--cyan);filter:none;background:rgba(0,240,255,.07)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  background:var(--panel);border:1px solid var(--line2);color:var(--muted);
+  font-family:"Chakra Petch",sans-serif;font-weight:600;letter-spacing:.05em;
+  padding:9px 16px;clip-path:var(--clip-sm);font-size:15px;
+}
+.chip:hover{color:#fff;border-color:var(--cyan-dim)}
+.chip.active{background:rgba(255,85,0,.2);border-color:var(--orange);color:#fff}
+.searchbox{position:relative;flex:1;min-width:220px;max-width:420px}
+.searchbox input{
+  width:100%;background:var(--panel);border:1px solid var(--line2);color:#fff;
+  padding:12px 14px 12px 42px;font-family:"Share Tech Mono",monospace;font-size:14.5px;clip-path:var(--clip-sm);min-height:46px;
+}
+.searchbox input::placeholder{color:var(--dim)}
+.searchbox input:focus{outline:1px solid var(--cyan);border-color:var(--cyan)}
+.searchbox svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--dim);pointer-events:none}
+.toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:20px}
+.empty{border:1px dashed var(--line2);padding:38px 20px;text-align:center;color:var(--muted);font-family:"Share Tech Mono",monospace;font-size:14px}
+.bar{height:7px;background:#0a1119;border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2))}
+.bar.cy i{background:linear-gradient(90deg,var(--cyan-dim),var(--cyan))}
+
+/* ---------- hub ---------- */
+.hero{
+  position:relative;overflow:hidden;border:1px solid var(--line2);clip-path:var(--clip);
+  padding:clamp(26px,5vw,54px);margin-bottom:22px;
+  background:
+    radial-gradient(700px 340px at 85% -10%,rgba(255,85,0,.28),transparent 60%),
+    radial-gradient(560px 320px at 0% 110%,rgba(0,240,255,.14),transparent 60%),
+    linear-gradient(160deg,#101b2a,#070a0f 70%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background:
+    repeating-linear-gradient(115deg,transparent 0 46px,rgba(0,240,255,.05) 46px 47px),
+    radial-gradient(circle at 82% 30%,transparent 0 90px,rgba(255,85,0,.25) 91px 92px,transparent 93px),
+    radial-gradient(circle at 82% 30%,transparent 0 150px,rgba(0,240,255,.18) 151px 152px,transparent 153px);
+}
+.hero>*{position:relative}
+.hero h1{font-size:clamp(38px,7vw,76px);line-height:.98;text-transform:uppercase;letter-spacing:.02em;margin:12px 0 14px}
+.hero h1 .o{color:var(--orange)}
+.hero h1 .c{color:var(--cyan)}
+.hero p{max-width:640px;color:#b9cbdf;font-size:19px;margin:0 0 24px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.hstat{border:1px solid var(--line2);background:rgba(7,10,15,.65);padding:14px 16px;clip-path:var(--clip-sm)}
+.hstat .v{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:30px;color:#fff;line-height:1}
+.hstat .v span{color:var(--orange2)}
+.hstat .l{font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:6px}
+@media(max-width:760px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:1020px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}}
+.panel h3{font-size:20px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.panel .sub{color:var(--muted);margin:0 0 14px}
+.threat{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.threat:last-child{border-bottom:0}
+.threat .name{flex:1;min-width:0}
+.threat .name b{font-family:"Chakra Petch",sans-serif;letter-spacing:.05em;color:#fff;display:block;font-size:16.5px}
+.threat .name span{color:var(--muted);font-size:14.5px}
+.threat .bar{width:110px;flex:none}
+@media(max-width:520px){.threat .bar{display:none}}
+.prio{list-style:none;margin:0;padding:0}
+.prio li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.prio li:last-child{border-bottom:0}
+.prio .n{font-family:"Share Tech Mono",monospace;color:var(--orange2);border:1px solid rgba(255,85,0,.55);padding:2px 8px;font-size:12.5px;flex:none;margin-top:2px}
+.prio b{color:#fff;font-family:"Chakra Petch",sans-serif;letter-spacing:.03em}
+.prio span{color:var(--muted);display:block;font-size:15.5px}
+.shortcut{cursor:pointer;text-align:left;width:100%;color:var(--text)}
+.shortcut:hover{border-color:var(--orange)}
+.shortcut .go{font-family:"Share Tech Mono",monospace;font-size:12.5px;color:var(--orange2);letter-spacing:.12em}
+.ticker{overflow:hidden;border:1px solid var(--line);background:rgba(12,19,29,.7);margin-bottom:22px;clip-path:var(--clip-sm)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 38s linear infinite;padding:9px 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{font-family:"Share Tech Mono",monospace;font-size:13px;color:var(--muted);padding:0 26px;white-space:nowrap}
+.ticker-track b{color:var(--orange2);font-weight:400}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- builds ---------- */
+.build-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:1080px){.build-grid{grid-template-columns:1fr}}
+.build{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.build-top{padding:20px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,rgba(255,85,0,.12),transparent 55%)}
+.build-top .tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.build-top h3{font-size:26px;text-transform:uppercase;letter-spacing:.03em}
+.build-top p{color:var(--muted);margin:6px 0 0}
+.ratings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.rating .l{font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:6px}
+.rating .l b{color:#fff;font-weight:400}
+.build-body{padding:16px 20px;display:none}
+.build.open .build-body{display:block}
+.gearlist{list-style:none;margin:0 0 16px;padding:0}
+.gearlist li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(34,51,74,.6);align-items:baseline}
+.gearlist li:last-child{border-bottom:0}
+.slot{font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--cyan);width:86px;flex:none;text-transform:uppercase}
+.gearlist b{color:#fff;font-family:"Chakra Petch",sans-serif;letter-spacing:.02em}
+.gearlist span{color:var(--muted);font-size:15px;display:block}
+.build-body h4{font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.2em;color:var(--orange2);text-transform:uppercase;margin:16px 0 8px}
+.build-body ul.plain{margin:0;padding-left:19px;color:#c3d4e8}
+.build-body ul.plain li{margin:4px 0}
+.build-foot{display:flex;gap:10px;padding:14px 20px;margin-top:auto;flex-wrap:wrap}
+.build-foot .btn{flex:1;justify-content:center;padding:10px 12px;font-size:14px}
+.copy-ok{color:var(--green)!important;border-color:var(--green)!important}
+
+/* ---------- raids ---------- */
+.raid{margin-bottom:16px;padding:0;overflow:hidden}
+.raid-head{width:100%;display:flex;align-items:center;gap:16px;text-align:left;background:transparent;border:0;color:var(--text);padding:20px;flex-wrap:wrap}
+.raid-head:hover{background:rgba(0,240,255,.03)}
+.raid-head .idx{font-family:"Share Tech Mono",monospace;color:var(--orange2);font-size:14px;border:1px solid rgba(255,85,0,.55);padding:6px 10px}
+.raid-head h3{font-size:25px;text-transform:uppercase;letter-spacing:.03em}
+.raid-head .meta{color:var(--muted);font-size:15.5px}
+.raid-head .chev{margin-left:auto;color:var(--cyan);font-family:"Share Tech Mono",monospace;font-size:20px;transition:transform .2s}
+.raid.open .chev{transform:rotate(90deg)}
+.raid-body{display:none;padding:0 20px 22px;border-top:1px solid var(--line)}
+.raid.open .raid-body{display:block}
+.bosses{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}
+@media(max-width:820px){.bosses{grid-template-columns:1fr}}
+.boss{border:1px solid var(--line);background:rgba(7,10,15,.5);padding:16px;clip-path:var(--clip-sm)}
+.boss h4{margin:0 0 4px;font-family:"Chakra Petch",sans-serif;color:#fff;font-size:18.5px;letter-spacing:.04em;text-transform:uppercase}
+.boss .role{font-family:"Share Tech Mono",monospace;font-size:11.5px;color:var(--orange2);letter-spacing:.14em;text-transform:uppercase}
+.boss p{color:#c3d4e8;margin:9px 0 0;font-size:16px}
+.lootline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lootline .lbl{font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+
+/* ---------- arsenal ---------- */
+.exo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:1080px){.exo-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.exo-grid{grid-template-columns:1fr}}
+.exo{padding:18px;text-align:left;width:100%;color:var(--text);position:relative}
+.exo:hover{border-color:var(--orange)}
+.exo::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),transparent)}
+.exo .type{font-family:"Share Tech Mono",monospace;font-size:11.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;display:flex;justify-content:space-between}
+.exo .type b{color:var(--gold);font-weight:400}
+.exo h3{font-size:23px;text-transform:uppercase;margin:8px 0 2px;letter-spacing:.02em}
+.exo .talent{color:var(--orange2);font-family:"Chakra Petch",sans-serif;font-weight:600;letter-spacing:.04em}
+.exo p{color:var(--muted);margin:9px 0 12px;font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.exo .src{font-family:"Share Tech Mono",monospace;font-size:12px;color:var(--cyan)}
+.modal-back{position:fixed;inset:0;background:rgba(3,5,8,.82);z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-back.show{display:flex}
+.modal{max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:28px;position:relative}
+.modal::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--orange),var(--cyan))}
+.modal h3{font-size:34px;text-transform:uppercase;margin:8px 0 2px}
+.modal .talent{color:var(--orange2);font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:19px;letter-spacing:.04em}
+.modal p{color:#c3d4e8}
+.modal .kv{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:18px 0;font-size:16px}
+.modal .kv dt{font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;padding-top:3px}
+.modal .kv dd{margin:0;color:#fff}
+.modal-close{position:absolute;top:12px;right:12px;width:44px;height:44px;background:var(--panel);border:1px solid var(--line2);color:#fff;font-size:19px;clip-path:var(--clip-sm)}
+.modal-close:hover{border-color:var(--red);color:var(--red)}
+
+/* ---------- tools ---------- */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label{display:flex;justify-content:space-between;font-family:"Share Tech Mono",monospace;font-size:12.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:7px}
+.field label output{color:var(--cyan);font-size:14px}
+.field input[type=range]{width:100%;accent-color:var(--orange);height:36px;margin:0}
+.result-big{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(40px,6vw,58px);color:#fff;line-height:1}
+.result-big span{color:var(--orange)}
+.field-group{font-family:"Share Tech Mono",monospace;font-size:11.5px;letter-spacing:.2em;color:var(--orange2);text-transform:uppercase;margin:20px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+.field-group:first-of-type{margin-top:4px;padding-top:0;border-top:0}
+.dps-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.dps-box{border:1px solid var(--line2);background:rgba(7,10,15,.55);padding:14px 16px;clip-path:var(--clip-sm);min-width:0}
+.dps-box .l{font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;line-height:1.5}
+.dps-box .v{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(25px,3.4vw,38px);line-height:1.1;color:var(--cyan);overflow-wrap:anywhere}
+.dps-box.sustained{border-color:rgba(255,85,0,.6)}
+.dps-box.sustained .v{color:var(--orange2)}
+.dps-box .u{font-family:"Share Tech Mono",monospace;font-size:11.5px;color:var(--dim);letter-spacing:.1em}
+@media(max-width:520px){.dps-duo{grid-template-columns:1fr}}
+.result-rows{margin-top:18px}
+.result-rows .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.result-rows .r:last-child{border-bottom:0}
+.result-rows .r span{color:var(--muted)}
+.result-rows .r b{color:var(--cyan);font-family:"Share Tech Mono",monospace;font-weight:400}
+.armor-table{width:100%;border-collapse:collapse;font-size:16px}
+.armor-table th{font-family:"Share Tech Mono",monospace;font-size:11.5px;letter-spacing:.14em;color:var(--muted);text-align:left;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line2)}
+.armor-table td{padding:9px 10px;border-bottom:1px solid var(--line);color:#c3d4e8}
+.armor-table td:first-child{color:#fff;font-family:"Chakra Petch",sans-serif;font-weight:600}
+.armor-table tr:last-child td{border-bottom:0}
+
+/* ---------- weekly loot ---------- */
+.reset-duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+@media(max-width:760px){.reset-duo{grid-template-columns:1fr}}
+.reset-box{border:1px solid var(--line2);background:linear-gradient(180deg,var(--panel2),var(--panel));clip-path:var(--clip);padding:18px 20px;min-width:0}
+.reset-box.weekly{border-color:rgba(255,85,0,.6)}
+.reset-box .l{font-family:"Share Tech Mono",monospace;font-size:11.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.reset-box .countdown{font-family:"Share Tech Mono",monospace;font-size:clamp(30px,5vw,44px);color:var(--cyan);line-height:1.15;margin:6px 0 2px;white-space:nowrap}
+.reset-box.weekly .countdown{color:var(--orange2)}
+.reset-box .when{color:var(--muted);font-size:15px}
+.loot-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.loot-row:last-child{border-bottom:0}
+.loot-row .mission{flex:1;min-width:170px}
+.loot-row .mission b{font-family:"Chakra Petch",sans-serif;color:#fff;letter-spacing:.03em;display:block;font-size:17.5px}
+.loot-row .arrow{color:var(--orange2);font-family:"Share Tech Mono",monospace}
+.cache-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cache-row:last-child{border-bottom:0}
+.cache-row span{color:var(--muted)}
+.cache-row b{color:#fff;font-family:"Chakra Petch",sans-serif;letter-spacing:.03em}
+.highlight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:6px}
+.highlight{border:1px solid rgba(255,194,51,.4);background:rgba(7,10,15,.5);padding:14px 16px;clip-path:var(--clip-sm)}
+.highlight b{font-family:"Chakra Petch",sans-serif;color:#fff;display:block;font-size:18px;letter-spacing:.02em}
+.highlight span{color:var(--muted);font-size:14.5px}
+.week-note{border:1px dashed var(--line2);padding:16px 20px;margin-top:18px;color:var(--muted);font-size:15.5px}
+.week-note b{color:var(--orange2);font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.week-note .sources{margin-top:10px;font-family:"Share Tech Mono",monospace;font-size:13px}
+.week-note .sources a{text-decoration:none;padding:6px 0;display:inline-block}
+.week-note .sources a:hover{text-decoration:underline}
+.week-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+
+/* ---------- farm link / targets / videos / news / card ---------- */
+.nav-badge{margin-left:auto;background:var(--orange);color:#fff;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:11px;line-height:1;padding:4px 7px;border-radius:99px;flex:none}
+.nav-badge[hidden]{display:none}
+.target-alert{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid rgba(255,85,0,.65);background:linear-gradient(90deg,rgba(255,85,0,.2),rgba(255,85,0,.04));clip-path:var(--clip-sm);padding:14px 18px;margin-bottom:18px}
+.target-alert[hidden]{display:none}
+.target-alert b{color:#fff;font-family:"Chakra Petch","Segoe UI",sans-serif;letter-spacing:.03em}
+.target-alert span{color:#ffd9c4}
+.target-alert .btn{margin-left:auto;padding:8px 16px;font-size:13.5px}
+.farm-box{border:1px solid rgba(61,255,142,.45);background:rgba(61,255,142,.05);padding:14px 16px;margin:0 0 16px;clip-path:var(--clip-sm)}
+.farm-box h4{margin:0 0 8px!important;color:var(--green)!important}
+.farm-line{display:flex;gap:9px;flex-wrap:wrap;align-items:baseline;padding:5px 0;color:#d8f5e3;font-size:16px}
+.farm-line b{color:#fff;font-family:"Chakra Petch","Segoe UI",sans-serif}
+.farm-line .where{color:var(--green)}
+.farm-line .piece{color:var(--muted);font-size:14.5px}
+.farm-line.cache{color:#c3d4e8}
+.farm-line.cache .where{color:var(--cyan)}
+.farm-note{color:var(--dim);font-size:14px;margin:8px 0 0}
+.farm-sub{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase;margin:14px 0 4px}
+.build-foot .btn{flex:1 1 42%}
+.btn.target-on{border-color:var(--gold);color:var(--gold);background:rgba(255,194,51,.1)}
+.mini-btn{background:var(--panel);border:1px solid var(--line2);color:var(--muted);font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.06em;padding:7px 11px;min-height:38px;clip-path:var(--clip-sm);flex:none}
+.mini-btn:hover{color:#fff;border-color:var(--gold)}
+.mini-btn.on{color:var(--gold);border-color:var(--gold);background:rgba(255,194,51,.1)}
+.target-panel{border-color:rgba(255,194,51,.5);margin-bottom:18px}
+.target-form{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.target-form input{flex:1;min-width:210px;background:var(--panel);border:1px solid var(--line2);color:#fff;padding:12px 14px;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:14.5px;clip-path:var(--clip-sm);min-height:48px}
+.target-form input:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.target-form input::placeholder{color:var(--dim)}
+.target-list{list-style:none;margin:10px 0 0;padding:0}
+.target-item{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 12px;border:1px solid var(--line);margin-top:9px;background:rgba(7,10,15,.5);clip-path:var(--clip-sm)}
+.target-item.hit{border-color:rgba(61,255,142,.6);background:rgba(61,255,142,.06)}
+.target-item .t-name{font-family:"Chakra Petch","Segoe UI",sans-serif;font-weight:700;color:#fff;letter-spacing:.03em;font-size:17.5px}
+.target-item .t-status{color:var(--muted);font-size:15.5px;flex:1;min-width:180px}
+.target-item.hit .t-status{color:#b9f4d2}
+.target-item .t-status b{color:var(--green);font-family:"Share Tech Mono",ui-monospace,monospace;font-weight:400;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.target-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.target-tools .saved-note{color:var(--dim);font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12.5px}
+.benefit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:6px}
+.benefit{border:1px solid rgba(61,255,142,.4);background:rgba(7,10,15,.5);padding:16px;clip-path:var(--clip-sm);display:flex;flex-direction:column;gap:8px}
+.benefit h4{margin:0;font-family:"Chakra Petch","Segoe UI",sans-serif;color:#fff;font-size:20px;text-transform:uppercase;letter-spacing:.03em}
+.benefit ul{margin:0;padding-left:18px;color:#c3d4e8;font-size:15.5px}
+.benefit .btn{margin-top:auto;justify-content:center;padding:9px 14px;font-size:13.5px}
+.loot-row.target-hit,.cache-row.target-hit{background:rgba(255,194,51,.07);box-shadow:inset 3px 0 0 var(--gold);padding-left:10px}
+.highlight.target-hit{border-color:var(--gold);background:rgba(255,194,51,.08)}
+.highlight .hl-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.exo.target-hit{border-color:var(--gold)}
+.video-wrap{margin:20px 0 4px}
+.video-wrap>h4{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.2em;color:var(--orange2);text-transform:uppercase;margin:0 0 12px}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.video-card{min-width:0}
+.video-facade{position:relative;display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line2);clip-path:var(--clip-sm);overflow:hidden;text-align:left;color:#fff;padding:18px;
+  background:radial-gradient(420px 220px at 85% 0%,rgba(255,85,0,.4),transparent 62%),radial-gradient(360px 220px at 0% 110%,rgba(0,240,255,.2),transparent 60%),linear-gradient(150deg,#16263c,#070a0f 72%)}
+.video-facade::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(0,240,255,.06) 38px 39px)}
+.video-facade:hover{border-color:var(--orange)}
+.video-facade>*{position:relative}
+.video-facade .v-brand{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.22em;color:var(--orange2)}
+.video-facade .v-title{display:block;font-family:"Chakra Petch","Segoe UI",sans-serif;font-weight:700;font-size:clamp(21px,3vw,27px);line-height:1.12;text-transform:uppercase;margin-top:8px;max-width:82%}
+.video-facade .v-play{position:absolute;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;border:2px solid var(--orange);background:rgba(255,85,0,.22);display:flex;align-items:center;justify-content:center;font-size:21px;color:#fff}
+.video-facade .v-watch{position:absolute;left:18px;bottom:18px;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.12em;color:var(--cyan)}
+.video-player{aspect-ratio:16/9;border:1px solid var(--line2);clip-path:var(--clip-sm);overflow:hidden;background:#000}
+.video-player[hidden]{display:none}
+.video-facade[hidden]{display:none}
+.video-player iframe{width:100%;height:100%;border:0;display:block}
+.video-link{display:inline-block;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12.5px;text-decoration:none;padding:9px 0 2px}
+.video-link:hover{text-decoration:underline}
+.news-list{display:flex;flex-direction:column;gap:14px}
+.news-item{display:grid;grid-template-columns:118px 1fr;gap:18px;padding:20px}
+.news-item .n-date{font-family:"Share Tech Mono",ui-monospace,monospace;color:var(--cyan);font-size:14px;padding-top:4px}
+.news-item h3{font-size:23px;letter-spacing:.02em;margin:8px 0 6px}
+.news-item p{color:#c3d4e8;margin:0;max-width:820px}
+@media(max-width:640px){.news-item{grid-template-columns:1fr;gap:8px;padding:16px}}
+.card-preview img{width:100%;height:auto;max-height:60vh;object-fit:contain;background:#070a0f;display:block;border:1px solid var(--line2);clip-path:var(--clip-sm)}
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.card-actions .btn{flex:1;justify-content:center}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.modal-actions .btn{flex:1;justify-content:center;padding:11px 12px;font-size:14px}
+@media(max-width:900px){
+  .statusbar{position:static}
+  .sidebar{position:sticky;top:0;z-index:45;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:#090e15;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+  .navbtn{flex-direction:column;gap:5px;justify-content:center;text-align:center;padding:9px 4px;font-size:12.5px;line-height:1.15;min-height:60px}
+  .nav-badge{margin-left:0;position:absolute;top:5px;right:5px}
+  .navbtn{position:relative}
+}
+@media(max-width:520px){
+  .statusbar{gap:10px;padding:8px 12px}
+  .statusbar .brand{font-size:13.5px;letter-spacing:.08em}
+  .statusbar .clock{display:none}
+  .lang-toggle button{padding:8px 13px}
+  .target-alert .btn{margin-left:0;width:100%;justify-content:center}
+  .build-foot .btn{flex:1 1 44%}
+  .ratings{gap:10px;padding:14px 16px}
+  .rating .l{font-size:10px;letter-spacing:.05em}
+}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px 30px 40px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:1440px;margin:0 auto}
+footer .f-brand{font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:.12em;color:#fff}
+footer .f-brand span{color:var(--orange2)}
+footer p{color:var(--dim);font-size:14.5px;margin:4px 0 0;max-width:640px}
+footer a{font-family:"Share Tech Mono",monospace;font-size:13.5px;text-decoration:none;padding:10px 0;display:inline-block}
+footer a:hover{text-decoration:underline}
+footer .copyright{color:var(--muted);font-family:"Share Tech Mono",ui-monospace,monospace;font-size:13px;margin-top:10px}
+footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+
+<!-- ===== STATUS BAR ===== -->
+<header class="statusbar">
+  <div class="brand">
+    <svg class="shd-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#ff5500" stroke-width="3"/><circle cx="20" cy="20" r="6.5" fill="#ff5500"/><path d="M20 1v9M20 30v9M1 20h9M30 20h9" stroke="#00f0ff" stroke-width="3"/></svg>
+    SHD&nbsp;TACTICAL&nbsp;TERMINAL
+  </div>
+  <span class="item"><span class="dot" style="display:inline-block;vertical-align:middle;margin-right:7px"></span>REDE SHD <b>SEGURA</b></span>
+  <span class="item hide-m">PING <b id="ping">23ms</b></span>
+  <span class="item hide-m">SETOR <b>WASHINGTON, D.C.</b></span>
+  <span class="item warn hide-m">ALERTA <b id="alertTicker">BLACK TUSK NO CAPITÓLIO</b></span>
+  <span class="spacer"></span>
+  <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+    <button id="langPt" class="active" aria-pressed="true">PT</button>
+    <button id="langEn" aria-pressed="false">EN</button>
+  </div>
+  <span class="clock" id="clock">--:--:--</span>
+</header>
+
+<div class="layout">
+  <!-- ===== SIDEBAR ===== -->
+  <nav class="sidebar" aria-label="Navegação do terminal">
+    <div class="side-label">// MÓDULOS</div>
+    <button class="navbtn active" data-screen="hub">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>
+      SHD Hub</button>
+    <button class="navbtn" data-screen="builds">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V9l8-6 8 6v11"/><path d="M9 20v-7h6v7"/></svg>
+      Meta Builds</button>
+    <button class="navbtn" data-screen="raids">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      Raids &amp; Endgame</button>
+    <button class="navbtn" data-screen="arsenal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l9-9 4 4-9 9H3z"/><path d="M14 5l5 5M17 2l5 5-3 3-5-5z"/></svg>
+      Arsenal Exótico</button>
+    <button class="navbtn" data-screen="weekly">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4M8 15h.01M12 15h.01M16 15h.01"/></svg>
+      Loot da Semana<span class="nav-badge" id="weeklyBadge" aria-hidden="true" hidden>0</span></button>
+    <button class="navbtn" data-screen="news">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/></svg>
+      Atualizações e Novidades</button>
+    <button class="navbtn" data-screen="tools">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+      Ferramentas</button>
+  </nav>
+
+  <main>
+  <!-- ===== HUB ===== -->
+  <section class="screen active" id="screen-hub">
+    <div class="hero">
+      <div class="kicker">// Strategic Homeland Division — Acesso autorizado</div>
+      <h1 id="heroTitle">Terminal<br><span class="o">Tático</span> <span class="c">SHD</span></h1>
+      <p>Builds meta testadas em conteúdo lendário, guias de raid boss a boss e os exóticos que realmente importam em <strong style="color:#fff">The Division 2</strong> — um terminal de fã, feito para agentes que querem decidir rápido e jogar melhor.</p>
+      <div class="hero-actions">
+        <button class="btn" data-goto="builds">Ver meta builds →</button>
+        <button class="btn ghost" data-goto="raids">Guias de raid</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="v">8</div><div class="l">Builds meta detalhadas</div></div>
+        <div class="hstat"><div class="v">16</div><div class="l">Exóticos catalogados</div></div>
+        <div class="hstat"><div class="v">6</div><div class="l">Operações e modos</div></div>
+        <div class="hstat"><div class="v">100</div><div class="l">Andares do Summit</div></div>
+      </div>
+    </div>
+
+    <div class="target-alert" id="targetAlert" hidden></div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+    <div class="grid2" style="margin-bottom:18px">
+      <div class="panel">
+        <div class="kicker">// Prioridades da semana</div>
+        <h3 style="margin-top:8px">Ordem de operações</h3>
+        <p class="sub">O roteiro que rende mais por hora jogada, do reset semanal ao farm de exótico.</p>
+        <ol class="prio" id="prioList"></ol>
+      </div>
+      <div class="panel">
+        <div class="kicker">// Inteligência de campo</div>
+        <h3 style="margin-top:8px">Facções em Washington</h3>
+        <p class="sub">Nível de ameaça estimado por facção no cenário atual.</p>
+        <div id="threats"></div>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <button class="panel shortcut" data-goto="builds">
+        <span class="tag orange">Mais acessado</span>
+        <h3 style="margin-top:12px">Meta Builds</h3>
+        <p class="sub">Striker, Hunter's Fury, healer, skill, tank e mais — peça por peça, com atributos e talentos.</p>
+        <span class="go">ABRIR MÓDULO →</span>
+      </button>
+      <button class="panel shortcut" data-goto="arsenal">
+        <span class="tag gold">16 exóticos</span>
+        <h3 style="margin-top:12px">Arsenal Exótico</h3>
+        <p class="sub">Onde dropar, o que o talento faz e em qual build cada exótico brilha. Busca ao vivo.</p>
+        <span class="go">ABRIR MÓDULO →</span>
+      </button>
+      <button class="panel shortcut" data-goto="tools">
+        <span class="tag">Calculadora</span>
+        <h3 style="margin-top:12px">Dano &amp; Armadura</h3>
+        <p class="sub">Simule o DPS real da sua arma com crítico e headshot, e veja os tiers de armadura.</p>
+        <span class="go">ABRIR MÓDULO →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== BUILDS ===== -->
+  <section class="screen" id="screen-builds">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">// Loadouts de agente</div>
+        <h2>Meta Builds</h2>
+        <p>Configurações prontas para Heroico, Lendário, raids e incursão. Abra uma build para ver peça por peça, atributos e como jogar.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="buildChips">
+        <button class="chip active" data-cat="all">Todas</button>
+        <button class="chip" data-cat="dps">DPS</button>
+        <button class="chip" data-cat="healer">Healer / Suporte</button>
+        <button class="chip" data-cat="skill">Skill</button>
+        <button class="chip" data-cat="tank">Tank</button>
+      </div>
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="buildSearch" type="search" placeholder="Buscar build, arma, conjunto…" aria-label="Buscar builds">
+      </div>
+    </div>
+    <div class="build-grid" id="buildGrid"></div>
+    <div class="empty" id="buildEmpty" hidden>NENHUMA BUILD ENCONTRADA PARA ESSE FILTRO. AJUSTE A BUSCA, AGENTE.</div>
+  </section>
+
+  <!-- ===== RAIDS ===== -->
+  <section class="screen" id="screen-raids">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">// Operações de alto risco</div>
+        <h2>Raids &amp; Endgame</h2>
+        <p>As duas raids, a incursão e os modos de farm que sustentam o endgame — mecânicas de cada boss e o loot exclusivo de cada operação.</p>
+      </div>
+    </div>
+    <div id="raidList"></div>
+  </section>
+
+  <!-- ===== ARSENAL ===== -->
+  <section class="screen" id="screen-arsenal">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">// Equipamento classificado</div>
+        <h2>Arsenal Exótico</h2>
+        <p>Os exóticos que definem builds. Toque em um item para abrir a ficha completa: talento, onde conseguir e onde usar.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="exoChips">
+        <button class="chip active" data-type="all">Todos</button>
+        <button class="chip" data-type="Arma">Armas</button>
+        <button class="chip" data-type="Equipamento">Equipamentos</button>
+      </div>
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="exoSearch" type="search" placeholder="Buscar exótico… ex.: Ouroboros" aria-label="Buscar exóticos">
+      </div>
+    </div>
+    <div class="exo-grid" id="exoGrid"></div>
+    <div class="empty" id="exoEmpty" hidden>NENHUM EXÓTICO ENCONTRADO. VERIFIQUE O NOME E TENTE NOVAMENTE.</div>
+  </section>
+
+  <!-- ===== WEEKLY LOOT ===== -->
+  <section class="screen" id="screen-weekly">
+    <div id="weeklyContent"></div>
+  </section>
+
+  <!-- ===== NEWS ===== -->
+  <section class="screen" id="screen-news">
+    <div id="newsContent"></div>
+  </section>
+
+  <!-- ===== TOOLS ===== -->
+  <section class="screen" id="screen-tools">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">// Análise balística</div>
+        <h2>Ferramentas</h2>
+        <p>Simule o dano sustentado da sua arma e confira quanto de armadura cada tier de núcleo realmente entrega.</p>
+      </div>
+    </div>
+    <div class="calc-grid">
+      <div class="panel">
+        <h3>Calculadora de DPS</h3>
+        <p class="sub">Ajuste os valores da sua ficha de personagem. O cálculo considera crítico e headshot médios, DTTOOC, dano a armadura, % de acerto, tamanho do pente e tempo de recarga.</p>
+        <div class="field-group">// Arma</div>
+        <div class="field"><label>Dano base por tiro <output id="oDmg"></output></label>
+          <input type="range" id="inDmg" min="10000" max="1500000" step="5000" value="145000"></div>
+        <div class="field"><label>Cadência (RPM) <output id="oRpm"></output></label>
+          <input type="range" id="inRpm" min="40" max="1400" step="5" value="850"></div>
+        <div class="field"><label>Tamanho do pente (balas) <output id="oMag"></output></label>
+          <input type="range" id="inMag" min="1" max="200" step="1" value="30"></div>
+        <div class="field"><label>Tempo de recarga (segundos) <output id="oReload"></output></label>
+          <input type="range" id="inReload" min="0" max="6" step="0.1" value="2.2"></div>
+        <div class="field-group">// Crítico e headshot</div>
+        <div class="field"><label>Chance de crítico <output id="oCc"></output></label>
+          <input type="range" id="inCc" min="0" max="60" step="1" value="55"></div>
+        <div class="field"><label>Dano crítico <output id="oCd"></output></label>
+          <input type="range" id="inCd" min="0" max="250" step="5" value="150"></div>
+        <div class="field"><label>Dano de headshot <output id="oHs"></output></label>
+          <input type="range" id="inHs" min="0" max="350" step="5" value="80"></div>
+        <div class="field"><label>% de tiros na cabeça <output id="oHsRate"></output></label>
+          <input type="range" id="inHsRate" min="0" max="100" step="5" value="35"></div>
+        <div class="field-group">// Alvo e precisão</div>
+        <div class="field"><label>DTTOOC — dano a alvo fora de cobertura <output id="oDttooc"></output></label>
+          <input type="range" id="inDttooc" min="0" max="30" step="1" value="0"></div>
+        <div class="field"><label>Dano a armadura <output id="oDta"></output></label>
+          <input type="range" id="inDta" min="0" max="40" step="1" value="0"></div>
+        <div class="field"><label>% de acerto dos tiros <output id="oAcc"></output></label>
+          <input type="range" id="inAcc" min="5" max="100" step="1" value="100"></div>
+      </div>
+      <div class="panel">
+        <div class="kicker">// Resultado da simulação</div>
+        <div class="dps-duo">
+          <div class="dps-box">
+            <div class="l">DPS de burst (sem recarga)</div>
+            <div class="v" id="burstOut">0</div>
+            <div class="u">DPS</div>
+          </div>
+          <div class="dps-box sustained">
+            <div class="l">DPS sustentado (com recarga)</div>
+            <div class="v" id="dpsOut">0</div>
+            <div class="u">DPS</div>
+          </div>
+        </div>
+        <p class="sub" style="margin-top:12px">Estimativa: DTTOOC só vale com o alvo fora de cobertura e dano a armadura só contra inimigo com armadura. Não inclui talentos de empilhamento (ex.: stacks do Striker) nem buffs de grupo.</p>
+        <div class="result-rows">
+          <div class="r"><span>Dano médio por tiro acertado</span><b id="avgShot">—</b></div>
+          <div class="r"><span>Dano médio por disparo (com acerto)</span><b id="avgFired">—</b></div>
+          <div class="r"><span>Tiro crítico (corpo)</span><b id="critShot">—</b></div>
+          <div class="r"><span>Tiro crítico (cabeça)</span><b id="critHead">—</b></div>
+          <div class="r"><span>Tiros por segundo</span><b id="sps">—</b></div>
+          <div class="r"><span>Dano por pente</span><b id="magDmg">—</b></div>
+          <div class="r"><span>Tempo p/ esvaziar o pente</span><b id="magTime">—</b></div>
+          <div class="r"><span>Tempo p/ derrubar alvo de 10M HP (sustentado)</span><b id="ttk">—</b></div>
+        </div>
+        <p style="color:var(--muted);font-size:15px;margin:16px 0 0">Referência rápida: build de DPS bem montada passa de <b style="color:#fff">2M de DPS</b> sustentado no alvo de treino. Abaixo de 1M, revise núcleos vermelhos e o teto de 60% de chance de crítico.</p>
+      </div>
+      <div class="panel">
+        <h3>Tiers de armadura</h3>
+        <p class="sub">Cada núcleo azul soma armadura base. É isso que separa DPS de papel de tank de verdade.</p>
+        <table class="armor-table">
+          <thead><tr><th>Núcleos azuis</th><th>Armadura aprox.</th><th>Perfil típico</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>~726 mil</td><td>DPS puro / skill glass cannon</td></tr>
+            <tr><td>1</td><td>~896 mil</td><td>DPS com um respiro</td></tr>
+            <tr><td>2</td><td>~1,07 M</td><td>Híbrido solo / Hunter's Fury</td></tr>
+            <tr><td>3</td><td>~1,24 M</td><td>Suporte de linha de frente</td></tr>
+            <tr><td>4</td><td>~1,41 M</td><td>Tank de raid (off-tank)</td></tr>
+            <tr><td>6</td><td>~1,75 M+</td><td>Tank principal com escudo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Regras de ouro do agente</h3>
+        <p class="sub">O que a experiência de campo ensina e nenhum tutorial resume.</p>
+        <ol class="prio">
+          <li><span class="n">60%</span><div><b>Teto de chance de crítico</b><span>Acima de 60% o excedente é desperdiçado. Redistribua para dano crítico.</span></div></li>
+          <li><span class="n">4pc</span><div><b>Conjunto fecha em 4 peças</b><span>Peito e mochila quase sempre rendem mais com talento de marca do que com a 5ª/6ª peça.</span></div></li>
+          <li><span class="n">DTTOOC</span><div><b>Dano a alvo fora de cobertura</b><span>É multiplicativo e vale ouro em luvas Fox's Prayer e joelheiras Contractor's.</span></div></li>
+          <li><span class="n">EXP</span><div><b>Expertise é o endgame silencioso</b><span>Subir proficiência da arma principal rende mais que trocar de build toda semana.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  </main>
+</div>
+
+<footer>
+  <div>
+    <div class="f-brand">SHD TACTICAL TERMINAL</div>
+    <p>Terminal de fã, sem afiliação com a Ubisoft. The Division 2 é marca da Ubisoft Entertainment. Conteúdo feito por fã, para fãs do jogo.</p>
+    <p class="copyright">Site criado por <a href="https://alexandre-portfolio-five.vercel.app" target="_blank" rel="noopener">Alexandre</a>. © 2026 Alexandre. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="panel modal">
+    <button class="modal-close" id="modalClose" aria-label="Fechar">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CAMADA DE DADOS — EDITE SOMENTE AQUI PARA ALIMENTAR O SITE
+   ---------------------------------------------------------------------
+   Todo o conteúdo editável (builds, guias, exóticos, hub e textos
+   PT/EN) está concentrado no objeto DADOS abaixo, em formato JSON:
+   chaves entre aspas e nenhum código dentro dos dados.
+
+   Ao publicar na Vercel, cada seção vira um arquivo JSON separado
+   (builds.json, guias.json, exoticos.json, hub.json, semanal.json,
+   textos.json),
+   editável direto no GitHub pelo navegador.
+
+   Regras rápidas: mantenha as aspas, a vírgula no fim de cada item
+   (menos no último de cada lista) e edite "pt" e "en" juntos.
+   Abaixo do DADOS fica só a lógica de renderização — não precisa mexer.
+   ===================================================================== */
+const DADOS = {
+  // BUILDS (vira builds.json) — para adicionar uma build, copie um bloco { ... } inteiro,
+  // cole depois da vírgula do anterior e troque os textos. Faça o mesmo em "pt" e em "en".
+  // "cat" aceita: "dps", "healer", "skill" ou "tank" (é o filtro da tela).
+  "builds": {
+    "pt": [
+      {
+        "id": "striker",
+        "cat": "dps",
+        "catLabel": "DPS",
+        "name": "Striker's Battlegear",
+        "diff": "Médio",
+        "mode": "Raid / Lendário",
+        "desc": "O DPS padrão-ouro do endgame. Cada tiro acertado empilha dano — quem mantém a mira no alvo vira uma metralhadora de números laranja.",
+        "ratings": {
+          "dano": 95,
+          "sobrevivencia": 35,
+          "utilidade": 45
+        },
+        "gear": [
+          [
+            "Máscara",
+            "Coyote's Mask",
+            "Chance e dano crítico para você e para o grupo conforme a distância"
+          ],
+          [
+            "Peito",
+            "Grupo Sombra — Obliterate",
+            "Críticos empilham dano total; a peça que mais rende na build"
+          ],
+          [
+            "Coldre",
+            "Striker's Battlegear",
+            "Peça do conjunto"
+          ],
+          [
+            "Mochila",
+            "Striker's Battlegear",
+            "Talento do conjunto amplifica os stacks"
+          ],
+          [
+            "Luvas",
+            "Striker's Battlegear",
+            "Peça do conjunto"
+          ],
+          [
+            "Joelheiras",
+            "Striker's Battlegear",
+            "Peça do conjunto"
+          ]
+        ],
+        "weapons": [
+          "St. Elmo's Engine (principal) — choque em área segura o avanço inimigo",
+          "FAMAS ou Police M4 com dano a alvo fora de cobertura",
+          "Pistola: qualquer uma com In Sync ou Optimist"
+        ],
+        "attrs": [
+          "6 núcleos vermelhos (dano de arma)",
+          "Chance de crítico até o teto de 60%, resto em dano crítico",
+          "Mods de crítico em todas as peças"
+        ],
+        "skills": [
+          "Revive Hive (obrigatório em raid)",
+          "Decoy ou Assault Turret para tirar pressão"
+        ],
+        "tips": [
+          "Não pare de atirar: os stacks caem rápido e o DPS despenca.",
+          "Em boss com janela de dano curta, pré-empilhe atirando em adds.",
+          "Troque o peito por Ceska/Vigilance se preferir consistência a teto de dano."
+        ]
+      },
+      {
+        "id": "hunters",
+        "cat": "dps",
+        "catLabel": "DPS",
+        "name": "Hunter's Fury",
+        "diff": "Fácil",
+        "mode": "Solo / Heroico",
+        "desc": "SMG na cara do inimigo. Mata um, o próximo fica desorientado — efeito dominó que limpa sala sozinho e ainda cura no processo.",
+        "ratings": {
+          "dano": 82,
+          "sobrevivencia": 68,
+          "utilidade": 40
+        },
+        "gear": [
+          [
+            "Máscara",
+            "Hunter's Fury",
+            "Peça do conjunto"
+          ],
+          [
+            "Peito",
+            "Sokolov Concern — Intimidate",
+            "Dano extra contra inimigos com efeito de status"
+          ],
+          [
+            "Coldre",
+            "Hunter's Fury",
+            "Peça do conjunto"
+          ],
+          [
+            "Mochila",
+            "Memento",
+            "Troféus de kill empilham dano, armadura e regeneração"
+          ],
+          [
+            "Luvas",
+            "Hunter's Fury",
+            "Peça do conjunto"
+          ],
+          [
+            "Joelheiras",
+            "Hunter's Fury",
+            "Peça do conjunto"
+          ]
+        ],
+        "weapons": [
+          "Backfire (Tiro pela Culatra) — sangramento vira dano crítico",
+          "Lady Death — mobilidade absurda entre kills",
+          "Escopeta de reserva: Scorpio para controle"
+        ],
+        "attrs": [
+          "4–5 núcleos vermelhos, 1–2 azuis para aguentar a curta distância",
+          "Dano crítico e dano de SMG",
+          "Regeneração de armadura ajuda no sustain solo"
+        ],
+        "skills": [
+          "Bulwark Shield ou Crusader Shield",
+          "Revive Hive"
+        ],
+        "tips": [
+          "Jogue colado: o bônus do conjunto só vale em curta distância.",
+          "A desorientação em cadeia é sua defesa — não deixe o ritmo cair.",
+          "Com a Backfire, fique de olho no sangramento próprio em lutas longas."
+        ]
+      },
+      {
+        "id": "future",
+        "cat": "healer",
+        "catLabel": "Healer / Suporte",
+        "name": "Future Initiative",
+        "diff": "Médio",
+        "mode": "Raid / Lendário",
+        "desc": "O healer que todo grupo de raid procura. Cura o time, buffa o dano de todo mundo e ainda mantém o overcharge girando.",
+        "ratings": {
+          "dano": 30,
+          "sobrevivencia": 72,
+          "utilidade": 98
+        },
+        "gear": [
+          [
+            "Máscara",
+            "Future Initiative",
+            "Peça do conjunto"
+          ],
+          [
+            "Peito",
+            "Alps Summit — Empathic Resolve",
+            "Curar aliados aumenta o dano deles"
+          ],
+          [
+            "Coldre",
+            "Future Initiative",
+            "Peça do conjunto"
+          ],
+          [
+            "Mochila",
+            "Future Initiative",
+            "Talento do conjunto: overcharge ao curar"
+          ],
+          [
+            "Luvas",
+            "BTSU Datagloves",
+            "Overcharge para o grupo inteiro ao detonar a hive"
+          ],
+          [
+            "Joelheiras",
+            "Future Initiative",
+            "Peça do conjunto"
+          ]
+        ],
+        "weapons": [
+          "Capacitor — dano escala com seus tiers de skill",
+          "Test Subject (Perfect In Sync) para buffar skills",
+          "Pistola com In Sync"
+        ],
+        "attrs": [
+          "6 núcleos amarelos (skill tier)",
+          "Haste de skill e reparo de skill nos atributos",
+          "Mods de haste onde couber"
+        ],
+        "skills": [
+          "Restorer Hive (cura principal)",
+          "Reinforcer Chem Launcher (cura em área)"
+        ],
+        "tips": [
+          "Posicione a hive onde o grupo luta, não onde você está.",
+          "Chem launcher é cura de emergência: guarde cargas para o pico de dano.",
+          "Comunique o overcharge — DPS com janela de dano agradece."
+        ]
+      },
+      {
+        "id": "skill",
+        "cat": "skill",
+        "catLabel": "Skill",
+        "name": "Turret & Drone",
+        "diff": "Fácil",
+        "mode": "Solo / Farm",
+        "desc": "A build de quem deixa as skills trabalharem. Torreta e drone derretem Heroico enquanto você controla o campo e coleta o loot.",
+        "ratings": {
+          "dano": 78,
+          "sobrevivencia": 55,
+          "utilidade": 70
+        },
+        "gear": [
+          [
+            "Máscara",
+            "Empress International",
+            "Dano e haste de skill"
+          ],
+          [
+            "Peito",
+            "Wyvern Wear — Glass Cannon",
+            "+25% de dano total, mas você recebe mais dano"
+          ],
+          [
+            "Coldre",
+            "Waveform",
+            "Buff alternado entre as duas skills"
+          ],
+          [
+            "Mochila",
+            "Hana-U — Tech Support",
+            "Kill de skill aumenta o dano de skill"
+          ],
+          [
+            "Luvas",
+            "Empress International",
+            "Peça da marca"
+          ],
+          [
+            "Joelheiras",
+            "Empress International",
+            "Peça da marca"
+          ]
+        ],
+        "weapons": [
+          "Capacitor — cada stack aumenta dano de arma e de skill",
+          "Harmony (Perfect In Sync)",
+          "Pistola com In Sync"
+        ],
+        "attrs": [
+          "6 núcleos amarelos (skill tier 6)",
+          "Dano de skill em todos os atributos",
+          "Haste só se sobrar espaço"
+        ],
+        "skills": [
+          "Assault Turret",
+          "Striker Drone"
+        ],
+        "tips": [
+          "Posicione a torreta em altura: ela enxerga a sala inteira.",
+          "Atire para manter os stacks do Capacitor — skill build também atira.",
+          "Sem Glass Cannon para conteúdo novo: troque por Kinetic Momentum."
+        ]
+      },
+      {
+        "id": "eclipse",
+        "cat": "skill",
+        "catLabel": "Skill",
+        "name": "Eclipse Protocol",
+        "diff": "Médio",
+        "mode": "Grupo / Controle",
+        "desc": "Fogo e sangramento se espalhando de inimigo em inimigo. A build de controle que transforma multidão em fogueira.",
+        "ratings": {
+          "dano": 74,
+          "sobrevivencia": 58,
+          "utilidade": 88
+        },
+        "gear": [
+          [
+            "Máscara",
+            "Vile",
+            "Dano ao longo do tempo em quem tem status"
+          ],
+          [
+            "Peito",
+            "China Light — Glass Cannon ou Creeping Death",
+            "Amplifica o dano de status"
+          ],
+          [
+            "Coldre",
+            "Eclipse Protocol",
+            "Peça do conjunto"
+          ],
+          [
+            "Mochila",
+            "Eclipse Protocol",
+            "Talento do conjunto espalha o status"
+          ],
+          [
+            "Luvas",
+            "Eclipse Protocol",
+            "Peça do conjunto"
+          ],
+          [
+            "Joelheiras",
+            "Eclipse Protocol",
+            "Peça do conjunto"
+          ]
+        ],
+        "weapons": [
+          "Scorpio — aplica status em cadeia a curta distância",
+          "Capacitor para dano direto de apoio",
+          "Pistola com Sadist"
+        ],
+        "attrs": [
+          "Núcleos amarelos (skill tier) e status effect",
+          "Dano de status nos atributos",
+          "Um núcleo azul se for jogar colado com a Scorpio"
+        ],
+        "skills": [
+          "Airburst Seeker Mine (fogo)",
+          "Blinder Firefly ou Riot Foam (controle)"
+        ],
+        "tips": [
+          "Acerte o inimigo do meio: o status se espalha para os vizinhos.",
+          "Em grupo, combine com Hunter's Fury — status alimenta o Intimidate.",
+          "Contra robôs e Warhounds, troque para EMP ou build de dano direto."
+        ]
+      },
+      {
+        "id": "foundry",
+        "cat": "tank",
+        "catLabel": "Tank",
+        "name": "Foundry Bulwark",
+        "diff": "Médio",
+        "mode": "Raid / Incursão",
+        "desc": "A parede do grupo. Escudo na frente, armadura infinita e buff de dano para quem estiver atrás de você. Ninguém passa.",
+        "ratings": {
+          "dano": 38,
+          "sobrevivencia": 99,
+          "utilidade": 80
+        },
+        "gear": [
+          [
+            "Máscara",
+            "Foundry Bulwark",
+            "Peça do conjunto"
+          ],
+          [
+            "Peito",
+            "Gila Guard — Vanguard (Pointman)",
+            "Escudo buffa o dano dos aliados próximos"
+          ],
+          [
+            "Coldre",
+            "Foundry Bulwark",
+            "Peça do conjunto"
+          ],
+          [
+            "Mochila",
+            "Tardigrade Armor System",
+            "Salva o grupo de um wipe com armadura bônus"
+          ],
+          [
+            "Luvas",
+            "Foundry Bulwark",
+            "Peça do conjunto"
+          ],
+          [
+            "Joelheiras",
+            "Foundry Bulwark",
+            "Peça do conjunto"
+          ]
+        ],
+        "weapons": [
+          "Liberty — tiros na cabeça consertam o escudo",
+          "Sweet Dreams para melee e controle",
+          "Pistola é sua arma principal com escudo levantado"
+        ],
+        "attrs": [
+          "6 núcleos azuis (armadura)",
+          "Regeneração de armadura e vida de escudo",
+          "Hazard protection ajuda contra fogo e sangramento"
+        ],
+        "skills": [
+          "Bulwark Shield (obrigatório)",
+          "Revive Hive ou Decoy"
+        ],
+        "tips": [
+          "Seu trabalho é posicionamento: fique entre o boss e o grupo.",
+          "Headshots com a Liberty mantêm o escudo vivo indefinidamente.",
+          "Avise quando a Tardigrade procar — é a janela para o grupo respirar."
+        ]
+      },
+      {
+        "id": "hotshot",
+        "cat": "dps",
+        "catLabel": "DPS",
+        "name": "Hotshot Headhunter",
+        "diff": "Difícil",
+        "mode": "Solo / Grupo",
+        "desc": "Um tiro, uma kill. Rifle de precisão com dano de headshot empilhado que apaga elite em um disparo bem colocado.",
+        "ratings": {
+          "dano": 92,
+          "sobrevivencia": 30,
+          "utilidade": 35
+        },
+        "gear": [
+          [
+            "Máscara",
+            "Hotshot",
+            "Peça do conjunto"
+          ],
+          [
+            "Peito",
+            "Walker & Harris — Chainkiller (Headhunter)",
+            "Headshot kill empilha dano do próximo tiro"
+          ],
+          [
+            "Coldre",
+            "Hotshot",
+            "Peça do conjunto"
+          ],
+          [
+            "Mochila",
+            "Memento",
+            "Stacks de kill sustentam dano e armadura"
+          ],
+          [
+            "Luvas",
+            "Hotshot",
+            "Peça do conjunto"
+          ],
+          [
+            "Joelheiras",
+            "Hotshot",
+            "Peça do conjunto"
+          ]
+        ],
+        "weapons": [
+          "White Death com dano de headshot",
+          "Nemesis para o tiro carregado que apaga boss",
+          "Rifle de assalto de reserva para curta distância"
+        ],
+        "attrs": [
+          "6 núcleos vermelhos",
+          "Dano de headshot em tudo que aceitar",
+          "Dano de arma nos atributos secundários"
+        ],
+        "skills": [
+          "Decoy para tirar a mira de você",
+          "Revive Hive"
+        ],
+        "tips": [
+          "Comece pelos alvos fracos para empilhar o Headhunter.",
+          "Recompense a mira com calma: errar o tiro zera o ritmo.",
+          "Em raid, só leve se dominar as mecânicas — DPS de sniper é tudo ou nada."
+        ]
+      },
+      {
+        "id": "negotiator",
+        "cat": "dps",
+        "catLabel": "DPS",
+        "name": "Negotiator's Dilemma",
+        "diff": "Médio",
+        "mode": "Grupo / DZ",
+        "desc": "Marque três alvos e o dano se distribui entre eles. Excelente para limpar adds espalhados e pressionar grupo inteiro na Dark Zone.",
+        "ratings": {
+          "dano": 84,
+          "sobrevivencia": 52,
+          "utilidade": 58
+        },
+        "gear": [
+          [
+            "Máscara",
+            "Negotiator's Dilemma",
+            "Peça do conjunto"
+          ],
+          [
+            "Peito",
+            "Negotiator's Dilemma",
+            "Talento do conjunto: marcas de crítico"
+          ],
+          [
+            "Coldre",
+            "Negotiator's Dilemma",
+            "Peça do conjunto"
+          ],
+          [
+            "Mochila",
+            "Ceska Vyroba — Vigilance",
+            "Dano total enquanto não for atingido"
+          ],
+          [
+            "Luvas",
+            "Negotiator's Dilemma",
+            "Peça do conjunto"
+          ],
+          [
+            "Joelheiras",
+            "Fox's Prayer",
+            "Dano a alvo fora de cobertura"
+          ]
+        ],
+        "weapons": [
+          "FAMAS ou Police M4 de cadência alta",
+          "Dark Winter (Perfect Killer) para a DZ",
+          "Pistola com Optimist"
+        ],
+        "attrs": [
+          "5–6 núcleos vermelhos",
+          "Crítico até 60%, resto dano crítico",
+          "Um núcleo azul para trocas na DZ"
+        ],
+        "skills": [
+          "Revive Hive",
+          "Decoy ou Banshee Pulse"
+        ],
+        "tips": [
+          "Crítico marca o alvo: alterne entre inimigos para espalhar as marcas.",
+          "Contra alvo único, Striker rende mais — saiba trocar.",
+          "Na DZ, a marca atravessa cover: pressão constante no grupo rival."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "id": "striker",
+        "cat": "dps",
+        "catLabel": "DPS",
+        "name": "Striker's Battlegear",
+        "diff": "Medium",
+        "mode": "Raid / Legendary",
+        "desc": "The gold-standard DPS of the endgame. Every landed shot stacks damage — keep your aim on target and you become a machine gun of orange numbers.",
+        "ratings": {
+          "dano": 95,
+          "sobrevivencia": 35,
+          "utilidade": 45
+        },
+        "gear": [
+          [
+            "Mask",
+            "Coyote's Mask",
+            "Crit chance and damage for you and the group based on distance"
+          ],
+          [
+            "Chest",
+            "Grupo Sombra — Obliterate",
+            "Crits stack total damage; the highest-value piece in the build"
+          ],
+          [
+            "Holster",
+            "Striker's Battlegear",
+            "Set piece"
+          ],
+          [
+            "Backpack",
+            "Striker's Battlegear",
+            "Set talent amplifies your stacks"
+          ],
+          [
+            "Gloves",
+            "Striker's Battlegear",
+            "Set piece"
+          ],
+          [
+            "Kneepads",
+            "Striker's Battlegear",
+            "Set piece"
+          ]
+        ],
+        "weapons": [
+          "St. Elmo's Engine (primary) — area shock stops enemy pushes",
+          "FAMAS or Police M4 with damage to targets out of cover",
+          "Sidearm: anything with In Sync or Optimist"
+        ],
+        "attrs": [
+          "6 red cores (weapon damage)",
+          "Crit chance up to the 60% cap, the rest into crit damage",
+          "Crit mods on every piece"
+        ],
+        "skills": [
+          "Revive Hive (mandatory in raids)",
+          "Decoy or Assault Turret to draw pressure"
+        ],
+        "tips": [
+          "Never stop shooting: stacks fall off fast and your DPS crashes.",
+          "On bosses with short damage windows, pre-stack on adds.",
+          "Swap the chest for Ceska/Vigilance if you prefer consistency over peak damage."
+        ]
+      },
+      {
+        "id": "hunters",
+        "cat": "dps",
+        "catLabel": "DPS",
+        "name": "Hunter's Fury",
+        "diff": "Easy",
+        "mode": "Solo / Heroic",
+        "desc": "SMG in the enemy's face. Kill one and the next gets disoriented — a domino effect that clears rooms solo while healing you.",
+        "ratings": {
+          "dano": 82,
+          "sobrevivencia": 68,
+          "utilidade": 40
+        },
+        "gear": [
+          [
+            "Mask",
+            "Hunter's Fury",
+            "Set piece"
+          ],
+          [
+            "Chest",
+            "Sokolov Concern — Intimidate",
+            "Bonus damage against enemies with status effects"
+          ],
+          [
+            "Holster",
+            "Hunter's Fury",
+            "Set piece"
+          ],
+          [
+            "Backpack",
+            "Memento",
+            "Kill trophies stack damage, armor and regeneration"
+          ],
+          [
+            "Gloves",
+            "Hunter's Fury",
+            "Set piece"
+          ],
+          [
+            "Kneepads",
+            "Hunter's Fury",
+            "Set piece"
+          ]
+        ],
+        "weapons": [
+          "Backfire — bleed turns into crit damage",
+          "Lady Death — absurd mobility between kills",
+          "Backup shotgun: Scorpio for control"
+        ],
+        "attrs": [
+          "4–5 red cores, 1–2 blue to survive up close",
+          "Crit damage and SMG damage",
+          "Armor regeneration helps solo sustain"
+        ],
+        "skills": [
+          "Bulwark Shield or Crusader Shield",
+          "Revive Hive"
+        ],
+        "tips": [
+          "Play glued to enemies: the set bonus only works at close range.",
+          "The disorient chain is your defense — don't let the rhythm drop.",
+          "With Backfire, watch your own bleed in long fights."
+        ]
+      },
+      {
+        "id": "future",
+        "cat": "healer",
+        "catLabel": "Healer / Support",
+        "name": "Future Initiative",
+        "diff": "Medium",
+        "mode": "Raid / Legendary",
+        "desc": "The healer every raid group wants. Heals the team, buffs everyone's damage and keeps Overcharge rolling.",
+        "ratings": {
+          "dano": 30,
+          "sobrevivencia": 72,
+          "utilidade": 98
+        },
+        "gear": [
+          [
+            "Mask",
+            "Future Initiative",
+            "Set piece"
+          ],
+          [
+            "Chest",
+            "Alps Summit — Empathic Resolve",
+            "Healing allies increases their damage"
+          ],
+          [
+            "Holster",
+            "Future Initiative",
+            "Set piece"
+          ],
+          [
+            "Backpack",
+            "Future Initiative",
+            "Set talent: Overcharge when you heal"
+          ],
+          [
+            "Gloves",
+            "BTSU Datagloves",
+            "Overcharge for the whole group when you detonate the hive"
+          ],
+          [
+            "Kneepads",
+            "Future Initiative",
+            "Set piece"
+          ]
+        ],
+        "weapons": [
+          "Capacitor — damage scales with your skill tiers",
+          "Test Subject (Perfect In Sync) to buff skills",
+          "Sidearm with In Sync"
+        ],
+        "attrs": [
+          "6 yellow cores (skill tier)",
+          "Skill haste and skill repair attributes",
+          "Haste mods wherever they fit"
+        ],
+        "skills": [
+          "Restorer Hive (main heal)",
+          "Reinforcer Chem Launcher (area heal)"
+        ],
+        "tips": [
+          "Place the hive where the group fights, not where you stand.",
+          "Chem launcher is emergency healing: save charges for damage spikes.",
+          "Call out Overcharge — DPS players love a damage window."
+        ]
+      },
+      {
+        "id": "skill",
+        "cat": "skill",
+        "catLabel": "Skill",
+        "name": "Turret & Drone",
+        "diff": "Easy",
+        "mode": "Solo / Farm",
+        "desc": "Let your skills do the work. Turret and drone melt Heroic while you control the field and collect the loot.",
+        "ratings": {
+          "dano": 78,
+          "sobrevivencia": 55,
+          "utilidade": 70
+        },
+        "gear": [
+          [
+            "Mask",
+            "Empress International",
+            "Skill damage and haste"
+          ],
+          [
+            "Chest",
+            "Wyvern Wear — Glass Cannon",
+            "+25% total damage, but you take more damage"
+          ],
+          [
+            "Holster",
+            "Waveform",
+            "Alternating buff between your two skills"
+          ],
+          [
+            "Backpack",
+            "Hana-U — Tech Support",
+            "Skill kills increase skill damage"
+          ],
+          [
+            "Gloves",
+            "Empress International",
+            "Brand piece"
+          ],
+          [
+            "Kneepads",
+            "Empress International",
+            "Brand piece"
+          ]
+        ],
+        "weapons": [
+          "Capacitor — every stack boosts weapon and skill damage",
+          "Harmony (Perfect In Sync)",
+          "Sidearm with In Sync"
+        ],
+        "attrs": [
+          "6 yellow cores (skill tier 6)",
+          "Skill damage on every attribute",
+          "Haste only if there's room left"
+        ],
+        "skills": [
+          "Assault Turret",
+          "Striker Drone"
+        ],
+        "tips": [
+          "Place the turret up high: it sees the whole room.",
+          "Shoot to keep Capacitor stacks up — skill builds shoot too.",
+          "Drop Glass Cannon for new content: swap in Kinetic Momentum."
+        ]
+      },
+      {
+        "id": "eclipse",
+        "cat": "skill",
+        "catLabel": "Skill",
+        "name": "Eclipse Protocol",
+        "diff": "Medium",
+        "mode": "Group / Control",
+        "desc": "Fire and bleed spreading from enemy to enemy. The control build that turns a crowd into a bonfire.",
+        "ratings": {
+          "dano": 74,
+          "sobrevivencia": 58,
+          "utilidade": 88
+        },
+        "gear": [
+          [
+            "Mask",
+            "Vile",
+            "Damage over time on enemies with status effects"
+          ],
+          [
+            "Chest",
+            "China Light — Glass Cannon or Creeping Death",
+            "Amplifies status damage"
+          ],
+          [
+            "Holster",
+            "Eclipse Protocol",
+            "Set piece"
+          ],
+          [
+            "Backpack",
+            "Eclipse Protocol",
+            "Set talent spreads the status"
+          ],
+          [
+            "Gloves",
+            "Eclipse Protocol",
+            "Set piece"
+          ],
+          [
+            "Kneepads",
+            "Eclipse Protocol",
+            "Set piece"
+          ]
+        ],
+        "weapons": [
+          "Scorpio — chains status effects at close range",
+          "Capacitor for direct damage support",
+          "Sidearm with Sadist"
+        ],
+        "attrs": [
+          "Yellow cores (skill tier) and status effect",
+          "Status damage attributes",
+          "One blue core if you play close with the Scorpio"
+        ],
+        "skills": [
+          "Airburst Seeker Mine (fire)",
+          "Blinder Firefly or Riot Foam (control)"
+        ],
+        "tips": [
+          "Hit the enemy in the middle: status spreads to neighbors.",
+          "In a group, pair with Hunter's Fury — status feeds Intimidate.",
+          "Against robots and Warhounds, swap to EMP or direct damage."
+        ]
+      },
+      {
+        "id": "foundry",
+        "cat": "tank",
+        "catLabel": "Tank",
+        "name": "Foundry Bulwark",
+        "diff": "Medium",
+        "mode": "Raid / Incursion",
+        "desc": "The group's wall. Shield up front, endless armor and a damage buff for everyone behind you. Nobody gets through.",
+        "ratings": {
+          "dano": 38,
+          "sobrevivencia": 99,
+          "utilidade": 80
+        },
+        "gear": [
+          [
+            "Mask",
+            "Foundry Bulwark",
+            "Set piece"
+          ],
+          [
+            "Chest",
+            "Gila Guard — Vanguard (Pointman)",
+            "Shield buffs nearby allies' damage"
+          ],
+          [
+            "Holster",
+            "Foundry Bulwark",
+            "Set piece"
+          ],
+          [
+            "Backpack",
+            "Tardigrade Armor System",
+            "Saves the group from a wipe with bonus armor"
+          ],
+          [
+            "Gloves",
+            "Foundry Bulwark",
+            "Set piece"
+          ],
+          [
+            "Kneepads",
+            "Foundry Bulwark",
+            "Set piece"
+          ]
+        ],
+        "weapons": [
+          "Liberty — headshots repair your shield",
+          "Sweet Dreams for melee and control",
+          "Your sidearm is your main weapon with the shield up"
+        ],
+        "attrs": [
+          "6 blue cores (armor)",
+          "Armor regeneration and shield health",
+          "Hazard protection helps against fire and bleed"
+        ],
+        "skills": [
+          "Bulwark Shield (mandatory)",
+          "Revive Hive or Decoy"
+        ],
+        "tips": [
+          "Your job is positioning: stand between the boss and the group.",
+          "Headshots with Liberty keep the shield alive forever.",
+          "Call out when Tardigrade procs — that's the group's breathing window."
+        ]
+      },
+      {
+        "id": "hotshot",
+        "cat": "dps",
+        "catLabel": "DPS",
+        "name": "Hotshot Headhunter",
+        "diff": "Hard",
+        "mode": "Solo / Group",
+        "desc": "One shot, one kill. A marksman rifle with stacked headshot damage that deletes elites in a single well-placed shot.",
+        "ratings": {
+          "dano": 92,
+          "sobrevivencia": 30,
+          "utilidade": 35
+        },
+        "gear": [
+          [
+            "Mask",
+            "Hotshot",
+            "Set piece"
+          ],
+          [
+            "Chest",
+            "Walker & Harris — Chainkiller (Headhunter)",
+            "Headshot kills stack your next shot's damage"
+          ],
+          [
+            "Holster",
+            "Hotshot",
+            "Set piece"
+          ],
+          [
+            "Backpack",
+            "Memento",
+            "Kill stacks sustain damage and armor"
+          ],
+          [
+            "Gloves",
+            "Hotshot",
+            "Set piece"
+          ],
+          [
+            "Kneepads",
+            "Hotshot",
+            "Set piece"
+          ]
+        ],
+        "weapons": [
+          "White Death with headshot damage",
+          "Nemesis for the charged shot that erases bosses",
+          "Backup assault rifle for close range"
+        ],
+        "attrs": [
+          "6 red cores",
+          "Headshot damage everywhere it fits",
+          "Weapon damage as secondary attribute"
+        ],
+        "skills": [
+          "Decoy to pull aim off you",
+          "Revive Hive"
+        ],
+        "tips": [
+          "Start with weak targets to stack Headhunter.",
+          "Take your time aiming: a missed shot kills your rhythm.",
+          "In raids, only bring it if you know the mechanics — sniper DPS is all or nothing."
+        ]
+      },
+      {
+        "id": "negotiator",
+        "cat": "dps",
+        "catLabel": "DPS",
+        "name": "Negotiator's Dilemma",
+        "diff": "Medium",
+        "mode": "Group / DZ",
+        "desc": "Mark three targets and damage spreads between them. Great for clearing scattered adds and pressuring whole groups in the Dark Zone.",
+        "ratings": {
+          "dano": 84,
+          "sobrevivencia": 52,
+          "utilidade": 58
+        },
+        "gear": [
+          [
+            "Mask",
+            "Negotiator's Dilemma",
+            "Set piece"
+          ],
+          [
+            "Chest",
+            "Negotiator's Dilemma",
+            "Set talent: crit marks"
+          ],
+          [
+            "Holster",
+            "Negotiator's Dilemma",
+            "Set piece"
+          ],
+          [
+            "Backpack",
+            "Ceska Vyroba — Vigilance",
+            "Total damage while you haven't been hit"
+          ],
+          [
+            "Gloves",
+            "Negotiator's Dilemma",
+            "Set piece"
+          ],
+          [
+            "Kneepads",
+            "Fox's Prayer",
+            "Damage to targets out of cover"
+          ]
+        ],
+        "weapons": [
+          "High-RPM FAMAS or Police M4",
+          "Dark Winter (Perfect Killer) for the DZ",
+          "Sidearm with Optimist"
+        ],
+        "attrs": [
+          "5–6 red cores",
+          "Crit up to 60%, the rest crit damage",
+          "One blue core for DZ trades"
+        ],
+        "skills": [
+          "Revive Hive",
+          "Decoy or Banshee Pulse"
+        ],
+        "tips": [
+          "Crits mark the target: switch between enemies to spread marks.",
+          "Against a single target, Striker wins — know when to swap.",
+          "In the DZ, marks ignore cover: constant pressure on the rival group."
+        ]
+      }
+    ]
+  },
+
+  // GUIAS DE RAID E ENDGAME (vira guias.json) — cada bloco é uma operação;
+  // "bosses" é a lista de chefes/etapas dela e "loot" o loot exclusivo.
+  "guias": {
+    "pt": [
+      {
+        "name": "Operation Dark Hours",
+        "type": "Raid — 8 jogadores",
+        "where": "Aeroporto Nacional de Washington",
+        "diff": "Difícil",
+        "desc": "A primeira raid do jogo. Black Tusk tomou o aeroporto e cada hangar é uma prova de coordenação: comunicação e função definida valem mais que DPS bruto.",
+        "bosses": [
+          [
+            "Boomer",
+            "Hangar 1 — o porteiro",
+            "Gire a metralhadora dele contra os próprios adds e destrua as caixas de munição nas costas quando ele ficar vulnerável. Um jogador segura a atenção, o resto limpa a sala."
+          ],
+          [
+            "Weasel",
+            "Hangar 2 — o sniper",
+            "Ele se reposiciona entre plataformas e pune quem fica exposto. Divida o grupo para cobrir os dois lados e foque nos geradores quando o escudo cair."
+          ],
+          [
+            "Lucy & Buddy",
+            "Hangar 3 — a dupla",
+            "Dois robôs que precisam morrer quase juntos: se um cair muito antes, o outro enfurece. Equilibre o dano e sincronizem a kill final."
+          ],
+          [
+            "Razorback",
+            "Pista — o avião",
+            "Destrua as torretas e os pontos fracos da aeronave em sequência, defendendo os geradores dos adds. É a luta mais longa: guarde ultimates e hive para a fase final."
+          ]
+        ],
+        "loot": [
+          "Eagle Bearer",
+          "Máscaras de raid",
+          "Peças de conjunto exclusivas"
+        ]
+      },
+      {
+        "name": "Operation Iron Horse",
+        "type": "Raid — 8 jogadores",
+        "where": "Fundição — arredores de D.C.",
+        "diff": "Muito difícil",
+        "desc": "A raid mais técnica do jogo. Cada encontro tem mecânica própria de posicionamento e troca de função — grupo que não se comunica não passa do segundo boss.",
+        "bosses": [
+          [
+            "Gray",
+            "Abertura — o tanque",
+            "Controle os adds e os morteiros enquanto o grupo foca nos pontos fracos. A fase de fogo exige movimentação constante."
+          ],
+          [
+            "Fieser & Williams",
+            "A dupla da fornalha",
+            "Dois alvos com mecânicas complementares: um pune distância, outro pune proximidade. Divida o grupo em dois times de quatro."
+          ],
+          [
+            "Morozova",
+            "A atiradora de elite",
+            "Sniper com fases de invulnerabilidade e adds de elite. Quem fica parado morre: cover, movimento e foco nos objetivos secundários."
+          ],
+          [
+            "O trem blindado",
+            "Final — escolta reversa",
+            "Avance vagão a vagão destruindo torretas e o núcleo do trem. Coordenação de quem sobe e quem defende decide a luta."
+          ]
+        ],
+        "loot": [
+          "Ravenous",
+          "Regulus (projeto)",
+          "Máscaras de raid"
+        ]
+      },
+      {
+        "name": "Paradise Lost",
+        "type": "Incursão — 4 jogadores",
+        "where": "Ilha Meret (Coney Island)",
+        "diff": "Difícil",
+        "desc": "A incursão do jogo: quatro agentes, mecânicas de raid em escala menor e a SMG mais cobiçada do endgame como recompensa. Comunicação continua sendo obrigatória.",
+        "bosses": [
+          [
+            "Defesas da ilha",
+            "Abertura",
+            "Avance pelas posições fortificadas controlando os geradores. Rush sem limpar os flancos vira wipe."
+          ],
+          [
+            "Lovebirds",
+            "O casal de elites",
+            "Dois bosses que se protegem: separe os dois e derrube em janela sincronizada."
+          ],
+          [
+            "Wright",
+            "Boss final",
+            "Fases de dano com adds, drones e janela curta de vulnerabilidade. Guarde os buffs do healer para a janela e foque total."
+          ]
+        ],
+        "loot": [
+          "Ouroboros",
+          "Máscara do Wright",
+          "Caches de exótico"
+        ]
+      },
+      {
+        "name": "The Summit",
+        "type": "Modo — 1 a 4 jogadores",
+        "where": "Arranha-céu — 100 andares",
+        "diff": "Escalável",
+        "desc": "Cem andares de combate com loot direcionado: você escolhe qual conjunto ou marca quer farmar. Com diretivas ligadas, é a melhor fonte de XP de SHD do jogo.",
+        "bosses": [
+          [
+            "Andares 1–90",
+            "A subida",
+            "Objetivos variados: defender, capturar, eliminar. Suba em dificuldade Heroica com diretivas para maximizar XP e loot."
+          ],
+          [
+            "Andar 100",
+            "Os Hunters",
+            "Dois Hunters esperando no topo. Decoy, foam e foco em um de cada vez — e nada de ficar parado no aberto."
+          ]
+        ],
+        "loot": [
+          "Loot direcionado",
+          "XP de SHD massivo",
+          "Caches de Summit"
+        ]
+      },
+      {
+        "name": "Countdown",
+        "type": "Modo — 8 jogadores",
+        "where": "Usina nuclear",
+        "diff": "Médio",
+        "desc": "Corrida contra o relógio para sabotar a usina da Black Tusk. O farm mais eficiente de créditos para caches de exótico e peças nomeadas do vendedor.",
+        "bosses": [
+          [
+            "Objetivos primários",
+            "Sabotagem",
+            "Divida-se em dois grupos de quatro: cada objetivo feito rápido rende mais créditos no final."
+          ],
+          [
+            "Extração",
+            "A fuga",
+            "Defenda o ponto de extração da onda final. Healer e controle de multidão brilham aqui."
+          ]
+        ],
+        "loot": [
+          "Créditos de Countdown",
+          "Caches de exótico",
+          "Peças nomeadas"
+        ]
+      },
+      {
+        "name": "The Descent",
+        "type": "Modo roguelite — 1 a 4",
+        "where": "Simulação SHD",
+        "diff": "Escalável",
+        "desc": "Roguelite dentro do Division: comece pelado, monte a build com talentos aleatórios a cada sala e veja até onde aguenta. Ótimo para testar combinações malucas.",
+        "bosses": [
+          [
+            "Salas de talento",
+            "A construção",
+            "Escolha talentos que combinam entre si — sinergia vale mais que talento raro isolado."
+          ],
+          [
+            "Nêmesis",
+            "O espelho",
+            "Um agente espelhado com a sua build. Se a sua build é forte, ele também é: jogue com cover e paciência."
+          ]
+        ],
+        "loot": [
+          "Caches de Descent",
+          "Exclusivos do modo",
+          "XP de SHD"
+        ]
+      }
+    ],
+    "en": [
+      {
+        "name": "Operation Dark Hours",
+        "type": "Raid — 8 players",
+        "where": "Washington National Airport",
+        "diff": "Hard",
+        "desc": "The game's first raid. Black Tusk took the airport and every hangar tests your coordination: communication and defined roles beat raw DPS.",
+        "bosses": [
+          [
+            "Boomer",
+            "Hangar 1 — the gatekeeper",
+            "Turn his minigun against his own adds and destroy the ammo boxes on his back when he's vulnerable. One player holds his attention, the rest clear the room."
+          ],
+          [
+            "Weasel",
+            "Hangar 2 — the sniper",
+            "He repositions between platforms and punishes anyone exposed. Split the group to cover both sides and focus the generators when his shield drops."
+          ],
+          [
+            "Lucy & Buddy",
+            "Hangar 3 — the duo",
+            "Two robots that must die almost together: if one falls too early, the other enrages. Balance damage and sync the final kill."
+          ],
+          [
+            "Razorback",
+            "Runway — the plane",
+            "Destroy the aircraft's turrets and weak points in sequence while defending the generators from adds. It's the longest fight: save ultimates and hives for the final phase."
+          ]
+        ],
+        "loot": [
+          "Eagle Bearer",
+          "Raid masks",
+          "Exclusive set pieces"
+        ]
+      },
+      {
+        "name": "Operation Iron Horse",
+        "type": "Raid — 8 players",
+        "where": "Foundry — outskirts of D.C.",
+        "diff": "Very hard",
+        "desc": "The most technical raid in the game. Every encounter has its own positioning and role-swap mechanics — a group that doesn't communicate won't pass the second boss.",
+        "bosses": [
+          [
+            "Gray",
+            "Opening — the tank",
+            "Control adds and mortars while the group focuses weak points. The fire phase demands constant movement."
+          ],
+          [
+            "Fieser & Williams",
+            "The furnace duo",
+            "Two targets with complementary mechanics: one punishes distance, the other punishes proximity. Split into two teams of four."
+          ],
+          [
+            "Morozova",
+            "The elite marksman",
+            "A sniper with invulnerability phases and elite adds. Standing still gets you killed: cover, movement and secondary objectives."
+          ],
+          [
+            "The armored train",
+            "Finale — reverse escort",
+            "Advance car by car destroying turrets and the train's core. Who climbs and who defends decides the fight."
+          ]
+        ],
+        "loot": [
+          "Ravenous",
+          "Regulus (project)",
+          "Raid masks"
+        ]
+      },
+      {
+        "name": "Paradise Lost",
+        "type": "Incursion — 4 players",
+        "where": "Meret Island (Coney Island)",
+        "diff": "Hard",
+        "desc": "The game's incursion: four agents, raid mechanics at smaller scale and the most coveted SMG in the endgame as the reward. Communication is still mandatory.",
+        "bosses": [
+          [
+            "Island defenses",
+            "Opening",
+            "Push through fortified positions while controlling the generators. Rushing without clearing flanks means a wipe."
+          ],
+          [
+            "Lovebirds",
+            "The elite couple",
+            "Two bosses protecting each other: separate them and burn them down in a synced window."
+          ],
+          [
+            "Wright",
+            "Final boss",
+            "Damage phases with adds, drones and a short vulnerability window. Save healer buffs for the window and focus everything."
+          ]
+        ],
+        "loot": [
+          "Ouroboros",
+          "Wright's mask",
+          "Exotic caches"
+        ]
+      },
+      {
+        "name": "The Summit",
+        "type": "Mode — 1 to 4 players",
+        "where": "Skyscraper — 100 floors",
+        "diff": "Scalable",
+        "desc": "One hundred floors of combat with targeted loot: you choose which set or brand to farm. With directives on, it's the best SHD XP source in the game.",
+        "bosses": [
+          [
+            "Floors 1–90",
+            "The climb",
+            "Varied objectives: defend, capture, eliminate. Run Heroic with directives to maximize XP and loot."
+          ],
+          [
+            "Floor 100",
+            "The Hunters",
+            "Two Hunters waiting at the top. Decoy, foam and focus one at a time — and never stand in the open."
+          ]
+        ],
+        "loot": [
+          "Targeted loot",
+          "Massive SHD XP",
+          "Summit caches"
+        ]
+      },
+      {
+        "name": "Countdown",
+        "type": "Mode — 8 players",
+        "where": "Nuclear power plant",
+        "diff": "Medium",
+        "desc": "A race against the clock to sabotage the Black Tusk plant. The most efficient credit farm for exotic caches and named vendor pieces.",
+        "bosses": [
+          [
+            "Primary objectives",
+            "Sabotage",
+            "Split into two groups of four: every objective done fast means more credits at the end."
+          ],
+          [
+            "Extraction",
+            "The escape",
+            "Defend the extraction point from the final wave. Healers and crowd control shine here."
+          ]
+        ],
+        "loot": [
+          "Countdown credits",
+          "Exotic caches",
+          "Named pieces"
+        ]
+      },
+      {
+        "name": "The Descent",
+        "type": "Roguelite mode — 1 to 4",
+        "where": "SHD simulation",
+        "diff": "Scalable",
+        "desc": "A roguelite inside The Division: start with nothing, build from random talents each room and see how far you get. Great for testing crazy combinations.",
+        "bosses": [
+          [
+            "Talent rooms",
+            "The build",
+            "Pick talents that combine — synergy beats a rare talent on its own."
+          ],
+          [
+            "Nemesis",
+            "The mirror",
+            "A mirrored agent with your build. If your build is strong, so is he: play cover and patience."
+          ]
+        ],
+        "loot": [
+          "Descent caches",
+          "Mode exclusives",
+          "SHD XP"
+        ]
+      }
+    ]
+  },
+
+  // EXÓTICOS (vira exoticos.json) — "type" precisa ser "Arma" ou "Equipamento"
+  // nos dois idiomas (é o filtro da tela); o resto pode traduzir normalmente.
+  "exoticos": {
+    "pt": [
+      {
+        "name": "Ouroboros",
+        "type": "Arma",
+        "kind": "SMG",
+        "talent": "Snakebite",
+        "src": "Incursão Paradise Lost",
+        "desc": "A SMG mais forte do jogo: cadência insana e dano que escala com tiros acertados em sequência. O prêmio máximo da incursão.",
+        "use": "Builds de SMG de curta distância e DPS de janela curta. Exige mira colada no alvo.",
+        "builds": "Hunter's Fury, Striker SMG"
+      },
+      {
+        "name": "Lady Death",
+        "type": "Arma",
+        "kind": "SMG",
+        "talent": "Breathe Free",
+        "src": "Drop mundial / caches de exótico",
+        "desc": "Mover-se carrega dano; matar recarrega e acelera você. A SMG de quem joga correndo de cobertura em cobertura.",
+        "use": "Solo agressivo e Dark Zone. Combina com qualquer build que recompensa mobilidade.",
+        "builds": "Hunter's Fury, builds de DZ"
+      },
+      {
+        "name": "Backfire",
+        "type": "Arma",
+        "kind": "SMG",
+        "talent": "Payment in Kind",
+        "src": "Drop mundial / projeto semanal",
+        "desc": "A Tiro pela Culatra: cada tiro empilha dano crítico, mas o sangramento volta para você. Risco calculado, recompensa absurda.",
+        "use": "Com Hunter's Fury e resistência a sangramento, vira a SMG de maior teto de dano do jogo.",
+        "builds": "Hunter's Fury"
+      },
+      {
+        "name": "St. Elmo's Engine",
+        "type": "Arma",
+        "kind": "Fuzil de assalto",
+        "talent": "Actum Est",
+        "src": "Drop mundial / caches de exótico",
+        "desc": "Pente gigante e choque elétrico em área a cada 100 tiros. Controla multidão enquanto derrete alvo único — o fuzil definitivo do meta.",
+        "use": "Arma principal de qualquer build de DPS com fuzil. O choque salva o grupo em Lendário.",
+        "builds": "Striker, Negotiator's Dilemma"
+      },
+      {
+        "name": "Capacitor",
+        "type": "Arma",
+        "kind": "Fuzil de assalto",
+        "talent": "Capacitance",
+        "src": "Desafios do Summit",
+        "desc": "Dano de arma e de skill se alimentando mutuamente a cada tiro e uso de skill. A arma que toda build amarela quer equipar.",
+        "use": "Healer e skill build: você atira para buffar as skills e usa skills para buffar os tiros.",
+        "builds": "Future Initiative, Turret & Drone"
+      },
+      {
+        "name": "Scorpio",
+        "type": "Arma",
+        "kind": "Escopeta",
+        "talent": "Septic Shock",
+        "src": "Drop mundial / caches de exótico",
+        "desc": "Cada tiro aplica um status diferente em sequência — veneno, choque, desorientação. Controle total a curta distância.",
+        "use": "Builds de status e controle, e como arma de emergência contra elite que colou em você.",
+        "builds": "Eclipse Protocol, tank"
+      },
+      {
+        "name": "Eagle Bearer",
+        "type": "Arma",
+        "kind": "Fuzil de assalto",
+        "talent": "Tenacity",
+        "src": "Raid Operation Dark Hours",
+        "desc": "O troféu clássico da primeira raid: dano alto, estabilidade e um talento que premia kill com proteção. Símbolo de status desde 2019.",
+        "use": "DPS de fuzil em qualquer conteúdo. Ainda compete com os exóticos novos.",
+        "builds": "Striker, DPS geral"
+      },
+      {
+        "name": "Ravenous",
+        "type": "Arma",
+        "kind": "Rifle",
+        "talent": "Ravenous",
+        "src": "Raid Operation Iron Horse",
+        "desc": "Rifle de dois canos que alterna tiros e empilha dano massivo no alvo marcado. DPS de boss como poucos.",
+        "use": "Lutas longas contra alvo único, especialmente raids.",
+        "builds": "DPS de rifle, Striker"
+      },
+      {
+        "name": "Nemesis",
+        "type": "Arma",
+        "kind": "Rifle de precisão",
+        "talent": "Scourge",
+        "src": "Projeto de exótico (peças de invasões)",
+        "desc": "O tiro carregado mais forte do jogo. Segure, mire, apague um elite da existência. Montada peça a peça nas invasões semanais.",
+        "use": "Builds de headshot e aberturas de luta contra alvo prioritário.",
+        "builds": "Hotshot Headhunter"
+      },
+      {
+        "name": "Memento",
+        "type": "Equipamento",
+        "kind": "Mochila",
+        "talent": "Kill Confirmed",
+        "src": "Drop mundial / caches de exótico",
+        "desc": "Kills derrubam troféus que empilham dano, armadura e regeneração — e o stack longo dura minutos. A mochila mais versátil do jogo.",
+        "use": "Solo e híbridos: qualquer build que mata rápido fica mais forte e mais resistente.",
+        "builds": "Hunter's Fury, Hotshot, híbridos"
+      },
+      {
+        "name": "NinjaBike Messenger",
+        "type": "Equipamento",
+        "kind": "Mochila",
+        "talent": "Resourceful",
+        "src": "Drop mundial / caches de exótico",
+        "desc": "Conta como peça de todos os conjuntos e marcas equipados. Abre combinações impossíveis: dois bônus de 3 peças ao mesmo tempo.",
+        "use": "Builds criativas e híbridas que precisam fechar dois conjuntos sem gastar 8 slots.",
+        "builds": "Híbridos, builds experimentais"
+      },
+      {
+        "name": "Tardigrade Armor System",
+        "type": "Equipamento",
+        "kind": "Peito",
+        "talent": "Ablative Nano-Plating",
+        "src": "Drop mundial / caches de exótico",
+        "desc": "Quando um aliado cai, o grupo inteiro ganha armadura bônus. O seguro anti-wipe das raids e do Lendário.",
+        "use": "Tank e suporte em conteúdo de grupo difícil. Um por grupo basta.",
+        "builds": "Foundry Bulwark, suporte"
+      },
+      {
+        "name": "Vile",
+        "type": "Equipamento",
+        "kind": "Máscara",
+        "talent": "Toxic Delivery",
+        "src": "Drop mundial / caches de exótico",
+        "desc": "Inimigos com efeito de status tomam dano ao longo do tempo extra. A máscara que faz build de status derreter multidão.",
+        "use": "Eclipse Protocol e qualquer build focada em fogo, sangramento ou veneno.",
+        "builds": "Eclipse Protocol"
+      },
+      {
+        "name": "Catharsis",
+        "type": "Equipamento",
+        "kind": "Máscara",
+        "talent": "Vicious Cycle",
+        "src": "Drop mundial / caches de exótico",
+        "desc": "Dano recebido vira regeneração e dano de arma em ciclo. Sobrevivência e DPS na mesma peça para quem joga na linha de frente.",
+        "use": "Builds híbridas e de curta distância que tomam dano de propósito.",
+        "builds": "Híbridos, Hunter's Fury"
+      },
+      {
+        "name": "BTSU Datagloves",
+        "type": "Equipamento",
+        "kind": "Luvas",
+        "talent": "Transference Overclock",
+        "src": "Drop mundial / caches de exótico",
+        "desc": "Detonar sua hive coloca o grupo inteiro em overcharge. As luvas que transformam healer em amplificador de DPS do time.",
+        "use": "Healer de raid: coordene o overcharge com a janela de dano do grupo.",
+        "builds": "Future Initiative"
+      },
+      {
+        "name": "Waveform",
+        "type": "Equipamento",
+        "kind": "Coldre",
+        "talent": "Alternating Current",
+        "src": "Drop mundial / caches de exótico",
+        "desc": "Buff de dano de skill que alterna entre suas duas skills a cada poucos segundos. Dano grátis para quem usa duas skills ofensivas.",
+        "use": "Turret & Drone e qualquer skill build de duas skills de dano.",
+        "builds": "Turret & Drone"
+      }
+    ],
+    "en": [
+      {
+        "name": "Ouroboros",
+        "type": "Arma",
+        "kind": "SMG",
+        "talent": "Snakebite",
+        "src": "Paradise Lost incursion",
+        "desc": "The strongest SMG in the game: insane RPM and damage that scales with consecutive hits. The incursion's top prize.",
+        "use": "Close-range SMG builds and short damage windows. Demands aim glued to the target.",
+        "builds": "Hunter's Fury, Striker SMG"
+      },
+      {
+        "name": "Lady Death",
+        "type": "Arma",
+        "kind": "SMG",
+        "talent": "Breathe Free",
+        "src": "World drop / exotic caches",
+        "desc": "Moving charges damage; killing reloads and speeds you up. The SMG for running cover to cover.",
+        "use": "Aggressive solo and Dark Zone. Pairs with anything that rewards mobility.",
+        "builds": "Hunter's Fury, DZ builds"
+      },
+      {
+        "name": "Backfire",
+        "type": "Arma",
+        "kind": "SMG",
+        "talent": "Payment in Kind",
+        "src": "World drop / weekly project",
+        "desc": "Every shot stacks crit damage, but the bleed comes back at you. Calculated risk, absurd reward.",
+        "use": "With Hunter's Fury and bleed resistance, the highest-ceiling SMG in the game.",
+        "builds": "Hunter's Fury"
+      },
+      {
+        "name": "St. Elmo's Engine",
+        "type": "Arma",
+        "kind": "Assault rifle",
+        "talent": "Actum Est",
+        "src": "World drop / exotic caches",
+        "desc": "Huge magazine and area shock every 100 rounds. Controls crowds while melting single targets — the definitive meta rifle.",
+        "use": "Primary weapon for any rifle DPS build. The shock saves groups on Legendary.",
+        "builds": "Striker, Negotiator's Dilemma"
+      },
+      {
+        "name": "Capacitor",
+        "type": "Arma",
+        "kind": "Assault rifle",
+        "talent": "Capacitance",
+        "src": "Summit challenges",
+        "desc": "Weapon and skill damage feeding each other with every shot and skill use. The weapon every yellow build wants.",
+        "use": "Healer and skill builds: shoot to buff skills, use skills to buff shots.",
+        "builds": "Future Initiative, Turret & Drone"
+      },
+      {
+        "name": "Scorpio",
+        "type": "Arma",
+        "kind": "Shotgun",
+        "talent": "Septic Shock",
+        "src": "World drop / exotic caches",
+        "desc": "Each shot applies a different status in sequence — poison, shock, disorient. Total close-range control.",
+        "use": "Status and control builds, and as an emergency weapon against elites in your face.",
+        "builds": "Eclipse Protocol, tank"
+      },
+      {
+        "name": "Eagle Bearer",
+        "type": "Arma",
+        "kind": "Assault rifle",
+        "talent": "Tenacity",
+        "src": "Operation Dark Hours raid",
+        "desc": "The classic first-raid trophy: high damage, stability and a talent that rewards kills with protection. A status symbol since 2019.",
+        "use": "Rifle DPS in any content. Still competes with newer exotics.",
+        "builds": "Striker, general DPS"
+      },
+      {
+        "name": "Ravenous",
+        "type": "Arma",
+        "kind": "Rifle",
+        "talent": "Ravenous",
+        "src": "Operation Iron Horse raid",
+        "desc": "A double-barreled rifle alternating shots and stacking massive damage on the marked target. Boss DPS like few others.",
+        "use": "Long single-target fights, especially raids.",
+        "builds": "Rifle DPS, Striker"
+      },
+      {
+        "name": "Nemesis",
+        "type": "Arma",
+        "kind": "Marksman rifle",
+        "talent": "Scourge",
+        "src": "Exotic project (invasion parts)",
+        "desc": "The strongest charged shot in the game. Hold, aim, erase an elite from existence. Assembled piece by piece in weekly invasions.",
+        "use": "Headshot builds and opening shots on priority targets.",
+        "builds": "Hotshot Headhunter"
+      },
+      {
+        "name": "Memento",
+        "type": "Equipamento",
+        "kind": "Backpack",
+        "talent": "Kill Confirmed",
+        "src": "World drop / exotic caches",
+        "desc": "Kills drop trophies stacking damage, armor and regeneration — and the long stack lasts minutes. The most versatile backpack in the game.",
+        "use": "Solo and hybrids: any build that kills fast gets stronger and tougher.",
+        "builds": "Hunter's Fury, Hotshot, hybrids"
+      },
+      {
+        "name": "NinjaBike Messenger",
+        "type": "Equipamento",
+        "kind": "Backpack",
+        "talent": "Resourceful",
+        "src": "World drop / exotic caches",
+        "desc": "Counts as a piece of every equipped set and brand. Unlocks impossible combinations: two 3-piece bonuses at once.",
+        "use": "Creative hybrid builds that need two sets without spending 8 slots.",
+        "builds": "Hybrids, experimental builds"
+      },
+      {
+        "name": "Tardigrade Armor System",
+        "type": "Equipamento",
+        "kind": "Chest",
+        "talent": "Ablative Nano-Plating",
+        "src": "World drop / exotic caches",
+        "desc": "When an ally goes down, the whole group gains bonus armor. The anti-wipe insurance of raids and Legendary.",
+        "use": "Tank and support in hard group content. One per group is enough.",
+        "builds": "Foundry Bulwark, support"
+      },
+      {
+        "name": "Vile",
+        "type": "Equipamento",
+        "kind": "Mask",
+        "talent": "Toxic Delivery",
+        "src": "World drop / exotic caches",
+        "desc": "Enemies with status effects take extra damage over time. The mask that makes status builds melt crowds.",
+        "use": "Eclipse Protocol and any fire, bleed or poison build.",
+        "builds": "Eclipse Protocol"
+      },
+      {
+        "name": "Catharsis",
+        "type": "Equipamento",
+        "kind": "Mask",
+        "talent": "Vicious Cycle",
+        "src": "World drop / exotic caches",
+        "desc": "Damage taken becomes regeneration and weapon damage in a cycle. Survivability and DPS in one piece for front-line players.",
+        "use": "Hybrid and close-range builds that take damage on purpose.",
+        "builds": "Hybrids, Hunter's Fury"
+      },
+      {
+        "name": "BTSU Datagloves",
+        "type": "Equipamento",
+        "kind": "Gloves",
+        "talent": "Transference Overclock",
+        "src": "World drop / exotic caches",
+        "desc": "Detonating your hive puts the whole group in Overcharge. The gloves that turn a healer into the team's DPS amplifier.",
+        "use": "Raid healer: coordinate Overcharge with the group's damage window.",
+        "builds": "Future Initiative"
+      },
+      {
+        "name": "Waveform",
+        "type": "Equipamento",
+        "kind": "Holster",
+        "talent": "Alternating Current",
+        "src": "World drop / exotic caches",
+        "desc": "A skill damage buff alternating between your two skills every few seconds. Free damage for two offensive skills.",
+        "use": "Turret & Drone and any two-damage-skill build.",
+        "builds": "Turret & Drone"
+      }
+    ]
+  },
+
+  // HUB (vira hub.json) — "prioridades" é a lista numerada da tela inicial,
+  // "ameacas" as facções, "ticker" a faixa que rola e "alertas" o aviso do topo.
+  "hub": {
+    "prioridades": {
+      "pt": [
+        {
+          "titulo": "Projeto semanal de exótico",
+          "descricao": "Complete o projeto da semana na Base de Operações — um exótico garantido, sem depender de drop."
+        },
+        {
+          "titulo": "Countdown em Heroico",
+          "descricao": "Melhor farm de créditos de Countdown para comprar caches de exótico e peças nomeadas."
+        },
+        {
+          "titulo": "Summit — andar 100",
+          "descricao": "Diretivas ligadas rendem XP de SHD e loot direcionado do conjunto que você escolher."
+        },
+        {
+          "titulo": "Incursão Paradise Lost",
+          "descricao": "Chance da Ouroboros e da máscara do Wright. Grupo fechado e comunicação fazem a diferença."
+        },
+        {
+          "titulo": "Dark Zone com cautela",
+          "descricao": "Loot contaminado é forte, mas extração sem grupo é convite pra rogue. Vá preparado."
+        }
+      ],
+      "en": [
+        {
+          "titulo": "Weekly exotic project",
+          "descricao": "Complete the weekly project at the Base of Operations — a guaranteed exotic, no drop luck needed."
+        },
+        {
+          "titulo": "Countdown on Heroic",
+          "descricao": "Best Countdown credit farm for exotic caches and named pieces."
+        },
+        {
+          "titulo": "Summit — floor 100",
+          "descricao": "Directives on mean SHD XP and targeted loot for the set you choose."
+        },
+        {
+          "titulo": "Paradise Lost incursion",
+          "descricao": "A shot at Ouroboros and Wright's mask. A full group and communication make the difference."
+        },
+        {
+          "titulo": "Dark Zone with caution",
+          "descricao": "Contaminated loot is strong, but extracting solo invites rogues. Go prepared."
+        }
+      ]
+    },
+    "ameacas": {
+      "pt": [
+        [
+          "Black Tusk",
+          "Tecnologia militar, robôs e Warhounds",
+          96
+        ],
+        [
+          "True Sons",
+          "Disciplina militar e fogo pesado",
+          78
+        ],
+        [
+          "Outcasts",
+          "Explosivos e suicidas",
+          70
+        ],
+        [
+          "Hyenas",
+          "Número e agressividade",
+          58
+        ],
+        [
+          "Cleaners",
+          "Lança-chamas e controle de área",
+          64
+        ],
+        [
+          "Rikers",
+          "Brutalidade a curta distância",
+          52
+        ]
+      ],
+      "en": [
+        [
+          "Black Tusk",
+          "Military tech, robots and Warhounds",
+          96
+        ],
+        [
+          "True Sons",
+          "Military discipline and heavy fire",
+          78
+        ],
+        [
+          "Outcasts",
+          "Explosives and suicide bombers",
+          70
+        ],
+        [
+          "Hyenas",
+          "Numbers and aggression",
+          58
+        ],
+        [
+          "Cleaners",
+          "Flamethrowers and area control",
+          64
+        ],
+        [
+          "Rikers",
+          "Close-range brutality",
+          52
+        ]
+      ]
+    },
+    "ticker": {
+      "pt": [
+        [
+          "ALERTA",
+          "Atividade Black Tusk no Capitólio"
+        ],
+        [
+          "FARM",
+          "Countdown em Heroico rende o melhor crédito/hora"
+        ],
+        [
+          "META",
+          "Striker + St. Elmo's segue o DPS padrão de raid"
+        ],
+        [
+          "INCURSÃO",
+          "Ouroboros só cai na Paradise Lost"
+        ],
+        [
+          "DICA",
+          "Teto de chance de crítico: 60%. O resto é desperdício"
+        ],
+        [
+          "SUMMIT",
+          "Diretivas ligadas = XP de SHD em dobro"
+        ],
+        [
+          "DZ",
+          "Extração sem grupo é convite para rogue"
+        ],
+        [
+          "PROJETO",
+          "Exótico garantido toda semana na Base de Operações"
+        ]
+      ],
+      "en": [
+        [
+          "ALERT",
+          "Black Tusk activity at the Capitol"
+        ],
+        [
+          "FARM",
+          "Countdown on Heroic gives the best credits per hour"
+        ],
+        [
+          "META",
+          "Striker + St. Elmo's is still the standard raid DPS"
+        ],
+        [
+          "INCURSION",
+          "Ouroboros only drops in Paradise Lost"
+        ],
+        [
+          "TIP",
+          "Critical hit chance cap: 60%. Anything above is wasted"
+        ],
+        [
+          "SUMMIT",
+          "Directives on = double SHD XP"
+        ],
+        [
+          "DZ",
+          "Extracting solo is an invitation for rogues"
+        ],
+        [
+          "PROJECT",
+          "Guaranteed exotic every week at the Base of Operations"
+        ]
+      ]
+    },
+    "alertas": {
+      "pt": [
+        "BLACK TUSK NO CAPITÓLIO",
+        "TRUE SONS NO MONUMENTO",
+        "ATIVIDADE NA DARK ZONE",
+        "HUNTER AVISTADO — SETOR OESTE",
+        "CONVOI DE SUPRIMENTOS DETECTADO"
+      ],
+      "en": [
+        "BLACK TUSK AT THE CAPITOL",
+        "TRUE SONS AT THE MONUMENT",
+        "ACTIVITY IN THE DARK ZONE",
+        "HUNTER SPOTTED — WEST SECTOR",
+        "SUPPLY CONVOY DETECTED"
+      ]
+    }
+  },
+
+  // SEMANAL (vira semanal.json) — LOOT DA SEMANA: é AQUI que você atualiza
+  // toda terça depois do reset (e o loot da Escalada, que muda todo dia).
+  // Troque "semana", "atualizado", "diaLoot", as missões, os caches e os
+  // destaques — em "pt" E em "en". "validoAte" é o próximo reset semanal
+  // em UTC (terça 08:00): depois dele a tela avisa que aguarda atualização.
+  // As contagens regressivas são automáticas, não precisa mexer.
+  "semanal": {
+    "validoAte": "2027-01-05T08:00:00Z",
+    "pt": {
+      "kicker": "// Reset semanal — inteligência da comunidade",
+      "titulo": "Loot da Semana",
+      "descricao": "Missões da Escalada ativas, loot direcionado do dia, caches e os destaques dos vendedores — o que vale farmar antes do próximo reset.",
+      "semanaLabel": "Semana",
+      "semana": "29/12/2026 a 04/01/2027",
+      "atualizadoLabel": "Dados coletados em",
+      "atualizado": "30/12/2026",
+      "aguardando": "Aguardando atualização pós-reset",
+      "resetSemanalLabel": "Próximo reset semanal",
+      "resetSemanalQuando": "Terça-feira, 08:00 UTC (05:00 de Brasília) — vendedores, projetos e missões da Escalada renovam",
+      "resetDiarioLabel": "Reset do loot direcionado",
+      "resetDiarioQuando": "Todo dia, 08:00 UTC (05:00 de Brasília) — o loot direcionado das missões gira",
+      "escaladaTitulo": "Escalada — missões ativas",
+      "escaladaSub": "Loot direcionado de hoje (quarta-feira, 30/12/2026). As missões ficam a semana toda; o loot direcionado muda todo dia no reset diário.",
+      "prioridade": "Prioridade",
+      "missoes": [
+        ["The Pentagon", "Douglas & Harding", ""],
+        ["DARPA Research Labs", "Royal Works", ""],
+        ["District Union Arena", "Hotshot", "prioridade"],
+        ["Roosevelt Island", "Brazos de Arcabuz", ""],
+        ["Space Administration HQ", "Palisade Steelworks", ""]
+      ],
+      "cachesReqTitulo": "Vendedor de requisição (Escalada)",
+      "cachesReqSub": "Caches de protótipo disponíveis hoje.",
+      "cachesReq": [
+        ["Cache de armas", "Pistolas"],
+        ["Cache de equipamento", "Máscaras"]
+      ],
+      "cachesSemTitulo": "Caches semanais de vendedor",
+      "cachesSemSub": "Valem até o reset de terça-feira.",
+      "cachesSem": [
+        ["Cache de armas", "Rifles de assalto"],
+        ["Cache de equipamento", "Coldres"]
+      ],
+      "destaquesTitulo": "Destaques dos vendedores da semana",
+      "destaquesSub": "Itens nomeados que valem os créditos nesta semana. Confira o vendedor e os atributos no jogo antes de comprar.",
+      "destaques": [
+        ["Contractor's Gloves", "Item nomeado da semana"],
+        ["Caesar's Guard", "Item nomeado da semana"],
+        ["Spot-on", "Item nomeado da semana"],
+        ["Backup Boomstick", "Item nomeado da semana"],
+        ["Classic M44 Carbine", "No Castle"]
+      ],
+      "avisoLabel": "Aviso",
+      "aviso": "Dados coletados da comunidade e atualizados manualmente após o reset — não vêm de API oficial da Ubisoft. O loot direcionado muda todo dia e o estoque dos vendedores gira toda terça: confira no jogo antes de farmar ou gastar créditos.",
+      "fontesLabel": "Fontes"
+    },
+    "en": {
+      "kicker": "// Weekly reset — community intel",
+      "titulo": "Weekly Loot",
+      "descricao": "Active Escalation missions, today's targeted loot, caches and vendor highlights — what's worth farming before the next reset.",
+      "semanaLabel": "Week",
+      "semana": "Dec 29, 2026 – Jan 4, 2027",
+      "atualizadoLabel": "Data collected on",
+      "atualizado": "Dec 30, 2026",
+      "aguardando": "Awaiting post-reset update",
+      "resetSemanalLabel": "Next weekly reset",
+      "resetSemanalQuando": "Tuesday, 08:00 UTC — vendors, projects and Escalation missions refresh",
+      "resetDiarioLabel": "Targeted loot reset",
+      "resetDiarioQuando": "Every day, 08:00 UTC — mission targeted loot rotates",
+      "escaladaTitulo": "Escalation — active missions",
+      "escaladaSub": "Today's targeted loot (Wednesday, Dec 30, 2026). The missions stay all week; targeted loot changes every day at the daily reset.",
+      "prioridade": "Priority",
+      "missoes": [
+        ["The Pentagon", "Douglas & Harding", ""],
+        ["DARPA Research Labs", "Royal Works", ""],
+        ["District Union Arena", "Hotshot", "prioridade"],
+        ["Roosevelt Island", "Brazos de Arcabuz", ""],
+        ["Space Administration HQ", "Palisade Steelworks", ""]
+      ],
+      "cachesReqTitulo": "Requisition vendor (Escalation)",
+      "cachesReqSub": "Prototype caches available today.",
+      "cachesReq": [
+        ["Weapon cache", "Pistols"],
+        ["Gear cache", "Masks"]
+      ],
+      "cachesSemTitulo": "Weekly vendor caches",
+      "cachesSemSub": "Available until the Tuesday reset.",
+      "cachesSem": [
+        ["Weapon cache", "Assault Rifles"],
+        ["Gear cache", "Holsters"]
+      ],
+      "destaquesTitulo": "This week's vendor highlights",
+      "destaquesSub": "Named items worth your credits this week. Check the vendor and the rolls in game before buying.",
+      "destaques": [
+        ["Contractor's Gloves", "Named item this week"],
+        ["Caesar's Guard", "Named item this week"],
+        ["Spot-on", "Named item this week"],
+        ["Backup Boomstick", "Named item this week"],
+        ["Classic M44 Carbine", "At the Castle"]
+      ],
+      "avisoLabel": "Notice",
+      "aviso": "Data collected from the community and updated manually after the reset — it does not come from an official Ubisoft API. Targeted loot changes every day and vendor stock rotates every Tuesday: check in game before farming or spending credits.",
+      "fontesLabel": "Sources"
+    },
+    "fontes": [
+      ["ProtoTrack.gg", "https://prototrack.gg/escalation-info.php"],
+      ["Hi-Dep", "https://hi-dep.github.io/division2/"],
+      ["shd.gg", "https://shd.gg/d2/vendors/2026-12-29"]
+    ]
+  },
+
+
+  // VÍDEOS DO CANAL (vira videos.json) — "guia" precisa aparecer no nome da
+  // operação em "guias" (ex.: "Dark Hours"); "youtube" é só o ID do vídeo.
+  // O player só carrega quando o visitante clica, para não pesar a página.
+  "videos": [
+    {
+      "guia": "Dark Hours",
+      "youtube": "rH3itCTmtPM",
+      "titulo": {"pt": "Dark Hours — gameplay DEATHSTROKE", "en": "Dark Hours — DEATHSTROKE gameplay"}
+    },
+    {
+      "guia": "Dark Hours",
+      "youtube": "Cuke4fipEAE",
+      "titulo": {"pt": "Terra de Cego (Dark Hours)", "en": "Terra de Cego (Dark Hours)"}
+    },
+    {
+      "guia": "Iron Horse",
+      "youtube": "uoypBYJTCEo",
+      "titulo": {"pt": "Iron Horse — gameplay DEATHSTROKE", "en": "Iron Horse — DEATHSTROKE gameplay"}
+    },
+    {
+      "guia": "Iron Horse",
+      "youtube": "zGR_0xJHuQc",
+      "titulo": {"pt": "Morozova (Iron Horse)", "en": "Morozova (Iron Horse)"}
+    },
+    {
+      "guia": "Summit",
+      "youtube": "ZXuEbCVemwU",
+      "titulo": {"pt": "Blacksmith Hunter", "en": "Blacksmith Hunter"}
+    }
+  ],
+
+  // CRUZAMENTO BUILD × LOOT DA SEMANA (vira cruzamento.json) — o site já
+  // reconhece sozinho quando o loot da Escalada ou um item do vendedor tem
+  // o mesmo nome de uma peça/arma da build (ex.: Hotshot). Aqui ficam só as
+  // equivalências que o nome não revela: item da semana que serve como
+  // alternativa numa build. "builds" usa o "id" da build.
+  "cruzamento": [
+    {
+      "item": "Contractor's Gloves",
+      "builds": ["striker", "negotiator"],
+      "nota": {
+        "pt": "Alternativa de dano a armadura para DPS",
+        "en": "Damage-to-armor alternative for DPS"
+      }
+    },
+    {
+      "item": "Classic M44 Carbine",
+      "builds": ["hotshot"],
+      "nota": {
+        "pt": "Rifle de precisão para a build de headshot",
+        "en": "Marksman rifle for the headshot build"
+      }
+    },
+    {
+      "item": "Backup Boomstick",
+      "builds": ["hunters", "eclipse", "foundry"],
+      "nota": {
+        "pt": "Escopeta nomeada de reserva e controle",
+        "en": "Named backup shotgun for control"
+      }
+    }
+  ],
+
+  // NOVIDADES (vira novidades.json) — lista da mais recente para a mais
+  // antiga. Para publicar uma novidade, copie um bloco { ... }, cole no
+  // topo da lista e troque data, categoria, título e texto — em "pt" E
+  // em "en". Categorias: Temporada, Patch, Evento, Site (EN: Season,
+  // Patch, Event, Site).
+  "novidades": {
+    "pt": {
+      "kicker": "// Transmissões do terminal",
+      "titulo": "Atualizações e Novidades",
+      "descricao": "Temporada, patches, eventos e as melhorias do próprio terminal — o que mudou no jogo e aqui, sem enrolação.",
+      "todas": "Todas",
+      "itens": [
+        {
+          "data": "30/12/2026",
+          "categoria": "Site",
+          "titulo": "Builds ligadas ao loot da semana, alvos, card e vídeos",
+          "texto": "As builds agora mostram o selo Farmável esta semana cruzando peças com a Escalada e os vendedores. Dá para marcar itens em Meus alvos e ser avisado quando aparecem, baixar um card PNG de cada build para compartilhar e assistir aos vídeos do canal DEATHSTROKE dentro dos guias."
+        },
+        {
+          "data": "30/12/2026",
+          "categoria": "Temporada",
+          "titulo": "Temporada Y8S4 Spearfall em andamento",
+          "texto": "A temporada atual é a Y8S4 Spearfall, com manhunt ativo. Confira a seção Loot da Semana para farmar as missões da Escalada e os itens dos vendedores antes do próximo reset."
+        },
+        {
+          "data": "30/12/2026",
+          "categoria": "Evento",
+          "titulo": "Reset semanal toda terça, 08:00 UTC",
+          "texto": "Vendedores, projetos e missões da Escalada renovam toda terça às 08:00 UTC (05:00 de Brasília). O loot direcionado das missões gira todo dia no mesmo horário — as contagens regressivas estão na seção Loot da Semana."
+        },
+        {
+          "data": "30/12/2026",
+          "categoria": "Site",
+          "titulo": "Loot da Semana entrou no terminal",
+          "texto": "Missões da Escalada ativas com o loot direcionado do dia, caches dos vendedores, destaques nomeados da semana e contagem regressiva para os resets diário e semanal."
+        },
+        {
+          "data": "30/12/2026",
+          "categoria": "Site",
+          "titulo": "Calculadora de DPS mais fiel",
+          "texto": "A calculadora agora separa DPS de burst e DPS sustentado, contando tamanho do pente, tempo de recarga, DTTOOC, dano a armadura e % de acerto — bem mais perto do alvo de treino."
+        },
+        {
+          "data": "30/12/2026",
+          "categoria": "Site",
+          "titulo": "Terminal em português e inglês",
+          "texto": "Seletor PT/EN no topo: hub, builds, guias, arsenal, loot da semana e ferramentas traduzidos por completo."
+        },
+        {
+          "data": "30/12/2026",
+          "categoria": "Site",
+          "titulo": "Lançamento do SHD Tactical Terminal",
+          "texto": "O terminal estreou com hub de prioridades, 8 meta builds peça por peça, guias das raids Dark Hours e Iron Horse, da incursão Paradise Lost e dos modos Summit, Countdown e Descent, além do arsenal com 16 exóticos."
+        }
+      ]
+    },
+    "en": {
+      "kicker": "// Terminal transmissions",
+      "titulo": "Updates & News",
+      "descricao": "Season, patches, events and improvements to the terminal itself — what changed in the game and here, no fluff.",
+      "todas": "All",
+      "itens": [
+        {
+          "data": "Dec 30, 2026",
+          "categoria": "Site",
+          "titulo": "Builds linked to weekly loot, targets, share cards and videos",
+          "texto": "Builds now show a Farmable this week badge by matching gear pieces against Escalation and vendor stock. You can track items in My Targets and get flagged when they show up, download a PNG card of any build to share, and watch DEATHSTROKE channel videos inside the guides."
+        },
+        {
+          "data": "Dec 30, 2026",
+          "categoria": "Season",
+          "titulo": "Season Y8S4 Spearfall is live",
+          "texto": "The current season is Y8S4 Spearfall, with an active manhunt. Check the Weekly Loot section to farm the Escalation missions and vendor items before the next reset."
+        },
+        {
+          "data": "Dec 30, 2026",
+          "categoria": "Event",
+          "titulo": "Weekly reset every Tuesday, 08:00 UTC",
+          "texto": "Vendors, projects and Escalation missions refresh every Tuesday at 08:00 UTC. Mission targeted loot rotates daily at the same time — countdowns live in the Weekly Loot section."
+        },
+        {
+          "data": "Dec 30, 2026",
+          "categoria": "Site",
+          "titulo": "Weekly Loot joined the terminal",
+          "texto": "Active Escalation missions with today's targeted loot, vendor caches, the week's named highlights and countdowns to the daily and weekly resets."
+        },
+        {
+          "data": "Dec 30, 2026",
+          "categoria": "Site",
+          "titulo": "A more faithful DPS calculator",
+          "texto": "The calculator now splits burst DPS and sustained DPS, counting magazine size, reload time, DTTOOC, damage to armor and hit % — much closer to the training target."
+        },
+        {
+          "data": "Dec 30, 2026",
+          "categoria": "Site",
+          "titulo": "Terminal in Portuguese and English",
+          "texto": "PT/EN toggle at the top: hub, builds, guides, arsenal, weekly loot and tools fully translated."
+        },
+        {
+          "data": "Dec 30, 2026",
+          "categoria": "Site",
+          "titulo": "SHD Tactical Terminal launches",
+          "texto": "The terminal debuted with a priorities hub, 8 meta builds piece by piece, guides for the Dark Hours and Iron Horse raids, the Paradise Lost incursion and the Summit, Countdown and Descent modes, plus an arsenal of 16 exotics."
+        }
+      ]
+    }
+  },
+
+  // TEXTOS (vira textos.json) — "interface" são os rótulos das telas dinâmicas.
+  // Em "traducoes_en", a chave é o texto em português como aparece na página
+  // e o valor é a tradução em inglês: para mudar um texto fixo, troque os dois lados.
+  "textos": {
+    "interface": {
+      "pt": {
+        "damage": "Dano",
+        "survival": "Sobrevivência",
+        "utility": "Utilidade",
+        "difficulty": "Dificuldade",
+        "gear": "Peças",
+        "weapons": "Armas",
+        "attrs": "Atributos",
+        "skills": "Skills",
+        "howTo": "Como jogar",
+        "viewLoadout": "Ver loadout completo",
+        "closeLoadout": "Fechar loadout",
+        "copySummary": "Copiar resumo",
+        "copied": "Copiado!",
+        "loot": "Loot exclusivo:",
+        "exoticUpper": "EXÓTICO",
+        "exotic": "Exótico",
+        "talent": "Talento",
+        "where": "Onde conseguir",
+        "howUse": "Como usar",
+        "idealBuilds": "Builds ideais",
+        "related": "Ver builds relacionadas →",
+        "farmable": "Farmável esta semana",
+        "farmWhere": "Onde farmar esta semana",
+        "vendorThisWeek": "Vendedor esta semana",
+        "missionToday": "hoje",
+        "cacheWeek": "Cache da semana",
+        "cacheNote": "Cache rende peça da categoria, sem garantir a peça exata da build.",
+        "cacheOpportunity": "Oportunidades genéricas de cache",
+        "downloadCard": "Baixar card PNG",
+        "downloadPng": "Baixar PNG",
+        "shareCard": "Compartilhar",
+        "cardOf": "Card da build",
+        "targetAdd": "Marcar alvo",
+        "targetOn": "Alvo marcado",
+        "yourTarget": "Seu alvo",
+        "myTargets": "Meus alvos",
+        "myTargetsSub": "Marque o item, conjunto ou marca que você procura. Quando ele aparecer no loot da Escalada, nos caches ou nos vendedores da semana, o terminal destaca aqui e no hub.",
+        "targetPlaceholder": "Ex.: Hotshot, Contractor's Gloves, Ouroboros…",
+        "targetAddBtn": "Adicionar alvo",
+        "targetEmpty": "Nenhum alvo marcado ainda. Adicione o primeiro item que você está caçando.",
+        "targetFound": "Disponível esta semana",
+        "targetNotFound": "Não apareceu no loot nem nos vendedores desta semana.",
+        "targetRemove": "Remover",
+        "clearTargets": "Limpar alvos",
+        "savedBrowser": "Salvo neste navegador",
+        "beneficialTitle": "Builds que se beneficiam desta semana",
+        "beneficialSub": "Builds do terminal com peça, conjunto ou alternativa no loot atual da Escalada e dos vendedores. Caches genéricos de categoria aparecem dentro de cada build, sem selo.",
+        "beneficialEmpty": "Nenhuma build do terminal cruza direto com o loot desta semana. Os caches abaixo ainda podem render peças úteis.",
+        "viewBuild": "Ver build →",
+        "videoTitle": "Vídeo do canal DEATHSTROKE",
+        "watchHere": "▶ ASSISTIR AQUI",
+        "watchYouTube": "Assistir no YouTube ↗",
+        "targetAlertOne": "alvo seu está disponível esta semana",
+        "targetAlertMany": "alvos seus estão disponíveis esta semana",
+        "seeTargets": "Ver meus alvos →"
+      },
+      "en": {
+        "damage": "Damage",
+        "survival": "Survivability",
+        "utility": "Utility",
+        "difficulty": "Difficulty",
+        "gear": "Gear pieces",
+        "weapons": "Weapons",
+        "attrs": "Attributes",
+        "skills": "Skills",
+        "howTo": "How to play",
+        "viewLoadout": "View full loadout",
+        "closeLoadout": "Close loadout",
+        "copySummary": "Copy summary",
+        "copied": "Copied!",
+        "loot": "Exclusive loot:",
+        "exoticUpper": "EXOTIC",
+        "exotic": "Exotic",
+        "talent": "Talent",
+        "where": "How to get it",
+        "howUse": "How to use it",
+        "idealBuilds": "Ideal builds",
+        "related": "View related builds →",
+        "farmable": "Farmable this week",
+        "farmWhere": "Where to farm this week",
+        "vendorThisWeek": "Vendor this week",
+        "missionToday": "today",
+        "cacheWeek": "This week's cache",
+        "cacheNote": "A cache rolls a piece from the category; it doesn't guarantee the exact build piece.",
+        "cacheOpportunity": "Generic cache opportunities",
+        "downloadCard": "Download PNG card",
+        "downloadPng": "Download PNG",
+        "shareCard": "Share",
+        "cardOf": "Build card",
+        "targetAdd": "Track item",
+        "targetOn": "Tracked",
+        "yourTarget": "Your target",
+        "myTargets": "My Targets",
+        "myTargetsSub": "Track the item, set or brand you're hunting. When it shows up in Escalation loot, caches or this week's vendors, the terminal flags it here and on the hub.",
+        "targetPlaceholder": "E.g. Hotshot, Contractor's Gloves, Ouroboros…",
+        "targetAddBtn": "Add target",
+        "targetEmpty": "No targets tracked yet. Add the first item you're hunting.",
+        "targetFound": "Available this week",
+        "targetNotFound": "Not in this week's loot or vendor stock.",
+        "targetRemove": "Remove",
+        "clearTargets": "Clear targets",
+        "savedBrowser": "Saved in this browser",
+        "beneficialTitle": "Builds that benefit this week",
+        "beneficialSub": "Terminal builds with a piece, set or alternative in the current Escalation and vendor loot. Generic category caches show inside each build, without the badge.",
+        "beneficialEmpty": "No terminal build directly matches this week's loot. The caches below can still roll useful pieces.",
+        "viewBuild": "View build →",
+        "videoTitle": "DEATHSTROKE channel video",
+        "watchHere": "▶ WATCH HERE",
+        "watchYouTube": "Watch on YouTube ↗",
+        "targetAlertOne": "of your targets is available this week",
+        "targetAlertMany": "of your targets are available this week",
+        "seeTargets": "See my targets →"
+      }
+    },
+    "traducoes_en": {
+      "REDE SHD": "SHD NETWORK",
+      "SEGURA": "SECURE",
+      "SETOR": "SECTOR",
+      "ALERTA": "ALERT",
+      "// MÓDULOS": "// MODULES",
+      "Arsenal Exótico": "Exotic Arsenal",
+      "Loot da Semana": "Weekly Loot",
+      "Atualizações e Novidades": "Updates & News",
+      "Ferramentas": "Tools",
+      "// Strategic Homeland Division — Acesso autorizado": "// Strategic Homeland Division — Authorized access",
+      "Builds meta testadas em conteúdo lendário, guias de raid boss a boss e os exóticos que realmente importam em": "Meta builds tested in legendary content, raid guides boss by boss and the exotics that truly matter in",
+      "— um terminal de fã, feito para agentes que querem decidir rápido e jogar melhor.": "— a fan-made terminal for agents who want to decide fast and play better.",
+      "Ver meta builds →": "View meta builds →",
+      "Guias de raid": "Raid guides",
+      "Builds meta detalhadas": "Detailed meta builds",
+      "Exóticos catalogados": "Catalogued exotics",
+      "Operações e modos": "Operations & modes",
+      "Andares do Summit": "Summit floors",
+      "// Prioridades da semana": "// Weekly priorities",
+      "Ordem de operações": "Order of operations",
+      "O roteiro que rende mais por hora jogada, do reset semanal ao farm de exótico.": "The route that pays most per hour played, from the weekly reset to exotic farming.",
+      "Projeto semanal de exótico": "Weekly exotic project",
+      "Complete o projeto da semana na Base de Operações — um exótico garantido, sem depender de drop.": "Complete the weekly project at the Base of Operations — a guaranteed exotic, no drop luck needed.",
+      "Countdown em Heroico": "Countdown on Heroic",
+      "Melhor farm de créditos de Countdown para comprar caches de exótico e peças nomeadas.": "Best Countdown credit farm for exotic caches and named pieces.",
+      "Summit — andar 100": "Summit — floor 100",
+      "Diretivas ligadas rendem XP de SHD e loot direcionado do conjunto que você escolher.": "Directives on mean SHD XP and targeted loot for the set you choose.",
+      "Incursão Paradise Lost": "Paradise Lost incursion",
+      "Chance da Ouroboros e da máscara do Wright. Grupo fechado e comunicação fazem a diferença.": "A shot at Ouroboros and Wright's mask. A full group and communication make the difference.",
+      "Dark Zone com cautela": "Dark Zone with caution",
+      "Loot contaminado é forte, mas extração sem grupo é convite pra rogue. Vá preparado.": "Contaminated loot is strong, but extracting solo invites rogues. Go prepared.",
+      "// Inteligência de campo": "// Field intelligence",
+      "Facções em Washington": "Factions in Washington",
+      "Nível de ameaça estimado por facção no cenário atual.": "Estimated threat level per faction in the current scenario.",
+      "Mais acessado": "Most visited",
+      "Striker, Hunter's Fury, healer, skill, tank e mais — peça por peça, com atributos e talentos.": "Striker, Hunter's Fury, healer, skill, tank and more — piece by piece, with attributes and talents.",
+      "ABRIR MÓDULO →": "OPEN MODULE →",
+      "16 exóticos": "16 exotics",
+      "Onde dropar, o que o talento faz e em qual build cada exótico brilha. Busca ao vivo.": "Where it drops, what the talent does and which build it shines in. Live search.",
+      "Calculadora": "Calculator",
+      "Dano & Armadura": "Damage & Armor",
+      "Simule o DPS real da sua arma com crítico e headshot, e veja os tiers de armadura.": "Simulate your weapon's real DPS with crit and headshot, and check armor tiers.",
+      "// Loadouts de agente": "// Agent loadouts",
+      "Configurações prontas para Heroico, Lendário, raids e incursão. Abra uma build para ver peça por peça, atributos e como jogar.": "Ready-made setups for Heroic, Legendary, raids and the incursion. Open a build to see it piece by piece, with attributes and how to play it.",
+      "Todas": "All",
+      "Healer / Suporte": "Healer / Support",
+      "Buscar build, arma, conjunto…": "Search build, weapon, set…",
+      "NENHUMA BUILD ENCONTRADA PARA ESSE FILTRO. AJUSTE A BUSCA, AGENTE.": "NO BUILD FOUND FOR THAT FILTER. ADJUST YOUR SEARCH, AGENT.",
+      "// Operações de alto risco": "// High-risk operations",
+      "As duas raids, a incursão e os modos de farm que sustentam o endgame — mecânicas de cada boss e o loot exclusivo de cada operação.": "Both raids, the incursion and the farm modes that sustain the endgame — every boss mechanic and each operation's exclusive loot.",
+      "// Equipamento classificado": "// Classified equipment",
+      "Os exóticos que definem builds. Toque em um item para abrir a ficha completa: talento, onde conseguir e onde usar.": "The exotics that define builds. Tap an item for the full file: talent, where to get it and where to use it.",
+      "Todos": "All",
+      "Armas": "Weapons",
+      "Equipamentos": "Gear",
+      "Buscar exótico… ex.: Ouroboros": "Search exotic… e.g. Ouroboros",
+      "NENHUM EXÓTICO ENCONTRADO. VERIFIQUE O NOME E TENTE NOVAMENTE.": "NO EXOTIC FOUND. CHECK THE NAME AND TRY AGAIN.",
+      "// Análise balística": "// Ballistics analysis",
+      "Simule o dano sustentado da sua arma e confira quanto de armadura cada tier de núcleo realmente entrega.": "Simulate your weapon's sustained damage and see how much armor each core tier really gives.",
+      "Calculadora de DPS": "DPS Calculator",
+      "Ajuste os valores da sua ficha de personagem. O cálculo considera crítico e headshot médios, DTTOOC, dano a armadura, % de acerto, tamanho do pente e tempo de recarga.": "Adjust the values from your character sheet. The math uses average crit and headshot, DTTOOC, damage to armor, hit %, magazine size and reload time.",
+      "// Arma": "// Weapon",
+      "Dano base por tiro": "Base damage per shot",
+      "Cadência (RPM)": "Fire rate (RPM)",
+      "Tamanho do pente (balas)": "Magazine size (rounds)",
+      "Tempo de recarga (segundos)": "Reload time (seconds)",
+      "// Crítico e headshot": "// Crit and headshot",
+      "Chance de crítico": "Crit chance",
+      "Dano crítico": "Crit damage",
+      "Dano de headshot": "Headshot damage",
+      "% de tiros na cabeça": "% of shots to the head",
+      "// Alvo e precisão": "// Target and accuracy",
+      "DTTOOC — dano a alvo fora de cobertura": "DTTOOC — damage to targets out of cover",
+      "Dano a armadura": "Damage to armor",
+      "% de acerto dos tiros": "% of shots that hit",
+      "// Resultado da simulação": "// Simulation result",
+      "DPS de burst (sem recarga)": "Burst DPS (no reload)",
+      "DPS sustentado (com recarga)": "Sustained DPS (with reload)",
+      "Estimativa: DTTOOC só vale com o alvo fora de cobertura e dano a armadura só contra inimigo com armadura. Não inclui talentos de empilhamento (ex.: stacks do Striker) nem buffs de grupo.": "Estimate: DTTOOC only applies while the target is out of cover, and damage to armor only against armored enemies. Stacking talents (e.g. Striker stacks) and group buffs are not included.",
+      "Dano médio por tiro acertado": "Average damage per landed shot",
+      "Dano médio por disparo (com acerto)": "Average damage per shot fired (with hit %)",
+      "Tiro crítico (corpo)": "Crit shot (body)",
+      "Tiro crítico (cabeça)": "Crit shot (head)",
+      "Tiros por segundo": "Shots per second",
+      "Dano por pente": "Damage per magazine",
+      "Tempo p/ esvaziar o pente": "Time to empty the magazine",
+      "Tempo p/ derrubar alvo de 10M HP (sustentado)": "Time to drop a 10M HP target (sustained)",
+      "Referência rápida: build de DPS bem montada passa de": "Quick reference: a well-built DPS build passes",
+      "de DPS sustentado no alvo de treino. Abaixo de 1M, revise núcleos vermelhos e o teto de 60% de chance de crítico.": "sustained DPS on the training target. Below 1M, review your red cores and the 60% crit chance cap.",
+      "Tiers de armadura": "Armor tiers",
+      "Cada núcleo azul soma armadura base. É isso que separa DPS de papel de tank de verdade.": "Each blue core adds base armor. It's what separates paper DPS from a real tank.",
+      "Núcleos azuis": "Blue cores",
+      "Armadura aprox.": "Approx. armor",
+      "Perfil típico": "Typical profile",
+      "~726 mil": "~726k",
+      "~896 mil": "~896k",
+      "~1,07 M": "~1.07M",
+      "~1,24 M": "~1.24M",
+      "~1,41 M": "~1.41M",
+      "~1,75 M+": "~1.75M+",
+      "DPS puro / skill glass cannon": "Pure DPS / skill glass cannon",
+      "DPS com um respiro": "DPS with breathing room",
+      "Híbrido solo / Hunter's Fury": "Solo hybrid / Hunter's Fury",
+      "Suporte de linha de frente": "Front-line support",
+      "Tank de raid (off-tank)": "Raid tank (off-tank)",
+      "Tank principal com escudo": "Main tank with shield",
+      "Regras de ouro do agente": "Golden rules for agents",
+      "O que a experiência de campo ensina e nenhum tutorial resume.": "What field experience teaches and no tutorial sums up.",
+      "Teto de chance de crítico": "Crit chance cap",
+      "Acima de 60% o excedente é desperdiçado. Redistribua para dano crítico.": "Above 60% the excess is wasted. Move it into crit damage.",
+      "Conjunto fecha em 4 peças": "Sets close at 4 pieces",
+      "Peito e mochila quase sempre rendem mais com talento de marca do que com a 5ª/6ª peça.": "Chest and backpack almost always give more with a brand talent than a 5th/6th set piece.",
+      "Dano a alvo fora de cobertura": "Damage to targets out of cover",
+      "É multiplicativo e vale ouro em luvas Fox's Prayer e joelheiras Contractor's.": "It's multiplicative and worth gold on Fox's Prayer gloves and Contractor's kneepads.",
+      "Expertise é o endgame silencioso": "Expertise is the silent endgame",
+      "Subir proficiência da arma principal rende mais que trocar de build toda semana.": "Raising your main weapon's proficiency pays more than swapping builds every week.",
+      "Terminal de fã, sem afiliação com a Ubisoft. The Division 2 é marca da Ubisoft Entertainment. Conteúdo feito por fã, para fãs do jogo.": "Fan-made terminal, not affiliated with Ubisoft. The Division 2 is a trademark of Ubisoft Entertainment. Made by a fan, for fans of the game.",
+      "Site criado por": "Site created by",
+      ". © 2026 Alexandre. Todos os direitos reservados.": ". © 2026 Alexandre. All rights reserved."
+    }
+  }
+};
+
+/* =====================================================================
+   LÓGICA DE RENDERIZAÇÃO — monta as telas a partir do DADOS acima.
+   Para alimentar o site, não é preciso editar nada daqui para baixo.
+   ===================================================================== */
+var lang="pt";
+function ui(k){return DADOS["textos"]["interface"][lang][k]}
+function curBuilds(){return DADOS["builds"][lang]}
+function curRaids(){return DADOS["guias"][lang]}
+function curExotics(){return DADOS["exoticos"][lang]}
+function curAlerts(){return DADOS["hub"]["alertas"][lang]}
+
+function translateStatic(){
+  var skip={prioList:1,buildGrid:1,raidList:1,exoGrid:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1};
+  function skipped(n){var el=n.parentElement;while(el){if(el.id&&skip[el.id])return true;if(el.tagName==="SCRIPT"||el.tagName==="STYLE")return true;el=el.parentElement}return false}
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    if(skipped(n))return;
+    if(n.__pt===undefined)n.__pt=n.nodeValue;
+    if(lang==="pt"){n.nodeValue=n.__pt;return}
+    var key=n.__pt.trim();
+    if(DADOS["textos"]["traducoes_en"][key])n.nodeValue=n.__pt.replace(key,DADOS["textos"]["traducoes_en"][key]);
+  });
+  document.querySelectorAll("[placeholder]").forEach(function(el){
+    if(el.__ptPh===undefined)el.__ptPh=el.getAttribute("placeholder");
+    el.setAttribute("placeholder",lang==="en"?(DADOS["textos"]["traducoes_en"][el.__ptPh]||el.__ptPh):el.__ptPh);
+  });
+  $("#heroTitle").innerHTML=lang==="en"
+    ?'Tactical<br><span class="o">Terminal</span> <span class="c">SHD</span>'
+    :'Terminal<br><span class="o">Tático</span> <span class="c">SHD</span>';
+  document.querySelector(".sidebar").setAttribute("aria-label",lang==="en"?"Terminal navigation":"Navegação do terminal");
+  $("#buildSearch").setAttribute("aria-label",lang==="en"?"Search builds":"Buscar builds");
+  $("#exoSearch").setAttribute("aria-label",lang==="en"?"Search exotics":"Buscar exóticos");
+  $("#modalClose").setAttribute("aria-label",lang==="en"?"Close":"Fechar");
+}
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=l==="en"?"en":"pt-BR";
+  $("#langPt").classList.toggle("active",l==="pt");
+  $("#langEn").classList.toggle("active",l==="en");
+  $("#langPt").setAttribute("aria-pressed",l==="pt");
+  $("#langEn").setAttribute("aria-pressed",l==="en");
+  translateStatic();renderHub();renderBuilds();renderRaids();renderExotics();renderWeekly();renderNews();calc();
+  $("#alertTicker").textContent=curAlerts()[alertIdx%curAlerts().length];
+  closeModal();
+}
+$("#langPt").addEventListener("click",function(){setLang("pt")});
+$("#langEn").addEventListener("click",function(){setLang("en")});
+
+/* ================= HELPERS ================= */
+function $(s){return document.querySelector(s)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function fmt(n){return Math.round(n).toLocaleString(lang==="en"?"en-US":"pt-BR")}
+
+/* ================= NAV ================= */
+function gotoScreen(name){
+  document.querySelectorAll(".screen").forEach(function(el){el.classList.toggle("active",el.id==="screen-"+name)});
+  document.querySelectorAll(".navbtn").forEach(function(el){el.classList.toggle("active",el.dataset.screen===name)});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".navbtn").forEach(function(b){b.addEventListener("click",function(){gotoScreen(b.dataset.screen)})});
+document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){gotoScreen(b.dataset.goto)})});
+
+/* ================= STATUS BAR ================= */
+function tickClock(){
+  var d=new Date();
+  $("#clock").textContent=d.toLocaleTimeString(lang==="en"?"en-US":"pt-BR");
+}
+tickClock();setInterval(tickClock,1000);
+setInterval(function(){$("#ping").textContent=(18+Math.floor(Math.random()*16))+"ms"},2800);
+var alertIdx=0;
+setInterval(function(){alertIdx=(alertIdx+1)%curAlerts().length;$("#alertTicker").textContent=curAlerts()[alertIdx]},5000);
+
+
+/* ================= CRUZAMENTO BUILD × LOOT + MEUS ALVOS =================
+   Compara peças/armas de cada build com o loot da semana em
+   DADOS["semanal"] (Escalada, vendedores e caches) e com as
+   equivalências de DADOS["cruzamento"]. Os alvos do visitante ficam
+   salvos no navegador dele (localStorage), sem conta e sem servidor. */
+function norm(str){
+  return String(str).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/['’]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+}
+var STOP_TOKENS={de:1,da:1,do:1,das:1,dos:1,e:1,the:1,of:1,a:1,o:1};
+function tokens(str){
+  return norm(str).split(" ").filter(function(t){return t.length>2&&!STOP_TOKENS[t]});
+}
+function phraseMatch(a,b){
+  var na=norm(a),nb=norm(b);
+  if(!na||!nb)return false;
+  if(na===nb)return true;
+  if((" "+na+" ").indexOf(" "+nb+" ")>-1||(" "+nb+" ").indexOf(" "+na+" ")>-1)return true;
+  var ta=tokens(a),tb=tokens(b);
+  if(!ta.length||!tb.length)return false;
+  function subset(x,y){return x.every(function(t){return y.indexOf(t)>-1})}
+  return subset(ta,tb)||subset(tb,ta);
+}
+function weeklySources(){
+  var pt=DADOS["semanal"]["pt"],en=DADOS["semanal"]["en"],out=[];
+  pt.missoes.forEach(function(m,i){
+    var e=en.missoes[i]||m;
+    out.push({kind:"mission",namePt:m[1],nameEn:e[1],
+      wherePt:m[0]+" — "+DADOS["textos"]["interface"]["pt"]["missionToday"],
+      whereEn:e[0]+" — "+DADOS["textos"]["interface"]["en"]["missionToday"]});
+  });
+  pt.destaques.forEach(function(d,i){
+    var e=en.destaques[i]||d;
+    function where(note,l){
+      var base=DADOS["textos"]["interface"][l]["vendorThisWeek"];
+      var generic=(note==="Item nomeado da semana"||note==="Named item this week");
+      return generic?base:base+" · "+note;
+    }
+    out.push({kind:"vendor",namePt:d[0],nameEn:e[0],wherePt:where(d[1],"pt"),whereEn:where(e[1],"en")});
+  });
+  [["cachesReq","req"],["cachesSem","sem"]].forEach(function(pair){
+    pt[pair[0]].forEach(function(c,i){
+      var e=en[pair[0]][i]||c;
+      out.push({kind:"cache",group:pair[1],namePt:c[1],nameEn:e[1],wherePt:c[0],whereEn:e[0]});
+    });
+  });
+  return out;
+}
+function srcName(src){return lang==="en"?src.nameEn:src.namePt}
+function srcWhere(src){return lang==="en"?src.whereEn:src.wherePt}
+function matchSource(src,text){return phraseMatch(src.namePt,text)||phraseMatch(src.nameEn,text)}
+function cacheLabelForBuild(src,b){
+  var name=norm(src.namePt+" "+src.nameEn);
+  var slotRules=[
+    [["mascaras","masks"],["mascara","mask"]],
+    [["coldres","holsters"],["coldre","holster"]],
+    [["luvas","gloves"],["luvas","gloves"]],
+    [["mochilas","backpacks"],["mochila","backpack"]],
+    [["peitos","chests"],["peito","chest"]],
+    [["joelheiras","kneepads"],["joelheiras","kneepads"]]
+  ];
+  for(var i=0;i<slotRules.length;i++){
+    var keys=slotRules[i][0],slots=slotRules[i][1];
+    if(keys.some(function(k){return name.indexOf(k)>-1})){
+      var gear=b.gear.filter(function(g){return slots.indexOf(norm(g[0]))>-1})[0];
+      return gear?gear[0]:null;
+    }
+  }
+  var weaponRules=[
+    [["rifles de precisao","marksman rifles"],["precisao","marksman","white death","nemesis"]],
+    [["rifles de assalto","assault rifles"],["fuzil de assalto","rifle de assalto","assault rifle","famas","police m4","capacitor","st elmo"]],
+    [["escopetas","shotguns"],["escopeta","shotgun","scorpio","sweet dreams"]],
+    [["submetralhadoras","smgs"],["smg","backfire","lady death","ouroboros","dark winter"]],
+    [["pistolas","pistols"],["pistola","sidearm"]],
+    [["rifles"],["rifle","ravenous"]]
+  ];
+  var weapons=b.weapons.join(" | ");
+  for(var j=0;j<weaponRules.length;j++){
+    var wkeys=weaponRules[j][0],words=weaponRules[j][1];
+    if(wkeys.some(function(k){return name.indexOf(k)>-1})){
+      return words.some(function(w){return norm(weapons).indexOf(norm(w))>-1})?srcName(src):null;
+    }
+  }
+  return null;
+}
+function buildFarm(b){
+  var direct=[],cache=[];
+  weeklySources().forEach(function(src){
+    if(src.kind==="cache"){
+      var label=cacheLabelForBuild(src,b);
+      if(label)cache.push({src:src,label:label});
+      return;
+    }
+    var pieces=[];
+    b.gear.forEach(function(g){if(matchSource(src,g[1]))pieces.push(g[0]+": "+g[1])});
+    b.weapons.forEach(function(w){
+      if(matchSource(src,w))pieces.push(ui("weapons")+": "+w.split("—")[0].trim());
+    });
+    var alias=(DADOS["cruzamento"]||[]).filter(function(r){
+      return r.builds.indexOf(b.id)>-1&&(phraseMatch(r.item,src.namePt)||phraseMatch(r.item,src.nameEn));
+    })[0];
+    if(pieces.length||alias)direct.push({src:src,pieces:pieces,note:alias?alias.nota[lang]:""});
+  });
+  return {direct:direct,cache:cache};
+}
+function pieceSummary(pieces){
+  if(!pieces.length)return "";
+  if(pieces.length===1)return pieces[0];
+  return pieces.map(function(x){return x.split(":")[0]}).join(" · ");
+}
+
+/* ---- Meus alvos (salvos neste navegador) ---- */
+var TARGET_KEY="shd-terminal-targets-v1";
+var targets=(function(){
+  try{
+    var raw=window.localStorage.getItem(TARGET_KEY);
+    var arr=raw?JSON.parse(raw):[];
+    return Array.isArray(arr)?arr.filter(function(x){return typeof x==="string"&&x.trim()}):[];
+  }catch(e){return []}
+})();
+function saveTargets(){
+  try{window.localStorage.setItem(TARGET_KEY,JSON.stringify(targets))}catch(e){}
+}
+function isTarget(name){
+  return targets.some(function(t){return phraseMatch(t,name)});
+}
+function toggleTarget(name){
+  if(isTarget(name)){
+    targets=targets.filter(function(t){return !phraseMatch(t,name)});
+  }else{
+    targets.push(name);
+  }
+  saveTargets();
+}
+function targetHits(){
+  var sources=weeklySources();
+  return targets.map(function(name){
+    return {name:name,hits:sources.filter(function(src){return matchSource(src,name)})};
+  });
+}
+function buildHasTarget(b){
+  return targets.some(function(t){
+    if(phraseMatch(t,b.name))return true;
+    return b.gear.some(function(g){return phraseMatch(t,g[1])})||
+           b.weapons.some(function(w){return phraseMatch(t,w)});
+  });
+}
+function renderTargetAlert(){
+  var box=$("#targetAlert");if(!box)return;
+  var found=targetHits().filter(function(t){return t.hits.length});
+  if(!found.length){box.hidden=true;box.innerHTML="";return}
+  box.hidden=false;
+  box.innerHTML="<b>◎ "+found.length+" "+(found.length===1?ui("targetAlertOne"):ui("targetAlertMany"))+"</b>"+
+    "<span>"+found.map(function(t){return esc(t.name)}).join(" · ")+"</span>"+
+    '<button class="btn" id="targetAlertGo">'+ui("seeTargets")+"</button>";
+  $("#targetAlertGo").addEventListener("click",function(){gotoScreen("weekly")});
+}
+function updateWeeklyBadge(){
+  var badge=$("#weeklyBadge");if(!badge)return;
+  var n=targetHits().filter(function(t){return t.hits.length}).length;
+  badge.hidden=n===0;badge.textContent=n;
+}
+function refreshTargetUI(){
+  var y=window.scrollY;
+  renderBuilds();renderExotics();renderWeekly();renderTargetAlert();updateWeeklyBadge();
+  window.scrollTo(0,y);
+}
+document.addEventListener("click",function(e){
+  var btn=e.target.closest?e.target.closest("[data-target-toggle]"):null;
+  if(!btn)return;
+  toggleTarget(btn.dataset.targetToggle);
+  var modalBtn=$("#modalTargetBtn");
+  if(modalBtn&&modalBtn.dataset.targetToggle===btn.dataset.targetToggle){
+    var on=isTarget(btn.dataset.targetToggle);
+    modalBtn.textContent=(on?"◎ ":"＋ ")+(on?ui("targetOn"):ui("targetAdd"));
+    modalBtn.classList.toggle("target-on",on);
+  }
+  refreshTargetUI();
+});
+function openBuild(id){
+  buildCat="all";buildQuery="";
+  $("#buildSearch").value="";
+  document.querySelectorAll("#buildChips .chip").forEach(function(c){
+    c.classList.toggle("active",c.dataset.cat==="all");
+  });
+  renderBuilds();
+  gotoScreen("builds");
+  var card=$("#build-"+id);
+  if(card){
+    card.classList.add("open");
+    var tgl=card.querySelector("[data-toggle]");
+    if(tgl)tgl.textContent=ui("closeLoadout");
+    setTimeout(function(){card.scrollIntoView({behavior:"smooth",block:"start"})},60);
+  }
+}
+
+/* ================= HUB ================= */
+function renderHub(){
+$("#prioList").innerHTML=DADOS["hub"]["prioridades"][lang].map(function(p,i){
+  return '<li><span class="n">'+("0"+(i+1)).slice(-2)+'</span><div><b>'+esc(p.titulo)+'</b><span>'+esc(p.descricao)+'</span></div></li>';
+}).join("");
+$("#threats").innerHTML=DADOS["hub"]["ameacas"][lang].map(function(t){
+  return '<div class="threat"><div class="name"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'+
+    '<div class="bar"><i style="width:'+t[2]+'%"></i></div>'+
+    '<span class="tag '+(t[2]>=85?"red":t[2]>=65?"orange":"")+'">'+t[2]+'%</span></div>';
+}).join("");
+var tickerHTML=DADOS["hub"]["ticker"][lang].map(function(t){return "<span><b>"+t[0]+"</b> — "+t[1]+"</span>"}).join("");
+$("#tickerTrack").innerHTML=tickerHTML+tickerHTML;
+renderTargetAlert();updateWeeklyBadge();
+}
+renderHub();
+
+/* ================= BUILDS ================= */
+var buildCat="all",buildQuery="";
+function ratingHTML(label,val,cy){
+  return '<div class="rating"><div class="l"><span>'+label+'</span><b>'+val+'</b></div>'+
+    '<div class="bar'+(cy?" cy":"")+'"><i style="width:'+val+'%"></i></div></div>';
+}
+function renderBuilds(){
+  var openIds={};
+  document.querySelectorAll(".build.open").forEach(function(c){openIds[c.id]=1});
+  var list=curBuilds().filter(function(b){
+    if(buildCat!=="all"&&b.cat!==buildCat)return false;
+    if(!buildQuery)return true;
+    var hay=(b.name+" "+b.desc+" "+b.gear.map(function(g){return g[1]}).join(" ")+" "+b.weapons.join(" ")).toLowerCase();
+    return hay.indexOf(buildQuery)>-1;
+  });
+  $("#buildEmpty").hidden=list.length>0;
+  $("#buildGrid").innerHTML=list.map(function(b){
+    var farm=buildFarm(b),hasTarget=buildHasTarget(b);
+    var farmBox="";
+    if(farm.direct.length||farm.cache.length){
+      farmBox='<div class="farm-box"><h4>◎ '+(farm.direct.length?ui("farmWhere"):ui("cacheOpportunity"))+'</h4>'+
+        farm.direct.map(function(d){
+          var extra=[pieceSummary(d.pieces),d.note].filter(Boolean).join(" — ");
+          return '<div class="farm-line"><b>'+esc(srcName(d.src))+'</b>'+
+            '<span class="where">— '+esc(srcWhere(d.src))+'</span>'+
+            (extra?'<span class="piece">('+esc(extra)+')</span>':"")+'</div>';
+        }).join("")+
+        (farm.direct.length&&farm.cache.length?'<div class="farm-sub">'+ui("cacheOpportunity")+'</div>':"")+
+        farm.cache.map(function(c){
+          return '<div class="farm-line cache"><b>'+esc(ui("cacheWeek"))+': '+esc(srcName(c.src))+'</b>'+
+            '<span class="where">— '+esc(srcWhere(c.src))+'</span>'+
+            '<span class="piece">('+esc(c.label)+')</span></div>';
+        }).join("")+
+        (farm.cache.length?'<p class="farm-note">'+ui("cacheNote")+'</p>':"")+
+      '</div>';
+    }
+    return '<article class="panel build'+(openIds["build-"+b.id]?" open":"")+'" id="build-'+b.id+'">'+
+      '<div class="build-top"><div class="tags"><span class="tag orange">'+b.catLabel+'</span>'+
+      '<span class="tag">'+b.mode+'</span><span class="tag">'+ui("difficulty")+': '+b.diff+'</span>'+
+      (farm.direct.length?'<span class="tag green">◎ '+ui("farmable")+'</span>':"")+
+      (hasTarget?'<span class="tag gold">◎ '+ui("yourTarget")+'</span>':"")+'</div>'+
+      '<h3>'+esc(b.name)+'</h3><p>'+esc(b.desc)+'</p></div>'+
+      '<div class="ratings">'+ratingHTML(ui("damage"),b.ratings.dano)+ratingHTML(ui("survival"),b.ratings.sobrevivencia,1)+ratingHTML(ui("utility"),b.ratings.utilidade,1)+'</div>'+
+      '<div class="build-body">'+farmBox+
+        '<h4>'+ui("gear")+'</h4><ul class="gearlist">'+b.gear.map(function(g){
+          return '<li><span class="slot">'+g[0]+'</span><div><b>'+esc(g[1])+'</b><span>'+esc(g[2])+'</span></div></li>'}).join("")+'</ul>'+
+        '<h4>'+ui("weapons")+'</h4><ul class="plain">'+b.weapons.map(function(w){return "<li>"+esc(w)+"</li>"}).join("")+'</ul>'+
+        '<h4>'+ui("attrs")+'</h4><ul class="plain">'+b.attrs.map(function(w){return "<li>"+esc(w)+"</li>"}).join("")+'</ul>'+
+        '<h4>'+ui("skills")+'</h4><ul class="plain">'+b.skills.map(function(w){return "<li>"+esc(w)+"</li>"}).join("")+'</ul>'+
+        '<h4>'+ui("howTo")+'</h4><ul class="plain">'+b.tips.map(function(w){return "<li>"+esc(w)+"</li>"}).join("")+'</ul>'+
+      '</div>'+
+      '<div class="build-foot">'+
+        '<button class="btn" data-toggle="'+b.id+'">'+(openIds["build-"+b.id]?ui("closeLoadout"):ui("viewLoadout"))+'</button>'+
+        '<button class="btn ghost" data-copy="'+b.id+'">'+ui("copySummary")+'</button>'+
+        '<button class="btn ghost" data-card="'+b.id+'">▣ '+ui("downloadCard")+'</button>'+
+        '<button class="btn ghost'+(hasTarget?" target-on":"")+'" data-target-toggle="'+esc(b.name)+'">'+(hasTarget?"◎ "+ui("targetOn"):"＋ "+ui("targetAdd"))+'</button>'+
+      '</div></article>';
+  }).join("");
+  document.querySelectorAll("[data-toggle]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var card=$("#build-"+btn.dataset.toggle);
+      var open=card.classList.toggle("open");
+      btn.textContent=open?ui("closeLoadout"):ui("viewLoadout");
+    });
+  });
+  document.querySelectorAll("[data-card]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var b=curBuilds().filter(function(x){return x.id===btn.dataset.card})[0];
+      if(b)openCard(b);
+    });
+  });
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var b=curBuilds().filter(function(x){return x.id===btn.dataset.copy})[0];
+      var farm=buildFarm(b);
+      var txt="BUILD: "+b.name+" ("+b.catLabel+" — "+b.mode+")\n"+
+        b.gear.map(function(g){return g[0]+": "+g[1]}).join("\n")+
+        "\n"+ui("weapons")+": "+b.weapons.join(" | ")+
+        "\nSkills: "+b.skills.join(" + ")+
+        (farm.direct.length?"\n◎ "+ui("farmable")+": "+farm.direct.map(function(d){
+          return srcName(d.src)+" — "+srcWhere(d.src)}).join(" | "):"")+
+        "\n— SHD Tactical Terminal";
+      function done(){btn.textContent="✓ "+ui("copied");btn.classList.add("copy-ok");
+        setTimeout(function(){btn.textContent=ui("copySummary");btn.classList.remove("copy-ok")},2000);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done).catch(function(){fallback()});
+      }else fallback();
+      function fallback(){
+        var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);
+        ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done();
+      }
+    });
+  });
+}
+renderBuilds();
+$("#buildChips").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  document.querySelectorAll("#buildChips .chip").forEach(function(c){c.classList.remove("active")});
+  chip.classList.add("active");buildCat=chip.dataset.cat;renderBuilds();
+});
+$("#buildSearch").addEventListener("input",function(e){buildQuery=e.target.value.trim().toLowerCase();renderBuilds()});
+
+/* ================= RAIDS ================= */
+function renderRaids(){
+var existing=document.querySelectorAll(".raid");
+var openIdx={};
+existing.forEach(function(c,i){if(c.classList.contains("open"))openIdx[i]=1});
+if(!existing.length)openIdx[0]=1;
+$("#raidList").innerHTML=curRaids().map(function(r,i){
+  var videos=(DADOS["videos"]||[]).filter(function(v){
+    return norm(r.name).indexOf(norm(v.guia))>-1;
+  });
+  var videoHTML="";
+  if(videos.length){
+    videoHTML='<div class="video-wrap"><h4>▶ '+ui("videoTitle")+'</h4><div class="video-grid">'+
+      videos.map(function(v){
+        var title=v.titulo[lang]||v.titulo.pt;
+        return '<div class="video-card">'+
+          '<button class="video-facade" data-video="'+esc(v.youtube)+'" data-title="'+esc(title)+'" aria-label="'+esc(title)+'">'+
+            '<span class="v-brand">DEATHSTROKE // PS5</span>'+
+            '<span class="v-title">'+esc(title)+'</span>'+
+            '<span class="v-watch">'+ui("watchHere")+'</span>'+
+            '<span class="v-play" aria-hidden="true">▶</span>'+
+          '</button>'+
+          '<div class="video-player" hidden></div>'+
+          '<a class="video-link" href="https://www.youtube.com/watch?v='+esc(v.youtube)+'" target="_blank" rel="noopener">'+ui("watchYouTube")+'</a>'+
+        '</div>';
+      }).join("")+'</div></div>';
+  }
+  return '<article class="panel raid'+(openIdx[i]?" open":"")+'">'+
+    '<button class="raid-head" data-raid="'+i+'" aria-expanded="'+!!openIdx[i]+'">'+
+      '<span class="idx">OP-0'+(i+1)+'</span>'+
+      '<span><h3>'+esc(r.name)+'</h3><span class="meta">'+r.type+' · '+r.where+'</span></span>'+
+      '<span class="tag '+((r.diff.indexOf("Muito")>-1||r.diff.indexOf("Very")>-1)?"red":(r.diff==="Difícil"||r.diff==="Hard")?"orange":"")+'">'+r.diff+'</span>'+
+      '<span class="chev">›</span></button>'+
+    '<div class="raid-body"><p style="color:#c3d4e8;max-width:820px;margin:18px 0 0">'+esc(r.desc)+'</p>'+
+      videoHTML+
+      '<div class="bosses">'+r.bosses.map(function(b){
+        return '<div class="boss"><span class="role">'+esc(b[1])+'</span><h4>'+esc(b[0])+'</h4><p>'+esc(b[2])+'</p></div>'}).join("")+'</div>'+
+      '<div class="lootline"><span class="lbl">'+ui("loot")+'</span>'+
+        r.loot.map(function(l){return '<span class="tag gold">'+esc(l)+'</span>'}).join("")+'</div>'+
+    '</div></article>';
+}).join("");
+document.querySelectorAll("[data-raid]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var card=btn.closest(".raid");
+    var open=card.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open);
+    if(!open){
+      card.querySelectorAll(".video-card").forEach(function(vc){
+        var player=vc.querySelector(".video-player");
+        var facade=vc.querySelector(".video-facade");
+        player.hidden=true;player.innerHTML="";
+        if(facade)facade.hidden=false;
+      });
+    }
+  });
+});
+document.querySelectorAll("[data-video]").forEach(function(facade){
+  facade.addEventListener("click",function(){
+    var card=facade.closest(".video-card");
+    var player=card.querySelector(".video-player");
+    player.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+
+      encodeURIComponent(facade.dataset.video)+'?autoplay=1&rel=0" title="'+
+      esc(facade.dataset.title)+'" loading="lazy" '+
+      'sandbox="allow-scripts allow-same-origin allow-popups allow-presentation" '+
+      'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    facade.hidden=true;
+    player.hidden=false;
+  });
+});
+}
+renderRaids();
+
+/* ================= ARSENAL ================= */
+var exoType="all",exoQuery="";
+function renderExotics(){
+  var list=curExotics().filter(function(x){
+    if(exoType!=="all"&&x.type!==exoType)return false;
+    if(!exoQuery)return true;
+    var hay=(x.name+" "+x.kind+" "+x.talent+" "+x.src+" "+x.builds).toLowerCase();
+    return hay.indexOf(exoQuery)>-1;
+  });
+  $("#exoEmpty").hidden=list.length>0;
+  $("#exoGrid").innerHTML=list.map(function(x){
+    var idx=curExotics().indexOf(x);
+    var hit=isTarget(x.name);
+    return '<button class="panel exo'+(hit?" target-hit":"")+'" data-exo="'+idx+'">'+
+      '<div class="type"><span>'+x.kind+'</span><b>★ '+ui("exoticUpper")+'</b></div>'+
+      '<h3>'+esc(x.name)+'</h3><div class="talent">'+esc(x.talent)+'</div>'+
+      '<p>'+esc(x.desc)+'</p><div class="src">▸ '+esc(x.src)+'</div>'+
+      (hit?'<div style="margin-top:10px"><span class="tag gold">◎ '+ui("yourTarget")+'</span></div>':"")+
+      '</button>';
+  }).join("");
+  document.querySelectorAll("[data-exo]").forEach(function(card){
+    card.addEventListener("click",function(){openExotic(curExotics()[+card.dataset.exo])});
+  });
+}
+renderExotics();
+$("#exoChips").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  document.querySelectorAll("#exoChips .chip").forEach(function(c){c.classList.remove("active")});
+  chip.classList.add("active");exoType=chip.dataset.type;renderExotics();
+});
+$("#exoSearch").addEventListener("input",function(e){exoQuery=e.target.value.trim().toLowerCase();renderExotics()});
+
+function openExotic(x){
+  var on=isTarget(x.name);
+  $("#modalContent").innerHTML=
+    '<span class="tag gold">★ '+ui("exotic")+' — '+x.kind+'</span>'+
+    '<h3 id="modalTitle">'+esc(x.name)+'</h3>'+
+    '<div class="talent">'+ui("talent")+': '+esc(x.talent)+'</div>'+
+    '<p>'+esc(x.desc)+'</p>'+
+    '<dl class="kv">'+
+      '<dt>'+ui("where")+'</dt><dd>'+esc(x.src)+'</dd>'+
+      '<dt>'+ui("howUse")+'</dt><dd>'+esc(x.use)+'</dd>'+
+      '<dt>'+ui("idealBuilds")+'</dt><dd>'+esc(x.builds)+'</dd>'+
+    '</dl>'+
+    '<div class="modal-actions">'+
+      '<button class="btn" id="modalGoBuilds">'+ui("related")+'</button>'+
+      '<button class="btn ghost'+(on?" target-on":"")+'" id="modalTargetBtn" data-target-toggle="'+esc(x.name)+'">'+
+        (on?"◎ "+ui("targetOn"):"＋ "+ui("targetAdd"))+'</button>'+
+    '</div>';
+  $("#modalBack").classList.add("show");
+  $("#modalGoBuilds").addEventListener("click",function(){closeModal();gotoScreen("builds")});
+  $("#modalClose").focus();
+}
+function closeModal(){$("#modalBack").classList.remove("show")}
+$("#modalClose").addEventListener("click",closeModal);
+$("#modalBack").addEventListener("click",function(e){if(e.target===this)closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+
+/* ================= WEEKLY LOOT =================
+   Dados em DADOS["semanal"] (PT/EN). Contagens regressivas calculadas
+   no navegador: reset diário todo dia 08:00 UTC; reset semanal toda
+   terça 08:00 UTC. Se "validoAte" já passou, a tela avisa que os dados
+   aguardam a atualização manual pós-reset. */
+function nextResetUTC(weekly){
+  var now=new Date();
+  var t=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),8,0,0));
+  if(t<=now)t.setUTCDate(t.getUTCDate()+1);
+  if(weekly){while(t.getUTCDay()!==2)t.setUTCDate(t.getUTCDate()+1);}
+  return t;
+}
+function fmtCountdown(ms){
+  if(ms<0)ms=0;
+  var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),
+      m=Math.floor(s%3600/60),sec=s%60;
+  function p(n){return (n<10?"0":"")+n}
+  return (d>0?d+"d ":"")+p(h)+"h "+p(m)+"m "+p(sec)+"s";
+}
+function tickCountdowns(){
+  var w=$("#cdWeekly"),d=$("#cdDaily");
+  if(w)w.textContent=fmtCountdown(nextResetUTC(true)-new Date());
+  if(d)d.textContent=fmtCountdown(nextResetUTC(false)-new Date());
+}
+function renderWeekly(){
+  var s=DADOS["semanal"][lang];
+  var stale=new Date()>new Date(DADOS["semanal"]["validoAte"]);
+  var prevInput=document.querySelector("#targetInput");
+  var prevValue=prevInput?prevInput.value:"";
+  var sources=weeklySources();
+  function targetBtn(name,onOverride){
+    var on=onOverride!==undefined?onOverride:isTarget(name);
+    return '<button class="mini-btn'+(on?" on":"")+'" data-target-toggle="'+esc(name)+'">'+
+      (on?"◎ "+ui("targetOn"):"＋ "+ui("targetAdd"))+'</button>';
+  }
+  function cacheRows(group){
+    return sources.filter(function(src){return src.kind==="cache"&&src.group===group})
+      .map(function(src){
+        var hit=isTarget(src.namePt)||isTarget(src.nameEn);
+        return '<div class="cache-row'+(hit?" target-hit":"")+'"><span>'+esc(srcWhere(src))+'</span>'+
+          '<b>'+esc(srcName(src))+'</b>'+
+          (hit?'<span class="tag gold">◎ '+ui("yourTarget")+'</span>':"")+
+          targetBtn(srcName(src),hit)+'</div>';
+      }).join("");
+  }
+  /* Meus alvos */
+  var hits=targetHits();
+  var suggestions={};
+  curBuilds().forEach(function(b){
+    suggestions[b.name]=1;
+    b.gear.forEach(function(g){suggestions[g[1].split("—")[0].trim()]=1});
+  });
+  curExotics().forEach(function(x){suggestions[x.name]=1});
+  sources.forEach(function(src){suggestions[srcName(src)]=1});
+  var targetsHTML=
+    '<div class="panel target-panel"><div class="kicker">// '+ui("myTargets")+'</div>'+
+      '<h3 style="margin-top:8px">'+ui("myTargets")+'</h3>'+
+      '<p class="sub">'+ui("myTargetsSub")+'</p>'+
+      '<form class="target-form" id="targetForm">'+
+        '<input id="targetInput" list="targetSuggestions" autocomplete="off" placeholder="'+esc(ui("targetPlaceholder"))+'" aria-label="'+ui("myTargets")+'">'+
+        '<datalist id="targetSuggestions">'+
+          Object.keys(suggestions).sort().map(function(n){return '<option value="'+esc(n)+'">'}).join("")+
+        '</datalist>'+
+        '<button class="btn" type="submit">＋ '+ui("targetAddBtn")+'</button>'+
+      '</form>'+
+      (hits.length?
+        '<ul class="target-list">'+hits.map(function(t){
+          return '<li class="target-item'+(t.hits.length?" hit":"")+'">'+
+            '<span class="t-name">◎ '+esc(t.name)+'</span>'+
+            '<span class="t-status">'+(t.hits.length?
+              '<b>'+ui("targetFound")+'</b> — '+t.hits.map(function(src){
+                return esc(srcName(src))+" · "+esc(srcWhere(src))}).join(" | "):
+              ui("targetNotFound"))+'</span>'+
+            '<button class="mini-btn" data-target-remove="'+esc(t.name)+'">'+ui("targetRemove")+'</button>'+
+          '</li>';
+        }).join("")+'</ul>'+
+        '<div class="target-tools"><button class="mini-btn" id="clearTargets">'+ui("clearTargets")+'</button>'+
+        '<span class="saved-note">'+ui("savedBrowser")+'</span></div>'
+      :'<p class="sub" style="margin:12px 0 0">'+ui("targetEmpty")+'</p>'+
+        '<div class="target-tools"><span class="saved-note">'+ui("savedBrowser")+'</span></div>')+
+    '</div>';
+  /* Builds beneficiadas */
+  var beneficial=curBuilds().map(function(b){
+      return {build:b,farm:buildFarm(b)};
+    }).filter(function(x){return x.farm.direct.length})
+    .sort(function(a,b){return b.farm.direct.length-a.farm.direct.length});
+  var beneficialHTML=
+    '<div class="panel" style="margin-bottom:18px"><h3>'+ui("beneficialTitle")+'</h3>'+
+      '<p class="sub">'+ui("beneficialSub")+'</p>'+
+      (beneficial.length?
+        '<div class="benefit-grid">'+beneficial.map(function(x){
+          return '<div class="benefit"><span class="tag green">◎ '+ui("farmable")+'</span>'+
+            '<h4>'+esc(x.build.name)+'</h4><ul>'+
+            x.farm.direct.map(function(d){
+              var extra=[pieceSummary(d.pieces),d.note].filter(Boolean).join(" — ");
+              return '<li><b style="color:#fff">'+esc(srcName(d.src))+'</b> — '+esc(srcWhere(d.src))+
+                (extra?' <span style="color:var(--muted)">('+esc(extra)+')</span>':"")+'</li>';
+            }).join("")+'</ul>'+
+            '<button class="btn ghost" data-open-build="'+x.build.id+'">'+ui("viewBuild")+'</button></div>';
+        }).join("")+'</div>'
+      :'<div class="empty">'+ui("beneficialEmpty")+'</div>')+
+    '</div>';
+  $("#weeklyContent").innerHTML=
+    '<div class="sec-head"><div>'+
+      '<div class="kicker">'+esc(s.kicker)+'</div>'+
+      '<h2>'+esc(s.titulo)+'</h2><p>'+esc(s.descricao)+'</p>'+
+      '<div class="week-meta">'+
+        '<span class="tag orange">'+esc(s.semanaLabel)+': '+esc(s.semana)+'</span>'+
+        '<span class="tag">'+esc(s.atualizadoLabel)+' '+esc(s.atualizado)+'</span>'+
+        (stale?'<span class="tag red">'+esc(s.aguardando)+'</span>':"")+
+      '</div>'+
+    '</div></div>'+
+    '<div class="reset-duo">'+
+      '<div class="reset-box weekly"><div class="l">'+esc(s.resetSemanalLabel)+'</div>'+
+        '<div class="countdown" id="cdWeekly">--</div>'+
+        '<div class="when">'+esc(s.resetSemanalQuando)+'</div></div>'+
+      '<div class="reset-box"><div class="l">'+esc(s.resetDiarioLabel)+'</div>'+
+        '<div class="countdown" id="cdDaily">--</div>'+
+        '<div class="when">'+esc(s.resetDiarioQuando)+'</div></div>'+
+    '</div>'+
+    targetsHTML+beneficialHTML+
+    '<div class="grid2" style="margin-bottom:18px">'+
+      '<div class="panel"><h3>'+esc(s.escaladaTitulo)+'</h3>'+
+        '<p class="sub">'+esc(s.escaladaSub)+'</p>'+
+        s.missoes.map(function(m){
+          var hit=isTarget(m[1]);
+          return '<div class="loot-row'+(hit?" target-hit":"")+'"><div class="mission"><b>'+esc(m[0])+'</b></div>'+
+            '<span class="arrow">▸</span><span class="tag gold">'+esc(m[1])+'</span>'+
+            (m[2]==="prioridade"?'<span class="tag orange">'+esc(s.prioridade)+'</span>':"")+
+            (hit?'<span class="tag gold">◎ '+ui("yourTarget")+'</span>':"")+
+            targetBtn(m[1])+
+            '</div>'}).join("")+
+      '</div>'+
+      '<div>'+
+        '<div class="panel" style="margin-bottom:18px"><h3>'+esc(s.cachesReqTitulo)+'</h3>'+
+          '<p class="sub">'+esc(s.cachesReqSub)+'</p>'+cacheRows("req")+'</div>'+
+        '<div class="panel"><h3>'+esc(s.cachesSemTitulo)+'</h3>'+
+          '<p class="sub">'+esc(s.cachesSemSub)+'</p>'+cacheRows("sem")+'</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="panel"><h3>'+esc(s.destaquesTitulo)+'</h3>'+
+      '<p class="sub">'+esc(s.destaquesSub)+'</p>'+
+      '<div class="highlight-grid">'+s.destaques.map(function(d){
+        var hit=isTarget(d[0]);
+        return '<div class="highlight'+(hit?" target-hit":"")+'"><b>'+esc(d[0])+'</b><span>'+esc(d[1])+'</span>'+
+          '<div class="hl-foot">'+(hit?'<span class="tag gold">◎ '+ui("yourTarget")+'</span>':"")+
+          targetBtn(d[0])+'</div></div>'}).join("")+
+      '</div></div>'+
+    '<div class="week-note"><b>'+esc(s.avisoLabel)+'</b> — '+esc(s.aviso)+
+      '<div class="sources">'+esc(s.fontesLabel)+': '+
+      DADOS["semanal"]["fontes"].map(function(f){
+        return '<a href="'+f[1]+'" target="_blank" rel="noopener">'+esc(f[0])+' ↗</a>'}).join(" · ")+
+      '</div></div>';
+  var input=$("#targetInput");
+  if(input&&prevValue)input.value=prevValue;
+  $("#targetForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=input.value.trim();
+    if(!name)return;
+    if(!isTarget(name)){targets.push(name);saveTargets()}
+    input.value="";
+    refreshTargetUI();
+    var fresh=$("#targetInput");
+    if(fresh)fresh.focus();
+  });
+  document.querySelectorAll("[data-target-remove]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      targets=targets.filter(function(t){return t!==btn.dataset.targetRemove});
+      saveTargets();refreshTargetUI();
+    });
+  });
+  var clearBtn=$("#clearTargets");
+  if(clearBtn)clearBtn.addEventListener("click",function(){
+    targets=[];saveTargets();refreshTargetUI();
+  });
+  document.querySelectorAll("[data-open-build]").forEach(function(btn){
+    btn.addEventListener("click",function(){openBuild(btn.dataset.openBuild)});
+  });
+  tickCountdowns();
+}
+renderWeekly();
+setInterval(tickCountdowns,1000);
+
+
+/* ================= NOVIDADES ================= */
+var newsCat="all";
+function renderNews(){
+  var n=DADOS["novidades"][lang];
+  var cats=[];
+  n.itens.forEach(function(it){if(cats.indexOf(it.categoria)<0)cats.push(it.categoria)});
+  if(newsCat!=="all"&&cats.indexOf(newsCat)<0)newsCat="all";
+  var catClass={"Temporada":"orange","Season":"orange","Patch":"","Evento":"gold","Event":"gold","Site":"green"};
+  var list=n.itens.filter(function(it){return newsCat==="all"||it.categoria===newsCat});
+  $("#newsContent").innerHTML=
+    '<div class="sec-head"><div>'+
+      '<div class="kicker">'+esc(n.kicker)+'</div>'+
+      '<h2>'+esc(n.titulo)+'</h2><p>'+esc(n.descricao)+'</p>'+
+    '</div></div>'+
+    '<div class="toolbar"><div class="chips" id="newsChips">'+
+      '<button class="chip'+(newsCat==="all"?" active":"")+'" data-news-cat="all">'+esc(n.todas)+'</button>'+
+      cats.map(function(c){
+        return '<button class="chip'+(newsCat===c?" active":"")+'" data-news-cat="'+esc(c)+'">'+esc(c)+'</button>';
+      }).join("")+
+    '</div></div>'+
+    '<div class="news-list">'+list.map(function(it){
+      return '<article class="panel news-item">'+
+        '<div class="n-date">'+esc(it.data)+'</div>'+
+        '<div><span class="tag '+(catClass[it.categoria]||"")+'">'+esc(it.categoria)+'</span>'+
+        '<h3>'+esc(it.titulo)+'</h3><p>'+esc(it.texto)+'</p></div>'+
+      '</article>';
+    }).join("")+'</div>';
+  document.querySelectorAll("[data-news-cat]").forEach(function(chip){
+    chip.addEventListener("click",function(){newsCat=chip.dataset.newsCat;renderNews()});
+  });
+}
+renderNews();
+
+/* ================= CARD DE BUILD (PNG) =================
+   Gera uma imagem 1080×1350 da build no canvas do navegador, pronta
+   para baixar e mandar no WhatsApp ou Discord. */
+function wrapLines(ctx,text,maxWidth,maxLines){
+  var words=String(text).split(/\s+/),lines=[],line="";
+  words.forEach(function(w){
+    var test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w}
+    else line=test;
+  });
+  if(line)lines.push(line);
+  if(maxLines&&lines.length>maxLines){
+    lines=lines.slice(0,maxLines);
+    lines[maxLines-1]=lines[maxLines-1].replace(/\s+\S*$/,"")+"…";
+  }
+  return lines;
+}
+function drawBuildCard(b){
+  var W=1080,H=1350,canvas=document.createElement("canvas");
+  canvas.width=W;canvas.height=H;
+  var ctx=canvas.getContext("2d");
+  var F_HEAD='"Chakra Petch","Segoe UI",sans-serif',
+      F_BODY='"Rajdhani","Segoe UI",sans-serif',
+      F_MONO='"Share Tech Mono",ui-monospace,monospace';
+  var grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,"#101b2a");grad.addColorStop(1,"#070a0f");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="rgba(0,240,255,.07)";ctx.lineWidth=1;
+  for(var gx=54;gx<W;gx+=54){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke()}
+  for(var gy=54;gy<H;gy+=54){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke()}
+  var glow=ctx.createRadialGradient(W-80,0,40,W-80,0,560);
+  glow.addColorStop(0,"rgba(255,85,0,.34)");glow.addColorStop(1,"rgba(255,85,0,0)");
+  ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#ff5500";ctx.fillRect(0,0,W,10);
+  ctx.strokeStyle="#2e435f";ctx.lineWidth=2;ctx.strokeRect(28,28,W-56,H-56);
+  var x=72,y=92;
+  /* header */
+  ctx.strokeStyle="#ff5500";ctx.lineWidth=5;
+  ctx.beginPath();ctx.arc(x+24,y-16,24,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle="#ff5500";ctx.beginPath();ctx.arc(x+24,y-16,10,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#00f0ff";ctx.lineWidth=4;
+  [[x+24,y-58,x+24,y-46],[x+24,y+14,x+24,y+26],[x-18,y-16,x-6,y-16],[x+54,y-16,x+66,y-16]]
+    .forEach(function(l){ctx.beginPath();ctx.moveTo(l[0],l[1]);ctx.lineTo(l[2],l[3]);ctx.stroke()});
+  ctx.fillStyle="#00f0ff";ctx.font="26px "+F_MONO;ctx.textBaseline="alphabetic";
+  ctx.fillText("SHD TACTICAL TERMINAL",x+84,y-6);
+  ctx.fillStyle="#ff8a3d";ctx.textAlign="right";
+  ctx.fillText("DEATHSTROKE",W-x,y-6);ctx.textAlign="left";
+  y+=58;
+  /* title */
+  ctx.fillStyle="#ffffff";ctx.font="700 76px "+F_HEAD;
+  var titleLines=wrapLines(ctx,b.name.toUpperCase(),W-2*x,2);
+  titleLines.forEach(function(line){
+    y+=76;ctx.fillText(line,x,y);
+  });
+  y+=44;
+  ctx.fillStyle="#ff8a3d";ctx.font="27px "+F_MONO;
+  ctx.fillText((b.catLabel+"  ·  "+b.mode+"  ·  "+ui("difficulty")+": "+b.diff).toUpperCase(),x,y);
+  var farm=buildFarm(b);
+  if(farm.direct.length){
+    y+=42;ctx.fillStyle="#3dff8e";ctx.font="27px "+F_MONO;
+    var farmText="◎ "+ui("farmable").toUpperCase()+": "+
+      farm.direct.map(function(d){return srcName(d.src)}).join(" · ");
+    ctx.fillText(wrapLines(ctx,farmText,W-2*x,1)[0],x,y);
+  }
+  y+=26;
+  ctx.fillStyle="#b9cbdf";ctx.font="500 34px "+F_BODY;
+  wrapLines(ctx,b.desc,W-2*x,titleLines.length>1?1:2).forEach(function(line){y+=40;ctx.fillText(line,x,y)});
+  /* ratings */
+  y+=34;
+  [[ui("damage"),b.ratings.dano,"#ff5500"],
+   [ui("survival"),b.ratings.sobrevivencia,"#00f0ff"],
+   [ui("utility"),b.ratings.utilidade,"#00f0ff"]].forEach(function(r){
+    ctx.fillStyle="#8fa5bd";ctx.font="23px "+F_MONO;
+    ctx.fillText(r[0].toUpperCase(),x,y+6);
+    ctx.fillStyle="#ffffff";ctx.textAlign="right";
+    ctx.fillText(String(r[1]),x+300,y+6);ctx.textAlign="left";
+    ctx.fillStyle="#0a1119";ctx.fillRect(x+330,y-16,606,18);
+    ctx.strokeStyle="#22334a";ctx.lineWidth=1;ctx.strokeRect(x+330,y-16,606,18);
+    ctx.fillStyle=r[2];ctx.fillRect(x+331,y-15,604*r[1]/100,16);
+    y+=40;
+  });
+  function heading(text){
+    y+=30;ctx.fillStyle="#ff8a3d";ctx.font="25px "+F_MONO;
+    ctx.fillText("// "+text.toUpperCase(),x,y);y+=14;
+    ctx.strokeStyle="#22334a";ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(W-x,y);ctx.stroke();
+  }
+  heading(ui("gear"));
+  b.gear.forEach(function(g){
+    y+=50;
+    ctx.fillStyle="#00f0ff";ctx.font="23px "+F_MONO;
+    ctx.fillText(g[0].toUpperCase(),x,y);
+    ctx.fillStyle="#ffffff";
+    var pieceSize=35;
+    ctx.font="600 "+pieceSize+"px "+F_BODY;
+    while(pieceSize>26&&ctx.measureText(g[1]).width>W-x-300){
+      pieceSize-=2;ctx.font="600 "+pieceSize+"px "+F_BODY;
+    }
+    ctx.fillText(wrapLines(ctx,g[1],W-x-300,1)[0],x+228,y);
+  });
+  heading(ui("weapons"));
+  b.weapons.slice(0,3).forEach(function(w){
+    ctx.fillStyle="#dbe7f4";ctx.font="500 32px "+F_BODY;
+    wrapLines(ctx,"▸ "+w.split("—")[0].trim(),W-2*x,1).forEach(function(line){y+=40;ctx.fillText(line,x,y)});
+  });
+  heading(ui("attrs"));
+  b.attrs.slice(0,2).forEach(function(a){
+    ctx.fillStyle="#dbe7f4";ctx.font="500 32px "+F_BODY;
+    wrapLines(ctx,"▸ "+a,W-2*x,1).forEach(function(line){y+=40;ctx.fillText(line,x,y)});
+  });
+  /* footer */
+  ctx.strokeStyle="#2e435f";ctx.beginPath();
+  ctx.moveTo(x,H-108);ctx.lineTo(W-x,H-108);ctx.stroke();
+  ctx.fillStyle="#ffffff";ctx.font="700 32px "+F_HEAD;
+  ctx.fillText("DEATHSTROKE",x,H-58);
+  ctx.fillStyle="#8fa5bd";ctx.font="24px "+F_MONO;ctx.textAlign="right";
+  ctx.fillText("youtube.com/@Deathstroke_PS",W-x,H-58);ctx.textAlign="left";
+  return canvas;
+}
+var currentCard=null;
+function openCard(b){
+  var canvas=drawBuildCard(b);
+  var dataUrl=canvas.toDataURL("image/png");
+  var filename=b.id+"-build-shd.png";
+  currentCard={blob:null,filename:filename,title:b.name};
+  $("#modalContent").innerHTML=
+    '<span class="tag orange">▣ '+ui("cardOf")+'</span>'+
+    '<h3 id="modalTitle">'+esc(b.name)+'</h3>'+
+    '<div class="card-preview" style="margin-top:16px">'+
+      '<img src="'+dataUrl+'" alt="'+esc(ui("cardOf")+": "+b.name)+'"></div>'+
+    '<div class="card-actions">'+
+      '<a class="btn" id="cardDownload" href="'+dataUrl+'" download="'+filename+'">⬇ '+ui("downloadPng")+'</a>'+
+      '<button class="btn ghost" id="cardShare" hidden>↗ '+ui("shareCard")+'</button>'+
+    '</div>';
+  $("#modalBack").classList.add("show");
+  $("#modalClose").focus();
+  if(canvas.toBlob){
+    canvas.toBlob(function(blob){
+      if(!blob||!currentCard)return;
+      currentCard.blob=blob;
+      var file=null;
+      try{file=new File([blob],filename,{type:"image/png"})}catch(e){}
+      var shareBtn=$("#cardShare");
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&shareBtn){
+        shareBtn.hidden=false;
+        shareBtn.addEventListener("click",function(){
+          navigator.share({files:[file],title:currentCard.title+" — SHD Tactical Terminal"})
+            .catch(function(){});
+        });
+      }
+    },"image/png");
+  }
+}
+
+/* ================= DPS CALC =================
+   Burst = dano médio por disparo x tiros/segundo (ignora recarga).
+   Sustentado = dano do pente inteiro / (tempo p/ esvaziar + recarga).
+   DTTOOC e dano a armadura entram como multiplicadores separados,
+   como no jogo; % de acerto reduz o dano médio por disparo. */
+var calcIds=["inDmg","inRpm","inMag","inReload","inCc","inCd","inHs","inHsRate","inDttooc","inDta","inAcc"];
+function dec(n,d){return n.toFixed(d).replace(".",lang==="en"?".":",")}
+function calc(){
+  var dmg=+$("#inDmg").value,rpm=+$("#inRpm").value,mag=+$("#inMag").value,reload=+$("#inReload").value,
+      cc=+$("#inCc").value/100,cd=+$("#inCd").value/100,hs=+$("#inHs").value/100,hsRate=+$("#inHsRate").value/100,
+      dttooc=+$("#inDttooc").value/100,dta=+$("#inDta").value/100,acc=+$("#inAcc").value/100;
+  $("#oDmg").textContent=fmt(dmg);
+  $("#oRpm").textContent=rpm+" RPM";
+  $("#oMag").textContent=mag+(lang==="en"?" rounds":" balas");
+  $("#oReload").textContent=dec(reload,1)+"s";
+  $("#oCc").textContent=$("#inCc").value+"%";
+  $("#oCd").textContent=$("#inCd").value+"%";
+  $("#oHs").textContent=$("#inHs").value+"%";
+  $("#oHsRate").textContent=$("#inHsRate").value+"%";
+  $("#oDttooc").textContent=$("#inDttooc").value+"%";
+  $("#oDta").textContent=$("#inDta").value+"%";
+  $("#oAcc").textContent=$("#inAcc").value+"%";
+  var targetMult=(1+dttooc)*(1+dta);
+  var avgHit=dmg*(1+cc*cd)*(1+hsRate*hs)*targetMult;
+  var avgFired=avgHit*acc;
+  var sps=rpm/60;
+  var burst=avgFired*sps;
+  var magTime=mag/sps;
+  var magDmg=avgFired*mag;
+  var sustained=magDmg/(magTime+reload);
+  $("#burstOut").textContent=fmt(burst);
+  $("#dpsOut").textContent=fmt(sustained);
+  $("#avgShot").textContent=fmt(avgHit);
+  $("#avgFired").textContent=fmt(avgFired);
+  $("#critShot").textContent=fmt(dmg*(1+cd)*targetMult);
+  $("#critHead").textContent=fmt(dmg*(1+cd)*(1+hs)*targetMult);
+  $("#sps").textContent=dec(sps,1);
+  $("#magDmg").textContent=fmt(magDmg);
+  $("#magTime").textContent=dec(magTime,1)+"s";
+  $("#ttk").textContent=dec(10000000/sustained,1)+"s";
+}
+calcIds.forEach(function(id){$("#"+id).addEventListener("input",calc)});
+calc();
+</script>
+</body>
+</html>

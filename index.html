@@ -820,12 +820,12 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
       </div>
     </div>
 
-    <div class="panel latest-videos" id="latestVideosPanel" data-youtube-source="fallback">
+    <div class="panel latest-videos" id="latestVideosPanel" data-youtube-source="fallback" data-youtube-filter="division-only">
       <div class="latest-head">
         <div>
           <div class="kicker">// Canal DEATHSTROKE</div>
           <h3 style="margin-top:8px">Vídeos recentes</h3>
-          <p class="sub">Os uploads mais recentes do canal @Deathstroke_PS. Toque em um vídeo para assistir sem sair do terminal.</p>
+          <p class="sub">Os vídeos mais recentes de The Division 2 no canal @Deathstroke_PS — outros jogos ficam fora. Toque em um vídeo para assistir sem sair do terminal.</p>
         </div>
         <a class="btn ghost" href="https://www.youtube.com/@Deathstroke_PS" target="_blank" rel="noopener">Abrir canal ↗</a>
       </div>
@@ -1028,12 +1028,21 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
    ---------------------------------------------------------------------
    Alexandre: substitua COLE_SUA_CHAVE_AQUI pela sua chave da
    YouTube Data API v3, mantendo as aspas. Só isso: o site passa a
-   buscar sozinho os vídeos mais recentes do canal @Deathstroke_PS
-   e mostra em "Vídeos recentes", no topo da seção Raides e
-   Conteúdo Final (sem menu novo).
+   buscar sozinho os vídeos do canal @Deathstroke_PS e mostra em
+   "Vídeos recentes", no topo da seção Raides e Conteúdo Final
+   (sem menu novo).
 
-   Sem a chave (ou se a API falhar), nada quebra: o site mantém os
-   vídeos embutidos nos guias, do jeito que está hoje.
+   Só entra vídeo de The Division 2: o site varre os uploads
+   recentes (até 200, do mais novo para o mais antigo) e fica só
+   com os que têm "Division" no título — ou o nome de uma raid /
+   incursão do jogo (Dark Hours, Iron Horse, Paradise Lost etc.).
+   Vídeo de outro jogo (Crimson Desert, GTA...) fica fora, mesmo
+   sendo o upload mais recente. Para um vídeo novo aparecer aqui,
+   ponha Division no título dele.
+
+   Sem a chave, se a API falhar ou se não houver vídeo de Division
+   nos uploads recentes, nada quebra: o site mantém os vídeos
+   embutidos nos guias, do jeito que está hoje.
 
    IMPORTANTE — restrinja a chave no Google Cloud antes de publicar:
    a chave de navegador fica visível no código da página, então ela
@@ -3512,8 +3521,9 @@ const DADOS = {
   // O player só carrega quando o visitante clica, para não pesar a página.
   // Estes são os vídeos fixos dos guias e também a reserva da seção
   // "Vídeos recentes": com a chave da YouTube Data API v3 colada no
-  // topo do script, aquela seção troca esta lista pelos uploads mais
-  // recentes do canal automaticamente.
+  // topo do script, aquela seção troca esta lista pelos vídeos de
+  // The Division 2 mais recentes do canal (só Division no título;
+  // outros jogos ficam fora), automaticamente.
   "videos": [
     {
       "guia": "Dark Hours",
@@ -3751,8 +3761,8 @@ const DADOS = {
         "videoTitle": "Vídeo do canal DEATHSTROKE",
         "watchHere": "▶ ASSISTIR AQUI",
         "watchYouTube": "Assistir no YouTube ↗",
-        "videosLive": "Atualizado automaticamente a partir do canal @Deathstroke_PS.",
-        "videosFallback": "Seleção de vídeos do canal DEATHSTROKE.",
+        "videosLive": "Atualizado automaticamente — só vídeos de The Division 2 do canal @Deathstroke_PS.",
+        "videosFallback": "Seleção de vídeos de The Division 2 do canal DEATHSTROKE.",
         "targetAlertOne": "alvo seu está disponível esta semana",
         "targetAlertMany": "alvos seus estão disponíveis esta semana",
         "seeTargets": "Ver meus alvos →"
@@ -3821,8 +3831,8 @@ const DADOS = {
         "videoTitle": "DEATHSTROKE channel video",
         "watchHere": "▶ WATCH HERE",
         "watchYouTube": "Watch on YouTube ↗",
-        "videosLive": "Updated automatically from the @Deathstroke_PS channel.",
-        "videosFallback": "A selection of DEATHSTROKE channel videos.",
+        "videosLive": "Updated automatically — The Division 2 videos only, from the @Deathstroke_PS channel.",
+        "videosFallback": "A selection of The Division 2 videos from the DEATHSTROKE channel.",
         "targetAlertOne": "of your targets is available this week",
         "targetAlertMany": "of your targets are available this week",
         "seeTargets": "See my targets →"
@@ -3865,7 +3875,7 @@ const DADOS = {
       "Nível de ameaça estimado por facção no cenário atual.": "Estimated threat level per faction in the current scenario.",
       "// Canal DEATHSTROKE": "// DEATHSTROKE channel",
       "Vídeos recentes": "Latest videos",
-      "Os uploads mais recentes do canal @Deathstroke_PS. Toque em um vídeo para assistir sem sair do terminal.": "The latest uploads from the @Deathstroke_PS channel. Tap a video to watch without leaving the terminal.",
+      "Os vídeos mais recentes de The Division 2 no canal @Deathstroke_PS — outros jogos ficam fora. Toque em um vídeo para assistir sem sair do terminal.": "The latest The Division 2 videos from the @Deathstroke_PS channel — other games stay out. Tap a video to watch without leaving the terminal.",
       "Abrir canal ↗": "Open channel ↗",
       "Mais acessado": "Most visited",
       "Equipamento do Agressor, Fúria do Caçador, curandeiro, habilidade, tanque e mais — peça por peça, com atributos e talentos.": "Striker, Hunter's Fury, healer, skill, tank and more — piece by piece, with attributes and talents.",
@@ -4646,13 +4656,34 @@ $("#buildSearchClear").addEventListener("click",function(){
 
 /* ================= VÍDEOS DO CANAL (YouTube Data API v3) =================
    Com a chave colada no topo do script (YOUTUBE_API_KEY), busca os
-   uploads mais recentes do canal e mostra em "Vídeos recentes", no
-   topo da seção Raides e Conteúdo Final (sem menu novo). Sem chave,
-   com erro ou sem vídeos públicos, mantém a reserva: os vídeos fixos
-   de DADOS["videos"], os mesmos embutidos nos guias. Os guias nunca
-   mudam — a API alimenta só aquela seção.
-   Custo de cota: 2 unidades por visita (channels + playlistItems),
-   bem abaixo do limite gratuito diário. */
+   uploads do canal e mostra em "Vídeos recentes", no topo da seção
+   Raides e Conteúdo Final (sem menu novo) — só vídeos de
+   The Division 2. Para preencher a seção mesmo quando os uploads
+   mais recentes são de outros jogos, varre até 4 páginas de 50
+   uploads (200 no total, do mais novo para o mais antigo), filtra
+   pelo título e para assim que completa YOUTUBE_MAX_VIDEOS.
+   Sem chave, com erro ou sem nenhum vídeo de Division nesse
+   intervalo, mantém a reserva: os vídeos fixos de DADOS["videos"],
+   os mesmos embutidos nos guias. Os guias nunca mudam — a API
+   alimenta só aquela seção.
+   Custo de cota: 2 a 5 unidades por visita (channels + 1 a 4
+   páginas de playlistItems), bem abaixo do limite gratuito diário. */
+/* Termos que marcam um vídeo como de The Division 2 no título
+   (comparados sem acento nem maiúsculas, como palavras inteiras):
+   "Division" em qualquer forma e os nomes das raids, incursões e
+   chefes exclusivos do jogo, em PT e EN — assim um vídeo intitulado
+   só "Terra de Cego" ou "Iron Horse" também entra, e Crimson
+   Desert, GTA etc. ficam fora. */
+var DIVISION_TITLE_TERMS=["division","division2","thedivision","dark hours",
+  "terra de cego","iron horse","cavalo de ferro","paradise lost",
+  "corta chuva","morozova","ouroboros","blacksmith hunter",
+  "cacador ferreiro","shd"];
+function isDivisionTitle(title){
+  var t=" "+norm(title||"")+" ";
+  return DIVISION_TITLE_TERMS.some(function(term){
+    return t.indexOf(" "+term+" ")>-1;
+  });
+}
 var latestApiVideos=null;
 function videoCardHTML(v){
   var thumb=v.thumb&&/^https:\/\/i\.ytimg\.com\//.test(v.thumb)?v.thumb:"";
@@ -4699,6 +4730,45 @@ function ytFetchJson(url){
     throw err;
   });
 }
+/* Varre os uploads (50 por página, até 4 páginas) e devolve só os
+   vídeos de The Division 2, do mais recente para o mais antigo,
+   até completar "max". Se uma página seguinte falhar mas já houver
+   vídeo de Division coletado, usa o que já tem em vez de descartar. */
+function fetchDivisionVideos(base,uploads,key,max){
+  var found=[],seen={};
+  function page(pageToken,pagesLeft){
+    var url=base+"playlistItems?part=snippet,status&maxResults=50"+
+      "&playlistId="+encodeURIComponent(uploads)+
+      (pageToken?"&pageToken="+encodeURIComponent(pageToken):"")+
+      "&key="+encodeURIComponent(key);
+    return ytFetchJson(url).then(function(data){
+      ((data&&data.items)||[]).forEach(function(it){
+        if(found.length>=max)return;
+        var sn=it.snippet||{};
+        var id=(sn.resourceId&&sn.resourceId.videoId)||"";
+        var title=sn.title||"";
+        var privacy=it.status&&it.status.privacyStatus;
+        if(!/^[A-Za-z0-9_-]{6,20}$/.test(id)||seen[id]||!title||
+           title==="Private video"||title==="Deleted video"||
+           (privacy&&privacy!=="public")||!isDivisionTitle(title))return;
+        seen[id]=1;
+        var thumbs=sn.thumbnails||{};
+        found.push({
+          id:id,
+          title:title,
+          publishedAt:sn.publishedAt||"",
+          thumb:(thumbs.maxres||thumbs.high||thumbs.medium||thumbs.default||{}).url||""
+        });
+      });
+      if(found.length>=max||!data||!data.nextPageToken||pagesLeft<=1)return found;
+      return page(data.nextPageToken,pagesLeft-1).catch(function(err){
+        if(found.length)return found;
+        throw err;
+      });
+    });
+  }
+  return page("",4);
+}
 function loadLatestVideos(){
   var key=String(YOUTUBE_API_KEY||"").trim();
   if(!key||key.indexOf("COLE_SUA_CHAVE")>-1||!("fetch" in window))return;
@@ -4711,28 +4781,10 @@ function loadLatestVideos(){
       var uploads=item&&item.contentDetails&&item.contentDetails.relatedPlaylists&&
         item.contentDetails.relatedPlaylists.uploads;
       if(!uploads)throw new Error("canal não encontrado");
-      return ytFetchJson(base+"playlistItems?part=snippet,status&maxResults="+max+
-        "&playlistId="+encodeURIComponent(uploads)+"&key="+encodeURIComponent(key));
+      return fetchDivisionVideos(base,uploads,key,max);
     })
-    .then(function(data){
-      var items=((data&&data.items)||[]).map(function(it){
-        var sn=it.snippet||{};
-        var id=sn.resourceId&&sn.resourceId.videoId;
-        var thumbs=sn.thumbnails||{};
-        var thumb=(thumbs.maxres||thumbs.high||thumbs.medium||thumbs.default||{}).url||"";
-        return {
-          id:id||"",
-          title:sn.title||"",
-          publishedAt:sn.publishedAt||"",
-          thumb:thumb,
-          privacy:it.status&&it.status.privacyStatus
-        };
-      }).filter(function(v){
-        return /^[A-Za-z0-9_-]{6,20}$/.test(v.id)&&v.title&&
-          v.title!=="Private video"&&v.title!=="Deleted video"&&
-          (!v.privacy||v.privacy==="public");
-      });
-      if(!items.length)throw new Error("sem vídeos públicos");
+    .then(function(items){
+      if(!items.length)throw new Error("sem vídeos de Division nos uploads recentes");
       latestApiVideos=items;
       renderLatestVideos();
     })

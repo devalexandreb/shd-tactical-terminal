@@ -39,14 +39,14 @@
   },
   "augments": {
     "pt": {
-      "Echo": "Cada bala tem 1,2% → 3% de chance (nv. 1 → 10) de causar o dano em dobro.",
-      "Paradox": "1,5% → 6% de chance por tiro de devolver 2 balas ao pente.",
-      "Quantum": "Pós-nerf (Y8S4.1): 1,6% → 4,3% de chance (nv. 1 → 10) de ganhar, por 2s, 65% de resistência a dano + 5% por proteção balística equipada, até 95% no PvE (PvP: 30% + 5% por proteção balística, até 60%). Não renova enquanto estiver ativo — não é mais imunidade.",
-      "Entropy": "Vida aumentada em 5% → 14% da sua armadura total base.",
-      "Amalgam": "Acerto tem 1,6% → 4,3% de chance de aplicar um efeito de status aleatório (recarga de 5s).",
-      "Trapper": "Duração dos efeitos de status que você aplica +5% → +14%.",
-      "Anomaly": "Você se cura em 4% → 8,5% do dano causado pelas suas habilidades.",
-      "Synesthesia": "Acerto tem 5% → 14% de chance de reduzir as recargas de habilidade em 0,2s."
+      "Eco": "Cada bala tem 1,2% → 3% de chance (nv. 1 → 10) de causar o dano em dobro.",
+      "Paradoxo": "1,5% → 6% de chance por tiro de devolver 2 balas ao pente.",
+      "Quântico": "Pós-nerf (Y8S4.1): 1,6% → 4,3% de chance (nv. 1 → 10) de ganhar, por 2s, 65% de resistência a dano + 5% por proteção balística equipada, até 95% no PvE (PvP: 30% + 5% por proteção balística, até 60%). Não renova enquanto estiver ativo — não é mais imunidade.",
+      "Entropia": "Vida aumentada em 5% → 14% da sua armadura total base.",
+      "Amálgama": "Acerto tem 1,6% → 4,3% de chance de aplicar um efeito de status aleatório (recarga de 5s).",
+      "Armadilheiro": "Duração dos efeitos de status que você aplica +5% → +14%.",
+      "Anomalia": "Você se cura em 4% → 8,5% do dano causado pelas suas habilidades.",
+      "Sinestesia": "Acerto tem 5% → 14% de chance de reduzir as recargas de habilidade em 0,2s."
     },
     "en": {
       "Echo": "Each bullet has a 1.2% → 3% chance (lvl 1 → 10) to deal its damage twice.",
@@ -87,16 +87,16 @@
         ],
         "augments": [
           [
-            "Echo",
+            "Eco",
             "Dano em dobro de graça em cima dos acúmulos do conjunto."
           ],
           [
-            "Paradox",
+            "Paradoxo",
             "Pente que se repõe sozinho = menos recarga, acúmulos sempre vivos."
           ],
           [
-            "Amalgam",
-            "Sem núcleo azul, o Quantum pós-nerf não escala e não vale o slot aqui — status aleatório pressiona sem parar o DPS."
+            "Amálgama",
+            "Sem núcleo azul, o Quântico pós-nerf não escala e não vale o slot aqui — status aleatório pressiona sem parar o DPS."
           ]
         ],
         "exoticSlots": [
@@ -130,15 +130,15 @@
         ],
         "augments": [
           [
-            "Amalgam",
+            "Amálgama",
             "Status aleatório alimenta o Intimidar e mantém a pressão jogando colado."
           ],
           [
-            "Echo",
+            "Eco",
             "Mais dano em dobro no meio da multidão desorientada."
           ],
           [
-            "Quantum",
+            "Quântico",
             "Com os 1–2 núcleos azuis da build, sobe para 70–75% de resistência por 2s no PvE: ajuda jogando colado no inimigo, mas longe do teto de 95%."
           ]
         ],
@@ -166,15 +166,15 @@
         ],
         "augments": [
           [
-            "Synesthesia",
+            "Sinestesia",
             "Atirar encurta a recarga da colmeia de cura e do lançador de cura."
           ],
           [
-            "Paradox",
-            "Sem núcleo azul, o Quantum pós-nerf não escala — pente que se repõe mantém os tiros da Escorpião e da Canhoto sem pausa."
+            "Paradoxo",
+            "Sem núcleo azul, o Quântico pós-nerf não escala — pente que se repõe mantém os tiros da Escorpião e da Canhoto sem pausa."
           ],
           [
-            "Entropy",
+            "Entropia",
             "Mais vida a partir da armadura, sem gastar núcleo azul."
           ]
         ],
@@ -209,16 +209,16 @@
         ],
         "augments": [
           [
-            "Anomaly",
+            "Anomalia",
             "Torreta e drone curando você enquanto derretem a sala."
           ],
           [
-            "Synesthesia",
+            "Sinestesia",
             "Tiros do Capacitor trazendo as habilidades de volta mais rápido."
           ],
           [
-            "Echo",
-            "Sem núcleo azul, o Quantum pós-nerf não escala — melhor dano em dobro nos tiros do Capacitor entre uma habilidade e outra."
+            "Eco",
+            "Sem núcleo azul, o Quântico pós-nerf não escala — melhor dano em dobro nos tiros do Capacitor entre uma habilidade e outra."
           ]
         ],
         "exoticSlots": [
@@ -252,15 +252,15 @@
         ],
         "augments": [
           [
-            "Trapper",
+            "Armadilheiro",
             "Status durando mais = mais tempo espalhando pela multidão."
           ],
           [
-            "Amalgam",
+            "Amálgama",
             "Tiro aplicando status aleatório entre uma mina e outra."
           ],
           [
-            "Anomaly",
+            "Anomalia",
             "O dano ao longo do tempo devolvendo vida para você."
           ]
         ],
@@ -304,16 +304,16 @@
         ],
         "augments": [
           [
-            "Echo",
+            "Eco",
             "Chance de o tiro perfeito valer por dois."
           ],
           [
-            "Entropy",
+            "Entropia",
             "Um colchão de vida para build de papel."
           ],
           [
-            "Paradox",
-            "Sem núcleo azul, o Quantum pós-nerf não escala e sai da recomendação — balas de volta ao pente salvam o tiro de sequência."
+            "Paradoxo",
+            "Sem núcleo azul, o Quântico pós-nerf não escala e sai da recomendação — balas de volta ao pente salvam o tiro de sequência."
           ]
         ],
         "exoticSlots": [
@@ -347,15 +347,15 @@
         ],
         "augments": [
           [
-            "Echo",
+            "Eco",
             "Dano em dobro também se distribui entre os marcados."
           ],
           [
-            "Amalgam",
+            "Amálgama",
             "Status aleatório pressionando o grupo inteiro."
           ],
           [
-            "Paradox",
+            "Paradoxo",
             "Menos recarga, mais tempo marcando alvos."
           ]
         ],
@@ -484,7 +484,7 @@
         "exoticSlots": [
           4
         ],
-        "stays": "The BTSU Datagloves and Scorpio are exotic and can't convert — the set pieces, the named Usina Gética backpack (or the Alps option), Lefty and Quickstep become prototype."
+        "stays": "The BTSU Datagloves and Scorpio are exotic and can't convert — the set pieces, the named Uzina Getica backpack (or the Alps option), Lefty and Quickstep become prototype."
       },
       "skill": {
         "focus": "A prototype yellow core counts as 1.5 Skill Tiers: reach tier 6 with 4 pieces and spend the rest on damage or survivability.",

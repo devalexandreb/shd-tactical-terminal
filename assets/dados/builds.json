@@ -522,8 +522,8 @@
         ],
         [
           "Colete",
-          "Alps Summit Armament",
-          "Peça da marca Alps Summit Armament — o colete da foto. Opção alternativa: colete nomeado Benfeitor (Benefactor, Edelweiss GPz), com Determinação Empática Perfeita (Perfect Empathic Resolve)"
+          "Alps Summit Armaments",
+          "Peça da marca Alps Summit Armaments — o colete da foto. Opção alternativa: colete nomeado Benfeitor (Benefactor, Edelweiss GPz), com Determinação Empática Perfeita (Perfect Empathic Resolve)"
         ],
         [
           "Coldre",
@@ -875,8 +875,8 @@
         ],
         [
           "Backpack",
-          "The Setup (named Usina Gética backpack)",
-          "Named backpack The Setup, from Usina Gética — the build's main pick, as in the photo. Alternative option: Alps (Alps Summit) backpack"
+          "The Setup (named Uzina Getica backpack)",
+          "Named backpack The Setup, from Uzina Getica — the build's main pick, as in the photo. Alternative option: Alps (Alps Summit) backpack"
         ],
         [
           "Gloves",
@@ -906,7 +906,7 @@
       "tips": [
         "Place the hive where the group fights, not where you stand, and save healing launcher charges for damage spikes.",
         "Only one exotic weapon and one exotic gear piece per build: here the exotic weapon is Scorpio and the exotic gear is the BTSU Datagloves — Lefty and Quickstep are named.",
-        "Backpack option: the main pick is The Setup, the named Usina Gética backpack, as in the photo. If you prefer, swap in the Alps (Alps Summit) backpack.",
+        "Backpack option: the main pick is The Setup, the named Uzina Getica backpack, as in the photo. If you prefer, swap in the Alps (Alps Summit) backpack.",
         "Call out Overcharge — DPS players love a damage window."
       ]
     },
@@ -1153,8 +1153,8 @@
         ],
         [
           "Holster",
-          "Usina Gética",
-          "Usina Gética holster, rolled for hazard protection"
+          "Uzina Getica",
+          "Uzina Getica holster, rolled for hazard protection"
         ],
         [
           "Backpack",
@@ -1217,23 +1217,23 @@
       "gear": [
         [
           "Mask",
-          "Mensurada",
-          "Mensurada brand piece"
+          "Measured",
+          "Measured brand piece"
         ],
         [
           "Chest",
-          "Alps Summit Armament",
-          "Alps Summit Armament brand piece — the chest in the photo. Alternative option: the named Benefactor chest (Benfeitor, Edelweiss GPz), with Perfect Empathic Resolve"
+          "Alps Summit Armaments",
+          "Alps Summit Armaments brand piece — the chest in the photo. Alternative option: the named Benefactor chest (Benfeitor, Edelweiss GPz), with Perfect Empathic Resolve"
         ],
         [
           "Holster",
-          "Mensurada",
-          "Mensurada brand piece"
+          "Measured",
+          "Measured brand piece"
         ],
         [
           "Backpack",
-          "Mensurada",
-          "Mensurada brand piece"
+          "Measured",
+          "Measured brand piece"
         ],
         [
           "Gloves",
@@ -1242,8 +1242,8 @@
         ],
         [
           "Kneepads",
-          "Mensurada",
-          "Mensurada brand piece"
+          "Measured",
+          "Measured brand piece"
         ]
       ],
       "weapons": [

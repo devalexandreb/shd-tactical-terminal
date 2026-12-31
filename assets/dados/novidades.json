@@ -1,0 +1,102 @@
+{
+  "pt": {
+    "kicker": "// Transmissões do terminal",
+    "titulo": "Atualizações e Novidades",
+    "descricao": "Temporada, atualizações, eventos e as melhorias do próprio terminal — o que mudou no jogo e aqui, sem enrolação.",
+    "todas": "Todas",
+    "itens": [
+      {
+        "data": "30/12/2026",
+        "categoria": "Site",
+        "titulo": "Builds ligadas ao loot da semana, alvos, imagem e vídeos",
+        "texto": "As builds agora mostram o selo Farmável esta semana cruzando peças com a Escalada e os vendedores. Dá para marcar itens em Meus alvos e ser avisado quando aparecem, baixar uma imagem PNG de cada build para compartilhar e assistir aos vídeos do canal DEATHSTROKE dentro dos guias."
+      },
+      {
+        "data": "30/12/2026",
+        "categoria": "Temporada",
+        "titulo": "Temporada Y8S4 Spearfall em andamento",
+        "texto": "A temporada atual é a Y8S4 Spearfall, com caçada ativa. Confira a seção Loot da Semana para farmar as missões da Escalada e os itens dos vendedores antes do próximo reinício."
+      },
+      {
+        "data": "30/12/2026",
+        "categoria": "Evento",
+        "titulo": "Reinício semanal toda terça, 08:00 UTC",
+        "texto": "Vendedores, projetos e missões da Escalada renovam toda terça às 08:00 UTC (05:00 de Brasília). O saque selecionado das missões gira todo dia no mesmo horário — as contagens regressivas estão na seção Loot da Semana."
+      },
+      {
+        "data": "30/12/2026",
+        "categoria": "Site",
+        "titulo": "Loot da Semana entrou no terminal",
+        "texto": "Missões da Escalada ativas com o saque selecionado do dia, reservas dos vendedores, destaques nomeados da semana e contagem regressiva para os reinícios diário e semanal."
+      },
+      {
+        "data": "30/12/2026",
+        "categoria": "Site",
+        "titulo": "Calculadora de DPS mais fiel",
+        "texto": "A calculadora agora separa DPS instantâneo e DPS sustentado, contando tamanho do pente, tempo de recarga, dano a alvo fora de cobertura, dano a armadura e % de acerto — bem mais perto do alvo de treino."
+      },
+      {
+        "data": "30/12/2026",
+        "categoria": "Site",
+        "titulo": "Terminal em português e inglês",
+        "texto": "Seletor PT/EN no topo: central, builds, guias, arsenal, loot da semana e ferramentas traduzidos por completo."
+      },
+      {
+        "data": "30/12/2026",
+        "categoria": "Site",
+        "titulo": "Lançamento do SHD Tactical Terminal",
+        "texto": "O terminal estreou com central de prioridades, 8 meta builds peça por peça, guias das raids Terra de Cego (Dark Hours) e Iron Horse, da incursão Paradise Lost e dos modos O Ápice (Summit), Contagem Regressiva (Countdown) e A Descida (Descent), além do arsenal com 16 exóticos."
+      }
+    ]
+  },
+  "en": {
+    "kicker": "// Terminal transmissions",
+    "titulo": "Updates & News",
+    "descricao": "Season, patches, events and improvements to the terminal itself — what changed in the game and here, no fluff.",
+    "todas": "All",
+    "itens": [
+      {
+        "data": "Dec 30, 2026",
+        "categoria": "Site",
+        "titulo": "Builds linked to weekly loot, targets, share cards and videos",
+        "texto": "Builds now show a Farmable this week badge by matching gear pieces against Escalation and vendor stock. You can track items in My Targets and get flagged when they show up, download a PNG card of any build to share, and watch DEATHSTROKE channel videos inside the guides."
+      },
+      {
+        "data": "Dec 30, 2026",
+        "categoria": "Season",
+        "titulo": "Season Y8S4 Spearfall is live",
+        "texto": "The current season is Y8S4 Spearfall, with an active manhunt. Check the Weekly Loot section to farm the Escalation missions and vendor items before the next reset."
+      },
+      {
+        "data": "Dec 30, 2026",
+        "categoria": "Event",
+        "titulo": "Weekly reset every Tuesday, 08:00 UTC",
+        "texto": "Vendors, projects and Escalation missions refresh every Tuesday at 08:00 UTC. Mission targeted loot rotates daily at the same time — countdowns live in the Weekly Loot section."
+      },
+      {
+        "data": "Dec 30, 2026",
+        "categoria": "Site",
+        "titulo": "Weekly Loot joined the terminal",
+        "texto": "Active Escalation missions with today's targeted loot, vendor caches, the week's named highlights and countdowns to the daily and weekly resets."
+      },
+      {
+        "data": "Dec 30, 2026",
+        "categoria": "Site",
+        "titulo": "A more faithful DPS calculator",
+        "texto": "The calculator now splits burst DPS and sustained DPS, counting magazine size, reload time, DTTOOC, damage to armor and hit % — much closer to the training target."
+      },
+      {
+        "data": "Dec 30, 2026",
+        "categoria": "Site",
+        "titulo": "Terminal in Portuguese and English",
+        "texto": "PT/EN toggle at the top: hub, builds, guides, arsenal, weekly loot and tools fully translated."
+      },
+      {
+        "data": "Dec 30, 2026",
+        "categoria": "Site",
+        "titulo": "SHD Tactical Terminal launches",
+        "texto": "The terminal debuted with a priorities hub, 8 meta builds piece by piece, guides for the Dark Hours and Iron Horse raids, the Paradise Lost incursion and the Summit, Countdown and Descent modes, plus an arsenal of 16 exotics."
+      }
+    ]
+  }
+}

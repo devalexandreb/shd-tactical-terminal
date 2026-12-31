@@ -1,0 +1,207 @@
+{
+  "validoAte": "2027-01-05T08:00:00Z",
+  "pt": {
+    "kicker": "// Reinício semanal — inteligência da comunidade",
+    "titulo": "Loot da Semana",
+    "descricao": "Missões da Escalada ativas, saque selecionado do dia, reservas e os destaques dos vendedores — o que vale farmar antes do próximo reinício.",
+    "semanaLabel": "Semana",
+    "semana": "29/12/2026 a 04/01/2027",
+    "atualizadoLabel": "Dados coletados em",
+    "atualizado": "30/12/2026",
+    "aguardando": "Aguardando atualização pós-reinício",
+    "resetSemanalLabel": "Próximo reinício semanal",
+    "resetSemanalQuando": "Terça-feira, 08:00 UTC (05:00 de Brasília) — vendedores, projetos e missões da Escalada renovam",
+    "resetDiarioLabel": "Reinício do saque selecionado",
+    "resetDiarioQuando": "Todo dia, 08:00 UTC (05:00 de Brasília) — o saque selecionado das missões gira",
+    "escaladaTitulo": "Escalada — missões ativas",
+    "escaladaSub": "Saque selecionado de hoje (quarta-feira, 30/12/2026). As missões ficam a semana toda; o saque selecionado muda todo dia no reinício diário.",
+    "prioridade": "Prioridade",
+    "missoes": [
+      [
+        "O Pentágono (The Pentagon)",
+        "Douglas & Harding",
+        ""
+      ],
+      [
+        "Laboratórios de Pesquisa DARPA (DARPA Research Labs)",
+        "Royal Works",
+        ""
+      ],
+      [
+        "District Union Arena",
+        "Vulcão (Hotshot)",
+        "prioridade"
+      ],
+      [
+        "Ilha Roosevelt (Roosevelt Island)",
+        "Arcabuz Brazos (Brazos de Arcabuz)",
+        ""
+      ],
+      [
+        "Sede da Administração Espacial (Space Administration HQ)",
+        "Siderúrgica Palisade (Palisade Steelworks)",
+        ""
+      ]
+    ],
+    "cachesReqTitulo": "Vendedor de requisição (Escalada)",
+    "cachesReqSub": "Reservas de protótipo disponíveis hoje.",
+    "cachesReq": [
+      [
+        "Reserva de armas",
+        "Pistolas"
+      ],
+      [
+        "Reserva de equipamento",
+        "Máscaras"
+      ]
+    ],
+    "cachesSemTitulo": "Reservas semanais de vendedor",
+    "cachesSemSub": "Valem até o reinício de terça-feira.",
+    "cachesSem": [
+      [
+        "Reserva de armas",
+        "Rifles de assalto"
+      ],
+      [
+        "Reserva de equipamento",
+        "Coldres"
+      ]
+    ],
+    "destaquesTitulo": "Destaques dos vendedores da semana",
+    "destaquesSub": "Itens nomeados que valem os créditos nesta semana. Confira o vendedor e os atributos no jogo antes de comprar.",
+    "destaques": [
+      [
+        "Luvas do Contratante (Contractor's Gloves)",
+        "Item nomeado da semana"
+      ],
+      [
+        "Guarda de César (Caesar's Guard)",
+        "Item nomeado da semana"
+      ],
+      [
+        "Em Cheio (Spot-on)",
+        "Item nomeado da semana"
+      ],
+      [
+        "Backup Boomstick",
+        "Item nomeado da semana"
+      ],
+      [
+        "Carabina M44 Clássica (Classic M44 Carbine)",
+        "Na loja Castle"
+      ]
+    ],
+    "avisoLabel": "Aviso",
+    "aviso": "Dados coletados da comunidade e atualizados manualmente após o reinício — não vêm de API oficial da Ubisoft. O saque selecionado muda todo dia e o estoque dos vendedores gira toda terça: confira no jogo antes de farmar ou gastar créditos.",
+    "fontesLabel": "Fontes"
+  },
+  "en": {
+    "kicker": "// Weekly reset — community intel",
+    "titulo": "Weekly Loot",
+    "descricao": "Active Escalation missions, today's targeted loot, caches and vendor highlights — what's worth farming before the next reset.",
+    "semanaLabel": "Week",
+    "semana": "Dec 29, 2026 – Jan 4, 2027",
+    "atualizadoLabel": "Data collected on",
+    "atualizado": "Dec 30, 2026",
+    "aguardando": "Awaiting post-reset update",
+    "resetSemanalLabel": "Next weekly reset",
+    "resetSemanalQuando": "Tuesday, 08:00 UTC — vendors, projects and Escalation missions refresh",
+    "resetDiarioLabel": "Targeted loot reset",
+    "resetDiarioQuando": "Every day, 08:00 UTC — mission targeted loot rotates",
+    "escaladaTitulo": "Escalation — active missions",
+    "escaladaSub": "Today's targeted loot (Wednesday, Dec 30, 2026). The missions stay all week; targeted loot changes every day at the daily reset.",
+    "prioridade": "Priority",
+    "missoes": [
+      [
+        "The Pentagon",
+        "Douglas & Harding",
+        ""
+      ],
+      [
+        "DARPA Research Labs",
+        "Royal Works",
+        ""
+      ],
+      [
+        "District Union Arena",
+        "Hotshot",
+        "prioridade"
+      ],
+      [
+        "Roosevelt Island",
+        "Brazos de Arcabuz",
+        ""
+      ],
+      [
+        "Space Administration HQ",
+        "Palisade Steelworks",
+        ""
+      ]
+    ],
+    "cachesReqTitulo": "Requisition vendor (Escalation)",
+    "cachesReqSub": "Prototype caches available today.",
+    "cachesReq": [
+      [
+        "Weapon cache",
+        "Pistols"
+      ],
+      [
+        "Gear cache",
+        "Masks"
+      ]
+    ],
+    "cachesSemTitulo": "Weekly vendor caches",
+    "cachesSemSub": "Available until the Tuesday reset.",
+    "cachesSem": [
+      [
+        "Weapon cache",
+        "Assault Rifles"
+      ],
+      [
+        "Gear cache",
+        "Holsters"
+      ]
+    ],
+    "destaquesTitulo": "This week's vendor highlights",
+    "destaquesSub": "Named items worth your credits this week. Check the vendor and the rolls in game before buying.",
+    "destaques": [
+      [
+        "Contractor's Gloves",
+        "Named item this week"
+      ],
+      [
+        "Caesar's Guard",
+        "Named item this week"
+      ],
+      [
+        "Spot-on",
+        "Named item this week"
+      ],
+      [
+        "Backup Boomstick",
+        "Named item this week"
+      ],
+      [
+        "Classic M44 Carbine",
+        "At the Castle"
+      ]
+    ],
+    "avisoLabel": "Notice",
+    "aviso": "Data collected from the community and updated manually after the reset — it does not come from an official Ubisoft API. Targeted loot changes every day and vendor stock rotates every Tuesday: check in game before farming or spending credits.",
+    "fontesLabel": "Sources"
+  },
+  "fontes": [
+    [
+      "ProtoTrack.gg",
+      "https://prototrack.gg/escalation-info.php"
+    ],
+    [
+      "Hi-Dep",
+      "https://hi-dep.github.io/division2/"
+    ],
+    [
+      "shd.gg",
+      "https://shd.gg/d2/vendors/2026-12-29"
+    ]
+  ]
+}

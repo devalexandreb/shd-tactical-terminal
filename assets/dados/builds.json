@@ -1,0 +1,1402 @@
+{
+  "pt": [
+    {
+      "id": "striker",
+      "cat": "dps",
+      "catLabel": "DPS",
+      "name": "Equipamento do Agressor (Striker's Battlegear)",
+      "diff": "Médio",
+      "mode": "Raid / Lendário",
+      "desc": "O DPS padrão-ouro do conteúdo final. Cada tiro acertado empilha dano — quem mantém a mira no alvo vira uma metralhadora de números laranja.",
+      "image": "assets/agressor.jpg",
+      "imageAlt": "Foto real da build Equipamento do Agressor no inventário do jogo, mostrando armas, equipamentos e habilidades",
+      "imageCaption": "Build real no jogo",
+      "ratings": {
+        "dano": 95,
+        "sobrevivencia": 35,
+        "utilidade": 45
+      },
+      "gear": [
+        [
+          "Máscara",
+          "Equipamento do Agressor (Striker's Battlegear)",
+          "Peça do conjunto"
+        ],
+        [
+          "Colete",
+          "Equalizer (Unit Alloys) — Obliterar Perfeito (Perfect Obliterate)",
+          "Críticos empilham dano total; a peça que mais rende na build"
+        ],
+        [
+          "Coldre",
+          "Equipamento do Agressor (Striker's Battlegear)",
+          "Peça do conjunto"
+        ],
+        [
+          "Mochila",
+          "Equipamento do Agressor (Striker's Battlegear)",
+          "Talento do conjunto amplifica os acúmulos"
+        ],
+        [
+          "Luvas",
+          "Favoritos (Overdogs)",
+          "Luvas exóticas — talento Weakest Link: +30% de dano de arma amplificado contra os inimigos de menor patente em combate"
+        ],
+        [
+          "Joelheiras",
+          "Equipamento do Agressor (Striker's Battlegear)",
+          "Peça do conjunto"
+        ]
+      ],
+      "weapons": [
+        "Lexington (principal) — talento Comedido (Measured)",
+        "GR9 — talento Frenesi (Frenzy)",
+        "Pistola: Tiro Veloz (Quickstep)",
+        "Sugestão alternativa: Motor de Santelmo (St. Elmo's Engine) — no lugar da arma principal",
+        "Sugestão alternativa: FAMAS ou M4 Policial (Police M4) de cadência alta — no lugar da arma principal"
+      ],
+      "attrs": [
+        "6 núcleos vermelhos (dano de arma)",
+        "Chance de crítico até o teto de 60%, resto em dano crítico",
+        "Mods de crítico em todas as peças"
+      ],
+      "skills": [
+        "Colmeia Reanimadora (Revive Hive) (obrigatória em raid)",
+        "Isca (Decoy) ou Torreta Agressor (Assault Turret) para tirar pressão"
+      ],
+      "tips": [
+        "Não pare de atirar: os acúmulos caem rápido e o DPS despenca.",
+        "Em chefe com janela de dano curta, acumule antes atirando nos inimigos menores.",
+        "Troque o colete por Česká Výroba com Vigilância (Vigilance) se preferir consistência a teto de dano."
+      ]
+    },
+    {
+      "id": "hunters",
+      "cat": "dps",
+      "catLabel": "DPS",
+      "modes": [
+        "raid"
+      ],
+      "name": "Fúria do Caçador (Hunter's Fury)",
+      "diff": "Fácil",
+      "mode": "Solo / Heroico / Raid",
+      "desc": "Submetralhadora na cara do inimigo. Mata um, o próximo fica desorientado — efeito dominó que limpa sala sozinho e ainda cura no processo. Configuração real: Ouroboros de principal, escopeta Rock'n'Roll de secundária e Tiro Veloz de pistola.",
+      "image": "assets/furia-tiro-veloz.jpg",
+      "imageAlt": "Foto real da build Fúria do Caçador no inventário do jogo, mostrando armas, equipamentos e habilidades",
+      "imageCaption": "Build real no jogo",
+      "ratings": {
+        "dano": 82,
+        "sobrevivencia": 68,
+        "utilidade": 40
+      },
+      "gear": [
+        [
+          "Máscara",
+          "Fúria do Caçador (Hunter's Fury)",
+          "Peça do conjunto"
+        ],
+        [
+          "Colete",
+          "Grupo Sombra (Shadow Group) — Intimidar (Intimidate)",
+          "Dano extra contra inimigos com efeito de status"
+        ],
+        [
+          "Coldre",
+          "Fúria do Caçador (Hunter's Fury)",
+          "Peça do conjunto"
+        ],
+        [
+          "Mochila",
+          "Matador",
+          "Perto do inimigo, ganha armadura bônus — combina com o jogo colado da build"
+        ],
+        [
+          "Luvas",
+          "Fúria do Caçador (Hunter's Fury)",
+          "Peça do conjunto"
+        ],
+        [
+          "Joelheiras",
+          "Fúria do Caçador (Hunter's Fury)",
+          "Peça do conjunto"
+        ]
+      ],
+      "weapons": [
+        "Principal: Ouroboros",
+        "Secundária: Escopeta Rock'n'Roll",
+        "Pistola: Tiro Veloz (Quickstep)"
+      ],
+      "attrs": [
+        "4–5 núcleos vermelhos, 1–2 azuis para aguentar a curta distância",
+        "Dano crítico e dano de submetralhadora",
+        "Regeneração de armadura ajuda a se manter vivo jogando solo"
+      ],
+      "skills": [
+        "Escudo Bastião (Bulwark Shield) ou Escudo Cruzado (Crusader Shield)",
+        "Colmeia Reanimadora (Revive Hive)"
+      ],
+      "tips": [
+        "Jogue colado: o bônus do conjunto só vale em curta distância.",
+        "A desorientação em cadeia é sua defesa — não deixe o ritmo cair.",
+        "Só dá para usar uma arma exótica e um equipamento exótico por build: aqui a exótica é a Ouroboros — Rock'n'Roll e Tiro Veloz são nomeadas."
+      ]
+    },
+    {
+      "id": "future",
+      "cat": "healer",
+      "catLabel": "Médico / Suporte",
+      "name": "Iniciativa Futura (Future Initiative)",
+      "diff": "Médio",
+      "mode": "Raid / Lendário",
+      "desc": "O curandeiro que todo grupo de raid procura. Cura o time, aumenta o dano de todo mundo e ainda mantém a sobrecarga girando.",
+      "image": "assets/iniciativa.jpg",
+      "imageAlt": "Foto real da build Iniciativa Futura no inventário do jogo, mostrando armas, equipamentos e habilidades",
+      "imageCaption": "Build real no jogo",
+      "ratings": {
+        "dano": 30,
+        "sobrevivencia": 72,
+        "utilidade": 98
+      },
+      "gear": [
+        [
+          "Máscara",
+          "Iniciativa Futura (Future Initiative)",
+          "Peça do conjunto"
+        ],
+        [
+          "Colete",
+          "Iniciativa Futura (Future Initiative)",
+          "Peça do conjunto"
+        ],
+        [
+          "Coldre",
+          "Iniciativa Futura (Future Initiative)",
+          "Peça do conjunto"
+        ],
+        [
+          "Mochila",
+          "A Configuração (The Setup)",
+          "Mochila nomeada A Configuração (The Setup), da Usina Gética — a principal da build, como na foto. Opção alternativa: mochila da Alps (Alps Summit)"
+        ],
+        [
+          "Luvas",
+          "Luvas UEPN (BTSU Datagloves)",
+          "Luvas exóticas — o equipamento exótico da build. Sobrecarga para o grupo inteiro ao detonar a colmeia"
+        ],
+        [
+          "Joelheiras",
+          "Iniciativa Futura (Future Initiative)",
+          "Peça do conjunto"
+        ]
+      ],
+      "weapons": [
+        "Principal: Escorpião (Scorpio) — a arma exótica da build",
+        "Secundária: Escopeta Canhoto (Lefty)",
+        "Pistola: Tiro Veloz (Quickstep)"
+      ],
+      "attrs": [
+        "6 núcleos amarelos (nível de habilidade)",
+        "Aceleração de habilidade e habilidades de conserto nos atributos",
+        "Modificações de aceleração onde couber"
+      ],
+      "skills": [
+        "Colmeia de Cura (Restorer Hive)",
+        "Lançador de Cura (Reinforcer Chem Launcher)"
+      ],
+      "tips": [
+        "Posicione a colmeia onde o grupo luta, não onde você está, e guarde cargas do lançador de cura para o pico de dano.",
+        "Só dá para usar uma arma exótica e um equipamento exótico por build: aqui a arma exótica é a Escorpião (Scorpio) e o equipamento exótico são as luvas UEPN — Canhoto (Lefty) e Tiro Veloz (Quickstep) são nomeadas.",
+        "Opção de mochila: a principal é A Configuração (The Setup), nomeada da Usina Gética, como na foto. Se preferir, troque pela mochila da Alps (Alps Summit).",
+        "Comunique a sobrecarga — quem está na janela de dano agradece."
+      ]
+    },
+    {
+      "id": "skill",
+      "cat": "skill",
+      "catLabel": "Habilidade",
+      "name": "Torreta e Drone (Turret & Drone)",
+      "diff": "Fácil",
+      "mode": "Solo / Farm",
+      "desc": "A build de quem deixa as habilidades trabalharem. Torreta e drone derretem Heroico enquanto você controla o campo e coleta o loot.",
+      "ratings": {
+        "dano": 78,
+        "sobrevivencia": 55,
+        "utilidade": 70
+      },
+      "gear": [
+        [
+          "Máscara",
+          "Empress International",
+          "Dano e aceleração de habilidade"
+        ],
+        [
+          "Colete",
+          "Equipamentos Serpe (Wyvern Wear) — Canhão de Vidro (Glass Cannon)",
+          "+25% de dano total, mas você recebe mais dano"
+        ],
+        [
+          "Coldre",
+          "Forma de Onda (Waveform)",
+          "Bônus alternado entre as duas habilidades"
+        ],
+        [
+          "Mochila",
+          "Hana-U — Suporte Técnico (Tech Support)",
+          "Eliminação com habilidade aumenta o dano de habilidade"
+        ],
+        [
+          "Luvas",
+          "Empress International",
+          "Peça da marca"
+        ],
+        [
+          "Joelheiras",
+          "Empress International",
+          "Peça da marca"
+        ]
+      ],
+      "weapons": [
+        "Capacitor — cada acúmulo aumenta dano de arma e de habilidade",
+        "Harmonia (Harmony) com Perfeitamente Sincronizado (Perfect In Sync)",
+        "Pistola com Sincronizado (In Sync)"
+      ],
+      "attrs": [
+        "6 núcleos amarelos (nível de habilidade 6)",
+        "Dano de habilidade em todos os atributos",
+        "Aceleração só se sobrar espaço"
+      ],
+      "skills": [
+        "Torreta Agressor (Assault Turret)",
+        "Drone Agressor (Striker Drone)"
+      ],
+      "tips": [
+        "Posicione a torreta em altura: ela enxerga a sala inteira.",
+        "Atire para manter os acúmulos do Capacitor — build de habilidade também atira.",
+        "Sem Canhão de Vidro para conteúdo novo: troque por Impulso Cinético (Kinetic Momentum)."
+      ]
+    },
+    {
+      "id": "eclipse",
+      "cat": "skill",
+      "catLabel": "Habilidade",
+      "name": "Protocolo Eclipse (Eclipse Protocol)",
+      "diff": "Médio",
+      "mode": "Grupo / Controle",
+      "desc": "Fogo e sangramento se espalhando de inimigo em inimigo. A build de controle que transforma multidão em fogueira.",
+      "image": "assets/protocolo-eclipse.jpg",
+      "imageAlt": "Foto real da build Protocolo Eclipse no inventário do jogo, mostrando armas, equipamentos e habilidades",
+      "imageCaption": "Build real no jogo",
+      "ratings": {
+        "dano": 74,
+        "sobrevivencia": 58,
+        "utilidade": 88
+      },
+      "gear": [
+        [
+          "Máscara",
+          "Vil (Vile)",
+          "Dano ao longo do tempo em quem tem efeito de status"
+        ],
+        [
+          "Colete",
+          "Protocolo Eclipse (Eclipse Protocol)",
+          "Colete do conjunto Protocolo Eclipse"
+        ],
+        [
+          "Coldre",
+          "Protocolo Eclipse (Eclipse Protocol)",
+          "Peça do conjunto"
+        ],
+        [
+          "Mochila",
+          "Electrique — Morte à Espreita (Creeping Death)",
+          "Mochila Electrique com o talento Morte à Espreita (Creeping Death)"
+        ],
+        [
+          "Luvas",
+          "Protocolo Eclipse (Eclipse Protocol)",
+          "Peça do conjunto"
+        ],
+        [
+          "Joelheiras",
+          "Protocolo Eclipse (Eclipse Protocol)",
+          "Peça do conjunto"
+        ]
+      ],
+      "weapons": [
+        "Principal: Escorpião (Scorpio)",
+        "Secundária: Animal Mecânico (Mechanical Animal)",
+        "Pistola: Tiro Veloz (Quickstep)"
+      ],
+      "attrs": [
+        "Núcleos amarelos (nível de habilidade) e efeitos de status",
+        "Efeitos de status nos atributos"
+      ],
+      "skills": [
+        "Especialização: Fogaréu (Firewall)",
+        "Lançador Químico Inflamável (Firestarter)",
+        "Bomba Pegajosa de Combustão (Combustion Sticky Bomb)"
+      ],
+      "tips": [
+        "Especialização do Fogaréu (Firewall), com Lançador Químico Inflamável (Firestarter) e Bomba Pegajosa de Combustão (Combustion Sticky Bomb).",
+        "Acerte o inimigo do meio: o efeito de status se espalha para os vizinhos.",
+        "Mochila Electrique com Morte à Espreita (Creeping Death) e colete do Protocolo Eclipse; armas: Escorpião (Scorpio), Animal Mecânico (Mechanical Animal) e Tiro Veloz (Quickstep)."
+      ]
+    },
+    {
+      "id": "foundry",
+      "cat": "tank",
+      "catLabel": "Tanque",
+      "modes": [
+        "raid"
+      ],
+      "name": "Bastião da Fundição (Foundry Bulwark)",
+      "diff": "Médio",
+      "mode": "Só Raid — Morozova",
+      "highlight": "★ Só Raid",
+      "desc": "Build só de raid, usada para fazer a Morozova (Iron Horse) com a especialização do Técnico (Technician). Escudo na frente, armadura infinita e bônus de dano para quem estiver atrás de você. Ninguém passa.",
+      "image": "assets/bastiao.jpg",
+      "imageAlt": "Foto real da build Bastião da Fundição no inventário do jogo, mostrando armas, equipamentos e habilidades",
+      "imageCaption": "Build real no jogo",
+      "noteLabel": "Observação",
+      "note": "Protótipo não funciona na raid: ele perde o bônus e volta ao valor de uma peça normal, sem vantagem nenhuma, e os aumentos (augments) desligam. Por isso esta build, que é só de raid, não tem protótipo.",
+      "ratings": {
+        "dano": 38,
+        "sobrevivencia": 99,
+        "utilidade": 80
+      },
+      "gear": [
+        [
+          "Máscara",
+          "Bastião da Fundição (Foundry Bulwark)",
+          "Peça do conjunto"
+        ],
+        [
+          "Colete",
+          "Gila Guard — Vanguarda Perfeita (Pointman)",
+          "Escudo aumenta o dano dos aliados próximos"
+        ],
+        [
+          "Coldre",
+          "Bastião da Fundição (Foundry Bulwark)",
+          "Peça do conjunto"
+        ],
+        [
+          "Mochila",
+          "5.11 — Protetor (Protector)",
+          "Mochila 5.11 com talento Protetor (Protector)"
+        ],
+        [
+          "Luvas",
+          "Bastião da Fundição (Foundry Bulwark)",
+          "Peça do conjunto"
+        ],
+        [
+          "Joelheiras",
+          "Bastião da Fundição (Foundry Bulwark)",
+          "Peça do conjunto"
+        ]
+      ],
+      "weapons": [
+        "Principal: O Voraz (The Ravenous)",
+        "Secundária: Escopeta Canhoto (Lefty)",
+        "Pistola: Tiro Veloz (Quickstep)"
+      ],
+      "attrs": [
+        "6 núcleos azuis (armadura)",
+        "Regeneração de armadura e vida de escudo",
+        "Proteção contra efeitos ajuda contra fogo e sangramento"
+      ],
+      "skills": [
+        "Especialização: Técnico (Technician)",
+        "Escudo Bastião (Bulwark Shield) (obrigatório)",
+        "Colmeia Reanimadora (Revive Hive) ou Isca (Decoy)"
+      ],
+      "tips": [
+        "Build só de raid: monte ela para fazer a Morozova (Iron Horse), com a especialização do Técnico (Technician).",
+        "Seu trabalho é posicionamento: fique entre a Morozova e o grupo, com o escudo levantado.",
+        "Mochila 5.11 com Protetor (Protector); armas: O Voraz (The Ravenous) de principal, escopeta Canhoto (Lefty) de secundária e Tiro Veloz (Quickstep) de pistola."
+      ]
+    },
+    {
+      "id": "tank-efeitos",
+      "cat": "tank",
+      "catLabel": "Tanque",
+      "modes": [
+        "raid"
+      ],
+      "name": "Tank Proteção Contra Efeitos (Hazard Protection Tank)",
+      "diff": "Médio",
+      "mode": "Só Raid — Cavalo de Ferro (2º e 3º boss)",
+      "highlight": "★ Só Raid",
+      "desc": "Tank de proteção contra efeitos feito para a raid Cavalo de Ferro (Iron Horse): é a build usada no segundo e no terceiro boss, para aguentar os efeitos de status sem cair e segurar a linha de frente para o grupo.",
+      "image": "assets/tank-efeitos.jpg",
+      "imageAlt": "Foto real da build Tank Proteção Contra Efeitos no inventário do jogo, mostrando armas, equipamentos e habilidades",
+      "imageCaption": "Build real no jogo",
+      "noteLabel": "Observação",
+      "note": "Protótipo não funciona na raid: ele perde o bônus e volta ao valor de uma peça normal, sem vantagem nenhuma, e os aumentos (augments) desligam. Por isso esta build, que é só de raid, não tem protótipo.",
+      "ratings": {
+        "dano": 35,
+        "sobrevivencia": 97,
+        "utilidade": 78
+      },
+      "gear": [
+        [
+          "Máscara",
+          "Catarse (Catharsis)",
+          "Máscara exótica — o equipamento exótico da build"
+        ],
+        [
+          "Colete",
+          "Gila Batedor — Vanguarda Perfeita (Perfect Vanguard)",
+          "Com o escudo levantado, aumenta o dano dos aliados próximos"
+        ],
+        [
+          "Coldre",
+          "Usina Gética",
+          "Coldre da Usina Gética, montado para proteção contra efeitos"
+        ],
+        [
+          "Mochila",
+          "Yaahl — Injeção de Adrenalina (Adrenaline Rush)",
+          "Perto dos inimigos, ganha armadura bônus"
+        ],
+        [
+          "Luvas",
+          "Cavalier",
+          "Peça da marca Cavalier"
+        ],
+        [
+          "Joelheiras",
+          "Cavalier",
+          "Peça da marca Cavalier"
+        ]
+      ],
+      "weapons": [
+        "Principal: O Voraz (Ravenous) — a arma exótica da build",
+        "Secundária: Escopeta Canhoto (Lefty)",
+        "Pistola: Tiro Veloz (Quickstep)"
+      ],
+      "attrs": [
+        "Núcleos azuis (armadura) nas peças",
+        "Proteção contra efeitos nos atributos, para aguentar os efeitos dos bosses",
+        "Regeneração de armadura e vida de escudo"
+      ],
+      "skills": [
+        "Escudo Bastião (Bulwark Shield)",
+        "Colmeia Reanimadora (Reviver Hive)"
+      ],
+      "tips": [
+        "Build de raid: use no segundo e no terceiro boss da Cavalo de Ferro (Iron Horse).",
+        "Só dá para usar uma arma exótica e um equipamento exótico por build: aqui a arma exótica é O Voraz (Ravenous) e o equipamento exótico é a máscara Catarse (Catharsis) — Canhoto (Lefty) e Tiro Veloz (Quickstep) são nomeadas.",
+        "Seu trabalho é ficar na frente com o escudo levantado: a Vanguarda Perfeita (Perfect Vanguard) aumenta o dano de quem estiver atrás de você."
+      ]
+    },
+    {
+      "id": "medico-paraiso",
+      "cat": "healer",
+      "catLabel": "Médico / Suporte",
+      "modes": [
+        "incursion"
+      ],
+      "name": "Médico Paraíso Perdido (Paradise Lost Medic)",
+      "diff": "Médio",
+      "mode": "Só final da Paraíso Perdido",
+      "highlight": "★ Só Incursão",
+      "desc": "Build de médico feita para um momento só: o final da Paraíso Perdido (Paradise Lost). Colmeia de cura e lançador de cura segurando o grupo vivo na fase final, com a especialização Sobrevivencialista (Survivalist). Daria para usar no mundo aberto também, mas não há necessidade — ela fica só para a incursão.",
+      "image": "assets/medico-paraiso.jpg",
+      "imageAlt": "Foto real da build Médico Paraíso Perdido no inventário do jogo, mostrando armas, equipamentos e habilidades",
+      "imageCaption": "Build real no jogo",
+      "noteLabel": "Observação",
+      "note": "Protótipo não funciona na incursão: ele perde o bônus e volta ao valor de uma peça normal, sem vantagem nenhuma, e os aumentos (augments) desligam. Por isso esta build, que é só para o final da Paraíso Perdido, não tem protótipo.",
+      "ratings": {
+        "dano": 35,
+        "sobrevivencia": 70,
+        "utilidade": 97
+      },
+      "gear": [
+        [
+          "Máscara",
+          "Mensurada",
+          "Peça da marca Mensurada"
+        ],
+        [
+          "Colete",
+          "Alps Summit Armament",
+          "Peça da marca Alps Summit Armament — o colete da foto. Opção alternativa: colete nomeado Benfeitor (Benefactor, Edelweiss GPz), com Determinação Empática Perfeita (Perfect Empathic Resolve)"
+        ],
+        [
+          "Coldre",
+          "Mensurada",
+          "Peça da marca Mensurada"
+        ],
+        [
+          "Mochila",
+          "Mensurada",
+          "Peça da marca Mensurada"
+        ],
+        [
+          "Luvas",
+          "Luvas UEPN (BTSU Datagloves)",
+          "Luvas exóticas — o equipamento exótico da build"
+        ],
+        [
+          "Joelheiras",
+          "Mensurada",
+          "Peça da marca Mensurada"
+        ]
+      ],
+      "weapons": [
+        "Principal: Escorpião (Scorpio) — a arma exótica da build",
+        "Secundária: Escopeta Canhoto (Lefty)",
+        "Pistola: Tiro Veloz (Quickstep)"
+      ],
+      "attrs": [
+        "Núcleos amarelos (nível de habilidade) nas peças",
+        "Habilidades de conserto nos atributos, para a cura render mais",
+        "Aceleração de habilidade para a colmeia e o lançador voltarem rápido"
+      ],
+      "skills": [
+        "Especialização: Sobrevivencialista (Survivalist)",
+        "Colmeia de Cura (Restorer Hive)",
+        "Lançador de Cura (Reinforcer Chem Launcher)"
+      ],
+      "tips": [
+        "Build de um momento só: monte ela para o final da Paraíso Perdido (Paradise Lost), com a especialização Sobrevivencialista (Survivalist).",
+        "Só dá para usar uma arma exótica e um equipamento exótico por build: aqui a arma exótica é a Escorpião (Scorpio) e o equipamento exótico são as luvas UEPN — Canhoto (Lefty) e Tiro Veloz (Quickstep) são nomeadas.",
+        "Posicione a colmeia onde o grupo luta na fase final e guarde cargas do lançador de cura para o pico de dano.",
+        "Opção de colete: o principal é o da Alps Summit, como na foto. Se preferir, troque pelo colete nomeado Benfeitor (Benefactor) da Edelweiss GPz — a Determinação Empática Perfeita (Perfect Empathic Resolve) aumenta o dano de quem você conserta."
+      ]
+    },
+    {
+      "id": "hotshot",
+      "cat": "dps",
+      "catLabel": "DPS",
+      "name": "Vulcão Caçador de Cabeças (Hotshot Headhunter)",
+      "diff": "Difícil",
+      "mode": "Solo / Grupo",
+      "desc": "Um tiro, uma eliminação. Rifle de precisão com dano de tiro na cabeça empilhado que apaga elite em um disparo bem colocado.",
+      "ratings": {
+        "dano": 92,
+        "sobrevivencia": 30,
+        "utilidade": 35
+      },
+      "gear": [
+        [
+          "Máscara",
+          "Vulcão (Hotshot)",
+          "Peça do conjunto"
+        ],
+        [
+          "Colete",
+          "Walker, Harris & Co. — Sequenciador de Mortes (Chainkiller)",
+          "Eliminação com tiro na cabeça empilha o dano do próximo tiro"
+        ],
+        [
+          "Coldre",
+          "Vulcão (Hotshot)",
+          "Peça do conjunto"
+        ],
+        [
+          "Mochila",
+          "Lembrancinha (Memento)",
+          "Acúmulos de eliminação sustentam dano e armadura"
+        ],
+        [
+          "Luvas",
+          "Vulcão (Hotshot)",
+          "Peça do conjunto"
+        ],
+        [
+          "Joelheiras",
+          "Vulcão (Hotshot)",
+          "Peça do conjunto"
+        ]
+      ],
+      "weapons": [
+        "A Morte Branca (White Death) com dano de tiro na cabeça",
+        "Nêmesis (Nemesis) para o tiro carregado que apaga chefe",
+        "Rifle de assalto de reserva para curta distância"
+      ],
+      "attrs": [
+        "6 núcleos vermelhos",
+        "Dano de tiro na cabeça em tudo que aceitar",
+        "Dano de arma nos atributos secundários"
+      ],
+      "skills": [
+        "Isca (Decoy) para tirar a mira de você",
+        "Colmeia Reanimadora (Revive Hive)"
+      ],
+      "tips": [
+        "Comece pelos alvos fracos para empilhar o Caçador de Cabeças.",
+        "Recompense a mira com calma: errar o tiro zera o ritmo.",
+        "Em raid, só leve se dominar as mecânicas — DPS de atirador de elite é tudo ou nada."
+      ]
+    },
+    {
+      "id": "negotiator",
+      "cat": "dps",
+      "catLabel": "DPS",
+      "name": "Dilema do Negociador (Negotiator's Dilemma)",
+      "diff": "Médio",
+      "mode": "Grupo / Zona Cega",
+      "desc": "Marque três alvos e o dano se distribui entre eles. Excelente para limpar inimigos menores espalhados e pressionar grupo inteiro na Zona Cega (Dark Zone).",
+      "ratings": {
+        "dano": 84,
+        "sobrevivencia": 52,
+        "utilidade": 58
+      },
+      "gear": [
+        [
+          "Máscara",
+          "Dilema do Negociador (Negotiator's Dilemma)",
+          "Peça do conjunto"
+        ],
+        [
+          "Colete",
+          "Dilema do Negociador (Negotiator's Dilemma)",
+          "Talento do conjunto: marcas de crítico"
+        ],
+        [
+          "Coldre",
+          "Dilema do Negociador (Negotiator's Dilemma)",
+          "Peça do conjunto"
+        ],
+        [
+          "Mochila",
+          "Česká Výroba s.r.o. — Vigilância (Vigilance)",
+          "Dano total enquanto não for atingido"
+        ],
+        [
+          "Luvas",
+          "Dilema do Negociador (Negotiator's Dilemma)",
+          "Peça do conjunto"
+        ],
+        [
+          "Joelheiras",
+          "Oração de Ateu (Fox's Prayer)",
+          "Dano a alvo fora de cobertura"
+        ]
+      ],
+      "weapons": [
+        "FAMAS ou M4 Policial (Police M4) de cadência alta",
+        "Inverno Sombrio (Dark Winter) com Matador Perfeito (Perfect Killer) para a Zona Cega",
+        "Pistola com Otimista (Optimist)"
+      ],
+      "attrs": [
+        "5–6 núcleos vermelhos",
+        "Crítico até 60%, resto dano crítico",
+        "Um núcleo azul para trocas na Zona Cega"
+      ],
+      "skills": [
+        "Colmeia Reanimadora (Revive Hive)",
+        "Isca (Decoy) ou Pulso Banshee (Banshee Pulse)"
+      ],
+      "tips": [
+        "Crítico marca o alvo: alterne entre inimigos para espalhar as marcas.",
+        "Contra alvo único, o Agressor rende mais — saiba trocar.",
+        "Na Zona Cega, a marca atravessa cobertura: pressão constante no grupo rival."
+      ]
+    }
+  ],
+  "en": [
+    {
+      "id": "striker",
+      "cat": "dps",
+      "catLabel": "DPS",
+      "name": "Striker's Battlegear",
+      "diff": "Medium",
+      "mode": "Raid / Legendary",
+      "desc": "The gold-standard DPS of the endgame. Every landed shot stacks damage — keep your aim on target and you become a machine gun of orange numbers.",
+      "image": "assets/agressor.jpg",
+      "imageAlt": "Real in-game photo of the Striker's Battlegear build in the inventory, showing weapons, gear and skills",
+      "imageCaption": "Real build in game",
+      "ratings": {
+        "dano": 95,
+        "sobrevivencia": 35,
+        "utilidade": 45
+      },
+      "gear": [
+        [
+          "Mask",
+          "Striker's Battlegear",
+          "Set piece"
+        ],
+        [
+          "Chest",
+          "Equalizer (Unit Alloys) — Perfect Obliterate",
+          "Crits stack total damage; the highest-value piece in the build"
+        ],
+        [
+          "Holster",
+          "Striker's Battlegear",
+          "Set piece"
+        ],
+        [
+          "Backpack",
+          "Striker's Battlegear",
+          "Set talent amplifies your stacks"
+        ],
+        [
+          "Gloves",
+          "Overdogs",
+          "Exotic gloves — Weakest Link talent: +30% amplified weapon damage against the lowest-ranking enemies in combat"
+        ],
+        [
+          "Kneepads",
+          "Striker's Battlegear",
+          "Set piece"
+        ]
+      ],
+      "weapons": [
+        "Lexington (primary) — Measured talent",
+        "GR9 — Frenzy talent",
+        "Sidearm: Quickstep",
+        "Suggested alternative: St. Elmo's Engine — instead of the primary weapon",
+        "Suggested alternative: High-RPM FAMAS or Police M4 — instead of the primary weapon"
+      ],
+      "attrs": [
+        "6 red cores (weapon damage)",
+        "Crit chance up to the 60% cap, the rest into crit damage",
+        "Crit mods on every piece"
+      ],
+      "skills": [
+        "Revive Hive (mandatory in raids)",
+        "Decoy or Assault Turret to draw pressure"
+      ],
+      "tips": [
+        "Never stop shooting: stacks fall off fast and your DPS crashes.",
+        "On bosses with short damage windows, pre-stack on adds.",
+        "Swap the chest for Ceska/Vigilance if you prefer consistency over peak damage."
+      ]
+    },
+    {
+      "id": "hunters",
+      "cat": "dps",
+      "catLabel": "DPS",
+      "modes": [
+        "raid"
+      ],
+      "name": "Hunter's Fury",
+      "diff": "Easy",
+      "mode": "Solo / Heroic / Raid",
+      "desc": "SMG in the enemy's face. Kill one and the next gets disoriented — a domino effect that clears rooms solo while healing you. Real setup: Ouroboros as primary, Rock'n'Roll shotgun as secondary and Quickstep as pistol.",
+      "image": "assets/furia-tiro-veloz.jpg",
+      "imageAlt": "Real in-game photo of the Hunter's Fury build in the inventory, showing weapons, gear and skills",
+      "imageCaption": "Real build in game",
+      "ratings": {
+        "dano": 82,
+        "sobrevivencia": 68,
+        "utilidade": 40
+      },
+      "gear": [
+        [
+          "Mask",
+          "Hunter's Fury",
+          "Set piece"
+        ],
+        [
+          "Chest",
+          "Shadow Group — Intimidate",
+          "Bonus damage against enemies with status effects"
+        ],
+        [
+          "Holster",
+          "Hunter's Fury",
+          "Set piece"
+        ],
+        [
+          "Backpack",
+          "Matador",
+          "Bonus armor while close to enemies — fits the build's point-blank playstyle"
+        ],
+        [
+          "Gloves",
+          "Hunter's Fury",
+          "Set piece"
+        ],
+        [
+          "Kneepads",
+          "Hunter's Fury",
+          "Set piece"
+        ]
+      ],
+      "weapons": [
+        "Primary: Ouroboros",
+        "Secondary: Rock'n'Roll shotgun",
+        "Pistol: Quickstep"
+      ],
+      "attrs": [
+        "4–5 red cores, 1–2 blue to survive up close",
+        "Crit damage and SMG damage",
+        "Armor regeneration helps solo sustain"
+      ],
+      "skills": [
+        "Bulwark Shield or Crusader Shield",
+        "Revive Hive"
+      ],
+      "tips": [
+        "Play glued to enemies: the set bonus only works at close range.",
+        "The disorient chain is your defense — don't let the rhythm drop.",
+        "Only one exotic weapon and one exotic gear piece per build: here the exotic is Ouroboros — Rock'n'Roll and Quickstep are Named."
+      ]
+    },
+    {
+      "id": "future",
+      "cat": "healer",
+      "catLabel": "Medic / Support",
+      "name": "Future Initiative",
+      "diff": "Medium",
+      "mode": "Raid / Legendary",
+      "desc": "The healer every raid group wants. Heals the team, buffs everyone's damage and keeps Overcharge rolling.",
+      "image": "assets/iniciativa.jpg",
+      "imageAlt": "Real in-game photo of the Future Initiative build in the inventory, showing weapons, gear and skills",
+      "imageCaption": "Real build in game",
+      "ratings": {
+        "dano": 30,
+        "sobrevivencia": 72,
+        "utilidade": 98
+      },
+      "gear": [
+        [
+          "Mask",
+          "Future Initiative",
+          "Set piece"
+        ],
+        [
+          "Chest",
+          "Future Initiative",
+          "Set piece"
+        ],
+        [
+          "Holster",
+          "Future Initiative",
+          "Set piece"
+        ],
+        [
+          "Backpack",
+          "The Setup (named Usina Gética backpack)",
+          "Named backpack The Setup, from Usina Gética — the build's main pick, as in the photo. Alternative option: Alps (Alps Summit) backpack"
+        ],
+        [
+          "Gloves",
+          "BTSU Datagloves (UEPN)",
+          "Exotic gloves — the build's exotic gear piece. Overcharge for the whole group when you detonate the hive"
+        ],
+        [
+          "Kneepads",
+          "Future Initiative",
+          "Set piece"
+        ]
+      ],
+      "weapons": [
+        "Primary: Scorpio — the build's exotic weapon",
+        "Secondary: Lefty shotgun",
+        "Sidearm: Quickstep"
+      ],
+      "attrs": [
+        "6 yellow cores (skill tier)",
+        "Skill haste and skill repair attributes",
+        "Haste mods wherever they fit"
+      ],
+      "skills": [
+        "Restorer Hive",
+        "Reinforcer Chem Launcher (healing launcher)"
+      ],
+      "tips": [
+        "Place the hive where the group fights, not where you stand, and save healing launcher charges for damage spikes.",
+        "Only one exotic weapon and one exotic gear piece per build: here the exotic weapon is Scorpio and the exotic gear is the BTSU Datagloves — Lefty and Quickstep are named.",
+        "Backpack option: the main pick is The Setup, the named Usina Gética backpack, as in the photo. If you prefer, swap in the Alps (Alps Summit) backpack.",
+        "Call out Overcharge — DPS players love a damage window."
+      ]
+    },
+    {
+      "id": "skill",
+      "cat": "skill",
+      "catLabel": "Skill",
+      "name": "Turret & Drone",
+      "diff": "Easy",
+      "mode": "Solo / Farm",
+      "desc": "Let your skills do the work. Turret and drone melt Heroic while you control the field and collect the loot.",
+      "ratings": {
+        "dano": 78,
+        "sobrevivencia": 55,
+        "utilidade": 70
+      },
+      "gear": [
+        [
+          "Mask",
+          "Empress International",
+          "Skill damage and haste"
+        ],
+        [
+          "Chest",
+          "Wyvern Wear — Glass Cannon",
+          "+25% total damage, but you take more damage"
+        ],
+        [
+          "Holster",
+          "Waveform",
+          "Alternating buff between your two skills"
+        ],
+        [
+          "Backpack",
+          "Hana-U — Tech Support",
+          "Skill kills increase skill damage"
+        ],
+        [
+          "Gloves",
+          "Empress International",
+          "Brand piece"
+        ],
+        [
+          "Kneepads",
+          "Empress International",
+          "Brand piece"
+        ]
+      ],
+      "weapons": [
+        "Capacitor — every stack boosts weapon and skill damage",
+        "Harmony (Perfect In Sync)",
+        "Sidearm with In Sync"
+      ],
+      "attrs": [
+        "6 yellow cores (skill tier 6)",
+        "Skill damage on every attribute",
+        "Haste only if there's room left"
+      ],
+      "skills": [
+        "Assault Turret",
+        "Striker Drone"
+      ],
+      "tips": [
+        "Place the turret up high: it sees the whole room.",
+        "Shoot to keep Capacitor stacks up — skill builds shoot too.",
+        "Drop Glass Cannon for new content: swap in Kinetic Momentum."
+      ]
+    },
+    {
+      "id": "eclipse",
+      "cat": "skill",
+      "catLabel": "Skill",
+      "name": "Eclipse Protocol",
+      "diff": "Medium",
+      "mode": "Group / Control",
+      "desc": "Fire and bleed spreading from enemy to enemy. The control build that turns a crowd into a bonfire.",
+      "image": "assets/protocolo-eclipse.jpg",
+      "imageAlt": "Real in-game photo of the Eclipse Protocol build in the inventory, showing weapons, gear and skills",
+      "imageCaption": "Real build in game",
+      "ratings": {
+        "dano": 74,
+        "sobrevivencia": 58,
+        "utilidade": 88
+      },
+      "gear": [
+        [
+          "Mask",
+          "Vile",
+          "Damage over time on enemies with status effects"
+        ],
+        [
+          "Chest",
+          "Eclipse Protocol",
+          "Eclipse Protocol set chest"
+        ],
+        [
+          "Holster",
+          "Eclipse Protocol",
+          "Set piece"
+        ],
+        [
+          "Backpack",
+          "Electrique — Creeping Death",
+          "Electrique backpack with the Creeping Death talent"
+        ],
+        [
+          "Gloves",
+          "Eclipse Protocol",
+          "Set piece"
+        ],
+        [
+          "Kneepads",
+          "Eclipse Protocol",
+          "Set piece"
+        ]
+      ],
+      "weapons": [
+        "Primary: Scorpio",
+        "Secondary: Mechanical Animal",
+        "Sidearm: Quickstep"
+      ],
+      "attrs": [
+        "Yellow cores (skill tier) and status effect",
+        "Status damage attributes"
+      ],
+      "skills": [
+        "Specialization: Firewall",
+        "Firestarter (Chemical Launcher)",
+        "Combustion Sticky Bomb"
+      ],
+      "tips": [
+        "Firewall specialization, with Firestarter and Combustion Sticky Bomb.",
+        "Hit the enemy in the middle: status spreads to neighbors.",
+        "Electrique backpack with Creeping Death and Eclipse Protocol chest; weapons: Scorpio, Mechanical Animal and Quickstep."
+      ]
+    },
+    {
+      "id": "foundry",
+      "cat": "tank",
+      "catLabel": "Tank",
+      "modes": [
+        "raid"
+      ],
+      "name": "Foundry Bulwark",
+      "diff": "Medium",
+      "mode": "Raid Only — Morozova",
+      "highlight": "★ Raid Only",
+      "desc": "A raid-only build, used for Morozova (Iron Horse) with the Technician specialization. Shield up front, endless armor and a damage buff for everyone behind you. Nobody gets through.",
+      "image": "assets/bastiao.jpg",
+      "imageAlt": "Real in-game photo of the Foundry Bulwark build in the inventory, showing weapons, gear and skills",
+      "imageCaption": "Real build in game",
+      "noteLabel": "Note",
+      "note": "Prototypes don't work in raids: they lose their bonus and go back to the value of a normal piece, with no advantage at all, and augments turn off. That's why this raid-only build has no prototype.",
+      "ratings": {
+        "dano": 38,
+        "sobrevivencia": 99,
+        "utilidade": 80
+      },
+      "gear": [
+        [
+          "Mask",
+          "Foundry Bulwark",
+          "Set piece"
+        ],
+        [
+          "Chest",
+          "Gila Guard — Vanguard (Pointman)",
+          "Shield buffs nearby allies' damage"
+        ],
+        [
+          "Holster",
+          "Foundry Bulwark",
+          "Set piece"
+        ],
+        [
+          "Backpack",
+          "5.11 — Protector",
+          "5.11 backpack with the Protector talent"
+        ],
+        [
+          "Gloves",
+          "Foundry Bulwark",
+          "Set piece"
+        ],
+        [
+          "Kneepads",
+          "Foundry Bulwark",
+          "Set piece"
+        ]
+      ],
+      "weapons": [
+        "Primary: Ravenous",
+        "Secondary: Lefty shotgun",
+        "Sidearm: Quickstep"
+      ],
+      "attrs": [
+        "6 blue cores (armor)",
+        "Armor regeneration and shield health",
+        "Hazard protection helps against fire and bleed"
+      ],
+      "skills": [
+        "Specialization: Technician",
+        "Bulwark Shield (mandatory)",
+        "Revive Hive or Decoy"
+      ],
+      "tips": [
+        "Raid-only build: set it up for Morozova (Iron Horse), with the Technician specialization.",
+        "Your job is positioning: stand between Morozova and the group, shield up.",
+        "5.11 backpack with Protector; weapons: Ravenous primary, Lefty shotgun secondary and Quickstep sidearm."
+      ]
+    },
+    {
+      "id": "tank-efeitos",
+      "cat": "tank",
+      "catLabel": "Tank",
+      "modes": [
+        "raid"
+      ],
+      "name": "Hazard Protection Tank",
+      "diff": "Medium",
+      "mode": "Raid Only — Iron Horse (2nd and 3rd boss)",
+      "highlight": "★ Raid Only",
+      "desc": "A hazard protection tank built for the Iron Horse raid: this is the build used on the second and third boss, shrugging off status effects while holding the front line for the group.",
+      "image": "assets/tank-efeitos.jpg",
+      "imageAlt": "Real in-game photo of the Hazard Protection Tank build in the inventory, showing weapons, gear and skills",
+      "imageCaption": "Real build in game",
+      "noteLabel": "Note",
+      "note": "Prototypes don't work in raids: they lose their bonus and go back to the value of a normal piece, with no advantage at all, and augments turn off. That's why this raid-only build has no prototype.",
+      "ratings": {
+        "dano": 35,
+        "sobrevivencia": 97,
+        "utilidade": 78
+      },
+      "gear": [
+        [
+          "Mask",
+          "Catharsis",
+          "Exotic mask — the build's exotic gear piece"
+        ],
+        [
+          "Chest",
+          "Gila Batedor — Perfect Vanguard",
+          "With the shield up, buffs nearby allies' damage"
+        ],
+        [
+          "Holster",
+          "Usina Gética",
+          "Usina Gética holster, rolled for hazard protection"
+        ],
+        [
+          "Backpack",
+          "Yaahl — Adrenaline Rush",
+          "Near enemies, gain bonus armor"
+        ],
+        [
+          "Gloves",
+          "Cavalier",
+          "Cavalier brand piece"
+        ],
+        [
+          "Kneepads",
+          "Cavalier",
+          "Cavalier brand piece"
+        ]
+      ],
+      "weapons": [
+        "Primary: Ravenous — the build's exotic weapon",
+        "Secondary: Lefty shotgun",
+        "Sidearm: Quickstep"
+      ],
+      "attrs": [
+        "Blue cores (armor) on the pieces",
+        "Hazard protection on the attributes, to shrug off the bosses' effects",
+        "Armor regeneration and shield health"
+      ],
+      "skills": [
+        "Bulwark Shield",
+        "Reviver Hive"
+      ],
+      "tips": [
+        "Raid build: use it on the second and third boss of Iron Horse.",
+        "Only one exotic weapon and one exotic gear piece per build: here the exotic weapon is Ravenous and the exotic gear is the Catharsis mask — Lefty and Quickstep are named.",
+        "Your job is to stay up front with the shield raised: Perfect Vanguard buffs the damage of everyone behind you."
+      ]
+    },
+    {
+      "id": "medico-paraiso",
+      "cat": "healer",
+      "catLabel": "Medic / Support",
+      "modes": [
+        "incursion"
+      ],
+      "name": "Paradise Lost Medic",
+      "diff": "Medium",
+      "mode": "Paradise Lost finale only",
+      "highlight": "★ Incursion Only",
+      "desc": "A medic build made for one moment only: the Paradise Lost finale. Restorer Hive and healing launcher keeping the group alive through the final phase, with the Survivalist specialization. It would work in the open world too, but there's no need — it stays incursion-only.",
+      "image": "assets/medico-paraiso.jpg",
+      "imageAlt": "Real in-game photo of the Paradise Lost Medic build in the inventory, showing weapons, gear and skills",
+      "imageCaption": "Real build in game",
+      "noteLabel": "Note",
+      "note": "Prototypes don't work in the incursion: they lose their bonus and go back to the value of a normal piece, with no advantage at all, and augments turn off. That's why this build, made only for the Paradise Lost finale, has no prototype.",
+      "ratings": {
+        "dano": 35,
+        "sobrevivencia": 70,
+        "utilidade": 97
+      },
+      "gear": [
+        [
+          "Mask",
+          "Mensurada",
+          "Mensurada brand piece"
+        ],
+        [
+          "Chest",
+          "Alps Summit Armament",
+          "Alps Summit Armament brand piece — the chest in the photo. Alternative option: the named Benefactor chest (Benfeitor, Edelweiss GPz), with Perfect Empathic Resolve"
+        ],
+        [
+          "Holster",
+          "Mensurada",
+          "Mensurada brand piece"
+        ],
+        [
+          "Backpack",
+          "Mensurada",
+          "Mensurada brand piece"
+        ],
+        [
+          "Gloves",
+          "BTSU Datagloves (UEPN)",
+          "Exotic gloves — the build's exotic gear piece"
+        ],
+        [
+          "Kneepads",
+          "Mensurada",
+          "Mensurada brand piece"
+        ]
+      ],
+      "weapons": [
+        "Primary: Scorpio — the build's exotic weapon",
+        "Secondary: Lefty shotgun",
+        "Sidearm: Quickstep"
+      ],
+      "attrs": [
+        "Yellow cores (Skill Tier) on the pieces",
+        "Repair skills on the attributes, so healing hits harder",
+        "Skill haste so the hive and launcher come back fast"
+      ],
+      "skills": [
+        "Specialization: Survivalist",
+        "Restorer Hive",
+        "Reinforcer Chem Launcher (healing launcher)"
+      ],
+      "tips": [
+        "A one-moment build: set it up for the Paradise Lost finale, with the Survivalist specialization.",
+        "Only one exotic weapon and one exotic gear piece per build: here the exotic weapon is Scorpio and the exotic gear is the BTSU Datagloves — Lefty and Quickstep are named.",
+        "Place the hive where the group fights in the final phase and save launcher charges for the damage spike.",
+        "Chest option: the main pick is the Alps Summit chest, as in the photo. If you prefer, swap in the named Benefactor chest (Benfeitor) from Edelweiss GPz — Perfect Empathic Resolve boosts the damage of whoever you repair."
+      ]
+    },
+    {
+      "id": "hotshot",
+      "cat": "dps",
+      "catLabel": "DPS",
+      "name": "Hotshot Headhunter",
+      "diff": "Hard",
+      "mode": "Solo / Group",
+      "desc": "One shot, one kill. A marksman rifle with stacked headshot damage that deletes elites in a single well-placed shot.",
+      "ratings": {
+        "dano": 92,
+        "sobrevivencia": 30,
+        "utilidade": 35
+      },
+      "gear": [
+        [
+          "Mask",
+          "Hotshot",
+          "Set piece"
+        ],
+        [
+          "Chest",
+          "Walker & Harris — Chainkiller (Headhunter)",
+          "Headshot kills stack your next shot's damage"
+        ],
+        [
+          "Holster",
+          "Hotshot",
+          "Set piece"
+        ],
+        [
+          "Backpack",
+          "Memento",
+          "Kill stacks sustain damage and armor"
+        ],
+        [
+          "Gloves",
+          "Hotshot",
+          "Set piece"
+        ],
+        [
+          "Kneepads",
+          "Hotshot",
+          "Set piece"
+        ]
+      ],
+      "weapons": [
+        "White Death with headshot damage",
+        "Nemesis for the charged shot that erases bosses",
+        "Backup assault rifle for close range"
+      ],
+      "attrs": [
+        "6 red cores",
+        "Headshot damage everywhere it fits",
+        "Weapon damage as secondary attribute"
+      ],
+      "skills": [
+        "Decoy to pull aim off you",
+        "Revive Hive"
+      ],
+      "tips": [
+        "Start with weak targets to stack Headhunter.",
+        "Take your time aiming: a missed shot kills your rhythm.",
+        "In raids, only bring it if you know the mechanics — sniper DPS is all or nothing."
+      ]
+    },
+    {
+      "id": "negotiator",
+      "cat": "dps",
+      "catLabel": "DPS",
+      "name": "Negotiator's Dilemma",
+      "diff": "Medium",
+      "mode": "Group / DZ",
+      "desc": "Mark three targets and damage spreads between them. Great for clearing scattered adds and pressuring whole groups in the Dark Zone.",
+      "ratings": {
+        "dano": 84,
+        "sobrevivencia": 52,
+        "utilidade": 58
+      },
+      "gear": [
+        [
+          "Mask",
+          "Negotiator's Dilemma",
+          "Set piece"
+        ],
+        [
+          "Chest",
+          "Negotiator's Dilemma",
+          "Set talent: crit marks"
+        ],
+        [
+          "Holster",
+          "Negotiator's Dilemma",
+          "Set piece"
+        ],
+        [
+          "Backpack",
+          "Ceska Vyroba — Vigilance",
+          "Total damage while you haven't been hit"
+        ],
+        [
+          "Gloves",
+          "Negotiator's Dilemma",
+          "Set piece"
+        ],
+        [
+          "Kneepads",
+          "Fox's Prayer",
+          "Damage to targets out of cover"
+        ]
+      ],
+      "weapons": [
+        "High-RPM FAMAS or Police M4",
+        "Dark Winter (Perfect Killer) for the DZ",
+        "Sidearm with Optimist"
+      ],
+      "attrs": [
+        "5–6 red cores",
+        "Crit up to 60%, the rest crit damage",
+        "One blue core for DZ trades"
+      ],
+      "skills": [
+        "Revive Hive",
+        "Decoy or Banshee Pulse"
+      ],
+      "tips": [
+        "Crits mark the target: switch between enemies to spread marks.",
+        "Against a single target, Striker wins — know when to swap.",
+        "In the DZ, marks ignore cover: constant pressure on the rival group."
+      ]
+    }
+  ]
+}

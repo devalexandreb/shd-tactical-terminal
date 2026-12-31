@@ -1,0 +1,670 @@
+{
+  "comum": {
+    "pt": {
+      "button": "◆ Protótipo",
+      "close": "◆ Fechar protótipo",
+      "closeWindow": "Fechar protótipo",
+      "kicker": "// Qualidade protótipo",
+      "title": "Versão <span>Protótipo</span> da build",
+      "noteTitle": "<span>Protótipo</span> na raid",
+      "intro": "Protótipo é a qualidade acima de High-End, nomeado e conjunto: o atributo parte do teto antigo e o novo teto chega a 1,5×. Um atributo já sai no novo máximo e cada peça ganha um augment (nível 1–10, escolhido no ProtoLab). A mesma build, só que empurrada além do limite.",
+      "protoCol": "Build protótipo",
+      "legendProto": "Converte p/ protótipo",
+      "legendExotic": "Exótico — não converte",
+      "attrsHead": "Atributos — teto normal → teto protótipo (por peça)",
+      "augHead": "Augments recomendados",
+      "staysHead": "Continua como está",
+      "howHead": "Como conseguir",
+      "how": "Drops e reservas da Escalada (tiers mais altos, rolls melhores) ou converter peça High-End, nomeada ou de conjunto elegível no ProtoLab com um Núcleo de Protótipo. Depois de converter, não dá mais para recalibrar nem otimizar — só o augment e o esquema (schematic) mudam a peça.",
+      "warn": "Em raid, incursão, Zona Cega e Conflito, o protótipo perde o bônus e volta ao valor de uma peça normal, sem vantagem nenhuma, e os aumentos (augments) desligam. O ganho cheio vale no resto do conteúdo."
+    },
+    "en": {
+      "button": "◆ Prototype",
+      "close": "◆ Close prototype",
+      "closeWindow": "Close prototype",
+      "kicker": "// Prototype quality",
+      "title": "<span>Prototype</span> version of the build",
+      "noteTitle": "<span>Prototype</span> in raids",
+      "intro": "Prototype is the quality above High-End, Named and Gear Set items: attributes start at the old cap and the new cap reaches up to 1.5×. One attribute rolls straight to the new maximum and every piece gains an augment (level 1–10, picked in the ProtoLab). The same build, pushed past the limit.",
+      "protoCol": "Prototype build",
+      "legendProto": "Converts to prototype",
+      "legendExotic": "Exotic — can't convert",
+      "attrsHead": "Attributes — normal cap → prototype cap (per piece)",
+      "augHead": "Recommended augments",
+      "staysHead": "Stays as it is",
+      "howHead": "How to get it",
+      "how": "Escalation drops and caches (higher tiers, better rolls), or convert an eligible High-End, Named or Gear Set piece in the ProtoLab with a Prototype Core. Once converted, it can no longer be recalibrated or optimized — only its augment and schematic can change it.",
+      "warn": "In raids, the incursion, the Dark Zone and Conflict, prototypes lose their bonus and go back to the value of a normal piece, with no advantage at all, and augments turn off. The full gain applies everywhere else."
+    }
+  },
+  "augments": {
+    "pt": {
+      "Echo": "Cada bala tem 1,2% → 3% de chance (nv. 1 → 10) de causar o dano em dobro.",
+      "Paradox": "1,5% → 6% de chance por tiro de devolver 2 balas ao pente.",
+      "Quantum": "Pós-nerf (Y8S4.1): 1,6% → 4,3% de chance (nv. 1 → 10) de ganhar, por 2s, 65% de resistência a dano + 5% por proteção balística equipada, até 95% no PvE (PvP: 30% + 5% por proteção balística, até 60%). Não renova enquanto estiver ativo — não é mais imunidade.",
+      "Entropy": "Vida aumentada em 5% → 14% da sua armadura total base.",
+      "Amalgam": "Acerto tem 1,6% → 4,3% de chance de aplicar um efeito de status aleatório (recarga de 5s).",
+      "Trapper": "Duração dos efeitos de status que você aplica +5% → +14%.",
+      "Anomaly": "Você se cura em 4% → 8,5% do dano causado pelas suas habilidades.",
+      "Synesthesia": "Acerto tem 5% → 14% de chance de reduzir as recargas de habilidade em 0,2s."
+    },
+    "en": {
+      "Echo": "Each bullet has a 1.2% → 3% chance (lvl 1 → 10) to deal its damage twice.",
+      "Paradox": "1.5% → 6% chance per shot to return 2 rounds to the magazine.",
+      "Quantum": "Post-nerf (Y8S4.1): 1.6% → 4.3% chance (lvl 1 → 10) to gain, for 2s, 65% damage resistance + 5% per armor core equipped, up to 95% in PvE (PvP: 30% + 5% per core, up to 60%). Does not refresh while active — no longer immunity.",
+      "Entropy": "Health increased by 5% → 14% of your base total armor.",
+      "Amalgam": "Hits have a 1.6% → 4.3% chance to apply a random status effect (5s cooldown).",
+      "Trapper": "Status effects you apply last +5% → +14% longer.",
+      "Anomaly": "You heal for 4% → 8.5% of the damage your skills deal.",
+      "Synesthesia": "Hits have a 5% → 14% chance to cut skill cooldowns by 0.2s."
+    }
+  },
+  "builds": {
+    "pt": {
+      "striker": {
+        "focus": "Cinco dos seis núcleos vermelhos em protótipo (as luvas exóticas ficam de fora): o dano de arma por peça convertida salta de 15% para até 22,5% e o crítico passa do teto antigo sem esforço — sobra atributo para dano crítico.",
+        "attrs": [
+          [
+            "Dano de arma",
+            "15%",
+            "22,5%"
+          ],
+          [
+            "Chance de crítico",
+            "6%",
+            "9%"
+          ],
+          [
+            "Dano crítico",
+            "12%",
+            "18%"
+          ],
+          [
+            "Dano de rifle de assalto (arma)",
+            "15%",
+            "22,5%"
+          ]
+        ],
+        "augments": [
+          [
+            "Echo",
+            "Dano em dobro de graça em cima dos acúmulos do conjunto."
+          ],
+          [
+            "Paradox",
+            "Pente que se repõe sozinho = menos recarga, acúmulos sempre vivos."
+          ],
+          [
+            "Amalgam",
+            "Sem núcleo azul, o Quantum pós-nerf não escala e não vale o slot aqui — status aleatório pressiona sem parar o DPS."
+          ]
+        ],
+        "exoticSlots": [
+          4
+        ],
+        "stays": "As luvas Favoritos (Overdogs) são exóticas e não convertem — o resto da build (conjunto, Equalizer, Lexington e GR9) vira protótipo."
+      },
+      "hunters": {
+        "focus": "Dano de submetralhadora e crítico mais altos, com os núcleos azuis rendendo até 255 mil de armadura por peça para aguentar a curta distância.",
+        "attrs": [
+          [
+            "Dano de arma",
+            "15%",
+            "22,5%"
+          ],
+          [
+            "Chance de crítico (submetralhadora)",
+            "21%",
+            "31,5%"
+          ],
+          [
+            "Dano crítico",
+            "12%",
+            "18%"
+          ],
+          [
+            "Proteção balística",
+            "170 mil",
+            "255 mil"
+          ]
+        ],
+        "augments": [
+          [
+            "Amalgam",
+            "Status aleatório alimenta o Intimidar e mantém a pressão jogando colado."
+          ],
+          [
+            "Echo",
+            "Mais dano em dobro no meio da multidão desorientada."
+          ],
+          [
+            "Quantum",
+            "Com os 1–2 núcleos azuis da build, sobe para 70–75% de resistência por 2s no PvE: ajuda jogando colado no inimigo, mas longe do teto de 95%."
+          ]
+        ],
+        "exoticSlots": [],
+        "stays": "Só a Ouroboros, a arma exótica da build, não converte — conjunto, colete Grupo Sombra, mochila Matador, Rock'n'Roll e Tiro Veloz viram protótipo."
+      },
+      "future": {
+        "focus": "O pulo maior é o nível de habilidade: cada peça protótipo com núcleo amarelo vale 1,5 nível — 4 peças já fecham o nível 6 e liberam espaço na build.",
+        "attrs": [
+          [
+            "Núcleo de nível de habilidade",
+            "1",
+            "1,5"
+          ],
+          [
+            "Habilidades de conserto",
+            "20%",
+            "30%"
+          ],
+          [
+            "Aceleração de habilidade",
+            "12%",
+            "18%"
+          ]
+        ],
+        "augments": [
+          [
+            "Synesthesia",
+            "Atirar encurta a recarga da colmeia de cura e do lançador de cura."
+          ],
+          [
+            "Paradox",
+            "Sem núcleo azul, o Quantum pós-nerf não escala — pente que se repõe mantém os tiros da Escorpião e da Canhoto sem pausa."
+          ],
+          [
+            "Entropy",
+            "Mais vida a partir da armadura, sem gastar núcleo azul."
+          ]
+        ],
+        "exoticSlots": [
+          4
+        ],
+        "stays": "As luvas UEPN (BTSU) e a Escorpião (Scorpio) são exóticas e não convertem — peças do conjunto, mochila nomeada da Usina Gética (ou a opção da Alps), Canhoto e Tiro Veloz viram protótipo."
+      },
+      "skill": {
+        "focus": "Núcleo amarelo protótipo vale 1,5 nível de habilidade: dá para fechar o nível 6 com 4 peças e trocar o resto por dano ou sobrevivência.",
+        "attrs": [
+          [
+            "Núcleo de nível de habilidade",
+            "1",
+            "1,5"
+          ],
+          [
+            "Dano de habilidade",
+            "10%",
+            "15%"
+          ],
+          [
+            "Aceleração de habilidade",
+            "12%",
+            "18%"
+          ],
+          [
+            "Habilidades de conserto",
+            "20%",
+            "30%"
+          ]
+        ],
+        "augments": [
+          [
+            "Anomaly",
+            "Torreta e drone curando você enquanto derretem a sala."
+          ],
+          [
+            "Synesthesia",
+            "Tiros do Capacitor trazendo as habilidades de volta mais rápido."
+          ],
+          [
+            "Echo",
+            "Sem núcleo azul, o Quantum pós-nerf não escala — melhor dano em dobro nos tiros do Capacitor entre uma habilidade e outra."
+          ]
+        ],
+        "exoticSlots": [
+          2
+        ],
+        "stays": "O coldre Forma de Onda (Waveform) e o Capacitor são exóticos e não convertem — marcas e colete viram protótipo."
+      },
+      "eclipse": {
+        "focus": "Efeitos de status até 15% por peça e núcleo amarelo valendo 1,5 nível: a fogueira fica mais forte e dura mais.",
+        "attrs": [
+          [
+            "Núcleo de nível de habilidade",
+            "1",
+            "1,5"
+          ],
+          [
+            "Efeitos de status",
+            "10%",
+            "15%"
+          ],
+          [
+            "Dano de habilidade",
+            "10%",
+            "15%"
+          ],
+          [
+            "Aceleração de habilidade",
+            "12%",
+            "18%"
+          ]
+        ],
+        "augments": [
+          [
+            "Trapper",
+            "Status durando mais = mais tempo espalhando pela multidão."
+          ],
+          [
+            "Amalgam",
+            "Tiro aplicando status aleatório entre uma mina e outra."
+          ],
+          [
+            "Anomaly",
+            "O dano ao longo do tempo devolvendo vida para você."
+          ]
+        ],
+        "exoticSlots": [
+          0
+        ],
+        "stays": "A máscara Vil (Vile) e a Escorpião (Scorpio) são exóticas e não convertem — conjunto e colete viram protótipo."
+      },
+      "foundry": {
+        "noteOnly": true
+      },
+      "tank-efeitos": {
+        "noteOnly": true
+      },
+      "medico-paraiso": {
+        "noteOnly": true
+      },
+      "hotshot": {
+        "focus": "Dano de tiro na cabeça de rifle de precisão até 166% na arma e 15% por peça de equipamento: o tiro único fica ainda mais definitivo.",
+        "attrs": [
+          [
+            "Dano de arma",
+            "15%",
+            "22,5%"
+          ],
+          [
+            "Dano de tiro na cabeça (equipamento)",
+            "10%",
+            "15%"
+          ],
+          [
+            "Dano de tiro na cabeça (rifle de precisão)",
+            "111%",
+            "166%"
+          ],
+          [
+            "Dano crítico",
+            "12%",
+            "18%"
+          ]
+        ],
+        "augments": [
+          [
+            "Echo",
+            "Chance de o tiro perfeito valer por dois."
+          ],
+          [
+            "Entropy",
+            "Um colchão de vida para build de papel."
+          ],
+          [
+            "Paradox",
+            "Sem núcleo azul, o Quantum pós-nerf não escala e sai da recomendação — balas de volta ao pente salvam o tiro de sequência."
+          ]
+        ],
+        "exoticSlots": [
+          3
+        ],
+        "stays": "A mochila Lembrancinha (Memento) e a Nêmesis (Nemesis) são exóticas e não convertem — conjunto, colete e A Morte Branca viram protótipo."
+      },
+      "negotiator": {
+        "focus": "Sem peça exótica no equipamento: a build inteira converte. Crítico e dano de arma acima do teto antigo espalham marca ainda mais rápido.",
+        "attrs": [
+          [
+            "Dano de arma",
+            "15%",
+            "22,5%"
+          ],
+          [
+            "Chance de crítico",
+            "6%",
+            "9%"
+          ],
+          [
+            "Dano crítico",
+            "12%",
+            "18%"
+          ],
+          [
+            "Proteção balística",
+            "170 mil",
+            "255 mil"
+          ]
+        ],
+        "augments": [
+          [
+            "Echo",
+            "Dano em dobro também se distribui entre os marcados."
+          ],
+          [
+            "Amalgam",
+            "Status aleatório pressionando o grupo inteiro."
+          ],
+          [
+            "Paradox",
+            "Menos recarga, mais tempo marcando alvos."
+          ]
+        ],
+        "exoticSlots": [],
+        "stays": "Nada fica para trás: conjunto, mochila Česká, joelheiras Oração de Ateu e as armas nomeadas/High-End convertem."
+      }
+    },
+    "en": {
+      "striker": {
+        "focus": "Five of the six red cores as prototype (the exotic gloves sit this out): weapon damage per converted piece jumps from 15% to up to 22.5% and crit blows past the old cap — freeing attributes for crit damage.",
+        "attrs": [
+          [
+            "Weapon damage",
+            "15%",
+            "22.5%"
+          ],
+          [
+            "Critical hit chance",
+            "6%",
+            "9%"
+          ],
+          [
+            "Critical hit damage",
+            "12%",
+            "18%"
+          ],
+          [
+            "Assault rifle damage (weapon)",
+            "15%",
+            "22.5%"
+          ]
+        ],
+        "augments": [
+          [
+            "Echo",
+            "Free double damage on top of your set stacks."
+          ],
+          [
+            "Paradox",
+            "A self-refilling magazine means fewer reloads and stacks that never drop."
+          ],
+          [
+            "Amalgam",
+            "With no blue cores, post-nerf Quantum does not scale and is not worth the slot here — random status keeps the pressure on without stopping your DPS."
+          ]
+        ],
+        "exoticSlots": [
+          4
+        ],
+        "stays": "The Overdogs gloves are exotic and can't convert — the rest of the build (set, Equalizer, Lexington and GR9) becomes prototype."
+      },
+      "hunters": {
+        "focus": "Higher SMG damage and crit, with blue cores worth up to 255k armor per piece to survive at point-blank range.",
+        "attrs": [
+          [
+            "Weapon damage",
+            "15%",
+            "22.5%"
+          ],
+          [
+            "Critical hit chance (SMG)",
+            "21%",
+            "31.5%"
+          ],
+          [
+            "Critical hit damage",
+            "12%",
+            "18%"
+          ],
+          [
+            "Armor",
+            "170k",
+            "255k"
+          ]
+        ],
+        "augments": [
+          [
+            "Amalgam",
+            "Random status feeds Intimidate and keeps the pressure on up close."
+          ],
+          [
+            "Echo",
+            "More double damage in the middle of the disoriented crowd."
+          ],
+          [
+            "Quantum",
+            "With the build's 1–2 blue cores it reaches 70–75% resistance for 2s in PvE: handy in the enemy's face, but well short of the 95% cap."
+          ]
+        ],
+        "exoticSlots": [],
+        "stays": "Only Ouroboros, the build's exotic weapon, can't convert — the set, Shadow Group chest, Matador backpack, Rock'n'Roll and Quickstep become prototype."
+      },
+      "future": {
+        "focus": "The biggest jump is Skill Tier: each prototype piece with a yellow core counts as 1.5 tiers — 4 pieces already reach tier 6 and free up room in the build.",
+        "attrs": [
+          [
+            "Skill Tier core",
+            "1",
+            "1.5"
+          ],
+          [
+            "Repair skills",
+            "20%",
+            "30%"
+          ],
+          [
+            "Skill haste",
+            "12%",
+            "18%"
+          ]
+        ],
+        "augments": [
+          [
+            "Synesthesia",
+            "Shooting shortens Restorer Hive and healing launcher cooldowns."
+          ],
+          [
+            "Paradox",
+            "With no blue cores, post-nerf Quantum does not scale — a self-refilling magazine keeps Scorpio and Lefty shots going without a pause."
+          ],
+          [
+            "Entropy",
+            "More health from your armor, no blue core spent."
+          ]
+        ],
+        "exoticSlots": [
+          4
+        ],
+        "stays": "The BTSU Datagloves and Scorpio are exotic and can't convert — the set pieces, the named Usina Gética backpack (or the Alps option), Lefty and Quickstep become prototype."
+      },
+      "skill": {
+        "focus": "A prototype yellow core counts as 1.5 Skill Tiers: reach tier 6 with 4 pieces and spend the rest on damage or survivability.",
+        "attrs": [
+          [
+            "Skill Tier core",
+            "1",
+            "1.5"
+          ],
+          [
+            "Skill damage",
+            "10%",
+            "15%"
+          ],
+          [
+            "Skill haste",
+            "12%",
+            "18%"
+          ],
+          [
+            "Repair skills",
+            "20%",
+            "30%"
+          ]
+        ],
+        "augments": [
+          [
+            "Anomaly",
+            "Turret and drone healing you while they melt the room."
+          ],
+          [
+            "Synesthesia",
+            "Capacitor shots bringing your skills back faster."
+          ],
+          [
+            "Echo",
+            "With no blue cores, post-nerf Quantum does not scale — double damage on Capacitor shots between skills pays off more."
+          ]
+        ],
+        "exoticSlots": [
+          2
+        ],
+        "stays": "The Waveform holster and Capacitor are exotic and can't convert — the brands and chest become prototype."
+      },
+      "eclipse": {
+        "focus": "Status effects up to 15% per piece and yellow cores worth 1.5 Skill Tiers: the bonfire burns hotter and longer.",
+        "attrs": [
+          [
+            "Skill Tier core",
+            "1",
+            "1.5"
+          ],
+          [
+            "Status effects",
+            "10%",
+            "15%"
+          ],
+          [
+            "Skill damage",
+            "10%",
+            "15%"
+          ],
+          [
+            "Skill haste",
+            "12%",
+            "18%"
+          ]
+        ],
+        "augments": [
+          [
+            "Trapper",
+            "Longer status means more time spreading through the crowd."
+          ],
+          [
+            "Amalgam",
+            "Shots applying random status between seeker mines."
+          ],
+          [
+            "Anomaly",
+            "Damage over time returning health to you."
+          ]
+        ],
+        "exoticSlots": [
+          0
+        ],
+        "stays": "The Vile mask and Scorpio are exotic and can't convert — the set and chest become prototype."
+      },
+      "foundry": {
+        "noteOnly": true
+      },
+      "tank-efeitos": {
+        "noteOnly": true
+      },
+      "medico-paraiso": {
+        "noteOnly": true
+      },
+      "hotshot": {
+        "focus": "Marksman headshot damage up to 166% on the weapon and 15% per gear piece: the one-shot kill gets even more final.",
+        "attrs": [
+          [
+            "Weapon damage",
+            "15%",
+            "22.5%"
+          ],
+          [
+            "Headshot damage (gear)",
+            "10%",
+            "15%"
+          ],
+          [
+            "Headshot damage (marksman rifle)",
+            "111%",
+            "166%"
+          ],
+          [
+            "Critical hit damage",
+            "12%",
+            "18%"
+          ]
+        ],
+        "augments": [
+          [
+            "Echo",
+            "A chance for the perfect shot to count double."
+          ],
+          [
+            "Entropy",
+            "A health cushion for a paper build."
+          ],
+          [
+            "Paradox",
+            "With no blue cores, post-nerf Quantum does not scale and drops out of the picks — rounds back in the magazine save the follow-up shot."
+          ]
+        ],
+        "exoticSlots": [
+          3
+        ],
+        "stays": "The Memento backpack and Nemesis are exotic and can't convert — the set, chest and White Death become prototype."
+      },
+      "negotiator": {
+        "focus": "No exotic gear piece: the whole build converts. Crit and weapon damage above the old cap spread marks even faster.",
+        "attrs": [
+          [
+            "Weapon damage",
+            "15%",
+            "22.5%"
+          ],
+          [
+            "Critical hit chance",
+            "6%",
+            "9%"
+          ],
+          [
+            "Critical hit damage",
+            "12%",
+            "18%"
+          ],
+          [
+            "Armor",
+            "170k",
+            "255k"
+          ]
+        ],
+        "augments": [
+          [
+            "Echo",
+            "Double damage also spreads across marked targets."
+          ],
+          [
+            "Amalgam",
+            "Random status pressuring the whole group."
+          ],
+          [
+            "Paradox",
+            "Fewer reloads, more time marking targets."
+          ]
+        ],
+        "exoticSlots": [],
+        "stays": "Nothing is left behind: the set, Ceska backpack, Fox's Prayer kneepads and the Named/High-End weapons all convert."
+      }
+    }
+  }
+}

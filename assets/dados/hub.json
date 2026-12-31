@@ -1,0 +1,200 @@
+{
+  "prioridades": {
+    "pt": [
+      {
+        "titulo": "Projeto semanal de exótico",
+        "descricao": "Complete o projeto da semana na Base de Operações — um exótico garantido, sem depender de sorte."
+      },
+      {
+        "titulo": "Contagem Regressiva (Countdown) em Heroico",
+        "descricao": "Melhor farm de créditos da Contagem Regressiva para comprar reservas de exótico e peças nomeadas."
+      },
+      {
+        "titulo": "O Ápice (Summit) — andar 100",
+        "descricao": "Diretivas ligadas rendem XP de SHD e saque selecionado do conjunto que você escolher."
+      },
+      {
+        "titulo": "Incursão Paradise Lost",
+        "descricao": "Chance da Ouroboros e da máscara do Wright. Grupo fechado e comunicação fazem a diferença."
+      },
+      {
+        "titulo": "Zona Cega (Dark Zone) com cautela",
+        "descricao": "Loot contaminado é forte, mas extração sem grupo é convite pra renegado. Vá preparado."
+      }
+    ],
+    "en": [
+      {
+        "titulo": "Weekly exotic project",
+        "descricao": "Complete the weekly project at the Base of Operations — a guaranteed exotic, no drop luck needed."
+      },
+      {
+        "titulo": "Countdown on Heroic",
+        "descricao": "Best Countdown credit farm for exotic caches and named pieces."
+      },
+      {
+        "titulo": "Summit — floor 100",
+        "descricao": "Directives on mean SHD XP and targeted loot for the set you choose."
+      },
+      {
+        "titulo": "Paradise Lost incursion",
+        "descricao": "A shot at Ouroboros and Wright's mask. A full group and communication make the difference."
+      },
+      {
+        "titulo": "Dark Zone with caution",
+        "descricao": "Contaminated loot is strong, but extracting solo invites rogues. Go prepared."
+      }
+    ]
+  },
+  "ameacas": {
+    "pt": [
+      [
+        "Pata Negra (Black Tusk)",
+        "Tecnologia militar, robôs e Cães de Guerra (Warhounds)",
+        96
+      ],
+      [
+        "Herdeiros (True Sons)",
+        "Disciplina militar e fogo pesado",
+        78
+      ],
+      [
+        "Exilados (Outcasts)",
+        "Explosivos e suicidas",
+        70
+      ],
+      [
+        "Hienas (Hyenas)",
+        "Número e agressividade",
+        58
+      ],
+      [
+        "Cremadores (Cleaners)",
+        "Lança-chamas e controle de área",
+        64
+      ],
+      [
+        "Rikers",
+        "Detentos fugitivos — brutalidade a curta distância",
+        52
+      ]
+    ],
+    "en": [
+      [
+        "Black Tusk",
+        "Military tech, robots and Warhounds",
+        96
+      ],
+      [
+        "True Sons",
+        "Military discipline and heavy fire",
+        78
+      ],
+      [
+        "Outcasts",
+        "Explosives and suicide bombers",
+        70
+      ],
+      [
+        "Hyenas",
+        "Numbers and aggression",
+        58
+      ],
+      [
+        "Cleaners",
+        "Flamethrowers and area control",
+        64
+      ],
+      [
+        "Rikers",
+        "Close-range brutality",
+        52
+      ]
+    ]
+  },
+  "ticker": {
+    "pt": [
+      [
+        "ALERTA",
+        "Atividade da Pata Negra (Black Tusk) no Capitólio"
+      ],
+      [
+        "FARM",
+        "Contagem Regressiva em Heroico rende o melhor crédito/hora"
+      ],
+      [
+        "META",
+        "Agressor + Motor de Santelmo segue o DPS padrão de raid"
+      ],
+      [
+        "INCURSÃO",
+        "Ouroboros só cai na Paradise Lost"
+      ],
+      [
+        "DICA",
+        "Teto de chance de crítico: 60%. O resto é desperdício"
+      ],
+      [
+        "ÁPICE",
+        "Diretivas ligadas = XP de SHD em dobro"
+      ],
+      [
+        "ZONA CEGA",
+        "Extração sem grupo é convite para renegado"
+      ],
+      [
+        "PROJETO",
+        "Exótico garantido toda semana na Base de Operações"
+      ]
+    ],
+    "en": [
+      [
+        "ALERT",
+        "Black Tusk activity at the Capitol"
+      ],
+      [
+        "FARM",
+        "Countdown on Heroic gives the best credits per hour"
+      ],
+      [
+        "META",
+        "Striker + St. Elmo's is still the standard raid DPS"
+      ],
+      [
+        "INCURSION",
+        "Ouroboros only drops in Paradise Lost"
+      ],
+      [
+        "TIP",
+        "Critical hit chance cap: 60%. Anything above is wasted"
+      ],
+      [
+        "SUMMIT",
+        "Directives on = double SHD XP"
+      ],
+      [
+        "DZ",
+        "Extracting solo is an invitation for rogues"
+      ],
+      [
+        "PROJECT",
+        "Guaranteed exotic every week at the Base of Operations"
+      ]
+    ]
+  },
+  "alertas": {
+    "pt": [
+      "PATA NEGRA (BLACK TUSK) NO CAPITÓLIO",
+      "HERDEIROS (TRUE SONS) NO MONUMENTO",
+      "ATIVIDADE NA ZONA CEGA",
+      "CAÇADOR AVISTADO — SETOR OESTE",
+      "CONVOI DE SUPRIMENTOS DETECTADO"
+    ],
+    "en": [
+      "BLACK TUSK AT THE CAPITOL",
+      "TRUE SONS AT THE MONUMENT",
+      "ACTIVITY IN THE DARK ZONE",
+      "HUNTER SPOTTED — WEST SECTOR",
+      "SUPPLY CONVOY DETECTED"
+    ]
+  }
+}

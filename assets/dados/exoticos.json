@@ -1,0 +1,326 @@
+{
+  "pt": [
+    {
+      "name": "Ouroboros",
+      "type": "Arma",
+      "kind": "Submetralhadora",
+      "talent": "Picada de Cobra (Snakebite)",
+      "src": "Incursão Paradise Lost",
+      "desc": "A submetralhadora mais forte do jogo: cadência insana e dano que escala com tiros acertados em sequência. O prêmio máximo da incursão.",
+      "use": "Builds de submetralhadora de curta distância e DPS de janela curta. Exige mira colada no alvo.",
+      "builds": "Fúria do Caçador, Agressor de submetralhadora"
+    },
+    {
+      "name": "Lady Morte (Lady Death)",
+      "type": "Arma",
+      "kind": "Submetralhadora",
+      "talent": "Respire Livre (Breathe Free)",
+      "src": "Mundo aberto / reservas de exótico",
+      "desc": "Mover-se carrega dano; matar recarrega e acelera você. A submetralhadora de quem joga correndo de cobertura em cobertura.",
+      "use": "Solo agressivo e Zona Cega (Dark Zone). Combina com qualquer build que recompensa mobilidade.",
+      "builds": "Fúria do Caçador, builds de Zona Cega"
+    },
+    {
+      "name": "Tiro pela Culatra (Backfire)",
+      "type": "Arma",
+      "kind": "Submetralhadora",
+      "talent": "Pagamento em Espécie (Payment in Kind)",
+      "src": "Mundo aberto / projeto semanal",
+      "desc": "Cada tiro empilha dano crítico, mas o sangramento volta para você. Risco calculado, recompensa absurda.",
+      "use": "Com Fúria do Caçador e resistência a sangramento, vira a submetralhadora de maior teto de dano do jogo.",
+      "builds": "Fúria do Caçador"
+    },
+    {
+      "name": "Motor de Santelmo (St. Elmo's Engine)",
+      "type": "Arma",
+      "kind": "Rifle de assalto",
+      "talent": "Actum Est",
+      "src": "Mundo aberto / reservas de exótico",
+      "desc": "Pente gigante e choque elétrico em área a cada 100 tiros. Controla multidão enquanto derrete alvo único — o rifle definitivo do meta.",
+      "use": "Arma principal de qualquer build de DPS com rifle de assalto. O choque salva o grupo em Lendário.",
+      "builds": "Agressor, Dilema do Negociador"
+    },
+    {
+      "name": "Capacitor",
+      "type": "Arma",
+      "kind": "Rifle de assalto",
+      "talent": "Capacitância (Capacitance)",
+      "src": "Desafios do Ápice (Summit)",
+      "desc": "Dano de arma e de habilidade se alimentando mutuamente a cada tiro e uso de habilidade. A arma que toda build amarela quer equipar.",
+      "use": "Curandeiro e build de habilidade: você atira para aumentar o dano das habilidades e usa habilidades para aumentar o dano dos tiros.",
+      "builds": "Iniciativa Futura, Torreta e Drone"
+    },
+    {
+      "name": "Escorpião (Scorpio)",
+      "type": "Arma",
+      "kind": "Escopeta",
+      "talent": "Choque Séptico (Septic Shock)",
+      "src": "Mundo aberto / reservas de exótico",
+      "desc": "Cada tiro aplica um efeito de status diferente em sequência — veneno, choque, desorientação. Controle total a curta distância.",
+      "use": "Builds de efeito de status e controle, e como arma de emergência contra elite que colou em você.",
+      "builds": "Protocolo Eclipse, tanque"
+    },
+    {
+      "name": "Portador da Águia (Eagle Bearer)",
+      "type": "Arma",
+      "kind": "Rifle de assalto",
+      "talent": "Tenacidade (Tenacity)",
+      "src": "Raid Terra de Cego (Dark Hours)",
+      "desc": "O troféu clássico da primeira raid: dano alto, estabilidade e um talento que premia eliminação com proteção. Símbolo de status desde 2019.",
+      "use": "DPS de rifle de assalto em qualquer conteúdo. Ainda compete com os exóticos novos.",
+      "builds": "Agressor, DPS geral"
+    },
+    {
+      "name": "O Voraz (The Ravenous)",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Geri e Freki (Geri and Freki)",
+      "src": "Operação Iron Horse (raid)",
+      "desc": "Rifle de dois canos que alterna tiros e empilha dano massivo no alvo marcado. DPS de chefe como poucos.",
+      "use": "Lutas longas contra alvo único, especialmente raids.",
+      "builds": "DPS de rifle, Agressor"
+    },
+    {
+      "name": "Nêmesis (Nemesis)",
+      "type": "Arma",
+      "kind": "Rifle de precisão",
+      "talent": "Flagelo (Scourge)",
+      "src": "Projeto de exótico (peças de invasões)",
+      "desc": "O tiro carregado mais forte do jogo. Segure, mire, apague um elite da existência. Montada peça a peça nas invasões semanais.",
+      "use": "Builds de tiro na cabeça e aberturas de luta contra alvo prioritário.",
+      "builds": "Vulcão Caçador de Cabeças"
+    },
+    {
+      "name": "Lembrancinha (Memento)",
+      "type": "Equipamento",
+      "kind": "Mochila",
+      "talent": "Morte Confirmada (Kill Confirmed)",
+      "src": "Mundo aberto / reservas de exótico",
+      "desc": "Eliminações derrubam troféus que empilham dano, armadura e regeneração — e o acúmulo longo dura minutos. A mochila mais versátil do jogo.",
+      "use": "Solo e híbridos: qualquer build que mata rápido fica mais forte e mais resistente.",
+      "builds": "Vulcão, híbridos"
+    },
+    {
+      "name": "Mochila de Mensageiro NinjaBike (NinjaBike Messenger)",
+      "type": "Equipamento",
+      "kind": "Mochila",
+      "talent": "Engenhoso (Resourceful)",
+      "src": "Mundo aberto / reservas de exótico",
+      "desc": "Conta como peça de todos os conjuntos e marcas equipados. Abre combinações impossíveis: dois bônus de 3 peças ao mesmo tempo.",
+      "use": "Builds criativas e híbridas que precisam fechar dois conjuntos sem gastar 8 espaços.",
+      "builds": "Híbridos, builds experimentais"
+    },
+    {
+      "name": "Sistema de Armadura Tardígrado (Tardigrade Armor System)",
+      "type": "Equipamento",
+      "kind": "Colete",
+      "talent": "Nanorrevestimento Ablativo (Ablative Nano-Plating)",
+      "src": "Mundo aberto / reservas de exótico",
+      "desc": "Quando um aliado cai, o grupo inteiro ganha armadura bônus. O seguro contra derrota total nas raids e no Lendário.",
+      "use": "Tanque e suporte em conteúdo de grupo difícil. Um por grupo basta.",
+      "builds": "Suporte de raid"
+    },
+    {
+      "name": "Vil (Vile)",
+      "type": "Equipamento",
+      "kind": "Máscara",
+      "talent": "Entrega Tóxica (Toxic Delivery)",
+      "src": "Mundo aberto / reservas de exótico",
+      "desc": "Inimigos com efeito de status tomam dano ao longo do tempo extra. A máscara que faz build de efeito de status derreter multidão.",
+      "use": "Protocolo Eclipse e qualquer build focada em fogo, sangramento ou veneno.",
+      "builds": "Protocolo Eclipse"
+    },
+    {
+      "name": "Catarse (Catharsis)",
+      "type": "Equipamento",
+      "kind": "Máscara",
+      "talent": "Ciclo Vicioso (Vicious Cycle)",
+      "src": "Mundo aberto / reservas de exótico",
+      "desc": "Dano recebido vira regeneração e dano de arma em ciclo. Sobrevivência e DPS na mesma peça para quem joga na linha de frente.",
+      "use": "Builds híbridas e de curta distância que tomam dano de propósito.",
+      "builds": "Híbridos, Fúria do Caçador"
+    },
+    {
+      "name": "Luvas de Dados UEPN (BTSU Datagloves)",
+      "type": "Equipamento",
+      "kind": "Luvas",
+      "talent": "Overclock de Transferência (Transference Overclock)",
+      "src": "Mundo aberto / reservas de exótico",
+      "desc": "Detonar sua colmeia coloca o grupo inteiro em sobrecarga. As luvas que transformam o curandeiro em amplificador de DPS do time.",
+      "use": "Curandeiro de raid: coordene a sobrecarga com a janela de dano do grupo.",
+      "builds": "Iniciativa Futura"
+    },
+    {
+      "name": "Forma de Onda (Waveform)",
+      "type": "Equipamento",
+      "kind": "Coldre",
+      "talent": "Corrente Alternada (Alternating Current)",
+      "src": "Mundo aberto / reservas de exótico",
+      "desc": "Bônus de dano de habilidade que alterna entre suas duas habilidades a cada poucos segundos. Dano grátis para quem usa duas habilidades ofensivas.",
+      "use": "Torreta e Drone e qualquer build de duas habilidades de dano.",
+      "builds": "Torreta e Drone"
+    }
+  ],
+  "en": [
+    {
+      "name": "Ouroboros",
+      "type": "Arma",
+      "kind": "SMG",
+      "talent": "Snakebite",
+      "src": "Paradise Lost incursion",
+      "desc": "The strongest SMG in the game: insane RPM and damage that scales with consecutive hits. The incursion's top prize.",
+      "use": "Close-range SMG builds and short damage windows. Demands aim glued to the target.",
+      "builds": "Hunter's Fury, Striker SMG"
+    },
+    {
+      "name": "Lady Death",
+      "type": "Arma",
+      "kind": "SMG",
+      "talent": "Breathe Free",
+      "src": "World drop / exotic caches",
+      "desc": "Moving charges damage; killing reloads and speeds you up. The SMG for running cover to cover.",
+      "use": "Aggressive solo and Dark Zone. Pairs with anything that rewards mobility.",
+      "builds": "Hunter's Fury, DZ builds"
+    },
+    {
+      "name": "Backfire",
+      "type": "Arma",
+      "kind": "SMG",
+      "talent": "Payment in Kind",
+      "src": "World drop / weekly project",
+      "desc": "Every shot stacks crit damage, but the bleed comes back at you. Calculated risk, absurd reward.",
+      "use": "With Hunter's Fury and bleed resistance, the highest-ceiling SMG in the game.",
+      "builds": "Hunter's Fury"
+    },
+    {
+      "name": "St. Elmo's Engine",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "Actum Est",
+      "src": "World drop / exotic caches",
+      "desc": "Huge magazine and area shock every 100 rounds. Controls crowds while melting single targets — the definitive meta rifle.",
+      "use": "Primary weapon for any rifle DPS build. The shock saves groups on Legendary.",
+      "builds": "Striker, Negotiator's Dilemma"
+    },
+    {
+      "name": "Capacitor",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "Capacitance",
+      "src": "Summit challenges",
+      "desc": "Weapon and skill damage feeding each other with every shot and skill use. The weapon every yellow build wants.",
+      "use": "Healer and skill builds: shoot to buff skills, use skills to buff shots.",
+      "builds": "Future Initiative, Turret & Drone"
+    },
+    {
+      "name": "Scorpio",
+      "type": "Arma",
+      "kind": "Shotgun",
+      "talent": "Septic Shock",
+      "src": "World drop / exotic caches",
+      "desc": "Each shot applies a different status in sequence — poison, shock, disorient. Total close-range control.",
+      "use": "Status and control builds, and as an emergency weapon against elites in your face.",
+      "builds": "Eclipse Protocol, tank"
+    },
+    {
+      "name": "Eagle Bearer",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "Tenacity",
+      "src": "Operation Dark Hours raid",
+      "desc": "The classic first-raid trophy: high damage, stability and a talent that rewards kills with protection. A status symbol since 2019.",
+      "use": "Rifle DPS in any content. Still competes with newer exotics.",
+      "builds": "Striker, general DPS"
+    },
+    {
+      "name": "Ravenous",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Ravenous",
+      "src": "Operation Iron Horse raid",
+      "desc": "A double-barreled rifle alternating shots and stacking massive damage on the marked target. Boss DPS like few others.",
+      "use": "Long single-target fights, especially raids.",
+      "builds": "Rifle DPS, Striker"
+    },
+    {
+      "name": "Nemesis",
+      "type": "Arma",
+      "kind": "Marksman rifle",
+      "talent": "Scourge",
+      "src": "Exotic project (invasion parts)",
+      "desc": "The strongest charged shot in the game. Hold, aim, erase an elite from existence. Assembled piece by piece in weekly invasions.",
+      "use": "Headshot builds and opening shots on priority targets.",
+      "builds": "Hotshot Headhunter"
+    },
+    {
+      "name": "Memento",
+      "type": "Equipamento",
+      "kind": "Backpack",
+      "talent": "Kill Confirmed",
+      "src": "World drop / exotic caches",
+      "desc": "Kills drop trophies stacking damage, armor and regeneration — and the long stack lasts minutes. The most versatile backpack in the game.",
+      "use": "Solo and hybrids: any build that kills fast gets stronger and tougher.",
+      "builds": "Hotshot, hybrids"
+    },
+    {
+      "name": "NinjaBike Messenger",
+      "type": "Equipamento",
+      "kind": "Backpack",
+      "talent": "Resourceful",
+      "src": "World drop / exotic caches",
+      "desc": "Counts as a piece of every equipped set and brand. Unlocks impossible combinations: two 3-piece bonuses at once.",
+      "use": "Creative hybrid builds that need two sets without spending 8 slots.",
+      "builds": "Hybrids, experimental builds"
+    },
+    {
+      "name": "Tardigrade Armor System",
+      "type": "Equipamento",
+      "kind": "Chest",
+      "talent": "Ablative Nano-Plating",
+      "src": "World drop / exotic caches",
+      "desc": "When an ally goes down, the whole group gains bonus armor. The anti-wipe insurance of raids and Legendary.",
+      "use": "Tank and support in hard group content. One per group is enough.",
+      "builds": "Raid support"
+    },
+    {
+      "name": "Vile",
+      "type": "Equipamento",
+      "kind": "Mask",
+      "talent": "Toxic Delivery",
+      "src": "World drop / exotic caches",
+      "desc": "Enemies with status effects take extra damage over time. The mask that makes status builds melt crowds.",
+      "use": "Eclipse Protocol and any fire, bleed or poison build.",
+      "builds": "Eclipse Protocol"
+    },
+    {
+      "name": "Catharsis",
+      "type": "Equipamento",
+      "kind": "Mask",
+      "talent": "Vicious Cycle",
+      "src": "World drop / exotic caches",
+      "desc": "Damage taken becomes regeneration and weapon damage in a cycle. Survivability and DPS in one piece for front-line players.",
+      "use": "Hybrid and close-range builds that take damage on purpose.",
+      "builds": "Hybrids, Hunter's Fury"
+    },
+    {
+      "name": "BTSU Datagloves",
+      "type": "Equipamento",
+      "kind": "Gloves",
+      "talent": "Transference Overclock",
+      "src": "World drop / exotic caches",
+      "desc": "Detonating your hive puts the whole group in Overcharge. The gloves that turn a healer into the team's DPS amplifier.",
+      "use": "Raid healer: coordinate Overcharge with the group's damage window.",
+      "builds": "Future Initiative"
+    },
+    {
+      "name": "Waveform",
+      "type": "Equipamento",
+      "kind": "Holster",
+      "talent": "Alternating Current",
+      "src": "World drop / exotic caches",
+      "desc": "A skill damage buff alternating between your two skills every few seconds. Free damage for two offensive skills.",
+      "use": "Turret & Drone and any two-damage-skill build.",
+      "builds": "Turret & Drone"
+    }
+  ]
+}

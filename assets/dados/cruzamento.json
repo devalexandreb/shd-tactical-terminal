@@ -1,0 +1,35 @@
+[
+  {
+    "item": "Contractor's Gloves",
+    "builds": [
+      "striker",
+      "negotiator"
+    ],
+    "nota": {
+      "pt": "Alternativa de dano a armadura para DPS",
+      "en": "Damage-to-armor alternative for DPS"
+    }
+  },
+  {
+    "item": "Classic M44 Carbine",
+    "builds": [
+      "hotshot"
+    ],
+    "nota": {
+      "pt": "Rifle de precisão para a build de tiro na cabeça",
+      "en": "Marksman rifle for the headshot build"
+    }
+  },
+  {
+    "item": "Backup Boomstick",
+    "builds": [
+      "hunters",
+      "eclipse",
+      "foundry"
+    ],
+    "nota": {
+      "pt": "Escopeta nomeada de reserva e controle",
+      "en": "Named backup shotgun for control"
+    }
+  }
+]

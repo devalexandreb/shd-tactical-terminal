@@ -1,0 +1,248 @@
+{
+  "pt": [
+    {
+      "name": "Senhores da Guerra de Nova York (Warlords of New York)",
+      "type": "Expansão — 3 de março de 2020",
+      "where": "Baixa Manhattan (Lower Manhattan), Nova York",
+      "desc": "A expansão que definiu o conteúdo final: volte a Nova York no verão para caçar Aaron Keener, o agente renegado que uniu as facções da cidade. É ela que libera o nível 40 e o relógio SHD — sem ela, o agente não entra no jogo de verdade.",
+      "items": [
+        [
+          "Campanha",
+          "5 missões principais e 8 secundárias ligadas entre si: derrube os 4 tenentes do Keener, na ordem que quiser, e feche a caçada a ele."
+        ],
+        [
+          "Mapa novo",
+          "4 zonas da Baixa Manhattan — Distrito Financeiro, Two Bridges, Battery Park e Centro Cívico — com o assentamento Refúgio (Haven) como base."
+        ],
+        [
+          "Progressão",
+          "Nível máximo 40 e o relógio SHD, a progressão infinita que alimenta todas as configurações do terminal."
+        ],
+        [
+          "Habilidades novas",
+          "Isca (Decoy), bomba adesiva explosiva, bomba adesiva incendiária e armadilha de fio (Tripwire Trap), uma de cada tenente derrubado."
+        ]
+      ],
+      "loot": [
+        "Nível 40 + relógio SHD",
+        "4 habilidades",
+        "Refúgio (Haven)",
+        "8 Caçadores (Hunters)"
+      ]
+    },
+    {
+      "name": "Batalha pelo Brooklyn (Battle for Brooklyn)",
+      "type": "DLC — 27 de maio de 2025",
+      "where": "Brooklyn Heights e Dumbo, Nova York",
+      "desc": "Os Incineradores (Cleaners) cruzaram o rio com a Chama Roxa (Purple Flame), que queima e corrói a armadura ao mesmo tempo, e quebraram a paz do assentamento do Brooklyn. DLC curta e direta, com impulso para o nível 40 incluído.",
+      "items": [
+        [
+          "Campanha",
+          "3 missões principais fora do mapa, 2 missões de história e 4 missões de mundo repetíveis, com os Rikers jogando lenha na fogueira."
+        ],
+        [
+          "Cobertura Inteligente (Smart Cover)",
+          "A habilidade clássica do primeiro jogo de volta, em duas variantes — Precisão e Fortificada — valendo no PvE e no PvP."
+        ],
+        [
+          "Caçadores do Brooklyn",
+          "8 enigmas novos e 8 máscaras para desbloquear, no padrão dos Caçadores (Hunters) de Washington."
+        ],
+        [
+          "Pontos de controle",
+          "Desafios próprios conforme a facção que segura o ponto e o nível de alerta dele."
+        ]
+      ],
+      "loot": [
+        "Máscara Catalisador (The Catalyst)",
+        "Cobertura Inteligente (Smart Cover)",
+        "Impulso de nível 40",
+        "Assentamento A Ponte (The Bridge)"
+      ]
+    },
+    {
+      "name": "Ecos do Central Park (Echoes of Central Park)",
+      "type": "DLC — 3 de novembro de 2026",
+      "where": "Upper West Side e Central Park, Nova York",
+      "desc": "A DLC mais recente e a maior das três: um Central Park tomado pelo mato, uma ameaça nova rondando a vegetação e três companheiros lutando do seu lado. A edição Deluxe só adiciona visuais — campanha, conteúdo final e saque vêm todos na edição padrão.",
+      "items": [
+        [
+          "Campanha",
+          "6 missões no Upper West Side, do Lincoln Square ao distrito Dakota, e 2 dentro do parque, passando pelo Museu de História Natural."
+        ],
+        [
+          "Companheiros",
+          "Brayleigh Callahan (atiradora de elite), Elwood Franklin (protetor) e Morse Feeney (assalto) — um por vez, e repetir a missão com outro muda o apoio e os diálogos."
+        ],
+        [
+          "Caçada e Contenção (The Hunt e Containment)",
+          "O conteúdo final repetível do parque: cace os 5 Guardiões — Hollow, Mire, Specter, Thorn e Vulture — cada um soltando sua variante de habilidade na primeira morte."
+        ],
+        [
+          "Lendário no parque",
+          "Desde dezembro de 2026, dificuldade Lendária no mundo aberto, na Caçada e na Contenção, com peças protótipo do conjunto novo."
+        ]
+      ],
+      "loot": [
+        "Ratel (rifle exótico)",
+        "Sentinel (Contenção Lendária)",
+        "Conjunto Protocolo Ápice (Apex Protocol)",
+        "6 variantes de habilidade",
+        "+50 de reserva (stash)",
+        "Impulso de nível 40"
+      ]
+    },
+    {
+      "name": "Passes e temporadas",
+      "type": "Temporada atual — Spearfall (Ano 8, Temporada 4)",
+      "where": "Desde 26 de novembro de 2026",
+      "desc": "Além das DLCs pagas, cada temporada traz passe próprio e conteúdo gratuito. A atual é Spearfall: a Presa Branca (White Tusk) entra em Washington sob o comando de Natalya Sokolova, com conteúdo programado até fevereiro de 2027.",
+      "items": [
+        [
+          "Passe de temporada",
+          "100 níveis nas trilhas gratuita e premium; a premium custa 1.000 Créditos Premium e pode ser usada desde o nível 1."
+        ],
+        [
+          "Catálogo de passes",
+          "Desde dezembro de 2026 dá para reabrir ou comprar passes perdidos — Shades of Red, Burden of Truth, Crossroads e The Pact — um ativo por vez."
+        ],
+        [
+          "Coleção Nova York (New York Collection)",
+          "Pacote com as 3 DLCs — Senhores da Guerra, Brooklyn e Central Park — mais impulso de nível 40, para quem está chegando agora."
+        ],
+        [
+          "Edição Elite (Elite Edition)",
+          "Jogo base mais as 3 DLCs num pacote só, também com impulso de nível 40."
+        ]
+      ],
+      "loot": [
+        "August (rifle exótico do passe)",
+        "Máscara Observador Avançado (Forward Observer)",
+        "Conjunto General de Campo (Field General)"
+      ]
+    }
+  ],
+  "en": [
+    {
+      "name": "Warlords of New York",
+      "type": "Expansion — March 3, 2020",
+      "where": "Lower Manhattan, New York",
+      "desc": "The expansion that defined the endgame: return to a summery New York to hunt Aaron Keener, the rogue agent who united the city's factions. It unlocks level 40 and the SHD watch — without it, an agent never really enters the game.",
+      "items": [
+        [
+          "Campaign",
+          "5 main missions and 8 interconnected side missions: take down Keener's 4 lieutenants in any order, then close the hunt on him."
+        ],
+        [
+          "New map",
+          "4 Lower Manhattan zones — Financial District, Two Bridges, Battery Park and Civic Center — with the Haven settlement as your base."
+        ],
+        [
+          "Progression",
+          "Level cap 40 and the SHD watch, the infinite progression feeding every build in this terminal."
+        ],
+        [
+          "New skills",
+          "Decoy, explosive sticky bomb, incendiary sticky bomb and tripwire trap, one from each lieutenant you drop."
+        ]
+      ],
+      "loot": [
+        "Level 40 + SHD watch",
+        "4 skills",
+        "Haven settlement",
+        "8 Hunters"
+      ]
+    },
+    {
+      "name": "Battle for Brooklyn",
+      "type": "DLC — May 27, 2025",
+      "where": "Brooklyn Heights and Dumbo, New York",
+      "desc": "The Cleaners crossed the river with Purple Flame, which burns and corrodes armor at the same time, and shattered the Brooklyn settlement's peace. A short, direct DLC with a level 40 boost included.",
+      "items": [
+        [
+          "Campaign",
+          "3 off-site main missions, 2 story missions and 4 replayable world missions, with the Rikers adding fuel to the fire."
+        ],
+        [
+          "Smart Cover",
+          "The first game's classic skill returns in two variants — Precision and Fortified — working in both PvE and PvP."
+        ],
+        [
+          "Brooklyn Hunters",
+          "8 new riddles and 8 masks to unlock, in the pattern of Washington's Hunters."
+        ],
+        [
+          "Control points",
+          "Their own challenges based on the faction holding the point and its alert level."
+        ]
+      ],
+      "loot": [
+        "The Catalyst exotic mask",
+        "Smart Cover skill",
+        "Level 40 boost",
+        "The Bridge settlement"
+      ]
+    },
+    {
+      "name": "Echoes of Central Park",
+      "type": "DLC — November 3, 2026",
+      "where": "Upper West Side and Central Park, New York",
+      "desc": "The newest DLC and the biggest of the three: an overgrown Central Park, a new threat lurking in the vegetation and three companions fighting beside you. The Deluxe edition only adds cosmetics — campaign, endgame and loot all come with the standard edition.",
+      "items": [
+        [
+          "Campaign",
+          "6 missions in the Upper West Side, from Lincoln Square to the Dakota District, and 2 inside the park, past the Natural History Museum."
+        ],
+        [
+          "Companions",
+          "Brayleigh Callahan (sniper), Elwood Franklin (protector) and Morse Feeney (assault) — one at a time, and replaying with another changes the support and the dialogue."
+        ],
+        [
+          "The Hunt and Containment",
+          "The park's replayable endgame: hunt the 5 Guardians — Hollow, Mire, Specter, Thorn and Vulture — each dropping its skill variant on your first kill."
+        ],
+        [
+          "Legendary in the park",
+          "Since December 2026, Legendary difficulty in the open world, The Hunt and Containment, with prototype pieces of the new set."
+        ]
+      ],
+      "loot": [
+        "The Ratel exotic rifle",
+        "Sentinel (Legendary Containment)",
+        "Apex Protocol gear set",
+        "6 skill variants",
+        "+50 stash space",
+        "Level 40 boost"
+      ]
+    },
+    {
+      "name": "Passes and seasons",
+      "type": "Current season — Spearfall (Year 8, Season 4)",
+      "where": "Since November 26, 2026",
+      "desc": "Beyond the paid DLCs, every season brings its own pass and free content. The current one is Spearfall: White Tusk enters Washington under Natalya Sokolova, with content scheduled through February 2027.",
+      "items": [
+        [
+          "Season pass",
+          "100 tiers across free and premium tracks; premium costs 1,000 Premium Credits and can be used from level 1."
+        ],
+        [
+          "Season Pass Catalogue",
+          "Since December 2026 you can reopen or buy missed passes — Shades of Red, Burden of Truth, Crossroads and The Pact — one active at a time."
+        ],
+        [
+          "New York Collection",
+          "A bundle with all 3 DLCs — Warlords, Brooklyn and Central Park — plus a level 40 boost, for agents arriving now."
+        ],
+        [
+          "Elite Edition",
+          "Base game plus all 3 DLCs in a single bundle, also with a level 40 boost."
+        ]
+      ],
+      "loot": [
+        "August (pass exotic rifle)",
+        "Forward Observer exotic mask",
+        "Field General gear set"
+      ]
+    }
+  ]
+}

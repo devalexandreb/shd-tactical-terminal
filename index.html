@@ -65,7 +65,7 @@
       Vídeos</button>
     <button class="navbtn" data-screen="arsenal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l9-9 4 4-9 9H3z"/><path d="M14 5l5 5M17 2l5 5-3 3-5-5z"/></svg>
-      Arsenal Exótico</button>
+      Arsenal</button>
     <button class="navbtn" data-screen="weekly">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4M8 15h.01M12 15h.01M16 15h.01"/></svg>
       Loot da Semana<span class="nav-badge" id="weeklyBadge" aria-hidden="true" hidden>0</span></button>
@@ -91,7 +91,7 @@
       </div>
       <div class="hero-stats">
         <div class="hstat"><div class="v">10</div><div class="l">Builds meta detalhadas</div></div>
-        <div class="hstat"><div class="v">16</div><div class="l">Exóticos catalogados</div></div>
+        <div class="hstat"><div class="v">85</div><div class="l">Exóticos catalogados</div></div>
         <div class="hstat"><div class="v">7</div><div class="l">Operações e modos</div></div>
         <div class="hstat"><div class="v">100</div><div class="l">Andares do Ápice (Summit)</div></div>
       </div>
@@ -123,8 +123,8 @@
         <span class="go">ABRIR MÓDULO →</span>
       </button>
       <button class="panel shortcut" data-goto="arsenal">
-        <span class="tag gold">16 exóticos</span>
-        <h3 style="margin-top:12px">Arsenal Exótico</h3>
+        <span class="tag gold">85 exóticos</span>
+        <h3 style="margin-top:12px">Arsenal</h3>
         <p class="sub">Onde conseguir, o que o talento faz e em qual build cada exótico brilha. Busca ao vivo.</p>
         <span class="go">ABRIR MÓDULO →</span>
       </button>
@@ -218,23 +218,22 @@
     <div class="sec-head">
       <div>
         <div class="kicker">// Equipamento classificado</div>
-        <h2>Arsenal Exótico</h2>
-        <p>Os exóticos que definem builds. Toque em um item para abrir a ficha completa: talento, onde conseguir e onde usar.</p>
+        <h2>Arsenal Completo</h2>
+        <p>Todos os exóticos, armas e equipamentos nomeados, conjuntos verdes, marcas e armas base do jogo. Busque, filtre por categoria e toque em um item para abrir a ficha.</p>
       </div>
     </div>
+    <div class="chips arsenal-cats" id="arsenalCats"></div>
     <div class="toolbar">
-      <div class="chips" id="exoChips">
-        <button class="chip active" data-type="all">Todos</button>
-        <button class="chip" data-type="Arma">Armas</button>
-        <button class="chip" data-type="Equipamento">Equipamentos</button>
-      </div>
+      <div class="chips" id="exoChips"></div>
       <div class="searchbox">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input id="exoSearch" type="search" placeholder="Buscar exótico… ex.: Ouroboros" aria-label="Buscar exóticos">
+        <input id="exoSearch" type="search" placeholder="Buscar no arsenal… ex.: Ouroboros" aria-label="Buscar no arsenal">
       </div>
     </div>
+    <div class="arsenal-count" id="arsenalCount" aria-live="polite"></div>
     <div class="exo-grid" id="exoGrid"></div>
-    <div class="empty" id="exoEmpty" hidden>NENHUM EXÓTICO ENCONTRADO. VERIFIQUE O NOME E TENTE NOVAMENTE.</div>
+    <div class="empty" id="exoEmpty" hidden>NENHUM ITEM ENCONTRADO PARA ESSA BUSCA. VERIFIQUE O NOME E TENTE NOVAMENTE.</div>
+    <div class="arsenal-more-wrap"><button class="btn ghost" id="arsenalMore" hidden></button></div>
   </section>
 
   <!-- ===== WEEKLY LOOT ===== -->

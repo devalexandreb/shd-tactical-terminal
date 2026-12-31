@@ -416,6 +416,19 @@ h1,h2,h3{font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;margin:0;col
 .dlc .lootline{margin-top:auto}
 
 /* ---------- arsenal ---------- */
+.arsenal-cats{margin-bottom:14px}
+.arsenal-cats .chip{font-size:15px;padding:10px 16px}
+.arsenal-count{font-family:"Share Tech Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:-6px 0 16px}
+.arsenal-more-wrap{display:flex;justify-content:center;margin-top:22px}
+.exo .alt{color:var(--dim);font-family:"Share Tech Mono",monospace;font-size:12.5px;letter-spacing:.06em;margin-bottom:4px}
+.exo.cat-nomeadas::before,.exo.cat-equipNomeados::before{background:linear-gradient(90deg,var(--cyan),transparent)}
+.exo.cat-nomeadas .type b,.exo.cat-equipNomeados .type b{color:var(--cyan)}
+.exo.cat-conjuntos::before{background:linear-gradient(90deg,#2ee66b,transparent)}
+.exo.cat-conjuntos .type b{color:#2ee66b}
+.exo.cat-marcas::before{background:linear-gradient(90deg,#b48cff,transparent)}
+.exo.cat-marcas .type b{color:#b48cff}
+.exo.cat-base::before{background:linear-gradient(90deg,var(--dim),transparent)}
+.exo.cat-base .type b{color:var(--muted)}
 .exo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:1080px){.exo-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.exo-grid{grid-template-columns:1fr}}

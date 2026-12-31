@@ -69,7 +69,7 @@ function curExotics(){return DADOS["exoticos"][lang]}
 function curAlerts(){return DADOS["hub"]["alertas"][lang]}
 
 function translateStatic(){
-  var skip={prioList:1,buildGrid:1,buildCount:1,buildPager:1,buildEmpty:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1};
+  var skip={prioList:1,buildGrid:1,buildCount:1,buildPager:1,buildEmpty:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1,anoNovoBack:1};
   function skipped(n){var el=n.parentElement;while(el){if(el.id&&skip[el.id])return true;if(el.tagName==="SCRIPT"||el.tagName==="STYLE")return true;el=el.parentElement}return false}
   var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
@@ -101,7 +101,7 @@ function setLang(l){
   $("#langEn").classList.toggle("active",l==="en");
   $("#langPt").setAttribute("aria-pressed",l==="pt");
   $("#langEn").setAttribute("aria-pressed",l==="en");
-  translateStatic();renderHub();renderBuilds();renderRaids();renderExotics();renderWeekly();renderNews();calc();
+  translateStatic();renderHub();renderBuilds();renderRaids();renderExotics();renderWeekly();renderNews();calc();atualizarAnoNovo();
   $("#alertTicker").textContent=curAlerts()[alertIdx%curAlerts().length];
   closeModal();
   var mainEl=document.querySelector("main");
@@ -1526,7 +1526,123 @@ function calc(){
   $("#ttk").textContent=dec(10000000/sustained,1)+"s";
 }
 calcIds.forEach(function(id){$("#"+id).addEventListener("input",calc)});
+
+/* ================= FELIZ ANO NOVO =================
+   Janela tática com fogos em canvas leve (sem biblioteca), só na
+   primeira visita e só no período de ano novo (31/12 a 02/01, data
+   local do visitante), para não ficar velha depois. A chave do
+   localStorage leva o ano, então no ano seguinte aparece de novo
+   uma única vez. Fechar (botão, fundo ou Esc) para os fogos na hora. */
+var anoNovoRaf=null,anoNovoResize=null;
+function atualizarAnoNovo(){
+  var en=lang==="en";
+  $("#anoNovoKicker").textContent=en?"// Incoming transmission":"// Transmissão recebida";
+  $("#anoNovoTitulo").textContent=en?"Happy New Year, agent!":"Feliz Ano Novo, agente!";
+  $("#anoNovoFechar").textContent=en?"Close":"Fechar";
+}
+function pararFogos(){
+  if(anoNovoRaf){cancelAnimationFrame(anoNovoRaf);anoNovoRaf=null}
+  if(anoNovoResize){window.removeEventListener("resize",anoNovoResize);anoNovoResize=null}
+  var c=$("#anoNovoFogos");
+  if(c&&c.getContext)c.getContext("2d").clearRect(0,0,c.width,c.height);
+}
+function fecharAnoNovo(){
+  pararFogos();
+  $("#anoNovoBack").hidden=true;
+}
+function iniciarFogos(){
+  if(reducedMotion)return;
+  var canvas=$("#anoNovoFogos");
+  if(!canvas||!canvas.getContext)return;
+  var ctx=canvas.getContext("2d");
+  var cores=["#ffc233","#ff8a3d","#ff5500","#00f0ff","#ffffff","#c26bff"];
+  var foguetes=[],particulas=[],inicio=performance.now(),ultimoLancamento=0;
+  function dimensionar(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    canvas.width=Math.round(canvas.clientWidth*dpr);
+    canvas.height=Math.round(canvas.clientHeight*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  dimensionar();
+  anoNovoResize=dimensionar;
+  window.addEventListener("resize",anoNovoResize);
+  function lancar(){
+    foguetes.push({
+      x:canvas.clientWidth*(0.12+Math.random()*0.76),
+      y:canvas.clientHeight+6,
+      vy:-(canvas.clientHeight*(0.011+Math.random()*0.004)),
+      alvoY:canvas.clientHeight*(0.14+Math.random()*0.34),
+      cor:cores[Math.floor(Math.random()*cores.length)]
+    });
+  }
+  function explodir(f){
+    var n=42+Math.floor(Math.random()*26);
+    for(var i=0;i<n;i++){
+      var ang=Math.random()*Math.PI*2,vel=1.2+Math.random()*3.6;
+      particulas.push({x:f.x,y:f.y,vx:Math.cos(ang)*vel,vy:Math.sin(ang)*vel,
+        vida:1,decaimento:0.008+Math.random()*0.01,cor:Math.random()<0.25?"#ffffff":f.cor});
+    }
+  }
+  function quadro(agora){
+    var decorrido=agora-inicio;
+    ctx.globalCompositeOperation="destination-out";
+    ctx.fillStyle="rgba(0,0,0,0.16)";
+    ctx.fillRect(0,0,canvas.clientWidth,canvas.clientHeight);
+    ctx.globalCompositeOperation="lighter";
+    if(decorrido<5200&&agora-ultimoLancamento>420&&foguetes.length<4){
+      lancar();ultimoLancamento=agora;
+    }
+    foguetes=foguetes.filter(function(f){
+      f.y+=f.vy;f.vy+=0.045;
+      ctx.fillStyle=f.cor;
+      ctx.beginPath();ctx.arc(f.x,f.y,2.2,0,Math.PI*2);ctx.fill();
+      if(f.y<=f.alvoY||f.vy>=-1){explodir(f);return false}
+      return true;
+    });
+    particulas=particulas.filter(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=0.035;p.vx*=0.985;p.vida-=p.decaimento;
+      if(p.vida<=0)return false;
+      ctx.globalAlpha=Math.max(p.vida,0);
+      ctx.fillStyle=p.cor;
+      ctx.beginPath();ctx.arc(p.x,p.y,1.9,0,Math.PI*2);ctx.fill();
+      return true;
+    });
+    ctx.globalAlpha=1;
+    if(decorrido<9500&&(decorrido<5200||foguetes.length||particulas.length)){
+      anoNovoRaf=requestAnimationFrame(quadro);
+    }else{
+      pararFogos();
+    }
+  }
+  lancar();lancar();
+  anoNovoRaf=requestAnimationFrame(quadro);
+}
+function mostrarAnoNovo(){
+  var agora=new Date(),mes=agora.getMonth(),dia=agora.getDate();
+  var noPeriodo=(mes===11&&dia===31)||(mes===0&&dia<=2);
+  if(!noPeriodo)return;
+  var ano=mes===11?agora.getFullYear()+1:agora.getFullYear();
+  var chave="shd-feliz-ano-novo-"+ano;
+  try{
+    if(window.localStorage.getItem(chave))return;
+    window.localStorage.setItem(chave,"1");
+  }catch(e){/* sem localStorage, mostra mesmo assim nesta visita */}
+  $("#anoNovoAno").textContent=ano;
+  atualizarAnoNovo();
+  $("#anoNovoBack").hidden=false;
+  $("#anoNovoFechar").focus();
+  iniciarFogos();
+}
+$("#anoNovoFechar").addEventListener("click",fecharAnoNovo);
+$("#anoNovoBack").addEventListener("click",function(e){if(e.target===this)fecharAnoNovo()});
+document.addEventListener("keydown",function(e){
+  if($("#anoNovoBack").hidden)return;
+  if(e.key==="Escape")fecharAnoNovo();
+  if(e.key==="Tab"){e.preventDefault();$("#anoNovoFechar").focus()}
+});
+
 calc();
 armReveals();
 typeHeroKicker();
+mostrarAnoNovo();
 }

@@ -707,6 +707,9 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
     <button class="navbtn" data-screen="raids">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
       Raides e Conteúdo Final</button>
+    <button class="navbtn" data-screen="videos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+      Vídeos</button>
     <button class="navbtn" data-screen="arsenal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l9-9 4 4-9 9H3z"/><path d="M14 5l5 5M17 2l5 5-3 3-5-5z"/></svg>
       Arsenal Exótico</button>
@@ -820,19 +823,6 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
       </div>
     </div>
 
-    <div class="panel latest-videos" id="latestVideosPanel" data-youtube-source="fallback" data-youtube-filter="division-only">
-      <div class="latest-head">
-        <div>
-          <div class="kicker">// Canal DEATHSTROKE</div>
-          <h3 style="margin-top:8px">Vídeos recentes</h3>
-          <p class="sub">Os vídeos mais recentes de The Division 2 no canal @Deathstroke_PS — outros jogos ficam fora. Toque em um vídeo para assistir sem sair do terminal.</p>
-        </div>
-        <a class="btn ghost" href="https://www.youtube.com/@Deathstroke_PS" target="_blank" rel="noopener">Abrir canal ↗</a>
-      </div>
-      <div class="video-grid" id="latestVideos"></div>
-      <p class="latest-status" id="latestVideosStatus" aria-live="polite"></p>
-    </div>
-
     <div id="raidList"></div>
 
     <div class="sec-head" style="margin-top:38px">
@@ -843,6 +833,26 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
       </div>
     </div>
     <div class="dlc-grid" id="dlcList"></div>
+  </section>
+
+  <!-- ===== VÍDEOS ===== -->
+  <section class="screen" id="screen-videos">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">// Canal DEATHSTROKE</div>
+        <h2>Vídeos</h2>
+        <p>Os vídeos mais recentes de The Division 2 no canal @Deathstroke_PS — outros jogos ficam fora. Toque em um vídeo para assistir sem sair do terminal.</p>
+      </div>
+    </div>
+
+    <div class="panel latest-videos" id="latestVideosPanel" data-youtube-source="fallback" data-youtube-filter="division-only">
+      <div class="latest-head">
+        <h3>Vídeos recentes</h3>
+        <a class="btn ghost" href="https://www.youtube.com/@Deathstroke_PS" target="_blank" rel="noopener">Abrir canal ↗</a>
+      </div>
+      <div class="video-grid" id="latestVideos"></div>
+      <p class="latest-status" id="latestVideosStatus" aria-live="polite"></p>
+    </div>
   </section>
 
   <!-- ===== ARSENAL ===== -->
@@ -1029,8 +1039,7 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
    Alexandre: substitua COLE_SUA_CHAVE_AQUI pela sua chave da
    YouTube Data API v3, mantendo as aspas. Só isso: o site passa a
    buscar sozinho os vídeos do canal @Deathstroke_PS e mostra em
-   "Vídeos recentes", no topo da seção Raides e Conteúdo Final
-   (sem menu novo).
+   "Vídeos recentes", na aba Vídeos do menu.
 
    Só entra vídeo de The Division 2: o site varre os uploads
    recentes (até 200, do mais novo para o mais antigo) e fica só
@@ -3874,6 +3883,7 @@ const DADOS = {
       "Facções em Washington": "Factions in Washington",
       "Nível de ameaça estimado por facção no cenário atual.": "Estimated threat level per faction in the current scenario.",
       "// Canal DEATHSTROKE": "// DEATHSTROKE channel",
+      "Vídeos": "Videos",
       "Vídeos recentes": "Latest videos",
       "Os vídeos mais recentes de The Division 2 no canal @Deathstroke_PS — outros jogos ficam fora. Toque em um vídeo para assistir sem sair do terminal.": "The latest The Division 2 videos from the @Deathstroke_PS channel — other games stay out. Tap a video to watch without leaving the terminal.",
       "Abrir canal ↗": "Open channel ↗",
@@ -4656,8 +4666,8 @@ $("#buildSearchClear").addEventListener("click",function(){
 
 /* ================= VÍDEOS DO CANAL (YouTube Data API v3) =================
    Com a chave colada no topo do script (YOUTUBE_API_KEY), busca os
-   uploads do canal e mostra em "Vídeos recentes", no topo da seção
-   Raides e Conteúdo Final (sem menu novo) — só vídeos de
+   uploads do canal e mostra em "Vídeos recentes", na aba Vídeos
+   do menu — só vídeos de
    The Division 2. Para preencher a seção mesmo quando os uploads
    mais recentes são de outros jogos, varre até 4 páginas de 50
    uploads (200 no total, do mais novo para o mais antigo), filtra

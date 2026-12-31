@@ -439,6 +439,61 @@ h1,h2,h3{font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;margin:0;col
   .rating .l{font-size:10px;letter-spacing:.05em}
 }
 
+/* ---------- animações: entrada de cards, digitação e micro-interações ---------- */
+.screen{animation:screenIn .36s cubic-bezier(.2,.7,.2,1)}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+main.lang-swap{animation:mainSwap .38s ease}
+@keyframes mainSwap{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(16px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .45s ease var(--rd,0s),transform .45s cubic-bezier(.2,.7,.2,1) var(--rd,0s),border-color .2s ease,filter .25s ease}
+.reveal .bar i{transform-origin:left center}
+.reveal:not(.in) .bar i{transform:scaleX(0)}
+.reveal.in .bar i{transition:transform .85s cubic-bezier(.2,.7,.2,1) calc(var(--rd,0s) + .12s)}
+#heroKicker{min-height:1.5em}
+@media(max-width:680px){#heroKicker{min-height:2.9em}}
+.type-cursor{display:inline-block;width:.62em;height:1.05em;margin-left:3px;background:var(--orange2);vertical-align:-.16em;box-shadow:0 0 8px rgba(255,85,0,.8);animation:cursorBlink 1.05s steps(1) infinite}
+@keyframes cursorBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.btn{transition:filter .2s ease,transform .15s ease,border-color .2s ease,color .2s ease,background .2s ease}
+.btn:hover{filter:brightness(1.15) drop-shadow(0 0 10px rgba(255,85,0,.45))}
+.btn.ghost:hover{filter:drop-shadow(0 0 8px rgba(0,240,255,.35))}
+.btn:active,.chip:active,.mini-btn:active{transform:translateY(1px) scale(.985)}
+.chip{transition:color .18s ease,border-color .18s ease,background .18s ease,filter .2s ease,transform .15s ease}
+.chip:hover{filter:drop-shadow(0 0 7px rgba(255,85,0,.3))}
+.chip.active{filter:drop-shadow(0 0 8px rgba(255,85,0,.35))}
+.mini-btn{transition:color .18s ease,border-color .18s ease,background .18s ease,filter .2s ease,transform .15s ease}
+.mini-btn:hover{filter:drop-shadow(0 0 7px rgba(255,194,51,.3))}
+.navbtn{transition:color .18s ease,background .18s ease,border-color .18s ease,filter .2s ease,transform .18s ease}
+.navbtn:hover{filter:drop-shadow(0 0 7px rgba(255,85,0,.28))}
+@media(min-width:901px){.navbtn:hover{transform:translateX(3px)}}
+.navbtn svg{transition:transform .18s ease,color .18s ease}
+.navbtn:hover svg{transform:scale(1.14)}
+.navbtn.active svg{filter:drop-shadow(0 0 6px rgba(255,138,61,.85))}
+.lang-toggle button{transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.lang-toggle button.active{box-shadow:inset 0 0 12px rgba(255,255,255,.2)}
+.shortcut:hover,.exo:hover{transform:translateY(-2px);filter:drop-shadow(0 6px 14px rgba(255,85,0,.22))}
+.raid-head .idx{transition:border-color .18s ease,filter .2s ease}
+.raid-head:hover .idx{border-color:var(--orange);filter:drop-shadow(0 0 7px rgba(255,85,0,.4))}
+.video-facade{transition:border-color .2s ease,filter .25s ease}
+.video-facade:hover{filter:drop-shadow(0 6px 14px rgba(255,85,0,.25))}
+.video-facade .v-play{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.video-facade:hover .v-play{transform:scale(1.09);box-shadow:0 0 18px rgba(255,85,0,.55);background:rgba(255,85,0,.4)}
+.build.open .build-body,.raid.open .raid-body{animation:fadein .3s ease}
+.modal-back.show{animation:backdropIn .25s ease}
+.modal-back.show .modal{animation:modalIn .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media print{.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .screen,main.lang-swap,.build.open .build-body,.raid.open .raid-body,
+  .modal-back.show,.modal-back.show .modal{animation:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .reveal:not(.in) .bar i{transform:none}
+  .type-cursor{animation:none;opacity:1}
+  .btn:active,.chip:active,.mini-btn:active,.navbtn:hover,.shortcut:hover,.exo:hover{transform:none}
+}
+
 footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:26px 30px 40px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:1440px;margin:0 auto}
 footer .f-brand{font-family:"Chakra Petch",sans-serif;font-weight:700;letter-spacing:.12em;color:#fff}
 footer .f-brand span{color:var(--orange2)}
@@ -481,7 +536,7 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
       Meta Builds</button>
     <button class="navbtn" data-screen="raids">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-      Raids &amp; Endgame</button>
+      Raids e Conteúdo Final</button>
     <button class="navbtn" data-screen="arsenal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l9-9 4 4-9 9H3z"/><path d="M14 5l5 5M17 2l5 5-3 3-5-5z"/></svg>
       Arsenal Exótico</button>
@@ -500,9 +555,9 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
   <!-- ===== HUB ===== -->
   <section class="screen active" id="screen-hub">
     <div class="hero">
-      <div class="kicker">// Strategic Homeland Division — Acesso autorizado</div>
+      <div class="kicker" id="heroKicker" aria-label="// Strategic Homeland Division — Acesso autorizado"><span id="heroKickerText" aria-hidden="true"></span><span class="type-cursor" aria-hidden="true"></span></div>
       <h1 id="heroTitle">Terminal<br><span class="o">Tático</span> <span class="c">SHD</span></h1>
-      <p>Builds meta testadas em conteúdo lendário, guias de raid boss a boss e os exóticos que realmente importam em <strong style="color:#fff">The Division 2</strong> — um terminal de fã, feito para agentes que querem decidir rápido e jogar melhor.</p>
+      <p>Builds meta testadas em conteúdo lendário, guias de raid chefe a chefe e os exóticos que realmente importam em <strong style="color:#fff">The Division 2</strong> — um terminal de fã, feito para agentes que querem decidir rápido e jogar melhor.</p>
       <div class="hero-actions">
         <button class="btn" data-goto="builds">Ver meta builds →</button>
         <button class="btn ghost" data-goto="raids">Guias de raid</button>
@@ -511,7 +566,7 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
         <div class="hstat"><div class="v">8</div><div class="l">Builds meta detalhadas</div></div>
         <div class="hstat"><div class="v">16</div><div class="l">Exóticos catalogados</div></div>
         <div class="hstat"><div class="v">6</div><div class="l">Operações e modos</div></div>
-        <div class="hstat"><div class="v">100</div><div class="l">Andares do Summit</div></div>
+        <div class="hstat"><div class="v">100</div><div class="l">Andares do Ápice (Summit)</div></div>
       </div>
     </div>
 
@@ -522,7 +577,7 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
       <div class="panel">
         <div class="kicker">// Prioridades da semana</div>
         <h3 style="margin-top:8px">Ordem de operações</h3>
-        <p class="sub">O roteiro que rende mais por hora jogada, do reset semanal ao farm de exótico.</p>
+        <p class="sub">O roteiro que rende mais por hora jogada, do reinício semanal ao farm de exótico.</p>
         <ol class="prio" id="prioList"></ol>
       </div>
       <div class="panel">
@@ -537,19 +592,19 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
       <button class="panel shortcut" data-goto="builds">
         <span class="tag orange">Mais acessado</span>
         <h3 style="margin-top:12px">Meta Builds</h3>
-        <p class="sub">Striker, Hunter's Fury, healer, skill, tank e mais — peça por peça, com atributos e talentos.</p>
+        <p class="sub">Equipamento do Agressor, Fúria do Caçador, curandeiro, habilidade, tanque e mais — peça por peça, com atributos e talentos.</p>
         <span class="go">ABRIR MÓDULO →</span>
       </button>
       <button class="panel shortcut" data-goto="arsenal">
         <span class="tag gold">16 exóticos</span>
         <h3 style="margin-top:12px">Arsenal Exótico</h3>
-        <p class="sub">Onde dropar, o que o talento faz e em qual build cada exótico brilha. Busca ao vivo.</p>
+        <p class="sub">Onde conseguir, o que o talento faz e em qual build cada exótico brilha. Busca ao vivo.</p>
         <span class="go">ABRIR MÓDULO →</span>
       </button>
       <button class="panel shortcut" data-goto="tools">
         <span class="tag">Calculadora</span>
         <h3 style="margin-top:12px">Dano &amp; Armadura</h3>
-        <p class="sub">Simule o DPS real da sua arma com crítico e headshot, e veja os tiers de armadura.</p>
+        <p class="sub">Simule o DPS real da sua arma com crítico e tiro na cabeça, e veja os níveis de armadura.</p>
         <span class="go">ABRIR MÓDULO →</span>
       </button>
     </div>
@@ -559,7 +614,7 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
   <section class="screen" id="screen-builds">
     <div class="sec-head">
       <div>
-        <div class="kicker">// Loadouts de agente</div>
+        <div class="kicker">// Configurações de agente</div>
         <h2>Meta Builds</h2>
         <p>Configurações prontas para Heroico, Lendário, raids e incursão. Abra uma build para ver peça por peça, atributos e como jogar.</p>
       </div>
@@ -568,9 +623,9 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
       <div class="chips" id="buildChips">
         <button class="chip active" data-cat="all">Todas</button>
         <button class="chip" data-cat="dps">DPS</button>
-        <button class="chip" data-cat="healer">Healer / Suporte</button>
-        <button class="chip" data-cat="skill">Skill</button>
-        <button class="chip" data-cat="tank">Tank</button>
+        <button class="chip" data-cat="healer">Curandeiro / Suporte</button>
+        <button class="chip" data-cat="skill">Habilidade</button>
+        <button class="chip" data-cat="tank">Tanque</button>
       </div>
       <div class="searchbox">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -586,8 +641,8 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
     <div class="sec-head">
       <div>
         <div class="kicker">// Operações de alto risco</div>
-        <h2>Raids &amp; Endgame</h2>
-        <p>As duas raids, a incursão e os modos de farm que sustentam o endgame — mecânicas de cada boss e o loot exclusivo de cada operação.</p>
+        <h2>Raids e Conteúdo Final</h2>
+        <p>As duas raids, a incursão e os modos de farm que sustentam o conteúdo final — mecânicas de cada chefe e o loot exclusivo de cada operação.</p>
       </div>
     </div>
     <div id="raidList"></div>
@@ -633,13 +688,13 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
       <div>
         <div class="kicker">// Análise balística</div>
         <h2>Ferramentas</h2>
-        <p>Simule o dano sustentado da sua arma e confira quanto de armadura cada tier de núcleo realmente entrega.</p>
+        <p>Simule o dano sustentado da sua arma e confira quanto de armadura cada nível de núcleo realmente entrega.</p>
       </div>
     </div>
     <div class="calc-grid">
       <div class="panel">
         <h3>Calculadora de DPS</h3>
-        <p class="sub">Ajuste os valores da sua ficha de personagem. O cálculo considera crítico e headshot médios, DTTOOC, dano a armadura, % de acerto, tamanho do pente e tempo de recarga.</p>
+        <p class="sub">Ajuste os valores da sua ficha de personagem. O cálculo considera crítico e tiro na cabeça médios, dano a alvo fora de cobertura (DTTOOC), dano a armadura, % de acerto, tamanho do pente e tempo de recarga.</p>
         <div class="field-group">// Arma</div>
         <div class="field"><label>Dano base por tiro <output id="oDmg"></output></label>
           <input type="range" id="inDmg" min="10000" max="1500000" step="5000" value="145000"></div>
@@ -649,17 +704,17 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
           <input type="range" id="inMag" min="1" max="200" step="1" value="30"></div>
         <div class="field"><label>Tempo de recarga (segundos) <output id="oReload"></output></label>
           <input type="range" id="inReload" min="0" max="6" step="0.1" value="2.2"></div>
-        <div class="field-group">// Crítico e headshot</div>
+        <div class="field-group">// Crítico e tiro na cabeça</div>
         <div class="field"><label>Chance de crítico <output id="oCc"></output></label>
           <input type="range" id="inCc" min="0" max="60" step="1" value="55"></div>
         <div class="field"><label>Dano crítico <output id="oCd"></output></label>
           <input type="range" id="inCd" min="0" max="250" step="5" value="150"></div>
-        <div class="field"><label>Dano de headshot <output id="oHs"></output></label>
+        <div class="field"><label>Dano de tiro na cabeça <output id="oHs"></output></label>
           <input type="range" id="inHs" min="0" max="350" step="5" value="80"></div>
         <div class="field"><label>% de tiros na cabeça <output id="oHsRate"></output></label>
           <input type="range" id="inHsRate" min="0" max="100" step="5" value="35"></div>
         <div class="field-group">// Alvo e precisão</div>
-        <div class="field"><label>DTTOOC — dano a alvo fora de cobertura <output id="oDttooc"></output></label>
+        <div class="field"><label>Dano a alvo fora de cobertura (DTTOOC) <output id="oDttooc"></output></label>
           <input type="range" id="inDttooc" min="0" max="30" step="1" value="0"></div>
         <div class="field"><label>Dano a armadura <output id="oDta"></output></label>
           <input type="range" id="inDta" min="0" max="40" step="1" value="0"></div>
@@ -670,7 +725,7 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
         <div class="kicker">// Resultado da simulação</div>
         <div class="dps-duo">
           <div class="dps-box">
-            <div class="l">DPS de burst (sem recarga)</div>
+            <div class="l">DPS instantâneo (sem recarga)</div>
             <div class="v" id="burstOut">0</div>
             <div class="u">DPS</div>
           </div>
@@ -680,7 +735,7 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
             <div class="u">DPS</div>
           </div>
         </div>
-        <p class="sub" style="margin-top:12px">Estimativa: DTTOOC só vale com o alvo fora de cobertura e dano a armadura só contra inimigo com armadura. Não inclui talentos de empilhamento (ex.: stacks do Striker) nem buffs de grupo.</p>
+        <p class="sub" style="margin-top:12px">Estimativa: o dano a alvo fora de cobertura só vale com o alvo fora de cobertura, e o dano a armadura só contra inimigo com armadura. Não inclui talentos de empilhamento (ex.: acúmulos do Agressor) nem bônus de grupo.</p>
         <div class="result-rows">
           <div class="r"><span>Dano médio por tiro acertado</span><b id="avgShot">—</b></div>
           <div class="r"><span>Dano médio por disparo (com acerto)</span><b id="avgFired">—</b></div>
@@ -689,22 +744,22 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
           <div class="r"><span>Tiros por segundo</span><b id="sps">—</b></div>
           <div class="r"><span>Dano por pente</span><b id="magDmg">—</b></div>
           <div class="r"><span>Tempo p/ esvaziar o pente</span><b id="magTime">—</b></div>
-          <div class="r"><span>Tempo p/ derrubar alvo de 10M HP (sustentado)</span><b id="ttk">—</b></div>
+          <div class="r"><span>Tempo p/ derrubar alvo de 10M de vida (sustentado)</span><b id="ttk">—</b></div>
         </div>
         <p style="color:var(--muted);font-size:15px;margin:16px 0 0">Referência rápida: build de DPS bem montada passa de <b style="color:#fff">2M de DPS</b> sustentado no alvo de treino. Abaixo de 1M, revise núcleos vermelhos e o teto de 60% de chance de crítico.</p>
       </div>
       <div class="panel">
-        <h3>Tiers de armadura</h3>
-        <p class="sub">Cada núcleo azul soma armadura base. É isso que separa DPS de papel de tank de verdade.</p>
+        <h3>Níveis de armadura</h3>
+        <p class="sub">Cada núcleo azul soma armadura base. É isso que separa DPS de papel de tanque de verdade.</p>
         <table class="armor-table">
           <thead><tr><th>Núcleos azuis</th><th>Armadura aprox.</th><th>Perfil típico</th></tr></thead>
           <tbody>
-            <tr><td>0</td><td>~726 mil</td><td>DPS puro / skill glass cannon</td></tr>
+            <tr><td>0</td><td>~726 mil</td><td>DPS puro / habilidade canhão de vidro</td></tr>
             <tr><td>1</td><td>~896 mil</td><td>DPS com um respiro</td></tr>
-            <tr><td>2</td><td>~1,07 M</td><td>Híbrido solo / Hunter's Fury</td></tr>
+            <tr><td>2</td><td>~1,07 M</td><td>Híbrido solo / Fúria do Caçador</td></tr>
             <tr><td>3</td><td>~1,24 M</td><td>Suporte de linha de frente</td></tr>
-            <tr><td>4</td><td>~1,41 M</td><td>Tank de raid (off-tank)</td></tr>
-            <tr><td>6</td><td>~1,75 M+</td><td>Tank principal com escudo</td></tr>
+            <tr><td>4</td><td>~1,41 M</td><td>Tanque de raid (secundário)</td></tr>
+            <tr><td>6</td><td>~1,75 M+</td><td>Tanque principal com escudo</td></tr>
           </tbody>
         </table>
       </div>
@@ -713,9 +768,9 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
         <p class="sub">O que a experiência de campo ensina e nenhum tutorial resume.</p>
         <ol class="prio">
           <li><span class="n">60%</span><div><b>Teto de chance de crítico</b><span>Acima de 60% o excedente é desperdiçado. Redistribua para dano crítico.</span></div></li>
-          <li><span class="n">4pc</span><div><b>Conjunto fecha em 4 peças</b><span>Peito e mochila quase sempre rendem mais com talento de marca do que com a 5ª/6ª peça.</span></div></li>
-          <li><span class="n">DTTOOC</span><div><b>Dano a alvo fora de cobertura</b><span>É multiplicativo e vale ouro em luvas Fox's Prayer e joelheiras Contractor's.</span></div></li>
-          <li><span class="n">EXP</span><div><b>Expertise é o endgame silencioso</b><span>Subir proficiência da arma principal rende mais que trocar de build toda semana.</span></div></li>
+          <li><span class="n">4pc</span><div><b>Conjunto fecha em 4 peças</b><span>Colete e mochila quase sempre rendem mais com talento de marca do que com a 5ª/6ª peça.</span></div></li>
+          <li><span class="n">DTTOOC</span><div><b>Dano a alvo fora de cobertura</b><span>É multiplicativo e vale ouro nas joelheiras Oração de Ateu (Fox's Prayer) e nas luvas do Contratante (Contractor's Gloves).</span></div></li>
+          <li><span class="n">EXP</span><div><b>Perícia é o conteúdo final silencioso</b><span>Subir a perícia da arma principal rende mais que trocar de build toda semana.</span></div></li>
         </ol>
       </div>
     </div>
@@ -766,10 +821,10 @@ const DADOS = {
         "id": "striker",
         "cat": "dps",
         "catLabel": "DPS",
-        "name": "Striker's Battlegear",
+        "name": "Equipamento do Agressor (Striker's Battlegear)",
         "diff": "Médio",
         "mode": "Raid / Lendário",
-        "desc": "O DPS padrão-ouro do endgame. Cada tiro acertado empilha dano — quem mantém a mira no alvo vira uma metralhadora de números laranja.",
+        "desc": "O DPS padrão-ouro do conteúdo final. Cada tiro acertado empilha dano — quem mantém a mira no alvo vira uma metralhadora de números laranja.",
         "ratings": {
           "dano": 95,
           "sobrevivencia": 35,
@@ -778,39 +833,39 @@ const DADOS = {
         "gear": [
           [
             "Máscara",
-            "Coyote's Mask",
+            "Máscara do Coiote (Coyote's Mask)",
             "Chance e dano crítico para você e para o grupo conforme a distância"
           ],
           [
-            "Peito",
-            "Grupo Sombra — Obliterate",
+            "Colete",
+            "Grupo Sombra S.A. — Obliterar (Obliterate)",
             "Críticos empilham dano total; a peça que mais rende na build"
           ],
           [
             "Coldre",
-            "Striker's Battlegear",
+            "Equipamento do Agressor (Striker's Battlegear)",
             "Peça do conjunto"
           ],
           [
             "Mochila",
-            "Striker's Battlegear",
-            "Talento do conjunto amplifica os stacks"
+            "Equipamento do Agressor (Striker's Battlegear)",
+            "Talento do conjunto amplifica os acúmulos"
           ],
           [
             "Luvas",
-            "Striker's Battlegear",
+            "Equipamento do Agressor (Striker's Battlegear)",
             "Peça do conjunto"
           ],
           [
             "Joelheiras",
-            "Striker's Battlegear",
+            "Equipamento do Agressor (Striker's Battlegear)",
             "Peça do conjunto"
           ]
         ],
         "weapons": [
-          "St. Elmo's Engine (principal) — choque em área segura o avanço inimigo",
-          "FAMAS ou Police M4 com dano a alvo fora de cobertura",
-          "Pistola: qualquer uma com In Sync ou Optimist"
+          "Motor de Santelmo (St. Elmo's Engine) (principal) — choque em área segura o avanço inimigo",
+          "FAMAS ou M4 Policial (Police M4) com dano a alvo fora de cobertura",
+          "Pistola: qualquer uma com Sincronizado (In Sync) ou Otimista (Optimist)"
         ],
         "attrs": [
           "6 núcleos vermelhos (dano de arma)",
@@ -818,23 +873,23 @@ const DADOS = {
           "Mods de crítico em todas as peças"
         ],
         "skills": [
-          "Revive Hive (obrigatório em raid)",
-          "Decoy ou Assault Turret para tirar pressão"
+          "Colmeia Reanimadora (Revive Hive) (obrigatória em raid)",
+          "Isca (Decoy) ou Torreta Agressor (Assault Turret) para tirar pressão"
         ],
         "tips": [
-          "Não pare de atirar: os stacks caem rápido e o DPS despenca.",
-          "Em boss com janela de dano curta, pré-empilhe atirando em adds.",
-          "Troque o peito por Ceska/Vigilance se preferir consistência a teto de dano."
+          "Não pare de atirar: os acúmulos caem rápido e o DPS despenca.",
+          "Em chefe com janela de dano curta, acumule antes atirando nos inimigos menores.",
+          "Troque o colete por Česká Výroba com Vigilância (Vigilance) se preferir consistência a teto de dano."
         ]
       },
       {
         "id": "hunters",
         "cat": "dps",
         "catLabel": "DPS",
-        "name": "Hunter's Fury",
+        "name": "Fúria do Caçador (Hunter's Fury)",
         "diff": "Fácil",
         "mode": "Solo / Heroico",
-        "desc": "SMG na cara do inimigo. Mata um, o próximo fica desorientado — efeito dominó que limpa sala sozinho e ainda cura no processo.",
+        "desc": "Submetralhadora na cara do inimigo. Mata um, o próximo fica desorientado — efeito dominó que limpa sala sozinho e ainda cura no processo.",
         "ratings": {
           "dano": 82,
           "sobrevivencia": 68,
@@ -843,63 +898,63 @@ const DADOS = {
         "gear": [
           [
             "Máscara",
-            "Hunter's Fury",
+            "Fúria do Caçador (Hunter's Fury)",
             "Peça do conjunto"
           ],
           [
-            "Peito",
-            "Sokolov Concern — Intimidate",
+            "Colete",
+            "Proteção Sokolov (Sokolov Concern) — Intimidar (Intimidate)",
             "Dano extra contra inimigos com efeito de status"
           ],
           [
             "Coldre",
-            "Hunter's Fury",
+            "Fúria do Caçador (Hunter's Fury)",
             "Peça do conjunto"
           ],
           [
             "Mochila",
-            "Memento",
-            "Troféus de kill empilham dano, armadura e regeneração"
+            "Lembrancinha (Memento)",
+            "Troféus de eliminação empilham dano, armadura e regeneração"
           ],
           [
             "Luvas",
-            "Hunter's Fury",
+            "Fúria do Caçador (Hunter's Fury)",
             "Peça do conjunto"
           ],
           [
             "Joelheiras",
-            "Hunter's Fury",
+            "Fúria do Caçador (Hunter's Fury)",
             "Peça do conjunto"
           ]
         ],
         "weapons": [
-          "Backfire (Tiro pela Culatra) — sangramento vira dano crítico",
-          "Lady Death — mobilidade absurda entre kills",
-          "Escopeta de reserva: Scorpio para controle"
+          "Tiro pela Culatra (Backfire) — sangramento vira dano crítico",
+          "Senhora Morte (Lady Death) — mobilidade absurda entre eliminações",
+          "Escopeta de reserva: Escorpião (Scorpio) para controle"
         ],
         "attrs": [
           "4–5 núcleos vermelhos, 1–2 azuis para aguentar a curta distância",
-          "Dano crítico e dano de SMG",
-          "Regeneração de armadura ajuda no sustain solo"
+          "Dano crítico e dano de submetralhadora",
+          "Regeneração de armadura ajuda a se manter vivo jogando solo"
         ],
         "skills": [
-          "Bulwark Shield ou Crusader Shield",
-          "Revive Hive"
+          "Escudo Bastião (Bulwark Shield) ou Escudo Cruzado (Crusader Shield)",
+          "Colmeia Reanimadora (Revive Hive)"
         ],
         "tips": [
           "Jogue colado: o bônus do conjunto só vale em curta distância.",
           "A desorientação em cadeia é sua defesa — não deixe o ritmo cair.",
-          "Com a Backfire, fique de olho no sangramento próprio em lutas longas."
+          "Com a Tiro pela Culatra, fique de olho no sangramento próprio em lutas longas."
         ]
       },
       {
         "id": "future",
         "cat": "healer",
-        "catLabel": "Healer / Suporte",
-        "name": "Future Initiative",
+        "catLabel": "Curandeiro / Suporte",
+        "name": "Iniciativa Futura (Future Initiative)",
         "diff": "Médio",
         "mode": "Raid / Lendário",
-        "desc": "O healer que todo grupo de raid procura. Cura o time, buffa o dano de todo mundo e ainda mantém o overcharge girando.",
+        "desc": "O curandeiro que todo grupo de raid procura. Cura o time, aumenta o dano de todo mundo e ainda mantém a sobrecarga girando.",
         "ratings": {
           "dano": 30,
           "sobrevivencia": 72,
@@ -908,63 +963,63 @@ const DADOS = {
         "gear": [
           [
             "Máscara",
-            "Future Initiative",
+            "Iniciativa Futura (Future Initiative)",
             "Peça do conjunto"
           ],
           [
-            "Peito",
-            "Alps Summit — Empathic Resolve",
+            "Colete",
+            "Alps Summit — Determinação Empática (Empathic Resolve)",
             "Curar aliados aumenta o dano deles"
           ],
           [
             "Coldre",
-            "Future Initiative",
+            "Iniciativa Futura (Future Initiative)",
             "Peça do conjunto"
           ],
           [
             "Mochila",
-            "Future Initiative",
-            "Talento do conjunto: overcharge ao curar"
+            "Iniciativa Futura (Future Initiative)",
+            "Talento do conjunto: sobrecarga ao curar"
           ],
           [
             "Luvas",
-            "BTSU Datagloves",
-            "Overcharge para o grupo inteiro ao detonar a hive"
+            "Luvas de Dados UEPN (BTSU Datagloves)",
+            "Sobrecarga para o grupo inteiro ao detonar a colmeia"
           ],
           [
             "Joelheiras",
-            "Future Initiative",
+            "Iniciativa Futura (Future Initiative)",
             "Peça do conjunto"
           ]
         ],
         "weapons": [
-          "Capacitor — dano escala com seus tiers de skill",
-          "Test Subject (Perfect In Sync) para buffar skills",
-          "Pistola com In Sync"
+          "Capacitor — dano escala com seu nível de habilidade",
+          "Cobaia (Test Subject) com Perfeitamente Sincronizado (Perfect In Sync) para aumentar o dano das habilidades",
+          "Pistola com Sincronizado (In Sync)"
         ],
         "attrs": [
-          "6 núcleos amarelos (skill tier)",
-          "Haste de skill e reparo de skill nos atributos",
-          "Mods de haste onde couber"
+          "6 núcleos amarelos (nível de habilidade)",
+          "Aceleração de habilidade e habilidades de conserto nos atributos",
+          "Modificações de aceleração onde couber"
         ],
         "skills": [
-          "Restorer Hive (cura principal)",
-          "Reinforcer Chem Launcher (cura em área)"
+          "Colmeia Restauradora (Restorer Hive) (cura principal)",
+          "Lançador Químico Fortificador (Reinforcer Chem Launcher) (cura em área)"
         ],
         "tips": [
-          "Posicione a hive onde o grupo luta, não onde você está.",
-          "Chem launcher é cura de emergência: guarde cargas para o pico de dano.",
-          "Comunique o overcharge — DPS com janela de dano agradece."
+          "Posicione a colmeia onde o grupo luta, não onde você está.",
+          "O lançador químico é cura de emergência: guarde cargas para o pico de dano.",
+          "Comunique a sobrecarga — quem está na janela de dano agradece."
         ]
       },
       {
         "id": "skill",
         "cat": "skill",
-        "catLabel": "Skill",
-        "name": "Turret & Drone",
+        "catLabel": "Habilidade",
+        "name": "Torreta e Drone (Turret & Drone)",
         "diff": "Fácil",
         "mode": "Solo / Farm",
-        "desc": "A build de quem deixa as skills trabalharem. Torreta e drone derretem Heroico enquanto você controla o campo e coleta o loot.",
+        "desc": "A build de quem deixa as habilidades trabalharem. Torreta e drone derretem Heroico enquanto você controla o campo e coleta o loot.",
         "ratings": {
           "dano": 78,
           "sobrevivencia": 55,
@@ -974,22 +1029,22 @@ const DADOS = {
           [
             "Máscara",
             "Empress International",
-            "Dano e haste de skill"
+            "Dano e aceleração de habilidade"
           ],
           [
-            "Peito",
-            "Wyvern Wear — Glass Cannon",
+            "Colete",
+            "Equipamentos Serpe (Wyvern Wear) — Canhão de Vidro (Glass Cannon)",
             "+25% de dano total, mas você recebe mais dano"
           ],
           [
             "Coldre",
-            "Waveform",
-            "Buff alternado entre as duas skills"
+            "Forma de Onda (Waveform)",
+            "Bônus alternado entre as duas habilidades"
           ],
           [
             "Mochila",
-            "Hana-U — Tech Support",
-            "Kill de skill aumenta o dano de skill"
+            "Hana-U — Suporte Técnico (Tech Support)",
+            "Eliminação com habilidade aumenta o dano de habilidade"
           ],
           [
             "Luvas",
@@ -1003,30 +1058,30 @@ const DADOS = {
           ]
         ],
         "weapons": [
-          "Capacitor — cada stack aumenta dano de arma e de skill",
-          "Harmony (Perfect In Sync)",
-          "Pistola com In Sync"
+          "Capacitor — cada acúmulo aumenta dano de arma e de habilidade",
+          "Harmonia (Harmony) com Perfeitamente Sincronizado (Perfect In Sync)",
+          "Pistola com Sincronizado (In Sync)"
         ],
         "attrs": [
-          "6 núcleos amarelos (skill tier 6)",
-          "Dano de skill em todos os atributos",
-          "Haste só se sobrar espaço"
+          "6 núcleos amarelos (nível de habilidade 6)",
+          "Dano de habilidade em todos os atributos",
+          "Aceleração só se sobrar espaço"
         ],
         "skills": [
-          "Assault Turret",
-          "Striker Drone"
+          "Torreta Agressor (Assault Turret)",
+          "Drone Agressor (Striker Drone)"
         ],
         "tips": [
           "Posicione a torreta em altura: ela enxerga a sala inteira.",
-          "Atire para manter os stacks do Capacitor — skill build também atira.",
-          "Sem Glass Cannon para conteúdo novo: troque por Kinetic Momentum."
+          "Atire para manter os acúmulos do Capacitor — build de habilidade também atira.",
+          "Sem Canhão de Vidro para conteúdo novo: troque por Momento Cinético (Kinetic Momentum)."
         ]
       },
       {
         "id": "eclipse",
         "cat": "skill",
-        "catLabel": "Skill",
-        "name": "Eclipse Protocol",
+        "catLabel": "Habilidade",
+        "name": "Protocolo Eclipse (Eclipse Protocol)",
         "diff": "Médio",
         "mode": "Grupo / Controle",
         "desc": "Fogo e sangramento se espalhando de inimigo em inimigo. A build de controle que transforma multidão em fogueira.",
@@ -1038,63 +1093,63 @@ const DADOS = {
         "gear": [
           [
             "Máscara",
-            "Vile",
-            "Dano ao longo do tempo em quem tem status"
+            "Vil (Vile)",
+            "Dano ao longo do tempo em quem tem efeito de status"
           ],
           [
-            "Peito",
-            "China Light — Glass Cannon ou Creeping Death",
-            "Amplifica o dano de status"
+            "Colete",
+            "Conglomerado de Indústrias Leves da China (China Light) — Canhão de Vidro (Glass Cannon) ou Morte à Espreita (Creeping Death)",
+            "Amplifica o dano dos efeitos de status"
           ],
           [
             "Coldre",
-            "Eclipse Protocol",
+            "Protocolo Eclipse (Eclipse Protocol)",
             "Peça do conjunto"
           ],
           [
             "Mochila",
-            "Eclipse Protocol",
-            "Talento do conjunto espalha o status"
+            "Protocolo Eclipse (Eclipse Protocol)",
+            "Talento do conjunto espalha o efeito de status"
           ],
           [
             "Luvas",
-            "Eclipse Protocol",
+            "Protocolo Eclipse (Eclipse Protocol)",
             "Peça do conjunto"
           ],
           [
             "Joelheiras",
-            "Eclipse Protocol",
+            "Protocolo Eclipse (Eclipse Protocol)",
             "Peça do conjunto"
           ]
         ],
         "weapons": [
-          "Scorpio — aplica status em cadeia a curta distância",
+          "Escorpião (Scorpio) — aplica efeitos de status em cadeia a curta distância",
           "Capacitor para dano direto de apoio",
-          "Pistola com Sadist"
+          "Pistola com Sádico (Sadist)"
         ],
         "attrs": [
-          "Núcleos amarelos (skill tier) e status effect",
-          "Dano de status nos atributos",
-          "Um núcleo azul se for jogar colado com a Scorpio"
+          "Núcleos amarelos (nível de habilidade) e efeitos de status",
+          "Efeitos de status nos atributos",
+          "Um núcleo azul se for jogar colado com a Escorpião"
         ],
         "skills": [
-          "Airburst Seeker Mine (fogo)",
-          "Blinder Firefly ou Riot Foam (controle)"
+          "Mina Teleguiada de Explosão Aérea (Airburst Seeker Mine) (fogo)",
+          "Vaga-lume Ofuscador (Blinder Firefly) ou Espuma Antimotim (Riot Foam) (controle)"
         ],
         "tips": [
-          "Acerte o inimigo do meio: o status se espalha para os vizinhos.",
-          "Em grupo, combine com Hunter's Fury — status alimenta o Intimidate.",
-          "Contra robôs e Warhounds, troque para EMP ou build de dano direto."
+          "Acerte o inimigo do meio: o efeito de status se espalha para os vizinhos.",
+          "Em grupo, combine com Fúria do Caçador — o efeito de status alimenta o Intimidar.",
+          "Contra robôs e Warhounds, troque para pulso eletromagnético (EMP) ou build de dano direto."
         ]
       },
       {
         "id": "foundry",
         "cat": "tank",
-        "catLabel": "Tank",
-        "name": "Foundry Bulwark",
+        "catLabel": "Tanque",
+        "name": "Bastião da Fundição (Foundry Bulwark)",
         "diff": "Médio",
         "mode": "Raid / Incursão",
-        "desc": "A parede do grupo. Escudo na frente, armadura infinita e buff de dano para quem estiver atrás de você. Ninguém passa.",
+        "desc": "A parede do grupo. Escudo na frente, armadura infinita e bônus de dano para quem estiver atrás de você. Ninguém passa.",
         "ratings": {
           "dano": 38,
           "sobrevivencia": 99,
@@ -1103,63 +1158,63 @@ const DADOS = {
         "gear": [
           [
             "Máscara",
-            "Foundry Bulwark",
+            "Bastião da Fundição (Foundry Bulwark)",
             "Peça do conjunto"
           ],
           [
-            "Peito",
-            "Gila Guard — Vanguard (Pointman)",
-            "Escudo buffa o dano dos aliados próximos"
+            "Colete",
+            "Gila Guard — Vanguarda Perfeita (Pointman)",
+            "Escudo aumenta o dano dos aliados próximos"
           ],
           [
             "Coldre",
-            "Foundry Bulwark",
+            "Bastião da Fundição (Foundry Bulwark)",
             "Peça do conjunto"
           ],
           [
             "Mochila",
-            "Tardigrade Armor System",
-            "Salva o grupo de um wipe com armadura bônus"
+            "Sistema de Armadura Tardígrado (Tardigrade Armor System)",
+            "Salva o grupo da derrota total com armadura bônus"
           ],
           [
             "Luvas",
-            "Foundry Bulwark",
+            "Bastião da Fundição (Foundry Bulwark)",
             "Peça do conjunto"
           ],
           [
             "Joelheiras",
-            "Foundry Bulwark",
+            "Bastião da Fundição (Foundry Bulwark)",
             "Peça do conjunto"
           ]
         ],
         "weapons": [
-          "Liberty — tiros na cabeça consertam o escudo",
-          "Sweet Dreams para melee e controle",
+          "Liberdade (Liberty) — tiros na cabeça consertam o escudo",
+          "Bons Sonhos (Sweet Dreams) para corpo a corpo e controle",
           "Pistola é sua arma principal com escudo levantado"
         ],
         "attrs": [
           "6 núcleos azuis (armadura)",
           "Regeneração de armadura e vida de escudo",
-          "Hazard protection ajuda contra fogo e sangramento"
+          "Proteção contra efeitos ajuda contra fogo e sangramento"
         ],
         "skills": [
-          "Bulwark Shield (obrigatório)",
-          "Revive Hive ou Decoy"
+          "Escudo Bastião (Bulwark Shield) (obrigatório)",
+          "Colmeia Reanimadora (Revive Hive) ou Isca (Decoy)"
         ],
         "tips": [
-          "Seu trabalho é posicionamento: fique entre o boss e o grupo.",
-          "Headshots com a Liberty mantêm o escudo vivo indefinidamente.",
-          "Avise quando a Tardigrade procar — é a janela para o grupo respirar."
+          "Seu trabalho é posicionamento: fique entre o chefe e o grupo.",
+          "Tiros na cabeça com a Liberdade mantêm o escudo vivo indefinidamente.",
+          "Avise quando a Tardígrado ativar — é a janela para o grupo respirar."
         ]
       },
       {
         "id": "hotshot",
         "cat": "dps",
         "catLabel": "DPS",
-        "name": "Hotshot Headhunter",
+        "name": "Vulcão Caçador de Cabeças (Hotshot Headhunter)",
         "diff": "Difícil",
         "mode": "Solo / Grupo",
-        "desc": "Um tiro, uma kill. Rifle de precisão com dano de headshot empilhado que apaga elite em um disparo bem colocado.",
+        "desc": "Um tiro, uma eliminação. Rifle de precisão com dano de tiro na cabeça empilhado que apaga elite em um disparo bem colocado.",
         "ratings": {
           "dano": 92,
           "sobrevivencia": 30,
@@ -1168,63 +1223,63 @@ const DADOS = {
         "gear": [
           [
             "Máscara",
-            "Hotshot",
+            "Vulcão (Hotshot)",
             "Peça do conjunto"
           ],
           [
-            "Peito",
-            "Walker & Harris — Chainkiller (Headhunter)",
-            "Headshot kill empilha dano do próximo tiro"
+            "Colete",
+            "Walker, Harris & Co. — Sequenciador de Mortes (Chainkiller)",
+            "Eliminação com tiro na cabeça empilha o dano do próximo tiro"
           ],
           [
             "Coldre",
-            "Hotshot",
+            "Vulcão (Hotshot)",
             "Peça do conjunto"
           ],
           [
             "Mochila",
-            "Memento",
-            "Stacks de kill sustentam dano e armadura"
+            "Lembrancinha (Memento)",
+            "Acúmulos de eliminação sustentam dano e armadura"
           ],
           [
             "Luvas",
-            "Hotshot",
+            "Vulcão (Hotshot)",
             "Peça do conjunto"
           ],
           [
             "Joelheiras",
-            "Hotshot",
+            "Vulcão (Hotshot)",
             "Peça do conjunto"
           ]
         ],
         "weapons": [
-          "White Death com dano de headshot",
-          "Nemesis para o tiro carregado que apaga boss",
+          "A Morte Branca (White Death) com dano de tiro na cabeça",
+          "Nêmesis (Nemesis) para o tiro carregado que apaga chefe",
           "Rifle de assalto de reserva para curta distância"
         ],
         "attrs": [
           "6 núcleos vermelhos",
-          "Dano de headshot em tudo que aceitar",
+          "Dano de tiro na cabeça em tudo que aceitar",
           "Dano de arma nos atributos secundários"
         ],
         "skills": [
-          "Decoy para tirar a mira de você",
-          "Revive Hive"
+          "Isca (Decoy) para tirar a mira de você",
+          "Colmeia Reanimadora (Revive Hive)"
         ],
         "tips": [
-          "Comece pelos alvos fracos para empilhar o Headhunter.",
+          "Comece pelos alvos fracos para empilhar o Caçador de Cabeças.",
           "Recompense a mira com calma: errar o tiro zera o ritmo.",
-          "Em raid, só leve se dominar as mecânicas — DPS de sniper é tudo ou nada."
+          "Em raid, só leve se dominar as mecânicas — DPS de atirador de elite é tudo ou nada."
         ]
       },
       {
         "id": "negotiator",
         "cat": "dps",
         "catLabel": "DPS",
-        "name": "Negotiator's Dilemma",
+        "name": "Dilema do Negociador (Negotiator's Dilemma)",
         "diff": "Médio",
-        "mode": "Grupo / DZ",
-        "desc": "Marque três alvos e o dano se distribui entre eles. Excelente para limpar adds espalhados e pressionar grupo inteiro na Dark Zone.",
+        "mode": "Grupo / Zona Cega",
+        "desc": "Marque três alvos e o dano se distribui entre eles. Excelente para limpar inimigos menores espalhados e pressionar grupo inteiro na Zona Cega (Dark Zone).",
         "ratings": {
           "dano": 84,
           "sobrevivencia": 52,
@@ -1233,53 +1288,53 @@ const DADOS = {
         "gear": [
           [
             "Máscara",
-            "Negotiator's Dilemma",
+            "Dilema do Negociador (Negotiator's Dilemma)",
             "Peça do conjunto"
           ],
           [
-            "Peito",
-            "Negotiator's Dilemma",
+            "Colete",
+            "Dilema do Negociador (Negotiator's Dilemma)",
             "Talento do conjunto: marcas de crítico"
           ],
           [
             "Coldre",
-            "Negotiator's Dilemma",
+            "Dilema do Negociador (Negotiator's Dilemma)",
             "Peça do conjunto"
           ],
           [
             "Mochila",
-            "Ceska Vyroba — Vigilance",
+            "Česká Výroba s.r.o. — Vigilância (Vigilance)",
             "Dano total enquanto não for atingido"
           ],
           [
             "Luvas",
-            "Negotiator's Dilemma",
+            "Dilema do Negociador (Negotiator's Dilemma)",
             "Peça do conjunto"
           ],
           [
             "Joelheiras",
-            "Fox's Prayer",
+            "Oração de Ateu (Fox's Prayer)",
             "Dano a alvo fora de cobertura"
           ]
         ],
         "weapons": [
-          "FAMAS ou Police M4 de cadência alta",
-          "Dark Winter (Perfect Killer) para a DZ",
-          "Pistola com Optimist"
+          "FAMAS ou M4 Policial (Police M4) de cadência alta",
+          "Inverno Sombrio (Dark Winter) com Matador Perfeito (Perfect Killer) para a Zona Cega",
+          "Pistola com Otimista (Optimist)"
         ],
         "attrs": [
           "5–6 núcleos vermelhos",
           "Crítico até 60%, resto dano crítico",
-          "Um núcleo azul para trocas na DZ"
+          "Um núcleo azul para trocas na Zona Cega"
         ],
         "skills": [
-          "Revive Hive",
-          "Decoy ou Banshee Pulse"
+          "Colmeia Reanimadora (Revive Hive)",
+          "Isca (Decoy) ou Pulso Banshee (Banshee Pulse)"
         ],
         "tips": [
           "Crítico marca o alvo: alterne entre inimigos para espalhar as marcas.",
-          "Contra alvo único, Striker rende mais — saiba trocar.",
-          "Na DZ, a marca atravessa cover: pressão constante no grupo rival."
+          "Contra alvo único, o Agressor rende mais — saiba trocar.",
+          "Na Zona Cega, a marca atravessa cobertura: pressão constante no grupo rival."
         ]
       }
     ],
@@ -1812,7 +1867,7 @@ const DADOS = {
   "guias": {
     "pt": [
       {
-        "name": "Operation Dark Hours",
+        "name": "Operação Dark Hours",
         "type": "Raid — 8 jogadores",
         "where": "Aeroporto Nacional de Washington",
         "diff": "Difícil",
@@ -1821,41 +1876,41 @@ const DADOS = {
           [
             "Boomer",
             "Hangar 1 — o porteiro",
-            "Gire a metralhadora dele contra os próprios adds e destrua as caixas de munição nas costas quando ele ficar vulnerável. Um jogador segura a atenção, o resto limpa a sala."
+            "Gire a metralhadora dele contra os próprios inimigos menores e destrua as caixas de munição nas costas quando ele ficar vulnerável. Um jogador segura a atenção, o resto limpa a sala."
           ],
           [
             "Weasel",
-            "Hangar 2 — o sniper",
+            "Hangar 2 — o atirador de elite",
             "Ele se reposiciona entre plataformas e pune quem fica exposto. Divida o grupo para cobrir os dois lados e foque nos geradores quando o escudo cair."
           ],
           [
             "Lucy & Buddy",
             "Hangar 3 — a dupla",
-            "Dois robôs que precisam morrer quase juntos: se um cair muito antes, o outro enfurece. Equilibre o dano e sincronizem a kill final."
+            "Dois robôs que precisam morrer quase juntos: se um cair muito antes, o outro enfurece. Equilibre o dano e sincronizem a eliminação final."
           ],
           [
             "Razorback",
             "Pista — o avião",
-            "Destrua as torretas e os pontos fracos da aeronave em sequência, defendendo os geradores dos adds. É a luta mais longa: guarde ultimates e hive para a fase final."
+            "Destrua as torretas e os pontos fracos da aeronave em sequência, defendendo os geradores dos inimigos menores. É a luta mais longa: guarde as habilidades supremas e a colmeia para a fase final."
           ]
         ],
         "loot": [
-          "Eagle Bearer",
+          "Portador da Águia (Eagle Bearer)",
           "Máscaras de raid",
           "Peças de conjunto exclusivas"
         ]
       },
       {
-        "name": "Operation Iron Horse",
+        "name": "Operação Iron Horse",
         "type": "Raid — 8 jogadores",
         "where": "Fundição — arredores de D.C.",
         "diff": "Muito difícil",
-        "desc": "A raid mais técnica do jogo. Cada encontro tem mecânica própria de posicionamento e troca de função — grupo que não se comunica não passa do segundo boss.",
+        "desc": "A raid mais técnica do jogo. Cada encontro tem mecânica própria de posicionamento e troca de função — grupo que não se comunica não passa do segundo chefe.",
         "bosses": [
           [
             "Gray",
             "Abertura — o tanque",
-            "Controle os adds e os morteiros enquanto o grupo foca nos pontos fracos. A fase de fogo exige movimentação constante."
+            "Controle os inimigos menores e os morteiros enquanto o grupo foca nos pontos fracos. A fase de fogo exige movimentação constante."
           ],
           [
             "Fieser & Williams",
@@ -1865,7 +1920,7 @@ const DADOS = {
           [
             "Morozova",
             "A atiradora de elite",
-            "Sniper com fases de invulnerabilidade e adds de elite. Quem fica parado morre: cover, movimento e foco nos objetivos secundários."
+            "Atiradora de elite com fases de invulnerabilidade e inimigos de elite. Quem fica parado morre: cobertura, movimento e foco nos objetivos secundários."
           ],
           [
             "O trem blindado",
@@ -1874,7 +1929,7 @@ const DADOS = {
           ]
         ],
         "loot": [
-          "Ravenous",
+          "O Voraz (The Ravenous)",
           "Regulus (projeto)",
           "Máscaras de raid"
         ]
@@ -1884,36 +1939,36 @@ const DADOS = {
         "type": "Incursão — 4 jogadores",
         "where": "Ilha Meret (Coney Island)",
         "diff": "Difícil",
-        "desc": "A incursão do jogo: quatro agentes, mecânicas de raid em escala menor e a SMG mais cobiçada do endgame como recompensa. Comunicação continua sendo obrigatória.",
+        "desc": "A incursão do jogo: quatro agentes, mecânicas de raid em escala menor e a submetralhadora mais cobiçada do conteúdo final como recompensa. Comunicação continua sendo obrigatória.",
         "bosses": [
           [
             "Defesas da ilha",
             "Abertura",
-            "Avance pelas posições fortificadas controlando os geradores. Rush sem limpar os flancos vira wipe."
+            "Avance pelas posições fortificadas controlando os geradores. Avançar sem limpar os flancos vira derrota do grupo."
           ],
           [
             "Lovebirds",
             "O casal de elites",
-            "Dois bosses que se protegem: separe os dois e derrube em janela sincronizada."
+            "Dois chefes que se protegem: separe os dois e derrube em janela sincronizada."
           ],
           [
             "Wright",
-            "Boss final",
-            "Fases de dano com adds, drones e janela curta de vulnerabilidade. Guarde os buffs do healer para a janela e foque total."
+            "Chefe final",
+            "Fases de dano com inimigos menores, drones e janela curta de vulnerabilidade. Guarde os bônus do curandeiro para a janela e foque total."
           ]
         ],
         "loot": [
           "Ouroboros",
           "Máscara do Wright",
-          "Caches de exótico"
+          "Reservas de exótico"
         ]
       },
       {
-        "name": "The Summit",
+        "name": "O Ápice (The Summit)",
         "type": "Modo — 1 a 4 jogadores",
         "where": "Arranha-céu — 100 andares",
         "diff": "Escalável",
-        "desc": "Cem andares de combate com loot direcionado: você escolhe qual conjunto ou marca quer farmar. Com diretivas ligadas, é a melhor fonte de XP de SHD do jogo.",
+        "desc": "Cem andares de combate com saque selecionado: você escolhe qual conjunto ou marca quer farmar. Com diretivas ligadas, é a melhor fonte de XP de SHD do jogo.",
         "bosses": [
           [
             "Andares 1–90",
@@ -1923,21 +1978,21 @@ const DADOS = {
           [
             "Andar 100",
             "Os Hunters",
-            "Dois Hunters esperando no topo. Decoy, foam e foco em um de cada vez — e nada de ficar parado no aberto."
+            "Dois Hunters esperando no topo. Isca, espuma antimotim e foco em um de cada vez — e nada de ficar parado no aberto."
           ]
         ],
         "loot": [
-          "Loot direcionado",
+          "Saque selecionado",
           "XP de SHD massivo",
-          "Caches de Summit"
+          "Reservas do Ápice"
         ]
       },
       {
-        "name": "Countdown",
+        "name": "Contagem Regressiva (Countdown)",
         "type": "Modo — 8 jogadores",
         "where": "Usina nuclear",
         "diff": "Médio",
-        "desc": "Corrida contra o relógio para sabotar a usina da Black Tusk. O farm mais eficiente de créditos para caches de exótico e peças nomeadas do vendedor.",
+        "desc": "Corrida contra o relógio para sabotar a usina da Black Tusk. O farm mais eficiente de créditos para reservas de exótico e peças nomeadas do vendedor.",
         "bosses": [
           [
             "Objetivos primários",
@@ -1947,21 +2002,21 @@ const DADOS = {
           [
             "Extração",
             "A fuga",
-            "Defenda o ponto de extração da onda final. Healer e controle de multidão brilham aqui."
+            "Defenda o ponto de extração da onda final. Curandeiro e controle de multidão brilham aqui."
           ]
         ],
         "loot": [
-          "Créditos de Countdown",
-          "Caches de exótico",
+          "Créditos da Contagem Regressiva",
+          "Reservas de exótico",
           "Peças nomeadas"
         ]
       },
       {
-        "name": "The Descent",
+        "name": "A Descida (The Descent)",
         "type": "Modo roguelite — 1 a 4",
         "where": "Simulação SHD",
         "diff": "Escalável",
-        "desc": "Roguelite dentro do Division: comece pelado, monte a build com talentos aleatórios a cada sala e veja até onde aguenta. Ótimo para testar combinações malucas.",
+        "desc": "Estilo roguelite dentro do Division: comece sem equipamento, monte a build com talentos aleatórios a cada sala e veja até onde aguenta. Ótimo para testar combinações malucas.",
         "bosses": [
           [
             "Salas de talento",
@@ -1971,11 +2026,11 @@ const DADOS = {
           [
             "Nêmesis",
             "O espelho",
-            "Um agente espelhado com a sua build. Se a sua build é forte, ele também é: jogue com cover e paciência."
+            "Um agente espelhado com a sua build. Se a sua build é forte, ele também é: jogue com cobertura e paciência."
           ]
         ],
         "loot": [
-          "Caches de Descent",
+          "Reservas da Descida",
           "Exclusivos do modo",
           "XP de SHD"
         ]
@@ -2161,162 +2216,162 @@ const DADOS = {
       {
         "name": "Ouroboros",
         "type": "Arma",
-        "kind": "SMG",
-        "talent": "Snakebite",
+        "kind": "Submetralhadora",
+        "talent": "Picada de Cobra (Snakebite)",
         "src": "Incursão Paradise Lost",
-        "desc": "A SMG mais forte do jogo: cadência insana e dano que escala com tiros acertados em sequência. O prêmio máximo da incursão.",
-        "use": "Builds de SMG de curta distância e DPS de janela curta. Exige mira colada no alvo.",
-        "builds": "Hunter's Fury, Striker SMG"
+        "desc": "A submetralhadora mais forte do jogo: cadência insana e dano que escala com tiros acertados em sequência. O prêmio máximo da incursão.",
+        "use": "Builds de submetralhadora de curta distância e DPS de janela curta. Exige mira colada no alvo.",
+        "builds": "Fúria do Caçador, Agressor de submetralhadora"
       },
       {
-        "name": "Lady Death",
+        "name": "Senhora Morte (Lady Death)",
         "type": "Arma",
-        "kind": "SMG",
-        "talent": "Breathe Free",
-        "src": "Drop mundial / caches de exótico",
-        "desc": "Mover-se carrega dano; matar recarrega e acelera você. A SMG de quem joga correndo de cobertura em cobertura.",
-        "use": "Solo agressivo e Dark Zone. Combina com qualquer build que recompensa mobilidade.",
-        "builds": "Hunter's Fury, builds de DZ"
+        "kind": "Submetralhadora",
+        "talent": "Respire Livre (Breathe Free)",
+        "src": "Mundo aberto / reservas de exótico",
+        "desc": "Mover-se carrega dano; matar recarrega e acelera você. A submetralhadora de quem joga correndo de cobertura em cobertura.",
+        "use": "Solo agressivo e Zona Cega (Dark Zone). Combina com qualquer build que recompensa mobilidade.",
+        "builds": "Fúria do Caçador, builds de Zona Cega"
       },
       {
-        "name": "Backfire",
+        "name": "Tiro pela Culatra (Backfire)",
         "type": "Arma",
-        "kind": "SMG",
-        "talent": "Payment in Kind",
-        "src": "Drop mundial / projeto semanal",
-        "desc": "A Tiro pela Culatra: cada tiro empilha dano crítico, mas o sangramento volta para você. Risco calculado, recompensa absurda.",
-        "use": "Com Hunter's Fury e resistência a sangramento, vira a SMG de maior teto de dano do jogo.",
-        "builds": "Hunter's Fury"
+        "kind": "Submetralhadora",
+        "talent": "Pagamento em Espécie (Payment in Kind)",
+        "src": "Mundo aberto / projeto semanal",
+        "desc": "Cada tiro empilha dano crítico, mas o sangramento volta para você. Risco calculado, recompensa absurda.",
+        "use": "Com Fúria do Caçador e resistência a sangramento, vira a submetralhadora de maior teto de dano do jogo.",
+        "builds": "Fúria do Caçador"
       },
       {
-        "name": "St. Elmo's Engine",
+        "name": "Motor de Santelmo (St. Elmo's Engine)",
         "type": "Arma",
-        "kind": "Fuzil de assalto",
+        "kind": "Rifle de assalto",
         "talent": "Actum Est",
-        "src": "Drop mundial / caches de exótico",
-        "desc": "Pente gigante e choque elétrico em área a cada 100 tiros. Controla multidão enquanto derrete alvo único — o fuzil definitivo do meta.",
-        "use": "Arma principal de qualquer build de DPS com fuzil. O choque salva o grupo em Lendário.",
-        "builds": "Striker, Negotiator's Dilemma"
+        "src": "Mundo aberto / reservas de exótico",
+        "desc": "Pente gigante e choque elétrico em área a cada 100 tiros. Controla multidão enquanto derrete alvo único — o rifle definitivo do meta.",
+        "use": "Arma principal de qualquer build de DPS com rifle de assalto. O choque salva o grupo em Lendário.",
+        "builds": "Agressor, Dilema do Negociador"
       },
       {
         "name": "Capacitor",
         "type": "Arma",
-        "kind": "Fuzil de assalto",
-        "talent": "Capacitance",
-        "src": "Desafios do Summit",
-        "desc": "Dano de arma e de skill se alimentando mutuamente a cada tiro e uso de skill. A arma que toda build amarela quer equipar.",
-        "use": "Healer e skill build: você atira para buffar as skills e usa skills para buffar os tiros.",
-        "builds": "Future Initiative, Turret & Drone"
+        "kind": "Rifle de assalto",
+        "talent": "Capacitância (Capacitance)",
+        "src": "Desafios do Ápice (Summit)",
+        "desc": "Dano de arma e de habilidade se alimentando mutuamente a cada tiro e uso de habilidade. A arma que toda build amarela quer equipar.",
+        "use": "Curandeiro e build de habilidade: você atira para aumentar o dano das habilidades e usa habilidades para aumentar o dano dos tiros.",
+        "builds": "Iniciativa Futura, Torreta e Drone"
       },
       {
-        "name": "Scorpio",
+        "name": "Escorpião (Scorpio)",
         "type": "Arma",
         "kind": "Escopeta",
-        "talent": "Septic Shock",
-        "src": "Drop mundial / caches de exótico",
-        "desc": "Cada tiro aplica um status diferente em sequência — veneno, choque, desorientação. Controle total a curta distância.",
-        "use": "Builds de status e controle, e como arma de emergência contra elite que colou em você.",
-        "builds": "Eclipse Protocol, tank"
+        "talent": "Choque Séptico (Septic Shock)",
+        "src": "Mundo aberto / reservas de exótico",
+        "desc": "Cada tiro aplica um efeito de status diferente em sequência — veneno, choque, desorientação. Controle total a curta distância.",
+        "use": "Builds de efeito de status e controle, e como arma de emergência contra elite que colou em você.",
+        "builds": "Protocolo Eclipse, tanque"
       },
       {
-        "name": "Eagle Bearer",
+        "name": "Portador da Águia (Eagle Bearer)",
         "type": "Arma",
-        "kind": "Fuzil de assalto",
-        "talent": "Tenacity",
-        "src": "Raid Operation Dark Hours",
-        "desc": "O troféu clássico da primeira raid: dano alto, estabilidade e um talento que premia kill com proteção. Símbolo de status desde 2019.",
-        "use": "DPS de fuzil em qualquer conteúdo. Ainda compete com os exóticos novos.",
-        "builds": "Striker, DPS geral"
+        "kind": "Rifle de assalto",
+        "talent": "Tenacidade (Tenacity)",
+        "src": "Operação Dark Hours (raid)",
+        "desc": "O troféu clássico da primeira raid: dano alto, estabilidade e um talento que premia eliminação com proteção. Símbolo de status desde 2019.",
+        "use": "DPS de rifle de assalto em qualquer conteúdo. Ainda compete com os exóticos novos.",
+        "builds": "Agressor, DPS geral"
       },
       {
-        "name": "Ravenous",
+        "name": "O Voraz (The Ravenous)",
         "type": "Arma",
         "kind": "Rifle",
-        "talent": "Ravenous",
-        "src": "Raid Operation Iron Horse",
-        "desc": "Rifle de dois canos que alterna tiros e empilha dano massivo no alvo marcado. DPS de boss como poucos.",
+        "talent": "Geri e Freki (Geri and Freki)",
+        "src": "Operação Iron Horse (raid)",
+        "desc": "Rifle de dois canos que alterna tiros e empilha dano massivo no alvo marcado. DPS de chefe como poucos.",
         "use": "Lutas longas contra alvo único, especialmente raids.",
-        "builds": "DPS de rifle, Striker"
+        "builds": "DPS de rifle, Agressor"
       },
       {
-        "name": "Nemesis",
+        "name": "Nêmesis (Nemesis)",
         "type": "Arma",
         "kind": "Rifle de precisão",
-        "talent": "Scourge",
+        "talent": "Flagelo (Scourge)",
         "src": "Projeto de exótico (peças de invasões)",
         "desc": "O tiro carregado mais forte do jogo. Segure, mire, apague um elite da existência. Montada peça a peça nas invasões semanais.",
-        "use": "Builds de headshot e aberturas de luta contra alvo prioritário.",
-        "builds": "Hotshot Headhunter"
+        "use": "Builds de tiro na cabeça e aberturas de luta contra alvo prioritário.",
+        "builds": "Vulcão Caçador de Cabeças"
       },
       {
-        "name": "Memento",
+        "name": "Lembrancinha (Memento)",
         "type": "Equipamento",
         "kind": "Mochila",
-        "talent": "Kill Confirmed",
-        "src": "Drop mundial / caches de exótico",
-        "desc": "Kills derrubam troféus que empilham dano, armadura e regeneração — e o stack longo dura minutos. A mochila mais versátil do jogo.",
+        "talent": "Morte Confirmada (Kill Confirmed)",
+        "src": "Mundo aberto / reservas de exótico",
+        "desc": "Eliminações derrubam troféus que empilham dano, armadura e regeneração — e o acúmulo longo dura minutos. A mochila mais versátil do jogo.",
         "use": "Solo e híbridos: qualquer build que mata rápido fica mais forte e mais resistente.",
-        "builds": "Hunter's Fury, Hotshot, híbridos"
+        "builds": "Fúria do Caçador, Vulcão, híbridos"
       },
       {
-        "name": "NinjaBike Messenger",
+        "name": "Mochila de Mensageiro NinjaBike (NinjaBike Messenger)",
         "type": "Equipamento",
         "kind": "Mochila",
-        "talent": "Resourceful",
-        "src": "Drop mundial / caches de exótico",
+        "talent": "Engenhoso (Resourceful)",
+        "src": "Mundo aberto / reservas de exótico",
         "desc": "Conta como peça de todos os conjuntos e marcas equipados. Abre combinações impossíveis: dois bônus de 3 peças ao mesmo tempo.",
-        "use": "Builds criativas e híbridas que precisam fechar dois conjuntos sem gastar 8 slots.",
+        "use": "Builds criativas e híbridas que precisam fechar dois conjuntos sem gastar 8 espaços.",
         "builds": "Híbridos, builds experimentais"
       },
       {
-        "name": "Tardigrade Armor System",
+        "name": "Sistema de Armadura Tardígrado (Tardigrade Armor System)",
         "type": "Equipamento",
-        "kind": "Peito",
-        "talent": "Ablative Nano-Plating",
-        "src": "Drop mundial / caches de exótico",
-        "desc": "Quando um aliado cai, o grupo inteiro ganha armadura bônus. O seguro anti-wipe das raids e do Lendário.",
-        "use": "Tank e suporte em conteúdo de grupo difícil. Um por grupo basta.",
-        "builds": "Foundry Bulwark, suporte"
+        "kind": "Colete",
+        "talent": "Nanorrevestimento Ablativo (Ablative Nano-Plating)",
+        "src": "Mundo aberto / reservas de exótico",
+        "desc": "Quando um aliado cai, o grupo inteiro ganha armadura bônus. O seguro contra derrota total nas raids e no Lendário.",
+        "use": "Tanque e suporte em conteúdo de grupo difícil. Um por grupo basta.",
+        "builds": "Bastião da Fundição, suporte"
       },
       {
-        "name": "Vile",
+        "name": "Vil (Vile)",
         "type": "Equipamento",
         "kind": "Máscara",
-        "talent": "Toxic Delivery",
-        "src": "Drop mundial / caches de exótico",
-        "desc": "Inimigos com efeito de status tomam dano ao longo do tempo extra. A máscara que faz build de status derreter multidão.",
-        "use": "Eclipse Protocol e qualquer build focada em fogo, sangramento ou veneno.",
-        "builds": "Eclipse Protocol"
+        "talent": "Entrega Tóxica (Toxic Delivery)",
+        "src": "Mundo aberto / reservas de exótico",
+        "desc": "Inimigos com efeito de status tomam dano ao longo do tempo extra. A máscara que faz build de efeito de status derreter multidão.",
+        "use": "Protocolo Eclipse e qualquer build focada em fogo, sangramento ou veneno.",
+        "builds": "Protocolo Eclipse"
       },
       {
-        "name": "Catharsis",
+        "name": "Catarse (Catharsis)",
         "type": "Equipamento",
         "kind": "Máscara",
-        "talent": "Vicious Cycle",
-        "src": "Drop mundial / caches de exótico",
+        "talent": "Ciclo Vicioso (Vicious Cycle)",
+        "src": "Mundo aberto / reservas de exótico",
         "desc": "Dano recebido vira regeneração e dano de arma em ciclo. Sobrevivência e DPS na mesma peça para quem joga na linha de frente.",
         "use": "Builds híbridas e de curta distância que tomam dano de propósito.",
-        "builds": "Híbridos, Hunter's Fury"
+        "builds": "Híbridos, Fúria do Caçador"
       },
       {
-        "name": "BTSU Datagloves",
+        "name": "Luvas de Dados UEPN (BTSU Datagloves)",
         "type": "Equipamento",
         "kind": "Luvas",
-        "talent": "Transference Overclock",
-        "src": "Drop mundial / caches de exótico",
-        "desc": "Detonar sua hive coloca o grupo inteiro em overcharge. As luvas que transformam healer em amplificador de DPS do time.",
-        "use": "Healer de raid: coordene o overcharge com a janela de dano do grupo.",
-        "builds": "Future Initiative"
+        "talent": "Overclock de Transferência (Transference Overclock)",
+        "src": "Mundo aberto / reservas de exótico",
+        "desc": "Detonar sua colmeia coloca o grupo inteiro em sobrecarga. As luvas que transformam o curandeiro em amplificador de DPS do time.",
+        "use": "Curandeiro de raid: coordene a sobrecarga com a janela de dano do grupo.",
+        "builds": "Iniciativa Futura"
       },
       {
-        "name": "Waveform",
+        "name": "Forma de Onda (Waveform)",
         "type": "Equipamento",
         "kind": "Coldre",
-        "talent": "Alternating Current",
-        "src": "Drop mundial / caches de exótico",
-        "desc": "Buff de dano de skill que alterna entre suas duas skills a cada poucos segundos. Dano grátis para quem usa duas skills ofensivas.",
-        "use": "Turret & Drone e qualquer skill build de duas skills de dano.",
-        "builds": "Turret & Drone"
+        "talent": "Corrente Alternada (Alternating Current)",
+        "src": "Mundo aberto / reservas de exótico",
+        "desc": "Bônus de dano de habilidade que alterna entre suas duas habilidades a cada poucos segundos. Dano grátis para quem usa duas habilidades ofensivas.",
+        "use": "Torreta e Drone e qualquer build de duas habilidades de dano.",
+        "builds": "Torreta e Drone"
       }
     ],
     "en": [
@@ -2490,23 +2545,23 @@ const DADOS = {
       "pt": [
         {
           "titulo": "Projeto semanal de exótico",
-          "descricao": "Complete o projeto da semana na Base de Operações — um exótico garantido, sem depender de drop."
+          "descricao": "Complete o projeto da semana na Base de Operações — um exótico garantido, sem depender de sorte."
         },
         {
-          "titulo": "Countdown em Heroico",
-          "descricao": "Melhor farm de créditos de Countdown para comprar caches de exótico e peças nomeadas."
+          "titulo": "Contagem Regressiva (Countdown) em Heroico",
+          "descricao": "Melhor farm de créditos da Contagem Regressiva para comprar reservas de exótico e peças nomeadas."
         },
         {
-          "titulo": "Summit — andar 100",
-          "descricao": "Diretivas ligadas rendem XP de SHD e loot direcionado do conjunto que você escolher."
+          "titulo": "O Ápice (Summit) — andar 100",
+          "descricao": "Diretivas ligadas rendem XP de SHD e saque selecionado do conjunto que você escolher."
         },
         {
           "titulo": "Incursão Paradise Lost",
           "descricao": "Chance da Ouroboros e da máscara do Wright. Grupo fechado e comunicação fazem a diferença."
         },
         {
-          "titulo": "Dark Zone com cautela",
-          "descricao": "Loot contaminado é forte, mas extração sem grupo é convite pra rogue. Vá preparado."
+          "titulo": "Zona Cega (Dark Zone) com cautela",
+          "descricao": "Loot contaminado é forte, mas extração sem grupo é convite pra renegado. Vá preparado."
         }
       ],
       "en": [
@@ -2606,11 +2661,11 @@ const DADOS = {
         ],
         [
           "FARM",
-          "Countdown em Heroico rende o melhor crédito/hora"
+          "Contagem Regressiva em Heroico rende o melhor crédito/hora"
         ],
         [
           "META",
-          "Striker + St. Elmo's segue o DPS padrão de raid"
+          "Agressor + Motor de Santelmo segue o DPS padrão de raid"
         ],
         [
           "INCURSÃO",
@@ -2621,12 +2676,12 @@ const DADOS = {
           "Teto de chance de crítico: 60%. O resto é desperdício"
         ],
         [
-          "SUMMIT",
+          "ÁPICE",
           "Diretivas ligadas = XP de SHD em dobro"
         ],
         [
-          "DZ",
-          "Extração sem grupo é convite para rogue"
+          "ZONA CEGA",
+          "Extração sem grupo é convite para renegado"
         ],
         [
           "PROJETO",
@@ -2672,8 +2727,8 @@ const DADOS = {
       "pt": [
         "BLACK TUSK NO CAPITÓLIO",
         "TRUE SONS NO MONUMENTO",
-        "ATIVIDADE NA DARK ZONE",
-        "HUNTER AVISTADO — SETOR OESTE",
+        "ATIVIDADE NA ZONA CEGA",
+        "CAÇADOR AVISTADO — SETOR OESTE",
         "CONVOI DE SUPRIMENTOS DETECTADO"
       ],
       "en": [
@@ -2695,51 +2750,51 @@ const DADOS = {
   "semanal": {
     "validoAte": "2027-01-05T08:00:00Z",
     "pt": {
-      "kicker": "// Reset semanal — inteligência da comunidade",
+      "kicker": "// Reinício semanal — inteligência da comunidade",
       "titulo": "Loot da Semana",
-      "descricao": "Missões da Escalada ativas, loot direcionado do dia, caches e os destaques dos vendedores — o que vale farmar antes do próximo reset.",
+      "descricao": "Missões da Escalada ativas, saque selecionado do dia, reservas e os destaques dos vendedores — o que vale farmar antes do próximo reinício.",
       "semanaLabel": "Semana",
       "semana": "29/12/2026 a 04/01/2027",
       "atualizadoLabel": "Dados coletados em",
       "atualizado": "30/12/2026",
-      "aguardando": "Aguardando atualização pós-reset",
-      "resetSemanalLabel": "Próximo reset semanal",
+      "aguardando": "Aguardando atualização pós-reinício",
+      "resetSemanalLabel": "Próximo reinício semanal",
       "resetSemanalQuando": "Terça-feira, 08:00 UTC (05:00 de Brasília) — vendedores, projetos e missões da Escalada renovam",
-      "resetDiarioLabel": "Reset do loot direcionado",
-      "resetDiarioQuando": "Todo dia, 08:00 UTC (05:00 de Brasília) — o loot direcionado das missões gira",
+      "resetDiarioLabel": "Reinício do saque selecionado",
+      "resetDiarioQuando": "Todo dia, 08:00 UTC (05:00 de Brasília) — o saque selecionado das missões gira",
       "escaladaTitulo": "Escalada — missões ativas",
-      "escaladaSub": "Loot direcionado de hoje (quarta-feira, 30/12/2026). As missões ficam a semana toda; o loot direcionado muda todo dia no reset diário.",
+      "escaladaSub": "Saque selecionado de hoje (quarta-feira, 30/12/2026). As missões ficam a semana toda; o saque selecionado muda todo dia no reinício diário.",
       "prioridade": "Prioridade",
       "missoes": [
-        ["The Pentagon", "Douglas & Harding", ""],
-        ["DARPA Research Labs", "Royal Works", ""],
-        ["District Union Arena", "Hotshot", "prioridade"],
-        ["Roosevelt Island", "Brazos de Arcabuz", ""],
-        ["Space Administration HQ", "Palisade Steelworks", ""]
+        ["O Pentágono (The Pentagon)", "Douglas & Harding", ""],
+        ["Laboratórios de Pesquisa DARPA (DARPA Research Labs)", "Royal Works", ""],
+        ["District Union Arena", "Vulcão (Hotshot)", "prioridade"],
+        ["Ilha Roosevelt (Roosevelt Island)", "Arcabuz Brazos (Brazos de Arcabuz)", ""],
+        ["Sede da Administração Espacial (Space Administration HQ)", "Siderúrgica Palisade (Palisade Steelworks)", ""]
       ],
       "cachesReqTitulo": "Vendedor de requisição (Escalada)",
-      "cachesReqSub": "Caches de protótipo disponíveis hoje.",
+      "cachesReqSub": "Reservas de protótipo disponíveis hoje.",
       "cachesReq": [
-        ["Cache de armas", "Pistolas"],
-        ["Cache de equipamento", "Máscaras"]
+        ["Reserva de armas", "Pistolas"],
+        ["Reserva de equipamento", "Máscaras"]
       ],
-      "cachesSemTitulo": "Caches semanais de vendedor",
-      "cachesSemSub": "Valem até o reset de terça-feira.",
+      "cachesSemTitulo": "Reservas semanais de vendedor",
+      "cachesSemSub": "Valem até o reinício de terça-feira.",
       "cachesSem": [
-        ["Cache de armas", "Rifles de assalto"],
-        ["Cache de equipamento", "Coldres"]
+        ["Reserva de armas", "Rifles de assalto"],
+        ["Reserva de equipamento", "Coldres"]
       ],
       "destaquesTitulo": "Destaques dos vendedores da semana",
       "destaquesSub": "Itens nomeados que valem os créditos nesta semana. Confira o vendedor e os atributos no jogo antes de comprar.",
       "destaques": [
-        ["Contractor's Gloves", "Item nomeado da semana"],
-        ["Caesar's Guard", "Item nomeado da semana"],
-        ["Spot-on", "Item nomeado da semana"],
+        ["Luvas do Contratante (Contractor's Gloves)", "Item nomeado da semana"],
+        ["Guarda de César (Caesar's Guard)", "Item nomeado da semana"],
+        ["Em Cheio (Spot-on)", "Item nomeado da semana"],
         ["Backup Boomstick", "Item nomeado da semana"],
-        ["Classic M44 Carbine", "No Castle"]
+        ["Carabina M44 Clássica (Classic M44 Carbine)", "Na loja Castle"]
       ],
       "avisoLabel": "Aviso",
-      "aviso": "Dados coletados da comunidade e atualizados manualmente após o reset — não vêm de API oficial da Ubisoft. O loot direcionado muda todo dia e o estoque dos vendedores gira toda terça: confira no jogo antes de farmar ou gastar créditos.",
+      "aviso": "Dados coletados da comunidade e atualizados manualmente após o reinício — não vêm de API oficial da Ubisoft. O saque selecionado muda todo dia e o estoque dos vendedores gira toda terça: confira no jogo antes de farmar ou gastar créditos.",
       "fontesLabel": "Fontes"
     },
     "en": {
@@ -2847,7 +2902,7 @@ const DADOS = {
       "item": "Classic M44 Carbine",
       "builds": ["hotshot"],
       "nota": {
-        "pt": "Rifle de precisão para a build de headshot",
+        "pt": "Rifle de precisão para a build de tiro na cabeça",
         "en": "Marksman rifle for the headshot build"
       }
     },
@@ -2870,50 +2925,50 @@ const DADOS = {
     "pt": {
       "kicker": "// Transmissões do terminal",
       "titulo": "Atualizações e Novidades",
-      "descricao": "Temporada, patches, eventos e as melhorias do próprio terminal — o que mudou no jogo e aqui, sem enrolação.",
+      "descricao": "Temporada, atualizações, eventos e as melhorias do próprio terminal — o que mudou no jogo e aqui, sem enrolação.",
       "todas": "Todas",
       "itens": [
         {
           "data": "30/12/2026",
           "categoria": "Site",
-          "titulo": "Builds ligadas ao loot da semana, alvos, card e vídeos",
-          "texto": "As builds agora mostram o selo Farmável esta semana cruzando peças com a Escalada e os vendedores. Dá para marcar itens em Meus alvos e ser avisado quando aparecem, baixar um card PNG de cada build para compartilhar e assistir aos vídeos do canal DEATHSTROKE dentro dos guias."
+          "titulo": "Builds ligadas ao loot da semana, alvos, imagem e vídeos",
+          "texto": "As builds agora mostram o selo Farmável esta semana cruzando peças com a Escalada e os vendedores. Dá para marcar itens em Meus alvos e ser avisado quando aparecem, baixar uma imagem PNG de cada build para compartilhar e assistir aos vídeos do canal DEATHSTROKE dentro dos guias."
         },
         {
           "data": "30/12/2026",
           "categoria": "Temporada",
           "titulo": "Temporada Y8S4 Spearfall em andamento",
-          "texto": "A temporada atual é a Y8S4 Spearfall, com manhunt ativo. Confira a seção Loot da Semana para farmar as missões da Escalada e os itens dos vendedores antes do próximo reset."
+          "texto": "A temporada atual é a Y8S4 Spearfall, com caçada ativa. Confira a seção Loot da Semana para farmar as missões da Escalada e os itens dos vendedores antes do próximo reinício."
         },
         {
           "data": "30/12/2026",
           "categoria": "Evento",
-          "titulo": "Reset semanal toda terça, 08:00 UTC",
-          "texto": "Vendedores, projetos e missões da Escalada renovam toda terça às 08:00 UTC (05:00 de Brasília). O loot direcionado das missões gira todo dia no mesmo horário — as contagens regressivas estão na seção Loot da Semana."
+          "titulo": "Reinício semanal toda terça, 08:00 UTC",
+          "texto": "Vendedores, projetos e missões da Escalada renovam toda terça às 08:00 UTC (05:00 de Brasília). O saque selecionado das missões gira todo dia no mesmo horário — as contagens regressivas estão na seção Loot da Semana."
         },
         {
           "data": "30/12/2026",
           "categoria": "Site",
           "titulo": "Loot da Semana entrou no terminal",
-          "texto": "Missões da Escalada ativas com o loot direcionado do dia, caches dos vendedores, destaques nomeados da semana e contagem regressiva para os resets diário e semanal."
+          "texto": "Missões da Escalada ativas com o saque selecionado do dia, reservas dos vendedores, destaques nomeados da semana e contagem regressiva para os reinícios diário e semanal."
         },
         {
           "data": "30/12/2026",
           "categoria": "Site",
           "titulo": "Calculadora de DPS mais fiel",
-          "texto": "A calculadora agora separa DPS de burst e DPS sustentado, contando tamanho do pente, tempo de recarga, DTTOOC, dano a armadura e % de acerto — bem mais perto do alvo de treino."
+          "texto": "A calculadora agora separa DPS instantâneo e DPS sustentado, contando tamanho do pente, tempo de recarga, dano a alvo fora de cobertura, dano a armadura e % de acerto — bem mais perto do alvo de treino."
         },
         {
           "data": "30/12/2026",
           "categoria": "Site",
           "titulo": "Terminal em português e inglês",
-          "texto": "Seletor PT/EN no topo: hub, builds, guias, arsenal, loot da semana e ferramentas traduzidos por completo."
+          "texto": "Seletor PT/EN no topo: central, builds, guias, arsenal, loot da semana e ferramentas traduzidos por completo."
         },
         {
           "data": "30/12/2026",
           "categoria": "Site",
           "titulo": "Lançamento do SHD Tactical Terminal",
-          "texto": "O terminal estreou com hub de prioridades, 8 meta builds peça por peça, guias das raids Dark Hours e Iron Horse, da incursão Paradise Lost e dos modos Summit, Countdown e Descent, além do arsenal com 16 exóticos."
+          "texto": "O terminal estreou com central de prioridades, 8 meta builds peça por peça, guias das raids Dark Hours e Iron Horse, da incursão Paradise Lost e dos modos O Ápice (Summit), Contagem Regressiva (Countdown) e A Descida (Descent), além do arsenal com 16 exóticos."
         }
       ]
     },
@@ -2982,10 +3037,10 @@ const DADOS = {
         "gear": "Peças",
         "weapons": "Armas",
         "attrs": "Atributos",
-        "skills": "Skills",
+        "skills": "Habilidades",
         "howTo": "Como jogar",
-        "viewLoadout": "Ver loadout completo",
-        "closeLoadout": "Fechar loadout",
+        "viewLoadout": "Ver configuração completa",
+        "closeLoadout": "Fechar configuração",
         "copySummary": "Copiar resumo",
         "copied": "Copiado!",
         "loot": "Loot exclusivo:",
@@ -3000,19 +3055,19 @@ const DADOS = {
         "farmWhere": "Onde farmar esta semana",
         "vendorThisWeek": "Vendedor esta semana",
         "missionToday": "hoje",
-        "cacheWeek": "Cache da semana",
-        "cacheNote": "Cache rende peça da categoria, sem garantir a peça exata da build.",
-        "cacheOpportunity": "Oportunidades genéricas de cache",
-        "downloadCard": "Baixar card PNG",
+        "cacheWeek": "Reserva da semana",
+        "cacheNote": "A reserva rende peça da categoria, sem garantir a peça exata da build.",
+        "cacheOpportunity": "Oportunidades genéricas de reserva",
+        "downloadCard": "Baixar imagem PNG",
         "downloadPng": "Baixar PNG",
         "shareCard": "Compartilhar",
-        "cardOf": "Card da build",
+        "cardOf": "Imagem da build",
         "targetAdd": "Marcar alvo",
         "targetOn": "Alvo marcado",
         "yourTarget": "Seu alvo",
         "myTargets": "Meus alvos",
-        "myTargetsSub": "Marque o item, conjunto ou marca que você procura. Quando ele aparecer no loot da Escalada, nos caches ou nos vendedores da semana, o terminal destaca aqui e no hub.",
-        "targetPlaceholder": "Ex.: Hotshot, Contractor's Gloves, Ouroboros…",
+        "myTargetsSub": "Marque o item, conjunto ou marca que você procura. Quando ele aparecer no loot da Escalada, nas reservas ou nos vendedores da semana, o terminal destaca aqui e no hub.",
+        "targetPlaceholder": "Ex.: Vulcão (Hotshot), Luvas do Contratante, Ouroboros…",
         "targetAddBtn": "Adicionar alvo",
         "targetEmpty": "Nenhum alvo marcado ainda. Adicione o primeiro item que você está caçando.",
         "targetFound": "Disponível esta semana",
@@ -3021,8 +3076,8 @@ const DADOS = {
         "clearTargets": "Limpar alvos",
         "savedBrowser": "Salvo neste navegador",
         "beneficialTitle": "Builds que se beneficiam desta semana",
-        "beneficialSub": "Builds do terminal com peça, conjunto ou alternativa no loot atual da Escalada e dos vendedores. Caches genéricos de categoria aparecem dentro de cada build, sem selo.",
-        "beneficialEmpty": "Nenhuma build do terminal cruza direto com o loot desta semana. Os caches abaixo ainda podem render peças úteis.",
+        "beneficialSub": "Builds do terminal com peça, conjunto ou alternativa no loot atual da Escalada e dos vendedores. Reservas genéricas de categoria aparecem dentro de cada build, sem selo.",
+        "beneficialEmpty": "Nenhuma build do terminal cruza direto com o loot desta semana. As reservas abaixo ainda podem render peças úteis.",
         "viewBuild": "Ver build →",
         "videoTitle": "Vídeo do canal DEATHSTROKE",
         "watchHere": "▶ ASSISTIR AQUI",
@@ -3100,46 +3155,46 @@ const DADOS = {
       "Atualizações e Novidades": "Updates & News",
       "Ferramentas": "Tools",
       "// Strategic Homeland Division — Acesso autorizado": "// Strategic Homeland Division — Authorized access",
-      "Builds meta testadas em conteúdo lendário, guias de raid boss a boss e os exóticos que realmente importam em": "Meta builds tested in legendary content, raid guides boss by boss and the exotics that truly matter in",
+      "Builds meta testadas em conteúdo lendário, guias de raid chefe a chefe e os exóticos que realmente importam em": "Meta builds tested in legendary content, raid guides boss by boss and the exotics that truly matter in",
       "— um terminal de fã, feito para agentes que querem decidir rápido e jogar melhor.": "— a fan-made terminal for agents who want to decide fast and play better.",
       "Ver meta builds →": "View meta builds →",
       "Guias de raid": "Raid guides",
       "Builds meta detalhadas": "Detailed meta builds",
       "Exóticos catalogados": "Catalogued exotics",
       "Operações e modos": "Operations & modes",
-      "Andares do Summit": "Summit floors",
+      "Andares do Ápice (Summit)": "Summit floors",
       "// Prioridades da semana": "// Weekly priorities",
       "Ordem de operações": "Order of operations",
-      "O roteiro que rende mais por hora jogada, do reset semanal ao farm de exótico.": "The route that pays most per hour played, from the weekly reset to exotic farming.",
+      "O roteiro que rende mais por hora jogada, do reinício semanal ao farm de exótico.": "The route that pays most per hour played, from the weekly reset to exotic farming.",
       "Projeto semanal de exótico": "Weekly exotic project",
-      "Complete o projeto da semana na Base de Operações — um exótico garantido, sem depender de drop.": "Complete the weekly project at the Base of Operations — a guaranteed exotic, no drop luck needed.",
-      "Countdown em Heroico": "Countdown on Heroic",
-      "Melhor farm de créditos de Countdown para comprar caches de exótico e peças nomeadas.": "Best Countdown credit farm for exotic caches and named pieces.",
-      "Summit — andar 100": "Summit — floor 100",
-      "Diretivas ligadas rendem XP de SHD e loot direcionado do conjunto que você escolher.": "Directives on mean SHD XP and targeted loot for the set you choose.",
+      "Complete o projeto da semana na Base de Operações — um exótico garantido, sem depender de sorte.": "Complete the weekly project at the Base of Operations — a guaranteed exotic, no drop luck needed.",
+      "Contagem Regressiva (Countdown) em Heroico": "Countdown on Heroic",
+      "Melhor farm de créditos da Contagem Regressiva para comprar reservas de exótico e peças nomeadas.": "Best Countdown credit farm for exotic caches and named pieces.",
+      "O Ápice (Summit) — andar 100": "Summit — floor 100",
+      "Diretivas ligadas rendem XP de SHD e saque selecionado do conjunto que você escolher.": "Directives on mean SHD XP and targeted loot for the set you choose.",
       "Incursão Paradise Lost": "Paradise Lost incursion",
       "Chance da Ouroboros e da máscara do Wright. Grupo fechado e comunicação fazem a diferença.": "A shot at Ouroboros and Wright's mask. A full group and communication make the difference.",
-      "Dark Zone com cautela": "Dark Zone with caution",
-      "Loot contaminado é forte, mas extração sem grupo é convite pra rogue. Vá preparado.": "Contaminated loot is strong, but extracting solo invites rogues. Go prepared.",
+      "Zona Cega (Dark Zone) com cautela": "Dark Zone with caution",
+      "Loot contaminado é forte, mas extração sem grupo é convite pra renegado. Vá preparado.": "Contaminated loot is strong, but extracting solo invites rogues. Go prepared.",
       "// Inteligência de campo": "// Field intelligence",
       "Facções em Washington": "Factions in Washington",
       "Nível de ameaça estimado por facção no cenário atual.": "Estimated threat level per faction in the current scenario.",
       "Mais acessado": "Most visited",
-      "Striker, Hunter's Fury, healer, skill, tank e mais — peça por peça, com atributos e talentos.": "Striker, Hunter's Fury, healer, skill, tank and more — piece by piece, with attributes and talents.",
+      "Equipamento do Agressor, Fúria do Caçador, curandeiro, habilidade, tanque e mais — peça por peça, com atributos e talentos.": "Striker, Hunter's Fury, healer, skill, tank and more — piece by piece, with attributes and talents.",
       "ABRIR MÓDULO →": "OPEN MODULE →",
       "16 exóticos": "16 exotics",
-      "Onde dropar, o que o talento faz e em qual build cada exótico brilha. Busca ao vivo.": "Where it drops, what the talent does and which build it shines in. Live search.",
+      "Onde conseguir, o que o talento faz e em qual build cada exótico brilha. Busca ao vivo.": "Where it drops, what the talent does and which build it shines in. Live search.",
       "Calculadora": "Calculator",
       "Dano & Armadura": "Damage & Armor",
-      "Simule o DPS real da sua arma com crítico e headshot, e veja os tiers de armadura.": "Simulate your weapon's real DPS with crit and headshot, and check armor tiers.",
-      "// Loadouts de agente": "// Agent loadouts",
+      "Simule o DPS real da sua arma com crítico e tiro na cabeça, e veja os níveis de armadura.": "Simulate your weapon's real DPS with crit and headshot, and check armor tiers.",
+      "// Configurações de agente": "// Agent loadouts",
       "Configurações prontas para Heroico, Lendário, raids e incursão. Abra uma build para ver peça por peça, atributos e como jogar.": "Ready-made setups for Heroic, Legendary, raids and the incursion. Open a build to see it piece by piece, with attributes and how to play it.",
       "Todas": "All",
-      "Healer / Suporte": "Healer / Support",
+      "Curandeiro / Suporte": "Healer / Support",
       "Buscar build, arma, conjunto…": "Search build, weapon, set…",
       "NENHUMA BUILD ENCONTRADA PARA ESSE FILTRO. AJUSTE A BUSCA, AGENTE.": "NO BUILD FOUND FOR THAT FILTER. ADJUST YOUR SEARCH, AGENT.",
       "// Operações de alto risco": "// High-risk operations",
-      "As duas raids, a incursão e os modos de farm que sustentam o endgame — mecânicas de cada boss e o loot exclusivo de cada operação.": "Both raids, the incursion and the farm modes that sustain the endgame — every boss mechanic and each operation's exclusive loot.",
+      "As duas raids, a incursão e os modos de farm que sustentam o conteúdo final — mecânicas de cada chefe e o loot exclusivo de cada operação.": "Both raids, the incursion and the farm modes that sustain the endgame — every boss mechanic and each operation's exclusive loot.",
       "// Equipamento classificado": "// Classified equipment",
       "Os exóticos que definem builds. Toque em um item para abrir a ficha completa: talento, onde conseguir e onde usar.": "The exotics that define builds. Tap an item for the full file: talent, where to get it and where to use it.",
       "Todos": "All",
@@ -3148,27 +3203,27 @@ const DADOS = {
       "Buscar exótico… ex.: Ouroboros": "Search exotic… e.g. Ouroboros",
       "NENHUM EXÓTICO ENCONTRADO. VERIFIQUE O NOME E TENTE NOVAMENTE.": "NO EXOTIC FOUND. CHECK THE NAME AND TRY AGAIN.",
       "// Análise balística": "// Ballistics analysis",
-      "Simule o dano sustentado da sua arma e confira quanto de armadura cada tier de núcleo realmente entrega.": "Simulate your weapon's sustained damage and see how much armor each core tier really gives.",
+      "Simule o dano sustentado da sua arma e confira quanto de armadura cada nível de núcleo realmente entrega.": "Simulate your weapon's sustained damage and see how much armor each core tier really gives.",
       "Calculadora de DPS": "DPS Calculator",
-      "Ajuste os valores da sua ficha de personagem. O cálculo considera crítico e headshot médios, DTTOOC, dano a armadura, % de acerto, tamanho do pente e tempo de recarga.": "Adjust the values from your character sheet. The math uses average crit and headshot, DTTOOC, damage to armor, hit %, magazine size and reload time.",
+      "Ajuste os valores da sua ficha de personagem. O cálculo considera crítico e tiro na cabeça médios, dano a alvo fora de cobertura (DTTOOC), dano a armadura, % de acerto, tamanho do pente e tempo de recarga.": "Adjust the values from your character sheet. The math uses average crit and headshot, DTTOOC, damage to armor, hit %, magazine size and reload time.",
       "// Arma": "// Weapon",
       "Dano base por tiro": "Base damage per shot",
       "Cadência (RPM)": "Fire rate (RPM)",
       "Tamanho do pente (balas)": "Magazine size (rounds)",
       "Tempo de recarga (segundos)": "Reload time (seconds)",
-      "// Crítico e headshot": "// Crit and headshot",
+      "// Crítico e tiro na cabeça": "// Crit and headshot",
       "Chance de crítico": "Crit chance",
       "Dano crítico": "Crit damage",
-      "Dano de headshot": "Headshot damage",
+      "Dano de tiro na cabeça": "Headshot damage",
       "% de tiros na cabeça": "% of shots to the head",
       "// Alvo e precisão": "// Target and accuracy",
-      "DTTOOC — dano a alvo fora de cobertura": "DTTOOC — damage to targets out of cover",
+      "Dano a alvo fora de cobertura (DTTOOC)": "DTTOOC — damage to targets out of cover",
       "Dano a armadura": "Damage to armor",
       "% de acerto dos tiros": "% of shots that hit",
       "// Resultado da simulação": "// Simulation result",
-      "DPS de burst (sem recarga)": "Burst DPS (no reload)",
+      "DPS instantâneo (sem recarga)": "Burst DPS (no reload)",
       "DPS sustentado (com recarga)": "Sustained DPS (with reload)",
-      "Estimativa: DTTOOC só vale com o alvo fora de cobertura e dano a armadura só contra inimigo com armadura. Não inclui talentos de empilhamento (ex.: stacks do Striker) nem buffs de grupo.": "Estimate: DTTOOC only applies while the target is out of cover, and damage to armor only against armored enemies. Stacking talents (e.g. Striker stacks) and group buffs are not included.",
+      "Estimativa: o dano a alvo fora de cobertura só vale com o alvo fora de cobertura, e o dano a armadura só contra inimigo com armadura. Não inclui talentos de empilhamento (ex.: acúmulos do Agressor) nem bônus de grupo.": "Estimate: DTTOOC only applies while the target is out of cover, and damage to armor only against armored enemies. Stacking talents (e.g. Striker stacks) and group buffs are not included.",
       "Dano médio por tiro acertado": "Average damage per landed shot",
       "Dano médio por disparo (com acerto)": "Average damage per shot fired (with hit %)",
       "Tiro crítico (corpo)": "Crit shot (body)",
@@ -3176,11 +3231,11 @@ const DADOS = {
       "Tiros por segundo": "Shots per second",
       "Dano por pente": "Damage per magazine",
       "Tempo p/ esvaziar o pente": "Time to empty the magazine",
-      "Tempo p/ derrubar alvo de 10M HP (sustentado)": "Time to drop a 10M HP target (sustained)",
+      "Tempo p/ derrubar alvo de 10M de vida (sustentado)": "Time to drop a 10M HP target (sustained)",
       "Referência rápida: build de DPS bem montada passa de": "Quick reference: a well-built DPS build passes",
       "de DPS sustentado no alvo de treino. Abaixo de 1M, revise núcleos vermelhos e o teto de 60% de chance de crítico.": "sustained DPS on the training target. Below 1M, review your red cores and the 60% crit chance cap.",
-      "Tiers de armadura": "Armor tiers",
-      "Cada núcleo azul soma armadura base. É isso que separa DPS de papel de tank de verdade.": "Each blue core adds base armor. It's what separates paper DPS from a real tank.",
+      "Níveis de armadura": "Armor tiers",
+      "Cada núcleo azul soma armadura base. É isso que separa DPS de papel de tanque de verdade.": "Each blue core adds base armor. It's what separates paper DPS from a real tank.",
       "Núcleos azuis": "Blue cores",
       "Armadura aprox.": "Approx. armor",
       "Perfil típico": "Typical profile",
@@ -3190,25 +3245,28 @@ const DADOS = {
       "~1,24 M": "~1.24M",
       "~1,41 M": "~1.41M",
       "~1,75 M+": "~1.75M+",
-      "DPS puro / skill glass cannon": "Pure DPS / skill glass cannon",
+      "DPS puro / habilidade canhão de vidro": "Pure DPS / skill glass cannon",
       "DPS com um respiro": "DPS with breathing room",
-      "Híbrido solo / Hunter's Fury": "Solo hybrid / Hunter's Fury",
+      "Híbrido solo / Fúria do Caçador": "Solo hybrid / Hunter's Fury",
       "Suporte de linha de frente": "Front-line support",
-      "Tank de raid (off-tank)": "Raid tank (off-tank)",
-      "Tank principal com escudo": "Main tank with shield",
+      "Tanque de raid (secundário)": "Raid tank (off-tank)",
+      "Tanque principal com escudo": "Main tank with shield",
       "Regras de ouro do agente": "Golden rules for agents",
       "O que a experiência de campo ensina e nenhum tutorial resume.": "What field experience teaches and no tutorial sums up.",
       "Teto de chance de crítico": "Crit chance cap",
       "Acima de 60% o excedente é desperdiçado. Redistribua para dano crítico.": "Above 60% the excess is wasted. Move it into crit damage.",
       "Conjunto fecha em 4 peças": "Sets close at 4 pieces",
-      "Peito e mochila quase sempre rendem mais com talento de marca do que com a 5ª/6ª peça.": "Chest and backpack almost always give more with a brand talent than a 5th/6th set piece.",
+      "Colete e mochila quase sempre rendem mais com talento de marca do que com a 5ª/6ª peça.": "Chest and backpack almost always give more with a brand talent than a 5th/6th set piece.",
       "Dano a alvo fora de cobertura": "Damage to targets out of cover",
-      "É multiplicativo e vale ouro em luvas Fox's Prayer e joelheiras Contractor's.": "It's multiplicative and worth gold on Fox's Prayer gloves and Contractor's kneepads.",
-      "Expertise é o endgame silencioso": "Expertise is the silent endgame",
-      "Subir proficiência da arma principal rende mais que trocar de build toda semana.": "Raising your main weapon's proficiency pays more than swapping builds every week.",
+      "É multiplicativo e vale ouro nas joelheiras Oração de Ateu (Fox's Prayer) e nas luvas do Contratante (Contractor's Gloves).": "It's multiplicative and worth gold on Fox's Prayer gloves and Contractor's kneepads.",
+      "Perícia é o conteúdo final silencioso": "Expertise is the silent endgame",
+      "Subir a perícia da arma principal rende mais que trocar de build toda semana.": "Raising your main weapon's proficiency pays more than swapping builds every week.",
       "Terminal de fã, sem afiliação com a Ubisoft. The Division 2 é marca da Ubisoft Entertainment. Conteúdo feito por fã, para fãs do jogo.": "Fan-made terminal, not affiliated with Ubisoft. The Division 2 is a trademark of Ubisoft Entertainment. Made by a fan, for fans of the game.",
       "Site criado por": "Site created by",
-      ". © 2026 Alexandre. Todos os direitos reservados.": ". © 2026 Alexandre. All rights reserved."
+      ". © 2026 Alexandre. Todos os direitos reservados.": ". © 2026 Alexandre. All rights reserved.",
+      "Raids e Conteúdo Final": "Raids & Endgame",
+      "Habilidade": "Skill",
+      "Tanque": "Tank"
     }
   }
 };
@@ -3225,7 +3283,7 @@ function curExotics(){return DADOS["exoticos"][lang]}
 function curAlerts(){return DADOS["hub"]["alertas"][lang]}
 
 function translateStatic(){
-  var skip={prioList:1,buildGrid:1,raidList:1,exoGrid:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1};
+  var skip={prioList:1,buildGrid:1,raidList:1,exoGrid:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1,heroKicker:1};
   function skipped(n){var el=n.parentElement;while(el){if(el.id&&skip[el.id])return true;if(el.tagName==="SCRIPT"||el.tagName==="STYLE")return true;el=el.parentElement}return false}
   var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
@@ -3249,6 +3307,7 @@ function translateStatic(){
   $("#modalClose").setAttribute("aria-label",lang==="en"?"Close":"Fechar");
 }
 function setLang(l){
+  if(l===lang)return;
   lang=l;
   document.documentElement.lang=l==="en"?"en":"pt-BR";
   $("#langPt").classList.toggle("active",l==="pt");
@@ -3258,6 +3317,10 @@ function setLang(l){
   translateStatic();renderHub();renderBuilds();renderRaids();renderExotics();renderWeekly();renderNews();calc();
   $("#alertTicker").textContent=curAlerts()[alertIdx%curAlerts().length];
   closeModal();
+  var mainEl=document.querySelector("main");
+  mainEl.classList.remove("lang-swap");void mainEl.offsetWidth;mainEl.classList.add("lang-swap");
+  setTimeout(function(){mainEl.classList.remove("lang-swap")},450);
+  typeHeroKicker();
 }
 $("#langPt").addEventListener("click",function(){setLang("pt")});
 $("#langEn").addEventListener("click",function(){setLang("en")});
@@ -3267,11 +3330,68 @@ function $(s){return document.querySelector(s)}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function fmt(n){return Math.round(n).toLocaleString(lang==="en"?"en-US":"pt-BR")}
 
+/* ================= ANIMAÇÕES =================
+   Entrada escalonada dos cards (IntersectionObserver: anima ao abrir
+   a tela e ao rolar), digitação de terminal no hub e transições de
+   módulo/idioma. Tudo desligado com prefers-reduced-motion. */
+var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var revealInstant=false;
+function renderInstant(fn){
+  revealInstant=true;
+  try{fn()}finally{revealInstant=false}
+}
+var revealObserver=("IntersectionObserver" in window&&!reducedMotion)?new IntersectionObserver(function(entries){
+  var visible=entries.filter(function(e){return e.isIntersecting});
+  visible.sort(function(a,b){
+    var ra=a.target.getBoundingClientRect(),rb=b.target.getBoundingClientRect();
+    return (ra.top-rb.top)||(ra.left-rb.left);
+  });
+  visible.forEach(function(entry,i){
+    var el=entry.target,delay=Math.min(i*60,280);
+    el.style.setProperty("--rd",delay+"ms");
+    el.classList.add("in");
+    revealObserver.unobserve(el);
+    setTimeout(function(){el.style.setProperty("--rd","0s")},650+delay);
+  });
+},{threshold:0.01,rootMargin:"0px 0px -4% 0px"}):null;
+function armReveals(){
+  var els=document.querySelectorAll("main .hero,main .hstat,main .ticker,main .panel,main .reset-box,main .benefit,main .highlight,main .boss");
+  els.forEach(function(el){
+    if(el.dataset.revealArmed)return;
+    el.dataset.revealArmed="1";
+    if(revealInstant||!revealObserver)return;
+    el.classList.add("reveal");
+    revealObserver.observe(el);
+  });
+}
+var typeTimer=null;
+function typeHeroKicker(){
+  var el=$("#heroKickerText"),wrap=$("#heroKicker");
+  if(!el||!wrap)return;
+  var full=lang==="en"
+    ?"// Strategic Homeland Division — Authorized access"
+    :"// Strategic Homeland Division — Acesso autorizado";
+  wrap.setAttribute("aria-label",full);
+  if(typeTimer){clearTimeout(typeTimer);clearInterval(typeTimer);typeTimer=null}
+  if(reducedMotion){el.textContent=full;return}
+  el.textContent="";
+  var i=0;
+  typeTimer=setTimeout(function(){
+    typeTimer=setInterval(function(){
+      i++;el.textContent=full.slice(0,i);
+      if(i>=full.length){clearInterval(typeTimer);typeTimer=null}
+    },18);
+  },160);
+}
+
 /* ================= NAV ================= */
 function gotoScreen(name){
+  var current=document.querySelector(".screen.active");
+  if(current&&current.id==="screen-"+name){window.scrollTo({top:0,behavior:reducedMotion?"auto":"smooth"});return}
   document.querySelectorAll(".screen").forEach(function(el){el.classList.toggle("active",el.id==="screen-"+name)});
   document.querySelectorAll(".navbtn").forEach(function(el){el.classList.toggle("active",el.dataset.screen===name)});
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0,behavior:reducedMotion?"auto":"smooth"});
+  if(name==="hub")typeHeroKicker();
 }
 document.querySelectorAll(".navbtn").forEach(function(b){b.addEventListener("click",function(){gotoScreen(b.dataset.screen)})});
 document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){gotoScreen(b.dataset.goto)})});
@@ -3345,7 +3465,7 @@ function cacheLabelForBuild(src,b){
     [["coldres","holsters"],["coldre","holster"]],
     [["luvas","gloves"],["luvas","gloves"]],
     [["mochilas","backpacks"],["mochila","backpack"]],
-    [["peitos","chests"],["peito","chest"]],
+    [["peitos","chests","coletes"],["peito","chest","colete"]],
     [["joelheiras","kneepads"],["joelheiras","kneepads"]]
   ];
   for(var i=0;i<slotRules.length;i++){
@@ -3356,12 +3476,12 @@ function cacheLabelForBuild(src,b){
     }
   }
   var weaponRules=[
-    [["rifles de precisao","marksman rifles"],["precisao","marksman","white death","nemesis"]],
-    [["rifles de assalto","assault rifles"],["fuzil de assalto","rifle de assalto","assault rifle","famas","police m4","capacitor","st elmo"]],
-    [["escopetas","shotguns"],["escopeta","shotgun","scorpio","sweet dreams"]],
-    [["submetralhadoras","smgs"],["smg","backfire","lady death","ouroboros","dark winter"]],
+    [["rifles de precisao","marksman rifles"],["precisao","marksman","white death","morte branca","nemesis"]],
+    [["rifles de assalto","assault rifles"],["fuzil de assalto","rifle de assalto","assault rifle","famas","police m4","m4 policial","capacitor","st elmo","santelmo"]],
+    [["escopetas","shotguns"],["escopeta","shotgun","scorpio","escorpiao","sweet dreams","bons sonhos"]],
+    [["submetralhadoras","smgs"],["smg","submetralhadora","backfire","tiro pela culatra","lady death","senhora morte","ouroboros","dark winter","inverno sombrio"]],
     [["pistolas","pistols"],["pistola","sidearm"]],
-    [["rifles"],["rifle","ravenous"]]
+    [["rifles"],["rifle","ravenous","voraz"]]
   ];
   var weapons=b.weapons.join(" | ");
   for(var j=0;j<weaponRules.length;j++){
@@ -3451,7 +3571,9 @@ function updateWeeklyBadge(){
 }
 function refreshTargetUI(){
   var y=window.scrollY;
-  renderBuilds();renderExotics();renderWeekly();renderTargetAlert();updateWeeklyBadge();
+  renderInstant(function(){
+    renderBuilds();renderExotics();renderWeekly();renderTargetAlert();updateWeeklyBadge();
+  });
   window.scrollTo(0,y);
 }
 document.addEventListener("click",function(e){
@@ -3479,7 +3601,7 @@ function openBuild(id){
     card.classList.add("open");
     var tgl=card.querySelector("[data-toggle]");
     if(tgl)tgl.textContent=ui("closeLoadout");
-    setTimeout(function(){card.scrollIntoView({behavior:"smooth",block:"start"})},60);
+    setTimeout(function(){card.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"})},60);
   }
 }
 
@@ -3496,6 +3618,7 @@ $("#threats").innerHTML=DADOS["hub"]["ameacas"][lang].map(function(t){
 var tickerHTML=DADOS["hub"]["ticker"][lang].map(function(t){return "<span><b>"+t[0]+"</b> — "+t[1]+"</span>"}).join("");
 $("#tickerTrack").innerHTML=tickerHTML+tickerHTML;
 renderTargetAlert();updateWeeklyBadge();
+armReveals();
 }
 renderHub();
 
@@ -3574,10 +3697,10 @@ function renderBuilds(){
     btn.addEventListener("click",function(){
       var b=curBuilds().filter(function(x){return x.id===btn.dataset.copy})[0];
       var farm=buildFarm(b);
-      var txt="BUILD: "+b.name+" ("+b.catLabel+" — "+b.mode+")\n"+
+      var txt="Build: "+b.name+" ("+b.catLabel+" — "+b.mode+")\n"+
         b.gear.map(function(g){return g[0]+": "+g[1]}).join("\n")+
         "\n"+ui("weapons")+": "+b.weapons.join(" | ")+
-        "\nSkills: "+b.skills.join(" + ")+
+        "\n"+ui("skills")+": "+b.skills.join(" + ")+
         (farm.direct.length?"\n◎ "+ui("farmable")+": "+farm.direct.map(function(d){
           return srcName(d.src)+" — "+srcWhere(d.src)}).join(" | "):"")+
         "\n— SHD Tactical Terminal";
@@ -3592,6 +3715,7 @@ function renderBuilds(){
       }
     });
   });
+  armReveals();
 }
 renderBuilds();
 $("#buildChips").addEventListener("click",function(e){
@@ -3599,7 +3723,7 @@ $("#buildChips").addEventListener("click",function(e){
   document.querySelectorAll("#buildChips .chip").forEach(function(c){c.classList.remove("active")});
   chip.classList.add("active");buildCat=chip.dataset.cat;renderBuilds();
 });
-$("#buildSearch").addEventListener("input",function(e){buildQuery=e.target.value.trim().toLowerCase();renderBuilds()});
+$("#buildSearch").addEventListener("input",function(e){buildQuery=e.target.value.trim().toLowerCase();renderInstant(renderBuilds)});
 
 /* ================= RAIDS ================= */
 function renderRaids(){
@@ -3670,6 +3794,7 @@ document.querySelectorAll("[data-video]").forEach(function(facade){
     player.hidden=false;
   });
 });
+armReveals();
 }
 renderRaids();
 
@@ -3696,6 +3821,7 @@ function renderExotics(){
   document.querySelectorAll("[data-exo]").forEach(function(card){
     card.addEventListener("click",function(){openExotic(curExotics()[+card.dataset.exo])});
   });
+  armReveals();
 }
 renderExotics();
 $("#exoChips").addEventListener("click",function(e){
@@ -3703,7 +3829,7 @@ $("#exoChips").addEventListener("click",function(e){
   document.querySelectorAll("#exoChips .chip").forEach(function(c){c.classList.remove("active")});
   chip.classList.add("active");exoType=chip.dataset.type;renderExotics();
 });
-$("#exoSearch").addEventListener("input",function(e){exoQuery=e.target.value.trim().toLowerCase();renderExotics()});
+$("#exoSearch").addEventListener("input",function(e){exoQuery=e.target.value.trim().toLowerCase();renderInstant(renderExotics)});
 
 function openExotic(x){
   var on=isTarget(x.name);
@@ -3910,6 +4036,7 @@ function renderWeekly(){
     btn.addEventListener("click",function(){openBuild(btn.dataset.openBuild)});
   });
   tickCountdowns();
+  armReveals();
 }
 renderWeekly();
 setInterval(tickCountdowns,1000);
@@ -3945,6 +4072,7 @@ function renderNews(){
   document.querySelectorAll("[data-news-cat]").forEach(function(chip){
     chip.addEventListener("click",function(){newsCat=chip.dataset.newsCat;renderNews()});
   });
+  armReveals();
 }
 renderNews();
 
@@ -4144,6 +4272,8 @@ function calc(){
 }
 calcIds.forEach(function(id){$("#"+id).addEventListener("input",calc)});
 calc();
+armReveals();
+typeHeroKicker();
 </script>
 </body>
 </html>

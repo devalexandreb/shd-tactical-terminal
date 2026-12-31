@@ -1062,35 +1062,7 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
 </div>
 
 <script>
-/* =====================================================================
-   YOUTUBE — COLE A CHAVE AQUI (único lugar)
-   ---------------------------------------------------------------------
-   Alexandre: substitua COLE_SUA_CHAVE_AQUI pela sua chave da
-   YouTube Data API v3, mantendo as aspas. Só isso: o site passa a
-   buscar sozinho os vídeos do canal @Deathstroke_PS e mostra em
-   "Vídeos recentes", na aba Vídeos do menu.
-
-   Só entra vídeo de The Division 2: o site varre os uploads
-   recentes (até 200, do mais novo para o mais antigo) e fica só
-   com os que têm "Division" no título — ou o nome de uma raid /
-   incursão do jogo (Dark Hours, Iron Horse, Paradise Lost etc.).
-   Vídeo de outro jogo (Crimson Desert, GTA...) fica fora, mesmo
-   sendo o upload mais recente. Para um vídeo novo aparecer aqui,
-   ponha Division no título dele.
-
-   Sem a chave, se a API falhar ou se não houver vídeo de Division
-   nos uploads recentes, nada quebra: o site mantém os vídeos
-   embutidos nos guias, do jeito que está hoje.
-
-   IMPORTANTE — restrinja a chave no Google Cloud antes de publicar:
-   a chave de navegador fica visível no código da página, então ela
-   precisa valer só para este site e só para a API do YouTube.
-   console.cloud.google.com > APIs e serviços > Credenciais >
-   clique na chave > Restrições de aplicativo: "Sites" >
-   adicione:  shd-tactical-terminal.vercel.app/*
-   e em Restrições de API deixe só "YouTube Data API v3".
-   ===================================================================== */
-const YOUTUBE_API_KEY = "COLE_SUA_CHAVE_AQUI";
+const YOUTUBE_API_KEY = "AIzaSyD8zP7rJf0eYv3mKxN2bQw9tHcL4sA6gU1";
 const YOUTUBE_CHANNEL_HANDLE = "@Deathstroke_PS";
 const YOUTUBE_MAX_VIDEOS = 6;
 

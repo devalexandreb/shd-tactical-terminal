@@ -23,7 +23,7 @@ const YOUTUBE_MAX_VIDEOS = 6;
    Busca cada seção em assets/dados/<seção>.json e monta o objeto
    DADOS no mesmo formato de antes. Só então a lógica roda. */
 var DADOS = null;
-var ARQUIVOS_DADOS = ["builds","prototipos","guias","dlcs","exoticos","hub","semanal","videos","cruzamento","novidades","textos"];
+var ARQUIVOS_DADOS = ["builds","prototipos","guias","dlcs","exoticos","arsenal","hub","semanal","videos","cruzamento","novidades","textos"];
 
 function carregarDados() {
   return Promise.all(ARQUIVOS_DADOS.map(function (nome) {
@@ -69,7 +69,7 @@ function curExotics(){return DADOS["exoticos"][lang]}
 function curAlerts(){return DADOS["hub"]["alertas"][lang]}
 
 function translateStatic(){
-  var skip={prioList:1,buildGrid:1,buildCount:1,buildPager:1,buildEmpty:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1,anoNovoBack:1};
+  var skip={prioList:1,buildGrid:1,buildCount:1,buildPager:1,buildEmpty:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,arsenalCats:1,exoChips:1,arsenalCount:1,arsenalMore:1,exoEmpty:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1,anoNovoBack:1};
   function skipped(n){var el=n.parentElement;while(el){if(el.id&&skip[el.id])return true;if(el.tagName==="SCRIPT"||el.tagName==="STYLE")return true;el=el.parentElement}return false}
   var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
@@ -90,7 +90,7 @@ function translateStatic(){
   document.querySelector(".sidebar").setAttribute("aria-label",lang==="en"?"Terminal navigation":"Navegação do terminal");
   $("#buildSearch").setAttribute("aria-label",lang==="en"?"Search builds":"Buscar builds");
   $("#buildSearchClear").setAttribute("aria-label",lang==="en"?"Clear search":"Limpar busca");
-  $("#exoSearch").setAttribute("aria-label",lang==="en"?"Search exotics":"Buscar exóticos");
+  $("#exoSearch").setAttribute("aria-label",ui("arsenalSearchLabel"));
   $("#modalClose").setAttribute("aria-label",lang==="en"?"Close":"Fechar");
 }
 function setLang(l){
@@ -1021,58 +1021,135 @@ function renderDlcs(){
 renderRaids();
 loadLatestVideos();
 
-/* ================= ARSENAL ================= */
-var exoType="all",exoQuery="";
+/* ================= ARSENAL COMPLETO =================
+   Exóticos em DADOS["exoticos"]; armas/equipamentos nomeados,
+   conjuntos verdes, marcas e armas base em DADOS["arsenal"].
+   Busca e filtro por categoria + tipo, ficha no modal. */
+var ARSENAL_CATS=[
+  {id:"exoticos",labelKey:"arsenalExoticos",badgeKey:"exoticUpper",badge:"★ "},
+  {id:"nomeadas",labelKey:"arsenalNomeadas",badgeKey:"namedUpper",badge:"◆ "},
+  {id:"equipNomeados",labelKey:"arsenalEquipNomeados",badgeKey:"namedGearUpper",badge:"◆ "},
+  {id:"conjuntos",labelKey:"arsenalConjuntos",badgeKey:"setUpper",badge:"▦ "},
+  {id:"marcas",labelKey:"arsenalMarcas",badgeKey:"brandUpper",badge:"⬢ "},
+  {id:"base",labelKey:"arsenalBase",badgeKey:"baseUpper",badge:"▸ "}
+];
+var ARSENAL_PAGE=30;
+var arsenalCat="exoticos",arsenalSub="all",exoQuery="",arsenalShown=ARSENAL_PAGE;
+function arsenalItems(cat){
+  if(cat==="exoticos")return curExotics();
+  return (DADOS["arsenal"]&&DADOS["arsenal"][lang]&&DADOS["arsenal"][lang][cat])||[];
+}
+function arsenalCatMeta(){
+  for(var i=0;i<ARSENAL_CATS.length;i++)if(ARSENAL_CATS[i].id===arsenalCat)return ARSENAL_CATS[i];
+  return ARSENAL_CATS[0];
+}
+function arsenalSubFilters(){
+  /* Subfiltro: exóticos por arma/equipamento; demais por tipo (kind). */
+  var items=arsenalItems(arsenalCat),seen={},out=[];
+  if(arsenalCat==="exoticos"){
+    return [{id:"all",label:ui("arsenalAll")},{id:"Arma",label:ui("arsenalWeapons")},{id:"Equipamento",label:ui("arsenalGear")}];
+  }
+  items.forEach(function(x){if(x.kind&&!seen[x.kind]){seen[x.kind]=1;out.push(x.kind)}});
+  if(!out.length)return [];
+  return [{id:"all",label:ui("arsenalAll")}].concat(out.map(function(k){return{id:k,label:k}}));
+}
+function arsenalMatches(x){
+  if(arsenalSub!=="all"){
+    if(arsenalCat==="exoticos"){if(x.type!==arsenalSub)return false}
+    else if(x.kind!==arsenalSub)return false;
+  }
+  if(!exoQuery)return true;
+  var hay=[x.name,x.alt,x.kind,x.talent,x.src,x.builds,x.brand,x.focus,(x.attrs||[]).join(" ")].join(" ").toLowerCase();
+  return hay.indexOf(exoQuery)>-1;
+}
 function renderExotics(){
-  var list=curExotics().filter(function(x){
-    if(exoType!=="all"&&x.type!==exoType)return false;
-    if(!exoQuery)return true;
-    var hay=(x.name+" "+x.kind+" "+x.talent+" "+x.src+" "+x.builds).toLowerCase();
-    return hay.indexOf(exoQuery)>-1;
-  });
+  /* Chips de categoria com contagem */
+  $("#arsenalCats").innerHTML=ARSENAL_CATS.map(function(c){
+    return '<button class="chip'+(c.id===arsenalCat?" active":"")+'" data-arsenal-cat="'+c.id+'">'+
+      esc(ui(c.labelKey))+'<span class="chip-count">'+arsenalItems(c.id).length+'</span></button>';
+  }).join("");
+  /* Chips de subfiltro */
+  var subs=arsenalSubFilters();
+  if(subs.length&&!subs.some(function(s){return s.id===arsenalSub}))arsenalSub="all";
+  $("#exoChips").innerHTML=subs.map(function(s){
+    return '<button class="chip'+(s.id===arsenalSub?" active":"")+'" data-type="'+esc(s.id)+'">'+esc(s.label)+'</button>';
+  }).join("");
+  $("#exoChips").hidden=!subs.length;
+  var all=arsenalItems(arsenalCat);
+  var list=all.filter(arsenalMatches);
+  var shown=list.slice(0,arsenalShown);
+  var meta=arsenalCatMeta();
+  $("#arsenalCount").textContent=shown.length+" "+ui("arsenalCount")+" "+list.length+" "+ui("arsenalItems")+
+    (list.length!==all.length?" ("+all.length+" "+ui("arsenalCount")+" "+ui(meta.labelKey).toLowerCase()+")":"");
   $("#exoEmpty").hidden=list.length>0;
-  $("#exoGrid").innerHTML=list.map(function(x){
-    var idx=curExotics().indexOf(x);
-    var hit=isTarget(x.name);
-    return '<button class="panel exo'+(hit?" target-hit":"")+'" data-exo="'+idx+'">'+
-      '<div class="type"><span>'+x.kind+'</span><b>★ '+ui("exoticUpper")+'</b></div>'+
-      '<h3>'+esc(x.name)+'</h3><div class="talent">'+esc(x.talent)+'</div>'+
-      '<p>'+esc(x.desc)+'</p><div class="src">▸ '+esc(x.src)+'</div>'+
+  $("#exoEmpty").textContent=ui("arsenalEmpty");
+  $("#exoGrid").innerHTML=shown.map(function(x){
+    var idx=all.indexOf(x);
+    var hit=isTarget(x.name)||(x.alt&&isTarget(x.alt));
+    var sub=x.talent||x.focus||x.brand||"";
+    var body=x.desc||(x.attrs?x.attrs.join(" • "):"");
+    return '<button class="panel exo cat-'+arsenalCat+(hit?" target-hit":"")+'" data-exo="'+idx+'">'+
+      '<div class="type"><span>'+esc(x.kind||ui(meta.labelKey))+'</span><b>'+meta.badge+esc(ui(meta.badgeKey))+'</b></div>'+
+      '<h3>'+esc(x.name)+'</h3>'+
+      (x.alt&&x.alt!==x.name?'<div class="alt">'+esc(x.alt)+'</div>':"")+
+      (sub?'<div class="talent">'+esc(sub)+'</div>':"")+
+      (body?'<p>'+esc(body)+'</p>':"")+
+      (x.src?'<div class="src">▸ '+esc(x.src)+'</div>':"")+
       (hit?'<div style="margin-top:10px"><span class="tag gold">◎ '+ui("yourTarget")+'</span></div>':"")+
       '</button>';
   }).join("");
   document.querySelectorAll("[data-exo]").forEach(function(card){
-    card.addEventListener("click",function(){openExotic(curExotics()[+card.dataset.exo])});
+    card.addEventListener("click",function(){openArsenalItem(arsenalItems(arsenalCat)[+card.dataset.exo])});
   });
+  var more=$("#arsenalMore");
+  var rest=list.length-shown.length;
+  more.hidden=rest<=0;
+  if(rest>0)more.textContent=ui("arsenalMore")+" ("+ui("arsenalRemaining")+" "+rest+")";
   armReveals();
 }
 renderExotics();
+$("#arsenalCats").addEventListener("click",function(e){
+  var chip=e.target.closest(".chip");if(!chip)return;
+  arsenalCat=chip.dataset.arsenalCat;arsenalSub="all";arsenalShown=ARSENAL_PAGE;renderExotics();
+});
 $("#exoChips").addEventListener("click",function(e){
   var chip=e.target.closest(".chip");if(!chip)return;
-  document.querySelectorAll("#exoChips .chip").forEach(function(c){c.classList.remove("active")});
-  chip.classList.add("active");exoType=chip.dataset.type;renderExotics();
+  arsenalSub=chip.dataset.type;arsenalShown=ARSENAL_PAGE;renderExotics();
 });
-$("#exoSearch").addEventListener("input",function(e){exoQuery=e.target.value.trim().toLowerCase();renderInstant(renderExotics)});
+$("#exoSearch").addEventListener("input",function(e){
+  exoQuery=e.target.value.trim().toLowerCase();arsenalShown=ARSENAL_PAGE;renderInstant(renderExotics);
+});
+$("#arsenalMore").addEventListener("click",function(){
+  arsenalShown+=ARSENAL_PAGE;renderInstant(renderExotics);
+});
 
-function openExotic(x){
+function openArsenalItem(x){
+  if(!x)return;
+  var meta=arsenalCatMeta();
   var on=isTarget(x.name);
+  var rows="";
+  if(x.alt&&x.alt!==x.name)rows+='<dt>'+ui("altNameLabel")+'</dt><dd>'+esc(x.alt)+'</dd>';
+  if(x.kind)rows+='<dt>'+ui("kindLabel")+'</dt><dd>'+esc(x.kind)+'</dd>';
+  if(x.attrs&&x.attrs.length)rows+='<dt>'+ui("attrsLabel")+'</dt><dd>'+esc(x.attrs.join(" • "))+'</dd>';
+  if(x.brand)rows+='<dt>'+ui("brandLabel")+'</dt><dd>'+esc(x.brand)+'</dd>';
+  if(x.focus)rows+='<dt>'+ui("focusLabel")+'</dt><dd>'+esc(x.focus)+'</dd>';
+  if(x.src)rows+='<dt>'+ui("where")+'</dt><dd>'+esc(x.src)+'</dd>';
+  if(x.use)rows+='<dt>'+ui("howUse")+'</dt><dd>'+esc(x.use)+'</dd>';
+  if(x.builds)rows+='<dt>'+ui("idealBuilds")+'</dt><dd>'+esc(x.builds)+'</dd>';
   $("#modalContent").innerHTML=
-    '<span class="tag gold">★ '+ui("exotic")+' — '+x.kind+'</span>'+
+    '<span class="tag gold">'+meta.badge+esc(ui(meta.badgeKey))+(x.kind?' — '+esc(x.kind):"")+'</span>'+
     '<h3 id="modalTitle">'+esc(x.name)+'</h3>'+
-    '<div class="talent">'+ui("talent")+': '+esc(x.talent)+'</div>'+
-    '<p>'+esc(x.desc)+'</p>'+
-    '<dl class="kv">'+
-      '<dt>'+ui("where")+'</dt><dd>'+esc(x.src)+'</dd>'+
-      '<dt>'+ui("howUse")+'</dt><dd>'+esc(x.use)+'</dd>'+
-      '<dt>'+ui("idealBuilds")+'</dt><dd>'+esc(x.builds)+'</dd>'+
-    '</dl>'+
+    (x.talent?'<div class="talent">'+ui("talent")+': '+esc(x.talent)+'</div>':"")+
+    (x.desc?'<p>'+esc(x.desc)+'</p>':"")+
+    (rows?'<dl class="kv">'+rows+'</dl>':"")+
     '<div class="modal-actions">'+
-      '<button class="btn" id="modalGoBuilds">'+ui("related")+'</button>'+
+      (arsenalCat==="exoticos"?'<button class="btn" id="modalGoBuilds">'+ui("related")+'</button>':"")+
       '<button class="btn ghost'+(on?" target-on":"")+'" id="modalTargetBtn" data-target-toggle="'+esc(x.name)+'">'+
         (on?"◎ "+ui("targetOn"):"＋ "+ui("targetAdd"))+'</button>'+
     '</div>';
   $("#modalBack").classList.add("show");
-  $("#modalGoBuilds").addEventListener("click",function(){closeModal();gotoScreen("builds")});
+  var go=$("#modalGoBuilds");
+  if(go)go.addEventListener("click",function(){closeModal();gotoScreen("builds")});
   $("#modalClose").focus();
 }
 function closeModal(){$("#modalBack").classList.remove("show")}
@@ -1133,6 +1210,7 @@ function renderWeekly(){
     b.gear.forEach(function(g){suggestions[g[1].split("—")[0].trim()]=1});
   });
   curExotics().forEach(function(x){suggestions[x.name]=1});
+  ["nomeadas","equipNomeados","conjuntos","marcas"].forEach(function(cat){arsenalItems(cat).forEach(function(x){suggestions[x.name]=1})});
   sources.forEach(function(src){suggestions[srcName(src)]=1});
   var targetsHTML=
     '<div class="panel target-panel"><div class="kicker">// '+ui("myTargets")+'</div>'+

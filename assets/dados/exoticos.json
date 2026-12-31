@@ -1,326 +1,2168 @@
 {
   "pt": [
     {
-      "name": "Ouroboros",
-      "type": "Arma",
-      "kind": "Submetralhadora",
-      "talent": "Picada de Cobra (Snakebite)",
-      "src": "Incursão Paradise Lost",
-      "desc": "A submetralhadora mais forte do jogo: cadência insana e dano que escala com tiros acertados em sequência. O prêmio máximo da incursão.",
-      "use": "Builds de submetralhadora de curta distância e DPS de janela curta. Exige mira colada no alvo.",
-      "builds": "Fúria do Caçador, Agressor de submetralhadora"
-    },
-    {
-      "name": "Lady Morte (Lady Death)",
-      "type": "Arma",
-      "kind": "Submetralhadora",
-      "talent": "Respire Livre (Breathe Free)",
-      "src": "Mundo aberto / reservas de exótico",
-      "desc": "Mover-se carrega dano; matar recarrega e acelera você. A submetralhadora de quem joga correndo de cobertura em cobertura.",
-      "use": "Solo agressivo e Zona Cega (Dark Zone). Combina com qualquer build que recompensa mobilidade.",
-      "builds": "Fúria do Caçador, builds de Zona Cega"
-    },
-    {
-      "name": "Tiro pela Culatra (Backfire)",
-      "type": "Arma",
-      "kind": "Submetralhadora",
-      "talent": "Pagamento em Espécie (Payment in Kind)",
-      "src": "Mundo aberto / projeto semanal",
-      "desc": "Cada tiro empilha dano crítico, mas o sangramento volta para você. Risco calculado, recompensa absurda.",
-      "use": "Com Fúria do Caçador e resistência a sangramento, vira a submetralhadora de maior teto de dano do jogo.",
-      "builds": "Fúria do Caçador"
-    },
-    {
-      "name": "Motor de Santelmo (St. Elmo's Engine)",
+      "name": "Motor de Santo Elmo",
+      "alt": "St. Elmo's Engine",
       "type": "Arma",
       "kind": "Rifle de assalto",
       "talent": "Actum Est",
-      "src": "Mundo aberto / reservas de exótico",
+      "attrs": [
+        "Dano de Rifle de Assalto",
+        "Dano à Vida",
+        "3º Atributo Aleatório (geralmente Dano a Alvos Fora de Cobertura)"
+      ],
+      "src": "Saque Alvo (Rifle de Assalto), Caixas Exóticas, Recompensa de Temporada (histórico)",
       "desc": "Pente gigante e choque elétrico em área a cada 100 tiros. Controla multidão enquanto derrete alvo único — o rifle definitivo do meta.",
       "use": "Arma principal de qualquer build de DPS com rifle de assalto. O choque salva o grupo em Lendário.",
       "builds": "Agressor, Dilema do Negociador"
     },
     {
-      "name": "Capacitor",
+      "name": "Strega",
+      "alt": "Strega",
       "type": "Arma",
       "kind": "Rifle de assalto",
-      "talent": "Capacitância (Capacitance)",
-      "src": "Desafios do Ápice (Summit)",
+      "talent": "Unnerve",
+      "attrs": [
+        "Dano de Rifle de Assalto",
+        "Dano à Vida",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Recompensa de Temporada, Saque Alvo (Rifle de Assalto), Caixas Exóticas"
+    },
+    {
+      "name": "Capacitor",
+      "alt": "Capacitor",
+      "type": "Arma",
+      "kind": "Rifle de assalto",
+      "talent": "Capacitância",
+      "attrs": [
+        "Dano de Rifle de Assalto",
+        "Dano à Vida",
+        "Dano à Proteção"
+      ],
+      "src": "The Summit (completar 5 desafios), Saque Alvo (Rifle de Assalto), Caixas Exóticas",
       "desc": "Dano de arma e de habilidade se alimentando mutuamente a cada tiro e uso de habilidade. A arma que toda build amarela quer equipar.",
       "use": "Curandeiro e build de habilidade: você atira para aumentar o dano das habilidades e usa habilidades para aumentar o dano dos tiros.",
       "builds": "Iniciativa Futura, Torreta e Drone"
     },
     {
-      "name": "Escorpião (Scorpio)",
-      "type": "Arma",
-      "kind": "Escopeta",
-      "talent": "Choque Séptico (Septic Shock)",
-      "src": "Mundo aberto / reservas de exótico",
-      "desc": "Cada tiro aplica um efeito de status diferente em sequência — veneno, choque, desorientação. Controle total a curta distância.",
-      "use": "Builds de efeito de status e controle, e como arma de emergência contra elite que colou em você.",
-      "builds": "Protocolo Eclipse, tanque"
-    },
-    {
-      "name": "Portador da Águia (Eagle Bearer)",
+      "name": "Portadora da Águia",
+      "alt": "Eagle Bearer",
       "type": "Arma",
       "kind": "Rifle de assalto",
-      "talent": "Tenacidade (Tenacity)",
-      "src": "Raid Terra de Cego (Dark Hours)",
+      "talent": "Tenacidade",
+      "attrs": [
+        "Dano de Rifle de Assalto",
+        "Dano à Vida",
+        "Dano de Tiro na Cabeça"
+      ],
+      "src": "Raid Operação Horas Sombrias (exclusivo), Zona Cega (drop raro)",
       "desc": "O troféu clássico da primeira raid: dano alto, estabilidade e um talento que premia eliminação com proteção. Símbolo de status desde 2019.",
       "use": "DPS de rifle de assalto em qualquer conteúdo. Ainda compete com os exóticos novos.",
       "builds": "Agressor, DPS geral"
     },
     {
-      "name": "O Voraz (The Ravenous)",
+      "name": "Camaleão",
+      "alt": "Chameleon",
+      "type": "Arma",
+      "kind": "Rifle de assalto",
+      "talent": "Instintos Adaptativos",
+      "attrs": [
+        "Dano de Rifle de Assalto",
+        "Dano à Vida",
+        "Chance de Acerto Crítico"
+      ],
+      "src": "Contratos de Alvo, Saque Alvo (Rifle de Assalto), Caixas Exóticas"
+    },
+    {
+      "name": "The Bighorn",
+      "alt": "The Bighorn",
+      "type": "Arma",
+      "kind": "Rifle de assalto",
+      "talent": "Caçador de Grandes Presas",
+      "attrs": [
+        "Dano de Rifle de Assalto",
+        "Dano à Vida",
+        "Dano de Tiro na Cabeça"
+      ],
+      "src": "Missões Lendárias e Chefes do The Summit Lendário, Zona Cega (drop raro)"
+    },
+    {
+      "name": "Agitator",
+      "alt": "Agitator",
+      "type": "Arma",
+      "kind": "Rifle de assalto",
+      "talent": "Agitator",
+      "attrs": [
+        "Dano de Rifle de Assalto",
+        "Dano à Vida",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Rifle de Assalto), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Caduceus",
+      "alt": "Caduceus",
+      "type": "Arma",
+      "kind": "Rifle de assalto",
+      "talent": "Caduceus",
+      "attrs": [
+        "Dano de Rifle de Assalto",
+        "Dano à Vida",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Rifle de Assalto), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "The Ratel",
+      "alt": "The Ratel",
+      "type": "Arma",
+      "kind": "Rifle de assalto",
+      "talent": "Ratel",
+      "attrs": [
+        "Dano de Rifle de Assalto",
+        "Dano à Vida",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Rifle de Assalto), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "August",
+      "alt": "August",
+      "type": "Arma",
+      "kind": "Rifle de assalto",
+      "talent": "August",
+      "attrs": [
+        "Dano de Rifle de Assalto",
+        "Dano à Vida",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Rifle de Assalto), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Ouroboros",
+      "alt": "Ouroboros",
+      "type": "Arma",
+      "kind": "Submetralhadora",
+      "talent": "Governar a Todos",
+      "attrs": [
+        "Dano de Submetralhadora",
+        "Chance de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Incursão Paradise Lost (exclusivo)",
+      "desc": "A submetralhadora mais forte do jogo: cadência insana e dano que escala com tiros acertados em sequência. O prêmio máximo da incursão.",
+      "use": "Builds de submetralhadora de curta distância e DPS de janela curta. Exige mira colada no alvo.",
+      "builds": "Fúria do Caçador, Agressor de submetralhadora"
+    },
+    {
+      "name": "Oxpecker",
+      "alt": "Oxpecker",
+      "type": "Arma",
+      "kind": "Submetralhadora",
+      "talent": "Oxpecker",
+      "attrs": [
+        "Dano de Submetralhadora",
+        "Chance de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Recompensa de Temporada, Saque Alvo (Submetralhadora), Caixas Exóticas"
+    },
+    {
+      "name": "Lady Morte",
+      "alt": "Lady Death",
+      "type": "Arma",
+      "kind": "Submetralhadora",
+      "talent": "Respire Livre",
+      "attrs": [
+        "Dano de Submetralhadora",
+        "Chance de Acerto Crítico",
+        "Dano à Proteção"
+      ],
+      "src": "Chefes de Mundo Aberto em Nova York, Saque Alvo (Submetralhadora), Caixas Exóticas",
+      "desc": "Mover-se carrega dano; matar recarrega e acelera você. A submetralhadora de quem joga correndo de cobertura em cobertura.",
+      "use": "Solo agressivo e Zona Cega (Dark Zone). Combina com qualquer build que recompensa mobilidade.",
+      "builds": "Fúria do Caçador, builds de Zona Cega"
+    },
+    {
+      "name": "Tiro pela Culatra",
+      "alt": "Backfire",
+      "type": "Arma",
+      "kind": "Submetralhadora",
+      "talent": "Pagamento na Mesma Moeda",
+      "attrs": [
+        "Dano de Submetralhadora",
+        "Chance de Acerto Crítico",
+        "Dano de Acerto Crítico"
+      ],
+      "src": "Saque Alvo (Submetralhadora), Caixas Exóticas, Recompensa de Temporada (histórico)",
+      "desc": "Cada tiro empilha dano crítico, mas o sangramento volta para você. Risco calculado, recompensa absurda.",
+      "use": "Com Fúria do Caçador e resistência a sangramento, vira a submetralhadora de maior teto de dano do jogo.",
+      "builds": "Fúria do Caçador"
+    },
+    {
+      "name": "Tagarela",
+      "alt": "The Chatterbox",
+      "type": "Arma",
+      "kind": "Submetralhadora",
+      "talent": "Tagarelice Incessante",
+      "attrs": [
+        "Dano de Submetralhadora",
+        "Chance de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Missão de Criação (Caixas das Hienas em DC), depois Saque Alvo (Submetralhadora)"
+    },
+    {
+      "name": "Underboss",
+      "alt": "Underboss",
+      "type": "Arma",
+      "kind": "Submetralhadora",
+      "talent": "Underboss",
+      "attrs": [
+        "Dano de Submetralhadora",
+        "Chance de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Submetralhadora), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Pestilência",
+      "alt": "Pestilence",
+      "type": "Arma",
+      "kind": "Metralhadora leve",
+      "talent": "Praga dos Exilados",
+      "attrs": [
+        "Dano de Metralhadora Leve",
+        "Dano a Alvos Fora de Cobertura",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Zona Cega, Saque Alvo (Metralhadora Leve), Caixas Exóticas"
+    },
+    {
+      "name": "Tela Azul",
+      "alt": "Bluescreen",
+      "type": "Arma",
+      "kind": "Metralhadora leve",
+      "talent": "Munição Disruptora",
+      "attrs": [
+        "Dano de Metralhadora Leve",
+        "Dano a Alvos Fora de Cobertura",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Caçada Capitão Lewis (Jefferson Trade Center), Saque Alvo (Metralhadora Leve)"
+    },
+    {
+      "name": "Rei das Balas",
+      "alt": "Bullet King",
+      "type": "Arma",
+      "kind": "Metralhadora leve",
+      "talent": "Inferno de Balas",
+      "attrs": [
+        "Dano de Metralhadora Leve",
+        "Dano a Alvos Fora de Cobertura",
+        "Chance de Acerto Crítico"
+      ],
+      "src": "Chefes de Missões Rikers (Wall Street / The Tombs), Saque Alvo (Metralhadora Leve)"
+    },
+    {
+      "name": "Pulmão de Ferro",
+      "alt": "Iron Lung",
+      "type": "Arma",
+      "kind": "Metralhadora leve",
+      "talent": "Ardente",
+      "attrs": [
+        "Dano de Metralhadora Leve",
+        "Dano a Alvos Fora de Cobertura",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Recompensa de Temporada, Saque Alvo (Metralhadora Leve), Caixas Exóticas"
+    },
+    {
+      "name": "Pakhan",
+      "alt": "Pakhan",
+      "type": "Arma",
+      "kind": "Metralhadora leve",
+      "talent": "Pakhan",
+      "attrs": [
+        "Dano de Metralhadora Leve",
+        "Dano a Alvos Fora de Cobertura",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Metralhadora Leve), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Big Alejandro",
+      "alt": "Big Alejandro",
+      "type": "Arma",
+      "kind": "Metralhadora leve",
+      "talent": "Atirador em Cobertura",
+      "attrs": [
+        "Dano de Metralhadora Leve",
+        "Dano a Alvos Fora de Cobertura",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Metralhadora Leve), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Vertigo",
+      "alt": "Vertigo",
+      "type": "Arma",
+      "kind": "Metralhadora leve",
+      "talent": "Vertigo",
+      "attrs": [
+        "Dano de Metralhadora Leve",
+        "Dano a Alvos Fora de Cobertura",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Metralhadora Leve), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Vindicator",
+      "alt": "Vindicator",
       "type": "Arma",
       "kind": "Rifle",
-      "talent": "Geri e Freki (Geri and Freki)",
-      "src": "Operação Iron Horse (raid)",
+      "talent": "Interface de Assalto Ortiz",
+      "attrs": [
+        "Dano de Rifle",
+        "Dano de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Descent (Loja Tech NSA)"
+    },
+    {
+      "name": "Doctor Home",
+      "alt": "Doctor Home",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Doctor Home",
+      "attrs": [
+        "Dano de Rifle",
+        "Dano de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Caçada General Anderson, Saque Alvo (Rifle), Caixas Exóticas"
+    },
+    {
+      "name": "A Voraz",
+      "alt": "The Ravenous",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Geri e Freki",
+      "attrs": [
+        "Dano de Rifle",
+        "Dano de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Raid Operação Cavalo de Ferro (exclusivo), Zona Cega (drop raro)",
       "desc": "Rifle de dois canos que alterna tiros e empilha dano massivo no alvo marcado. DPS de chefe como poucos.",
       "use": "Lutas longas contra alvo único, especialmente raids.",
       "builds": "DPS de rifle, Agressor"
     },
     {
-      "name": "Nêmesis (Nemesis)",
+      "name": "Cascavel",
+      "alt": "Diamondback",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Mordida Agonizante",
+      "attrs": [
+        "Dano de Rifle",
+        "Dano de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Expedições da Faculdade Kenly, Saque Alvo (Rifle), Caixas Exóticas"
+    },
+    {
+      "name": "Impiedoso",
+      "alt": "Merciless",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Gatilho Binário",
+      "attrs": [
+        "Dano de Rifle",
+        "Dano de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Chefes de Missões das Hienas, Saque Alvo (Rifle), Caixas Exóticas"
+    },
+    {
+      "name": "Cruel",
+      "alt": "Ruthless",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Gatilho Binário",
+      "attrs": [
+        "Dano de Rifle",
+        "Dano de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Edição Ultimate / Bônus de Pré-venda (variante visual do Impiedoso)"
+    },
+    {
+      "name": "Bittersweet",
+      "alt": "Bittersweet",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Bittersweet",
+      "attrs": [
+        "Dano de Rifle",
+        "Dano de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Rifle), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Steel & Sons ACR",
+      "alt": "Steel & Sons ACR",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Steel & Sons",
+      "attrs": [
+        "Dano de Rifle",
+        "Dano de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Rifle), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Sentinel",
+      "alt": "Sentinel",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Sentinel",
+      "attrs": [
+        "Dano de Rifle",
+        "Dano de Acerto Crítico",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Rifle), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Scorpio",
+      "alt": "Scorpio",
+      "type": "Arma",
+      "kind": "Escopeta",
+      "talent": "Choque Séptico",
+      "attrs": [
+        "Dano de Escopeta",
+        "Dano à Proteção",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Escopeta), Caixas Exóticas, Recompensa de Temporada (histórico)",
+      "desc": "Cada tiro aplica um efeito de status diferente em sequência — veneno, choque, desorientação. Controle total a curta distância.",
+      "use": "Builds de efeito de status e controle, e como arma de emergência contra elite que colou em você.",
+      "builds": "Protocolo Eclipse, tanque"
+    },
+    {
+      "name": "Overlord",
+      "alt": "Overlord",
+      "type": "Arma",
+      "kind": "Escopeta",
+      "talent": "Azarão",
+      "attrs": [
+        "Dano de Escopeta",
+        "Dano à Proteção",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Recompensa de Temporada, Saque Alvo (Escopeta), Caixas Exóticas"
+    },
+    {
+      "name": "Bons Sonhos",
+      "alt": "Sweet Dreams",
+      "type": "Arma",
+      "kind": "Escopeta",
+      "talent": "João Pestana",
+      "attrs": [
+        "Dano de Escopeta",
+        "Dano à Proteção",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Chefes de Missões dos Exilados, Saque Alvo (Escopeta), Caixas Exóticas"
+    },
+    {
+      "name": "Cantiga de Ninar",
+      "alt": "Lullaby",
+      "type": "Arma",
+      "kind": "Escopeta",
+      "talent": "João Pestana",
+      "attrs": [
+        "Dano de Escopeta",
+        "Dano à Proteção",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Bônus de Pré-venda (variante visual da Bons Sonhos)"
+    },
+    {
+      "name": "Sheriff",
+      "alt": "Sheriff",
+      "type": "Arma",
+      "kind": "Escopeta",
+      "talent": "Sheriff",
+      "attrs": [
+        "Dano de Escopeta",
+        "Dano à Proteção",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Escopeta), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Fafnir",
+      "alt": "Fafnir",
+      "type": "Arma",
+      "kind": "Escopeta",
+      "talent": "Fafnir",
+      "attrs": [
+        "Dano de Escopeta",
+        "Dano à Proteção",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Escopeta), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Mantis",
+      "alt": "Mantis",
       "type": "Arma",
       "kind": "Rifle de precisão",
-      "talent": "Flagelo (Scourge)",
-      "src": "Projeto de exótico (peças de invasões)",
+      "talent": "À Vista de Todos",
+      "attrs": [
+        "Dano de Rifle de Precisão",
+        "Dano de Tiro na Cabeça",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Rifle de Precisão), Caixas Exóticas, Recompensa de Temporada (histórico)"
+    },
+    {
+      "name": "Nêmesis",
+      "alt": "Nemesis",
+      "type": "Arma",
+      "kind": "Rifle de precisão",
+      "talent": "Acelerador Eletromagnético",
+      "attrs": [
+        "Dano de Rifle de Precisão",
+        "Dano de Tiro na Cabeça",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Missão de Criação (Tidal Basin + Fortalezas Invadidas), depois Saque Alvo (Rifle de Precisão)",
       "desc": "O tiro carregado mais forte do jogo. Segure, mire, apague um elite da existência. Montada peça a peça nas invasões semanais.",
       "use": "Builds de tiro na cabeça e aberturas de luta contra alvo prioritário.",
       "builds": "Vulcão Caçador de Cabeças"
     },
     {
-      "name": "Lembrancinha (Memento)",
-      "type": "Equipamento",
-      "kind": "Mochila",
-      "talent": "Morte Confirmada (Kill Confirmed)",
-      "src": "Mundo aberto / reservas de exótico",
-      "desc": "Eliminações derrubam troféus que empilham dano, armadura e regeneração — e o acúmulo longo dura minutos. A mochila mais versátil do jogo.",
-      "use": "Solo e híbridos: qualquer build que mata rápido fica mais forte e mais resistente.",
-      "builds": "Vulcão, híbridos"
+      "name": "Édito do Pavor",
+      "alt": "Dread Edict",
+      "type": "Arma",
+      "kind": "Rifle de precisão",
+      "talent": "Parada Total",
+      "attrs": [
+        "Dano de Rifle de Precisão",
+        "Dano de Tiro na Cabeça",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Rifle de Precisão), Caixas Exóticas, Recompensa de Temporada (histórico)"
     },
     {
-      "name": "Mochila de Mensageiro NinjaBike (NinjaBike Messenger)",
-      "type": "Equipamento",
-      "kind": "Mochila",
-      "talent": "Engenhoso (Resourceful)",
-      "src": "Mundo aberto / reservas de exótico",
-      "desc": "Conta como peça de todos os conjuntos e marcas equipados. Abre combinações impossíveis: dois bônus de 3 peças ao mesmo tempo.",
-      "use": "Builds criativas e híbridas que precisam fechar dois conjuntos sem gastar 8 espaços.",
-      "builds": "Híbridos, builds experimentais"
+      "name": "Sacrum Imperium",
+      "alt": "Sacrum Imperium",
+      "type": "Arma",
+      "kind": "Rifle de precisão",
+      "talent": "O Soberano",
+      "attrs": [
+        "Dano de Rifle de Precisão",
+        "Dano de Tiro na Cabeça",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Rifle de Precisão), Caixas Exóticas, Recompensa de Temporada (histórico)"
     },
     {
-      "name": "Sistema de Armadura Tardígrado (Tardigrade Armor System)",
-      "type": "Equipamento",
-      "kind": "Colete",
-      "talent": "Nanorrevestimento Ablativo (Ablative Nano-Plating)",
-      "src": "Mundo aberto / reservas de exótico",
-      "desc": "Quando um aliado cai, o grupo inteiro ganha armadura bônus. O seguro contra derrota total nas raids e no Lendário.",
-      "use": "Tanque e suporte em conteúdo de grupo difícil. Um por grupo basta.",
-      "builds": "Suporte de raid"
+      "name": "Shroud",
+      "alt": "Shroud",
+      "type": "Arma",
+      "kind": "Rifle de precisão",
+      "talent": "Shroud",
+      "attrs": [
+        "Dano de Rifle de Precisão",
+        "Dano de Tiro na Cabeça",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Rifle de Precisão), Caixas Exóticas, Atividades de Temporada"
     },
     {
-      "name": "Vil (Vile)",
+      "name": "Prima Donna",
+      "alt": "Prima Donna",
+      "type": "Arma",
+      "kind": "Rifle de precisão",
+      "talent": "Prima Donna",
+      "attrs": [
+        "Dano de Rifle de Precisão",
+        "Dano de Tiro na Cabeça",
+        "3º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Rifle de Precisão), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Regulus",
+      "alt": "Regulus",
+      "type": "Arma",
+      "kind": "Pistola",
+      "talent": "Regicídio",
+      "attrs": [
+        "Dano de Pistola",
+        "Dano de Tiro na Cabeça"
+      ],
+      "src": "Projeto da Raid Operação Cavalo de Ferro (exclusivo)"
+    },
+    {
+      "name": "Liberdade",
+      "alt": "Liberty",
+      "type": "Arma",
+      "kind": "Pistola",
+      "talent": "Liberdade ou Morte",
+      "attrs": [
+        "Dano de Pistola",
+        "2º Atributo Aleatório"
+      ],
+      "src": "Missão de Criação (Capitólio + Missões em DC), depois Saque Alvo (Pistola)"
+    },
+    {
+      "name": "Abelha Ocupada",
+      "alt": "Busy Little Bee",
+      "type": "Arma",
+      "kind": "Pistola",
+      "talent": "Abelha Ocupada",
+      "attrs": [
+        "Dano de Pistola",
+        "Chance de Acerto Crítico"
+      ],
+      "src": "Saque Alvo (Pistola), Caixas Exóticas, Recompensa de Temporada (histórico)"
+    },
+    {
+      "name": "Mosquito",
+      "alt": "Mosquito",
+      "type": "Arma",
+      "kind": "Pistola",
+      "talent": "Canção do Mosquito",
+      "attrs": [
+        "Dano de Pistola",
+        "2º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Pistola), Caixas Exóticas, Recompensa de Temporada (histórico)"
+    },
+    {
+      "name": "Tempest",
+      "alt": "Tempest",
+      "type": "Arma",
+      "kind": "Pistola",
+      "talent": "Tempest",
+      "attrs": [
+        "Dano de Pistola",
+        "2º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Pistola), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Whiplash",
+      "alt": "Whiplash",
+      "type": "Arma",
+      "kind": "Pistola",
+      "talent": "Whiplash",
+      "attrs": [
+        "Dano de Pistola",
+        "2º Atributo Aleatório"
+      ],
+      "src": "Saque Alvo (Pistola), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Máscara do Coiote",
+      "alt": "Coyote's Mask",
       "type": "Equipamento",
       "kind": "Máscara",
-      "talent": "Entrega Tóxica (Toxic Delivery)",
-      "src": "Mundo aberto / reservas de exótico",
+      "talent": "Instintos de Matilha",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Jefferson Trade Center (Chefe Coyote), Saque Alvo (Máscara), Caixas Exóticas"
+    },
+    {
+      "name": "Vil",
+      "alt": "Vile",
+      "type": "Equipamento",
+      "kind": "Máscara",
+      "talent": "Entrega Tóxica",
+      "attrs": [
+        "Nível de Habilidade"
+      ],
+      "src": "Saque Alvo (Máscara), Caixas Exóticas, Recompensa de Temporada (histórico)",
       "desc": "Inimigos com efeito de status tomam dano ao longo do tempo extra. A máscara que faz build de efeito de status derreter multidão.",
       "use": "Protocolo Eclipse e qualquer build focada em fogo, sangramento ou veneno.",
       "builds": "Protocolo Eclipse"
     },
     {
-      "name": "Catarse (Catharsis)",
+      "name": "Catarse",
+      "alt": "Catharsis",
       "type": "Equipamento",
       "kind": "Máscara",
-      "talent": "Ciclo Vicioso (Vicious Cycle)",
-      "src": "Mundo aberto / reservas de exótico",
+      "talent": "Ciclo Vicioso",
+      "attrs": [
+        "Proteção"
+      ],
+      "src": "Saque Alvo (Máscara), Caixas Exóticas, Recompensa de Temporada (histórico)",
       "desc": "Dano recebido vira regeneração e dano de arma em ciclo. Sobrevivência e DPS na mesma peça para quem joga na linha de frente.",
       "use": "Builds híbridas e de curta distância que tomam dano de propósito.",
       "builds": "Híbridos, Fúria do Caçador"
     },
     {
-      "name": "Luvas de Dados UEPN (BTSU Datagloves)",
+      "name": "The Catalyst",
+      "alt": "The Catalyst",
+      "type": "Equipamento",
+      "kind": "Máscara",
+      "talent": "Catalyst",
+      "attrs": [
+        "Proteção / Dano de Arma"
+      ],
+      "src": "Saque Alvo (Máscara), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Tinkerer",
+      "alt": "Tinkerer",
+      "type": "Equipamento",
+      "kind": "Máscara",
+      "talent": "Tinkerer",
+      "attrs": [
+        "Nível de Habilidade"
+      ],
+      "src": "Saque Alvo (Máscara), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Investor",
+      "alt": "Investor",
+      "type": "Equipamento",
+      "kind": "Máscara",
+      "talent": "Investor",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Saque Alvo (Máscara), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Forward Observer",
+      "alt": "Forward Observer",
+      "type": "Equipamento",
+      "kind": "Máscara",
+      "talent": "Forward Observer",
+      "attrs": [
+        "Nível de Habilidade"
+      ],
+      "src": "Saque Alvo (Máscara), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Memento",
+      "alt": "Memento",
+      "type": "Equipamento",
+      "kind": "Mochila",
+      "talent": "Baixa Confirmada",
+      "attrs": [
+        "Dano de Arma",
+        "Proteção",
+        "Nível de Habilidade"
+      ],
+      "src": "Saque Alvo (Mochila), Caixas Exóticas, Recompensa de Temporada (histórico)",
+      "desc": "Eliminações derrubam troféus que empilham dano, armadura e regeneração — e o acúmulo longo dura minutos. A mochila mais versátil do jogo.",
+      "use": "Solo e híbridos: qualquer build que mata rápido fica mais forte e mais resistente.",
+      "builds": "Vulcão, híbridos"
+    },
+    {
+      "name": "Mochila do Acosta",
+      "alt": "Acosta's Go-Bag",
+      "type": "Equipamento",
+      "kind": "Mochila",
+      "talent": "Um na Mão... / Dois no Saco",
+      "attrs": [
+        "Nível de Habilidade"
+      ],
+      "src": "Caixas de Facção (Exilados, Hienas, Filhos Verdadeiros), Saque Alvo (Mochila)"
+    },
+    {
+      "name": "Mochila de Mensageiro NinjaBike",
+      "alt": "NinjaBike Messenger Backpack",
+      "type": "Equipamento",
+      "kind": "Mochila",
+      "talent": "Engenhoso",
+      "attrs": [
+        "Dano de Arma",
+        "Proteção",
+        "Nível de Habilidade"
+      ],
+      "src": "Saque Alvo (Mochila), Caixas Exóticas, Recompensa de Temporada (histórico)",
+      "desc": "Conta como peça de todos os conjuntos e marcas equipados. Abre combinações impossíveis: dois bônus de 3 peças ao mesmo tempo.",
+      "use": "Builds criativas e híbridas que precisam fechar dois conjuntos sem gastar 8 espaços.",
+      "builds": "Híbridos, builds experimentais"
+    },
+    {
+      "name": "Birdie's Quick Fix Pack",
+      "alt": "Birdie's Quick Fix Pack",
+      "type": "Equipamento",
+      "kind": "Mochila",
+      "talent": "Quick Fix",
+      "attrs": [
+        "Nível de Habilidade"
+      ],
+      "src": "Saque Alvo (Mochila), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Sistema de Proteção Tardígrado",
+      "alt": "Tardigrade Armor System",
+      "type": "Equipamento",
+      "kind": "Colete",
+      "talent": "Nano-revestimento Ablativo",
+      "attrs": [
+        "Proteção"
+      ],
+      "src": "Chefes dos Filhos Verdadeiros (Memorial Lincoln, Museu de História Americana), Saque Alvo (Colete)",
+      "desc": "Quando um aliado cai, o grupo inteiro ganha armadura bônus. O seguro contra derrota total nas raids e no Lendário.",
+      "use": "Tanque e suporte em conteúdo de grupo difícil. Um por grupo basta.",
+      "builds": "Suporte de raid"
+    },
+    {
+      "name": "Provocator",
+      "alt": "Provocator",
+      "type": "Equipamento",
+      "kind": "Colete",
+      "talent": "Provocator",
+      "attrs": [
+        "Proteção"
+      ],
+      "src": "Saque Alvo (Colete), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Orgulho de Ridgeway",
+      "alt": "Ridgeway's Pride",
+      "type": "Equipamento",
+      "kind": "Colete",
+      "talent": "Lâmina Sangrenta",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Projeto Exótico do The Summit (Andares 1-100), depois Saque Alvo (Colete)"
+    },
+    {
+      "name": "Collector",
+      "alt": "Collector",
+      "type": "Equipamento",
+      "kind": "Colete",
+      "talent": "Acumulador",
+      "attrs": [
+        "Nível de Habilidade"
+      ],
+      "src": "Saque Alvo (Colete), Caixas Exóticas, Recompensa de Temporada (histórico)"
+    },
+    {
+      "name": "Beacon",
+      "alt": "Beacon",
+      "type": "Equipamento",
+      "kind": "Colete",
+      "talent": "Beacon",
+      "attrs": [
+        "Nível de Habilidade"
+      ],
+      "src": "Saque Alvo (Colete), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Iron Will",
+      "alt": "Iron Will",
+      "type": "Equipamento",
+      "kind": "Colete",
+      "talent": "Iron Will",
+      "attrs": [
+        "Proteção"
+      ],
+      "src": "Saque Alvo (Colete), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Exodus",
+      "alt": "Exodus",
       "type": "Equipamento",
       "kind": "Luvas",
-      "talent": "Overclock de Transferência (Transference Overclock)",
-      "src": "Mundo aberto / reservas de exótico",
+      "talent": "Exodus",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Saque Alvo (Luvas), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Luvas de Dados BTSU",
+      "alt": "BTSU Datagloves",
+      "type": "Equipamento",
+      "kind": "Luvas",
+      "talent": "Sobrecarga de Transferência",
+      "attrs": [
+        "Nível de Habilidade"
+      ],
+      "src": "Chefes da Pata Negra (Acampamento White Oak), Saque Alvo (Luvas), Caixas Exóticas",
       "desc": "Detonar sua colmeia coloca o grupo inteiro em sobrecarga. As luvas que transformam o curandeiro em amplificador de DPS do time.",
       "use": "Curandeiro de raid: coordene a sobrecarga com a janela de dano do grupo.",
       "builds": "Iniciativa Futura"
     },
     {
-      "name": "Forma de Onda (Waveform)",
+      "name": "Manoplas Robustas",
+      "alt": "Rugged Gauntlets",
+      "type": "Equipamento",
+      "kind": "Luvas",
+      "talent": "Punho de Ferro",
+      "attrs": [
+        "Proteção"
+      ],
+      "src": "Saque Alvo (Luvas), Caixas Exóticas, Recompensa de Temporada (histórico)"
+    },
+    {
+      "name": "Soqueira Sangrenta",
+      "alt": "Bloody Knuckles",
+      "type": "Equipamento",
+      "kind": "Luvas",
+      "talent": "Além do Limite",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Saque Alvo (Luvas), Caixas Exóticas, Recompensa de Temporada (histórico)"
+    },
+    {
+      "name": "Overdogs",
+      "alt": "Overdogs",
+      "type": "Equipamento",
+      "kind": "Luvas",
+      "talent": "Overdogs",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Saque Alvo (Luvas), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Loaded for Bear",
+      "alt": "Loaded for Bear",
+      "type": "Equipamento",
+      "kind": "Luvas",
+      "talent": "Loaded for Bear",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Saque Alvo (Luvas), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Coldre de Pistoleiro de Dodge City",
+      "alt": "Dodge City Gunslinger's Holster",
       "type": "Equipamento",
       "kind": "Coldre",
-      "talent": "Corrente Alternada (Alternating Current)",
-      "src": "Mundo aberto / reservas de exótico",
+      "talent": "Saque Rápido",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Projeto de Criação (Inaya), depois Saque Alvo (Coldre), Caixas Exóticas"
+    },
+    {
+      "name": "Waveform",
+      "alt": "Waveform",
+      "type": "Equipamento",
+      "kind": "Coldre",
+      "talent": "Corrente Alternada",
+      "attrs": [
+        "Nível de Habilidade"
+      ],
+      "src": "Saque Alvo (Coldre), Caixas Exóticas, Recompensa de Temporada (histórico)",
       "desc": "Bônus de dano de habilidade que alterna entre suas duas habilidades a cada poucos segundos. Dano grátis para quem usa duas habilidades ofensivas.",
       "use": "Torreta e Drone e qualquer build de duas habilidades de dano.",
       "builds": "Torreta e Drone"
+    },
+    {
+      "name": "Dinastia Imperial",
+      "alt": "Imperial Dynasty",
+      "type": "Equipamento",
+      "kind": "Coldre",
+      "talent": "Olhar do Dragão",
+      "attrs": [
+        "Nível de Habilidade"
+      ],
+      "src": "Chefes dos Purificadores (Navio-tanque Encalhado / Parque Pathway), Saque Alvo (Coldre)"
+    },
+    {
+      "name": "Shocker Punch",
+      "alt": "Shocker Punch",
+      "type": "Equipamento",
+      "kind": "Coldre",
+      "talent": "Desfibrilador",
+      "attrs": [
+        "Proteção"
+      ],
+      "src": "Saque Alvo (Coldre), Caixas Exóticas, Recompensa de Temporada (histórico)"
+    },
+    {
+      "name": "Centurion's Scabbard",
+      "alt": "Centurion's Scabbard",
+      "type": "Equipamento",
+      "kind": "Coldre",
+      "talent": "Centurion's Scabbard",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Saque Alvo (Coldre), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Nimble Holster",
+      "alt": "Nimble Holster",
+      "type": "Equipamento",
+      "kind": "Coldre",
+      "talent": "Nimble",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Saque Alvo (Coldre), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Harrier Pride",
+      "alt": "Harrier Pride",
+      "type": "Equipamento",
+      "kind": "Coldre",
+      "talent": "Harrier Pride",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Saque Alvo (Coldre), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Joelheiras do Acosta",
+      "alt": "Acosta's Kneepads",
+      "type": "Equipamento",
+      "kind": "Joelheiras",
+      "talent": "Acosta's Kneepads",
+      "attrs": [
+        "Proteção"
+      ],
+      "src": "Saque Alvo (Joelheiras), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Joelheiras do Sawyer",
+      "alt": "Sawyer's Kneepads",
+      "type": "Equipamento",
+      "kind": "Joelheiras",
+      "talent": "Mantenha a Posição",
+      "attrs": [
+        "Proteção"
+      ],
+      "src": "Saque Alvo (Joelheiras), Caixas Exóticas"
+    },
+    {
+      "name": "Joelheiras de Mensageiro NinjaBike",
+      "alt": "NinjaBike Messenger Kneepads",
+      "type": "Equipamento",
+      "kind": "Joelheiras",
+      "talent": "Parkour!",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Zona Cega, Saque Alvo (Joelheiras), Caixas Exóticas"
+    },
+    {
+      "name": "Blacklisters",
+      "alt": "Blacklisters",
+      "type": "Equipamento",
+      "kind": "Joelheiras",
+      "talent": "Blacklisters",
+      "attrs": [
+        "Dano de Arma"
+      ],
+      "src": "Saque Alvo (Joelheiras), Caixas Exóticas, Atividades de Temporada"
+    },
+    {
+      "name": "Nurse's Kneepads",
+      "alt": "Nurse's Kneepads",
+      "type": "Equipamento",
+      "kind": "Joelheiras",
+      "talent": "Nurse's Kneepads",
+      "attrs": [
+        "Nível de Habilidade"
+      ],
+      "src": "Saque Alvo (Joelheiras), Caixas Exóticas, Atividades de Temporada"
     }
   ],
   "en": [
     {
+      "name": "St. Elmo's Engine",
+      "alt": "Motor de Santo Elmo",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "Actum Est",
+      "attrs": [
+        "Assault Rifle Damage",
+        "Health Damage",
+        "Random 3rd Attribute (often DToC)"
+      ],
+      "src": "Targeted Loot (AR), Exotic Caches, Season Reward (historical)",
+      "desc": "Huge magazine and area shock every 100 rounds. Controls crowds while melting single targets — the definitive meta rifle.",
+      "use": "Primary weapon for any rifle DPS build. The shock saves groups on Legendary.",
+      "builds": "Striker, Negotiator's Dilemma"
+    },
+    {
+      "name": "Strega",
+      "alt": "Strega",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "Unnerve",
+      "attrs": [
+        "Assault Rifle Damage",
+        "Health Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Season Reward, Targeted Loot (AR), Exotic Caches"
+    },
+    {
+      "name": "Capacitor",
+      "alt": "Capacitor",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "Capacitance",
+      "attrs": [
+        "Assault Rifle Damage",
+        "Health Damage",
+        "Damage to Armor"
+      ],
+      "src": "The Summit (complete 5 challenges), Targeted Loot (AR), Exotic Caches",
+      "desc": "Weapon and skill damage feeding each other with every shot and skill use. The weapon every yellow build wants.",
+      "use": "Healer and skill builds: shoot to buff skills, use skills to buff shots.",
+      "builds": "Future Initiative, Turret & Drone"
+    },
+    {
+      "name": "Eagle Bearer",
+      "alt": "Portadora da Águia",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "Tenacity",
+      "attrs": [
+        "Assault Rifle Damage",
+        "Health Damage",
+        "Headshot Damage"
+      ],
+      "src": "Operation Dark Hours Raid (exclusive), Dark Zone (rare drop)",
+      "desc": "The classic first-raid trophy: high damage, stability and a talent that rewards kills with protection. A status symbol since 2019.",
+      "use": "Rifle DPS in any content. Still competes with newer exotics.",
+      "builds": "Striker, general DPS"
+    },
+    {
+      "name": "Chameleon",
+      "alt": "Camaleão",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "Adaptive Instincts",
+      "attrs": [
+        "Assault Rifle Damage",
+        "Health Damage",
+        "Critical Hit Chance"
+      ],
+      "src": "Bounties, Targeted Loot (AR), Exotic Caches"
+    },
+    {
+      "name": "The Bighorn",
+      "alt": "The Bighorn",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "Big Game Hunter",
+      "attrs": [
+        "Assault Rifle Damage",
+        "Health Damage",
+        "Headshot Damage"
+      ],
+      "src": "Legendary Missions & Legendary Summit bosses, Dark Zone (rare drop)"
+    },
+    {
+      "name": "Agitator",
+      "alt": "Agitator",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "Agitator",
+      "attrs": [
+        "Assault Rifle Damage",
+        "Health Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (AR), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Caduceus",
+      "alt": "Caduceus",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "Caduceus",
+      "attrs": [
+        "Assault Rifle Damage",
+        "Health Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (AR), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "The Ratel",
+      "alt": "The Ratel",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "Ratel",
+      "attrs": [
+        "Assault Rifle Damage",
+        "Health Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (AR), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "August",
+      "alt": "August",
+      "type": "Arma",
+      "kind": "Assault rifle",
+      "talent": "August",
+      "attrs": [
+        "Assault Rifle Damage",
+        "Health Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (AR), Exotic Caches, Seasonal Activities"
+    },
+    {
       "name": "Ouroboros",
+      "alt": "Ouroboros",
       "type": "Arma",
       "kind": "SMG",
-      "talent": "Snakebite",
-      "src": "Paradise Lost incursion",
+      "talent": "Rule Them All",
+      "attrs": [
+        "SMG Damage",
+        "Critical Hit Chance",
+        "Random 3rd Attribute"
+      ],
+      "src": "Paradise Lost Incursion (exclusive)",
       "desc": "The strongest SMG in the game: insane RPM and damage that scales with consecutive hits. The incursion's top prize.",
       "use": "Close-range SMG builds and short damage windows. Demands aim glued to the target.",
       "builds": "Hunter's Fury, Striker SMG"
     },
     {
+      "name": "Oxpecker",
+      "alt": "Oxpecker",
+      "type": "Arma",
+      "kind": "SMG",
+      "talent": "Oxpecker",
+      "attrs": [
+        "SMG Damage",
+        "Critical Hit Chance",
+        "Random 3rd Attribute"
+      ],
+      "src": "Season Reward, Targeted Loot (SMG), Exotic Caches"
+    },
+    {
       "name": "Lady Death",
+      "alt": "Lady Morte",
       "type": "Arma",
       "kind": "SMG",
       "talent": "Breathe Free",
-      "src": "World drop / exotic caches",
+      "attrs": [
+        "SMG Damage",
+        "Critical Hit Chance",
+        "Damage to Armor"
+      ],
+      "src": "New York Open World Bosses, Targeted Loot (SMG), Exotic Caches",
       "desc": "Moving charges damage; killing reloads and speeds you up. The SMG for running cover to cover.",
       "use": "Aggressive solo and Dark Zone. Pairs with anything that rewards mobility.",
       "builds": "Hunter's Fury, DZ builds"
     },
     {
       "name": "Backfire",
+      "alt": "Tiro pela Culatra",
       "type": "Arma",
       "kind": "SMG",
       "talent": "Payment in Kind",
-      "src": "World drop / weekly project",
+      "attrs": [
+        "SMG Damage",
+        "Critical Hit Chance",
+        "Critical Hit Damage"
+      ],
+      "src": "Targeted Loot (SMG), Exotic Caches, Season Reward (historical)",
       "desc": "Every shot stacks crit damage, but the bleed comes back at you. Calculated risk, absurd reward.",
       "use": "With Hunter's Fury and bleed resistance, the highest-ceiling SMG in the game.",
       "builds": "Hunter's Fury"
     },
     {
-      "name": "St. Elmo's Engine",
+      "name": "The Chatterbox",
+      "alt": "Tagarela",
       "type": "Arma",
-      "kind": "Assault rifle",
-      "talent": "Actum Est",
-      "src": "World drop / exotic caches",
-      "desc": "Huge magazine and area shock every 100 rounds. Controls crowds while melting single targets — the definitive meta rifle.",
-      "use": "Primary weapon for any rifle DPS build. The shock saves groups on Legendary.",
-      "builds": "Striker, Negotiator's Dilemma"
+      "kind": "SMG",
+      "talent": "Incessant Chatter",
+      "attrs": [
+        "SMG Damage",
+        "Critical Hit Chance",
+        "Random 3rd Attribute"
+      ],
+      "src": "Crafting Quest (Hyena Caches in DC), then Targeted Loot (SMG)"
     },
     {
-      "name": "Capacitor",
+      "name": "Underboss",
+      "alt": "Underboss",
       "type": "Arma",
-      "kind": "Assault rifle",
-      "talent": "Capacitance",
-      "src": "Summit challenges",
-      "desc": "Weapon and skill damage feeding each other with every shot and skill use. The weapon every yellow build wants.",
-      "use": "Healer and skill builds: shoot to buff skills, use skills to buff shots.",
-      "builds": "Future Initiative, Turret & Drone"
+      "kind": "SMG",
+      "talent": "Underboss",
+      "attrs": [
+        "SMG Damage",
+        "Critical Hit Chance",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (SMG), Exotic Caches, Seasonal Activities"
     },
     {
-      "name": "Scorpio",
+      "name": "Pestilence",
+      "alt": "Pestilência",
       "type": "Arma",
-      "kind": "Shotgun",
-      "talent": "Septic Shock",
-      "src": "World drop / exotic caches",
-      "desc": "Each shot applies a different status in sequence — poison, shock, disorient. Total close-range control.",
-      "use": "Status and control builds, and as an emergency weapon against elites in your face.",
-      "builds": "Eclipse Protocol, tank"
+      "kind": "LMG",
+      "talent": "Plague of the Outcasts",
+      "attrs": [
+        "LMG Damage",
+        "Damage to Target out of Cover",
+        "Random 3rd Attribute"
+      ],
+      "src": "Dark Zone, Targeted Loot (LMG), Exotic Caches"
     },
     {
-      "name": "Eagle Bearer",
+      "name": "Bluescreen",
+      "alt": "Tela Azul",
       "type": "Arma",
-      "kind": "Assault rifle",
-      "talent": "Tenacity",
-      "src": "Operation Dark Hours raid",
-      "desc": "The classic first-raid trophy: high damage, stability and a talent that rewards kills with protection. A status symbol since 2019.",
-      "use": "Rifle DPS in any content. Still competes with newer exotics.",
-      "builds": "Striker, general DPS"
+      "kind": "LMG",
+      "talent": "Disruptor Rounds",
+      "attrs": [
+        "LMG Damage",
+        "Damage to Target out of Cover",
+        "Random 3rd Attribute"
+      ],
+      "src": "Captain Lewis Manhunt (Jefferson Trade Center), Targeted Loot (LMG)"
     },
     {
-      "name": "Ravenous",
+      "name": "Bullet King",
+      "alt": "Rei das Balas",
+      "type": "Arma",
+      "kind": "LMG",
+      "talent": "Bullet Hell",
+      "attrs": [
+        "LMG Damage",
+        "Damage to Target out of Cover",
+        "Critical Hit Chance"
+      ],
+      "src": "Riker Mission Bosses (Wall Street / The Tombs), Targeted Loot (LMG)"
+    },
+    {
+      "name": "Iron Lung",
+      "alt": "Pulmão de Ferro",
+      "type": "Arma",
+      "kind": "LMG",
+      "talent": "Ardent",
+      "attrs": [
+        "LMG Damage",
+        "Damage to Target out of Cover",
+        "Random 3rd Attribute"
+      ],
+      "src": "Season Reward, Targeted Loot (LMG), Exotic Caches"
+    },
+    {
+      "name": "Pakhan",
+      "alt": "Pakhan",
+      "type": "Arma",
+      "kind": "LMG",
+      "talent": "Pakhan",
+      "attrs": [
+        "LMG Damage",
+        "Damage to Target out of Cover",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (LMG), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Big Alejandro",
+      "alt": "Big Alejandro",
+      "type": "Arma",
+      "kind": "LMG",
+      "talent": "Cover Shooter",
+      "attrs": [
+        "LMG Damage",
+        "Damage to Target out of Cover",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (LMG), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Vertigo",
+      "alt": "Vertigo",
+      "type": "Arma",
+      "kind": "LMG",
+      "talent": "Vertigo",
+      "attrs": [
+        "LMG Damage",
+        "Damage to Target out of Cover",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (LMG), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Vindicator",
+      "alt": "Vindicator",
       "type": "Arma",
       "kind": "Rifle",
-      "talent": "Ravenous",
-      "src": "Operation Iron Horse raid",
+      "talent": "Ortiz Assault Interface",
+      "attrs": [
+        "Rifle Damage",
+        "Critical Hit Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Descent (NSA Tech Store)"
+    },
+    {
+      "name": "Doctor Home",
+      "alt": "Doctor Home",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Doctor Home",
+      "attrs": [
+        "Rifle Damage",
+        "Critical Hit Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "General Anderson Manhunt, Targeted Loot (Rifle), Exotic Caches"
+    },
+    {
+      "name": "The Ravenous",
+      "alt": "A Voraz",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Geri and Freki",
+      "attrs": [
+        "Rifle Damage",
+        "Critical Hit Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Operation Iron Horse Raid (exclusive), Dark Zone (rare drop)",
       "desc": "A double-barreled rifle alternating shots and stacking massive damage on the marked target. Boss DPS like few others.",
       "use": "Long single-target fights, especially raids.",
       "builds": "Rifle DPS, Striker"
     },
     {
-      "name": "Nemesis",
+      "name": "Diamondback",
+      "alt": "Cascavel",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Agonizing Bite",
+      "attrs": [
+        "Rifle Damage",
+        "Critical Hit Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Kenly College Expeditions, Targeted Loot (Rifle), Exotic Caches"
+    },
+    {
+      "name": "Merciless",
+      "alt": "Impiedoso",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Binary Trigger",
+      "attrs": [
+        "Rifle Damage",
+        "Critical Hit Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Hyena Mission Bosses, Targeted Loot (Rifle), Exotic Caches"
+    },
+    {
+      "name": "Ruthless",
+      "alt": "Cruel",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Binary Trigger",
+      "attrs": [
+        "Rifle Damage",
+        "Critical Hit Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Ultimate Edition / Pre-order Bonus (visual variant of Merciless)"
+    },
+    {
+      "name": "Bittersweet",
+      "alt": "Bittersweet",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Bittersweet",
+      "attrs": [
+        "Rifle Damage",
+        "Critical Hit Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (Rifle), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Steel & Sons ACR",
+      "alt": "Steel & Sons ACR",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Steel & Sons",
+      "attrs": [
+        "Rifle Damage",
+        "Critical Hit Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (Rifle), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Sentinel",
+      "alt": "Sentinel",
+      "type": "Arma",
+      "kind": "Rifle",
+      "talent": "Sentinel",
+      "attrs": [
+        "Rifle Damage",
+        "Critical Hit Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (Rifle), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Scorpio",
+      "alt": "Scorpio",
+      "type": "Arma",
+      "kind": "Shotgun",
+      "talent": "Septic Shock",
+      "attrs": [
+        "Shotgun Damage",
+        "Damage to Armor",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (Shotgun), Exotic Caches, Season Reward (historical)",
+      "desc": "Each shot applies a different status in sequence — poison, shock, disorient. Total close-range control.",
+      "use": "Status and control builds, and as an emergency weapon against elites in your face.",
+      "builds": "Eclipse Protocol, tank"
+    },
+    {
+      "name": "Overlord",
+      "alt": "Overlord",
+      "type": "Arma",
+      "kind": "Shotgun",
+      "talent": "Underdog",
+      "attrs": [
+        "Shotgun Damage",
+        "Damage to Armor",
+        "Random 3rd Attribute"
+      ],
+      "src": "Season Reward, Targeted Loot (Shotgun), Exotic Caches"
+    },
+    {
+      "name": "Sweet Dreams",
+      "alt": "Bons Sonhos",
+      "type": "Arma",
+      "kind": "Shotgun",
+      "talent": "Sandman",
+      "attrs": [
+        "Shotgun Damage",
+        "Damage to Armor",
+        "Random 3rd Attribute"
+      ],
+      "src": "Outcast Mission Bosses, Targeted Loot (Shotgun), Exotic Caches"
+    },
+    {
+      "name": "Lullaby",
+      "alt": "Cantiga de Ninar",
+      "type": "Arma",
+      "kind": "Shotgun",
+      "talent": "Sandman",
+      "attrs": [
+        "Shotgun Damage",
+        "Damage to Armor",
+        "Random 3rd Attribute"
+      ],
+      "src": "Pre-order Bonus (visual variant of Sweet Dreams)"
+    },
+    {
+      "name": "Sheriff",
+      "alt": "Sheriff",
+      "type": "Arma",
+      "kind": "Shotgun",
+      "talent": "Sheriff",
+      "attrs": [
+        "Shotgun Damage",
+        "Damage to Armor",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (Shotgun), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Fafnir",
+      "alt": "Fafnir",
+      "type": "Arma",
+      "kind": "Shotgun",
+      "talent": "Fafnir",
+      "attrs": [
+        "Shotgun Damage",
+        "Damage to Armor",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (Shotgun), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Mantis",
+      "alt": "Mantis",
       "type": "Arma",
       "kind": "Marksman rifle",
-      "talent": "Scourge",
-      "src": "Exotic project (invasion parts)",
+      "talent": "In Plain Sight",
+      "attrs": [
+        "Marksman Rifle Damage",
+        "Headshot Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (MMR), Exotic Caches, Season Reward (historical)"
+    },
+    {
+      "name": "Nemesis",
+      "alt": "Nêmesis",
+      "type": "Arma",
+      "kind": "Marksman rifle",
+      "talent": "Electromagnetic Accelerator",
+      "attrs": [
+        "Marksman Rifle Damage",
+        "Headshot Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Crafting Quest (Tidal Basin + Invaded Strongholds), then Targeted Loot (MMR)",
       "desc": "The strongest charged shot in the game. Hold, aim, erase an elite from existence. Assembled piece by piece in weekly invasions.",
       "use": "Headshot builds and opening shots on priority targets.",
       "builds": "Hotshot Headhunter"
     },
     {
-      "name": "Memento",
-      "type": "Equipamento",
-      "kind": "Backpack",
-      "talent": "Kill Confirmed",
-      "src": "World drop / exotic caches",
-      "desc": "Kills drop trophies stacking damage, armor and regeneration — and the long stack lasts minutes. The most versatile backpack in the game.",
-      "use": "Solo and hybrids: any build that kills fast gets stronger and tougher.",
-      "builds": "Hotshot, hybrids"
+      "name": "Dread Edict",
+      "alt": "Édito do Pavor",
+      "type": "Arma",
+      "kind": "Marksman rifle",
+      "talent": "Full Stop",
+      "attrs": [
+        "Marksman Rifle Damage",
+        "Headshot Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (MMR), Exotic Caches, Season Reward (historical)"
     },
     {
-      "name": "NinjaBike Messenger",
-      "type": "Equipamento",
-      "kind": "Backpack",
-      "talent": "Resourceful",
-      "src": "World drop / exotic caches",
-      "desc": "Counts as a piece of every equipped set and brand. Unlocks impossible combinations: two 3-piece bonuses at once.",
-      "use": "Creative hybrid builds that need two sets without spending 8 slots.",
-      "builds": "Hybrids, experimental builds"
+      "name": "Sacrum Imperium",
+      "alt": "Sacrum Imperium",
+      "type": "Arma",
+      "kind": "Marksman rifle",
+      "talent": "The Sovereign",
+      "attrs": [
+        "Marksman Rifle Damage",
+        "Headshot Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (MMR), Exotic Caches, Season Reward (historical)"
     },
     {
-      "name": "Tardigrade Armor System",
+      "name": "Shroud",
+      "alt": "Shroud",
+      "type": "Arma",
+      "kind": "Marksman rifle",
+      "talent": "Shroud",
+      "attrs": [
+        "Marksman Rifle Damage",
+        "Headshot Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (MMR), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Prima Donna",
+      "alt": "Prima Donna",
+      "type": "Arma",
+      "kind": "Marksman rifle",
+      "talent": "Prima Donna",
+      "attrs": [
+        "Marksman Rifle Damage",
+        "Headshot Damage",
+        "Random 3rd Attribute"
+      ],
+      "src": "Targeted Loot (MMR), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Regulus",
+      "alt": "Regulus",
+      "type": "Arma",
+      "kind": "Pistol",
+      "talent": "Regicide",
+      "attrs": [
+        "Pistol Damage",
+        "Headshot Damage"
+      ],
+      "src": "Operation Iron Horse Raid Project (exclusive)"
+    },
+    {
+      "name": "Liberty",
+      "alt": "Liberdade",
+      "type": "Arma",
+      "kind": "Pistol",
+      "talent": "Liberty or Death",
+      "attrs": [
+        "Pistol Damage",
+        "Random 2nd Attribute"
+      ],
+      "src": "Crafting Quest (Capitol Building + DC Missions), then Targeted Loot (Pistol)"
+    },
+    {
+      "name": "Busy Little Bee",
+      "alt": "Abelha Ocupada",
+      "type": "Arma",
+      "kind": "Pistol",
+      "talent": "Busy Little Bee",
+      "attrs": [
+        "Pistol Damage",
+        "Critical Hit Chance"
+      ],
+      "src": "Targeted Loot (Pistol), Exotic Caches, Season Reward (historical)"
+    },
+    {
+      "name": "Mosquito",
+      "alt": "Mosquito",
+      "type": "Arma",
+      "kind": "Pistol",
+      "talent": "Mosquito's Song",
+      "attrs": [
+        "Pistol Damage",
+        "Random 2nd Attribute"
+      ],
+      "src": "Targeted Loot (Pistol), Exotic Caches, Season Reward (historical)"
+    },
+    {
+      "name": "Tempest",
+      "alt": "Tempest",
+      "type": "Arma",
+      "kind": "Pistol",
+      "talent": "Tempest",
+      "attrs": [
+        "Pistol Damage",
+        "Random 2nd Attribute"
+      ],
+      "src": "Targeted Loot (Pistol), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Whiplash",
+      "alt": "Whiplash",
+      "type": "Arma",
+      "kind": "Pistol",
+      "talent": "Whiplash",
+      "attrs": [
+        "Pistol Damage",
+        "Random 2nd Attribute"
+      ],
+      "src": "Targeted Loot (Pistol), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Coyote's Mask",
+      "alt": "Máscara do Coiote",
       "type": "Equipamento",
-      "kind": "Chest",
-      "talent": "Ablative Nano-Plating",
-      "src": "World drop / exotic caches",
-      "desc": "When an ally goes down, the whole group gains bonus armor. The anti-wipe insurance of raids and Legendary.",
-      "use": "Tank and support in hard group content. One per group is enough.",
-      "builds": "Raid support"
+      "kind": "Mask",
+      "talent": "Pack Instincts",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "Jefferson Trade Center (Coyote Boss), Targeted Loot (Mask), Exotic Caches"
     },
     {
       "name": "Vile",
+      "alt": "Vil",
       "type": "Equipamento",
       "kind": "Mask",
       "talent": "Toxic Delivery",
-      "src": "World drop / exotic caches",
+      "attrs": [
+        "Skill Tier"
+      ],
+      "src": "Targeted Loot (Mask), Exotic Caches, Season Reward (historical)",
       "desc": "Enemies with status effects take extra damage over time. The mask that makes status builds melt crowds.",
       "use": "Eclipse Protocol and any fire, bleed or poison build.",
       "builds": "Eclipse Protocol"
     },
     {
       "name": "Catharsis",
+      "alt": "Catarse",
       "type": "Equipamento",
       "kind": "Mask",
       "talent": "Vicious Cycle",
-      "src": "World drop / exotic caches",
+      "attrs": [
+        "Armor"
+      ],
+      "src": "Targeted Loot (Mask), Exotic Caches, Season Reward (historical)",
       "desc": "Damage taken becomes regeneration and weapon damage in a cycle. Survivability and DPS in one piece for front-line players.",
       "use": "Hybrid and close-range builds that take damage on purpose.",
       "builds": "Hybrids, Hunter's Fury"
     },
     {
+      "name": "The Catalyst",
+      "alt": "The Catalyst",
+      "type": "Equipamento",
+      "kind": "Mask",
+      "talent": "Catalyst",
+      "attrs": [
+        "Armor / Weapon Damage"
+      ],
+      "src": "Targeted Loot (Mask), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Tinkerer",
+      "alt": "Tinkerer",
+      "type": "Equipamento",
+      "kind": "Mask",
+      "talent": "Tinkerer",
+      "attrs": [
+        "Skill Tier"
+      ],
+      "src": "Targeted Loot (Mask), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Investor",
+      "alt": "Investor",
+      "type": "Equipamento",
+      "kind": "Mask",
+      "talent": "Investor",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "Targeted Loot (Mask), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Forward Observer",
+      "alt": "Forward Observer",
+      "type": "Equipamento",
+      "kind": "Mask",
+      "talent": "Forward Observer",
+      "attrs": [
+        "Skill Tier"
+      ],
+      "src": "Targeted Loot (Mask), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Memento",
+      "alt": "Memento",
+      "type": "Equipamento",
+      "kind": "Backpack",
+      "talent": "Kill Confirmed",
+      "attrs": [
+        "Weapon Damage",
+        "Armor",
+        "Skill Tier"
+      ],
+      "src": "Targeted Loot (Backpack), Exotic Caches, Season Reward (historical)",
+      "desc": "Kills drop trophies stacking damage, armor and regeneration — and the long stack lasts minutes. The most versatile backpack in the game.",
+      "use": "Solo and hybrids: any build that kills fast gets stronger and tougher.",
+      "builds": "Hotshot, hybrids"
+    },
+    {
+      "name": "Acosta's Go-Bag",
+      "alt": "Mochila do Acosta",
+      "type": "Equipamento",
+      "kind": "Backpack",
+      "talent": "One in Hand... / Two in the Bag",
+      "attrs": [
+        "Skill Tier"
+      ],
+      "src": "Faction Caches (Outcasts, Hyenas, True Sons), Targeted Loot (Backpack)"
+    },
+    {
+      "name": "NinjaBike Messenger Backpack",
+      "alt": "Mochila de Mensageiro NinjaBike",
+      "type": "Equipamento",
+      "kind": "Backpack",
+      "talent": "Resourceful",
+      "attrs": [
+        "Weapon Damage",
+        "Armor",
+        "Skill Tier"
+      ],
+      "src": "Targeted Loot (Backpack), Exotic Caches, Season Reward (historical)",
+      "desc": "Counts as a piece of every equipped set and brand. Unlocks impossible combinations: two 3-piece bonuses at once.",
+      "use": "Creative hybrid builds that need two sets without spending 8 slots.",
+      "builds": "Hybrids, experimental builds"
+    },
+    {
+      "name": "Birdie's Quick Fix Pack",
+      "alt": "Birdie's Quick Fix Pack",
+      "type": "Equipamento",
+      "kind": "Backpack",
+      "talent": "Quick Fix",
+      "attrs": [
+        "Skill Tier"
+      ],
+      "src": "Targeted Loot (Backpack), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Tardigrade Armor System",
+      "alt": "Sistema de Proteção Tardígrado",
+      "type": "Equipamento",
+      "kind": "Chest",
+      "talent": "Ablative Nano-Plating",
+      "attrs": [
+        "Armor"
+      ],
+      "src": "True Sons Mission Bosses (Lincoln Memorial, American History Museum), Targeted Loot (Chest)",
+      "desc": "When an ally goes down, the whole group gains bonus armor. The anti-wipe insurance of raids and Legendary.",
+      "use": "Tank and support in hard group content. One per group is enough.",
+      "builds": "Raid support"
+    },
+    {
+      "name": "Provocator",
+      "alt": "Provocator",
+      "type": "Equipamento",
+      "kind": "Chest",
+      "talent": "Provocator",
+      "attrs": [
+        "Armor"
+      ],
+      "src": "Targeted Loot (Chest), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Ridgeway's Pride",
+      "alt": "Orgulho de Ridgeway",
+      "type": "Equipamento",
+      "kind": "Chest",
+      "talent": "Bleeding Edge",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "The Summit Exotic Project (Floors 1-100), then Targeted Loot (Chest)"
+    },
+    {
+      "name": "Collector",
+      "alt": "Collector",
+      "type": "Equipamento",
+      "kind": "Chest",
+      "talent": "Hoarder",
+      "attrs": [
+        "Skill Tier"
+      ],
+      "src": "Targeted Loot (Chest), Exotic Caches, Season Reward (historical)"
+    },
+    {
+      "name": "Beacon",
+      "alt": "Beacon",
+      "type": "Equipamento",
+      "kind": "Chest",
+      "talent": "Beacon",
+      "attrs": [
+        "Skill Tier"
+      ],
+      "src": "Targeted Loot (Chest), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Iron Will",
+      "alt": "Iron Will",
+      "type": "Equipamento",
+      "kind": "Chest",
+      "talent": "Iron Will",
+      "attrs": [
+        "Armor"
+      ],
+      "src": "Targeted Loot (Chest), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Exodus",
+      "alt": "Exodus",
+      "type": "Equipamento",
+      "kind": "Gloves",
+      "talent": "Exodus",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "Targeted Loot (Gloves), Exotic Caches, Seasonal Activities"
+    },
+    {
       "name": "BTSU Datagloves",
+      "alt": "Luvas de Dados BTSU",
       "type": "Equipamento",
       "kind": "Gloves",
       "talent": "Transference Overclock",
-      "src": "World drop / exotic caches",
+      "attrs": [
+        "Skill Tier"
+      ],
+      "src": "Black Tusk Bosses (Camp White Oak), Targeted Loot (Gloves), Exotic Caches",
       "desc": "Detonating your hive puts the whole group in Overcharge. The gloves that turn a healer into the team's DPS amplifier.",
       "use": "Raid healer: coordinate Overcharge with the group's damage window.",
       "builds": "Future Initiative"
     },
     {
+      "name": "Rugged Gauntlets",
+      "alt": "Manoplas Robustas",
+      "type": "Equipamento",
+      "kind": "Gloves",
+      "talent": "Iron Grip",
+      "attrs": [
+        "Armor"
+      ],
+      "src": "Targeted Loot (Gloves), Exotic Caches, Season Reward (historical)"
+    },
+    {
+      "name": "Bloody Knuckles",
+      "alt": "Soqueira Sangrenta",
+      "type": "Equipamento",
+      "kind": "Gloves",
+      "talent": "Over the Top",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "Targeted Loot (Gloves), Exotic Caches, Season Reward (historical)"
+    },
+    {
+      "name": "Overdogs",
+      "alt": "Overdogs",
+      "type": "Equipamento",
+      "kind": "Gloves",
+      "talent": "Overdogs",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "Targeted Loot (Gloves), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Loaded for Bear",
+      "alt": "Loaded for Bear",
+      "type": "Equipamento",
+      "kind": "Gloves",
+      "talent": "Loaded for Bear",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "Targeted Loot (Gloves), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Dodge City Gunslinger's Holster",
+      "alt": "Coldre de Pistoleiro de Dodge City",
+      "type": "Equipamento",
+      "kind": "Holster",
+      "talent": "Quick Draw",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "Crafting Project (Inaya), then Targeted Loot (Holster), Exotic Caches"
+    },
+    {
       "name": "Waveform",
+      "alt": "Waveform",
       "type": "Equipamento",
       "kind": "Holster",
       "talent": "Alternating Current",
-      "src": "World drop / exotic caches",
+      "attrs": [
+        "Skill Tier"
+      ],
+      "src": "Targeted Loot (Holster), Exotic Caches, Season Reward (historical)",
       "desc": "A skill damage buff alternating between your two skills every few seconds. Free damage for two offensive skills.",
       "use": "Turret & Drone and any two-damage-skill build.",
       "builds": "Turret & Drone"
+    },
+    {
+      "name": "Imperial Dynasty",
+      "alt": "Dinastia Imperial",
+      "type": "Equipamento",
+      "kind": "Holster",
+      "talent": "Dragon's Glare",
+      "attrs": [
+        "Skill Tier"
+      ],
+      "src": "Cleaner Mission Bosses (Stranded Tanker / Pathway Park), Targeted Loot (Holster)"
+    },
+    {
+      "name": "Shocker Punch",
+      "alt": "Shocker Punch",
+      "type": "Equipamento",
+      "kind": "Holster",
+      "talent": "Defibrillator",
+      "attrs": [
+        "Armor"
+      ],
+      "src": "Targeted Loot (Holster), Exotic Caches, Season Reward (historical)"
+    },
+    {
+      "name": "Centurion's Scabbard",
+      "alt": "Centurion's Scabbard",
+      "type": "Equipamento",
+      "kind": "Holster",
+      "talent": "Centurion's Scabbard",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "Targeted Loot (Holster), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Nimble Holster",
+      "alt": "Nimble Holster",
+      "type": "Equipamento",
+      "kind": "Holster",
+      "talent": "Nimble",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "Targeted Loot (Holster), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Harrier Pride",
+      "alt": "Harrier Pride",
+      "type": "Equipamento",
+      "kind": "Holster",
+      "talent": "Harrier Pride",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "Targeted Loot (Holster), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Acosta's Kneepads",
+      "alt": "Joelheiras do Acosta",
+      "type": "Equipamento",
+      "kind": "Kneepads",
+      "talent": "Acosta's Kneepads",
+      "attrs": [
+        "Armor"
+      ],
+      "src": "Targeted Loot (Kneepads), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Sawyer's Kneepads",
+      "alt": "Joelheiras do Sawyer",
+      "type": "Equipamento",
+      "kind": "Kneepads",
+      "talent": "Stand Your Ground",
+      "attrs": [
+        "Armor"
+      ],
+      "src": "Targeted Loot (Kneepads), Exotic Caches"
+    },
+    {
+      "name": "NinjaBike Messenger Kneepads",
+      "alt": "Joelheiras de Mensageiro NinjaBike",
+      "type": "Equipamento",
+      "kind": "Kneepads",
+      "talent": "Parkour!",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "Dark Zone, Targeted Loot (Kneepads), Exotic Caches"
+    },
+    {
+      "name": "Blacklisters",
+      "alt": "Blacklisters",
+      "type": "Equipamento",
+      "kind": "Kneepads",
+      "talent": "Blacklisters",
+      "attrs": [
+        "Weapon Damage"
+      ],
+      "src": "Targeted Loot (Kneepads), Exotic Caches, Seasonal Activities"
+    },
+    {
+      "name": "Nurse's Kneepads",
+      "alt": "Nurse's Kneepads",
+      "type": "Equipamento",
+      "kind": "Kneepads",
+      "talent": "Nurse's Kneepads",
+      "attrs": [
+        "Skill Tier"
+      ],
+      "src": "Targeted Loot (Kneepads), Exotic Caches, Seasonal Activities"
     }
   ]
 }

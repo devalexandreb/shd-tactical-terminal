@@ -1,0 +1,2770 @@
+{
+  "pt": {
+    "nomeadas": [
+      {
+        "name": "Portador da Escuridão",
+        "alt": "Shield Splinterer",
+        "kind": "Rifle de assalto",
+        "talent": "Otimista Perfeito"
+      },
+      {
+        "name": "Rail Splitter",
+        "alt": "Rail Splitter",
+        "kind": "Rifle de assalto",
+        "talent": "Precisão Perfeita"
+      },
+      {
+        "name": "Maníaco",
+        "alt": "Manic",
+        "kind": "Rifle de assalto",
+        "talent": "Transbordar Perfeito"
+      },
+      {
+        "name": "Queimador",
+        "alt": "Pyromaniac",
+        "kind": "Rifle de assalto",
+        "talent": "Ignição Perfeita"
+      },
+      {
+        "name": "Cobaia de Teste",
+        "alt": "Test Subject",
+        "kind": "Rifle de assalto",
+        "talent": "Sincronia Perfeita"
+      },
+      {
+        "name": "Caçador de Glória",
+        "alt": "Glory Daze",
+        "kind": "Rifle de assalto",
+        "talent": "Visão Clara Perfeita"
+      },
+      {
+        "name": "Invisível",
+        "alt": "Invisible Hand",
+        "kind": "Rifle de assalto",
+        "talent": "Alegro Perfeito"
+      },
+      {
+        "name": "Faca de Combate",
+        "alt": "Burn Out",
+        "kind": "Rifle de assalto",
+        "talent": "Em Mãos Perfeito"
+      },
+      {
+        "name": "Kingbreaker",
+        "alt": "Kingbreaker",
+        "kind": "Rifle de assalto",
+        "talent": "Paredão Perfeito"
+      },
+      {
+        "name": "Ludovico",
+        "alt": "Mechanical Animal",
+        "kind": "Rifle de assalto",
+        "talent": "Perfeição Futura"
+      },
+      {
+        "name": "Honey Badger Selvagem",
+        "alt": "Savage Wolverine",
+        "kind": "Rifle de assalto",
+        "talent": "A Queima-Roupa Perfeito"
+      },
+      {
+        "name": "Inverno Sombrio",
+        "alt": "Dark Winter",
+        "kind": "Submetralhadora",
+        "talent": "Assassino Perfeito"
+      },
+      {
+        "name": "O Apartamento",
+        "alt": "The Apartment",
+        "kind": "Submetralhadora",
+        "talent": "Medido Perfeito"
+      },
+      {
+        "name": "A Rancorosa",
+        "alt": "The Grudge",
+        "kind": "Submetralhadora",
+        "talent": "Vingativo Perfeito"
+      },
+      {
+        "name": "Desligamento",
+        "alt": "Swap Chain",
+        "kind": "Submetralhadora",
+        "talent": "Firmeza Perfeita"
+      },
+      {
+        "name": "O Esfregão",
+        "alt": "The Mop",
+        "kind": "Submetralhadora",
+        "talent": "Preservação Perfeita"
+      },
+      {
+        "name": "Cold Relations",
+        "alt": "Cold Relations",
+        "kind": "Submetralhadora",
+        "talent": "Tensão Perfeita"
+      },
+      {
+        "name": "Emeline's Guard",
+        "alt": "Emeline's Guard",
+        "kind": "Submetralhadora",
+        "talent": "Preservação Perfeita"
+      },
+      {
+        "name": "Safety Distance",
+        "alt": "Safety Distance",
+        "kind": "Submetralhadora",
+        "talent": "Forasteiro Perfeito"
+      },
+      {
+        "name": "Boa Noite",
+        "alt": "Good Times",
+        "kind": "Metralhadora leve",
+        "talent": "Mão Rápida Perfeita"
+      },
+      {
+        "name": "Peste Branca / Sleipnir",
+        "alt": "Sleipnir",
+        "kind": "Metralhadora leve",
+        "talent": "Frenesi Perfeito"
+      },
+      {
+        "name": "Matador de Carnificina",
+        "alt": "Carnage",
+        "kind": "Metralhadora leve",
+        "talent": "Sádico Perfeito"
+      },
+      {
+        "name": "Novas Vidas",
+        "alt": "New Reliable",
+        "kind": "Metralhadora leve",
+        "talent": "Otimizado Perfeito"
+      },
+      {
+        "name": "Ousado",
+        "alt": "Dare",
+        "kind": "Metralhadora leve",
+        "talent": "Paredão Perfeito"
+      },
+      {
+        "name": "Quiet Roar",
+        "alt": "Quiet Roar",
+        "kind": "Metralhadora leve",
+        "talent": "Opressor Perfeito"
+      },
+      {
+        "name": "Tabula Rasa",
+        "alt": "Tabula Rasa",
+        "kind": "Metralhadora leve",
+        "talent": "Estabilidade Perfeita"
+      },
+      {
+        "name": "Baker's Dozen",
+        "alt": "Baker's Dozen",
+        "kind": "Rifle",
+        "talent": "Tiro da Sorte Perfeito"
+      },
+      {
+        "name": "Harmonia",
+        "alt": "Harmony",
+        "kind": "Rifle",
+        "talent": "Sincronia Perfeita"
+      },
+      {
+        "name": "Artista",
+        "alt": "Artist's Tool",
+        "kind": "Rifle",
+        "talent": "Rifleman Perfeito"
+      },
+      {
+        "name": "Imortal",
+        "alt": "Everlasting Gaze",
+        "kind": "Rifle",
+        "talent": "Perpetuação Perfeita"
+      },
+      {
+        "name": "Mão Leve",
+        "alt": "Stage Left",
+        "kind": "Rifle",
+        "talent": "Sledgehammer Perfeito"
+      },
+      {
+        "name": "Surge",
+        "alt": "Surge",
+        "kind": "Rifle",
+        "talent": "Spike Perfeito"
+      },
+      {
+        "name": "Virginian",
+        "alt": "The Virginian",
+        "kind": "Rifle",
+        "talent": "Boomerang Perfeito"
+      },
+      {
+        "name": "Rock n' Roll",
+        "alt": "Rock n' Roll",
+        "kind": "Escopeta",
+        "talent": "Extra Perfeito"
+      },
+      {
+        "name": "O Esfregão",
+        "alt": "The Mop",
+        "kind": "Escopeta",
+        "talent": "Preservação Perfeita"
+      },
+      {
+        "name": "Tsunami",
+        "alt": "Tsunami",
+        "kind": "Escopeta",
+        "talent": "Golpe de Mão Perfeito"
+      },
+      {
+        "name": "Enforcer",
+        "alt": "Enforcer",
+        "kind": "Escopeta",
+        "talent": "Pummel Perfeito"
+      },
+      {
+        "name": "Cueball / Lefty",
+        "alt": "Lefty",
+        "kind": "Escopeta",
+        "talent": "Sledgehammer Perfeito"
+      },
+      {
+        "name": "Thorn",
+        "alt": "Thorn",
+        "kind": "Escopeta",
+        "talent": "Brazen Perfeito"
+      },
+      {
+        "name": "The Send-Off",
+        "alt": "The Send-Off",
+        "kind": "Escopeta",
+        "talent": "Rooted Perfeito"
+      },
+      {
+        "name": "Morte Branca",
+        "alt": "The White Death",
+        "kind": "Rifle de precisão",
+        "talent": "Dano de Tiro na Cabeça elevado"
+      },
+      {
+        "name": "Ekim's Long Stick",
+        "alt": "Ekim's Long Stick",
+        "kind": "Rifle de precisão",
+        "talent": "Ranger Perfeito"
+      },
+      {
+        "name": "Relic",
+        "alt": "Relic",
+        "kind": "Rifle de precisão",
+        "talent": "Determinado Perfeito"
+      },
+      {
+        "name": "Commando",
+        "alt": "Commando",
+        "kind": "Rifle de precisão",
+        "talent": "Naked Perfeito"
+      },
+      {
+        "name": "Pinprick",
+        "alt": "Pinprick",
+        "kind": "Rifle de precisão",
+        "talent": "First Blood Perfeito"
+      },
+      {
+        "name": "Oh Carol",
+        "alt": "Oh Carol",
+        "kind": "Rifle de precisão",
+        "talent": "Headshot festivo"
+      },
+      {
+        "name": "TDI 'Kard' Custom",
+        "alt": "TDI 'Kard' Custom",
+        "kind": "Pistola",
+        "talent": "+1 Nível de Habilidade"
+      },
+      {
+        "name": "Orbit",
+        "alt": "Orbit",
+        "kind": "Pistola",
+        "talent": "Finisher Perfeito"
+      },
+      {
+        "name": "Backup Boomstick",
+        "alt": "Backup Boomstick",
+        "kind": "Pistola",
+        "talent": "Atributo de dano elevado"
+      },
+      {
+        "name": "Prophet",
+        "alt": "Prophet",
+        "kind": "Pistola",
+        "talent": "Determinado Perfeito"
+      },
+      {
+        "name": "Lightning Rod",
+        "alt": "Lightning Rod",
+        "kind": "Pistola",
+        "talent": "Salvage Perfeito"
+      },
+      {
+        "name": "Harvest",
+        "alt": "Harvest",
+        "kind": "Pistola",
+        "talent": "Dano base elevado"
+      }
+    ],
+    "equipNomeados": [
+      {
+        "name": "Máscara do Perfurador",
+        "alt": "Punch Drunk",
+        "kind": "Máscara",
+        "brand": "Douglas & Harding"
+      },
+      {
+        "name": "Garras Vazias / Hollow Man",
+        "alt": "The Hollow Man",
+        "kind": "Máscara",
+        "brand": "Yaahl Gear"
+      },
+      {
+        "name": "Chill Out",
+        "alt": "Chill Out",
+        "kind": "Máscara",
+        "brand": "Gila Guard"
+      },
+      {
+        "name": "Nightwatcher",
+        "alt": "Nightwatcher",
+        "kind": "Máscara",
+        "brand": "Gila Guard"
+      },
+      {
+        "name": "Faca de Guerra / Bloody",
+        "alt": "Henri",
+        "kind": "Máscara",
+        "brand": "Electrique"
+      },
+      {
+        "name": "O Presente",
+        "alt": "The Gift",
+        "kind": "Mochila",
+        "brand": "Providence Defense"
+      },
+      {
+        "name": "Anarquista",
+        "alt": "Anarchist's Cookbook",
+        "kind": "Mochila",
+        "brand": "Golan Gear Ltd"
+      },
+      {
+        "name": "Multiplicador de Força",
+        "alt": "Force Multiplier",
+        "kind": "Mochila",
+        "brand": "Hana-U Corporation"
+      },
+      {
+        "name": "Correio",
+        "alt": "The Courier",
+        "kind": "Mochila",
+        "brand": "Habsburg Guard"
+      },
+      {
+        "name": "Matador",
+        "alt": "Matador",
+        "kind": "Mochila",
+        "brand": "Walker, Harris & Co."
+      },
+      {
+        "name": "Liquid Engineer",
+        "alt": "Liquid Engineer",
+        "kind": "Mochila",
+        "brand": "Belstone Armory"
+      },
+      {
+        "name": "Lavoisier",
+        "alt": "Lavoisier",
+        "kind": "Mochila",
+        "brand": "Electrique"
+      },
+      {
+        "name": "Setup",
+        "alt": "The Setup",
+        "kind": "Mochila",
+        "brand": "Uzina Getica"
+      },
+      {
+        "name": "Devil's Due",
+        "alt": "Devil's Due",
+        "kind": "Mochila",
+        "brand": "Ceska Vyroba s.r.o."
+      },
+      {
+        "name": "O Sacrifício",
+        "alt": "The Sacrifice",
+        "kind": "Colete",
+        "brand": "Providence Defense"
+      },
+      {
+        "name": "Corrente / Chainkiller",
+        "alt": "Chainkiller",
+        "kind": "Colete",
+        "brand": "Walker, Harris & Co."
+      },
+      {
+        "name": "Zero F's",
+        "alt": "Zero F's",
+        "kind": "Colete",
+        "brand": "Badger Tuff"
+      },
+      {
+        "name": "Pristine Example",
+        "alt": "Pristine Example",
+        "kind": "Colete",
+        "brand": "Airaldi Holdings"
+      },
+      {
+        "name": "Ferocious Calm",
+        "alt": "Ferocious Calm",
+        "kind": "Colete",
+        "brand": "Fenris Group AB"
+      },
+      {
+        "name": "Pointman",
+        "alt": "Pointman",
+        "kind": "Colete",
+        "brand": "Gila Guard"
+      },
+      {
+        "name": "Vedette",
+        "alt": "Vedette",
+        "kind": "Colete",
+        "brand": "Grupo Sombra S.A."
+      },
+      {
+        "name": "Hunter-Killer",
+        "alt": "Hunter-Killer",
+        "kind": "Colete",
+        "brand": "Golan Gear Ltd"
+      },
+      {
+        "name": "Closer",
+        "alt": "Closer",
+        "kind": "Colete",
+        "brand": "Uzina Getica"
+      },
+      {
+        "name": "Caesar's Guard",
+        "alt": "Caesar's Guard",
+        "kind": "Colete",
+        "brand": "Empress International"
+      },
+      {
+        "name": "Agente do Empreiteiro",
+        "alt": "Contractor's Gloves",
+        "kind": "Luvas",
+        "brand": "Petrov Defense Group"
+      },
+      {
+        "name": "Motherly Love",
+        "alt": "Motherly Love",
+        "kind": "Luvas",
+        "brand": "Alps Summit Armaments"
+      },
+      {
+        "name": "Deathgrips",
+        "alt": "Deathgrips",
+        "kind": "Luvas",
+        "brand": "5.11 Tactical"
+      },
+      {
+        "name": "Firm Handshake",
+        "alt": "Firm Handshake",
+        "kind": "Luvas",
+        "brand": "Sokolov Concern"
+      },
+      {
+        "name": "Eagle's Grasp",
+        "alt": "Eagle's Grasp",
+        "kind": "Luvas",
+        "brand": "Zwiadowka Sp. z o.o."
+      },
+      {
+        "name": "Picaro's Holster",
+        "alt": "Picaro's Holster",
+        "kind": "Coldre",
+        "brand": "Brazos de Arcabuz"
+      },
+      {
+        "name": "Claws Out",
+        "alt": "Claws Out",
+        "kind": "Coldre",
+        "brand": "Wyvern Wear"
+      },
+      {
+        "name": "Forge",
+        "alt": "Forge",
+        "kind": "Coldre",
+        "brand": "Richter & Kaiser GmbH"
+      },
+      {
+        "name": "Ammo Dump",
+        "alt": "Ammo Dump",
+        "kind": "Coldre",
+        "brand": "Badger Tuff"
+      },
+      {
+        "name": "Oração da Raposa",
+        "alt": "Fox's Prayer",
+        "kind": "Joelheiras",
+        "brand": "Overlord Armaments"
+      },
+      {
+        "name": "Emperor's Guard",
+        "alt": "Emperor's Guard",
+        "kind": "Joelheiras",
+        "brand": "Murakami Industries"
+      },
+      {
+        "name": "Turmoil",
+        "alt": "Turmoil",
+        "kind": "Joelheiras",
+        "brand": "Ceska Vyroba s.r.o."
+      }
+    ],
+    "conjuntos": [
+      {
+        "name": "Dilema do Negociador",
+        "alt": "Negotiator's Dilemma",
+        "focus": "Dano Crítico / Múltiplos Alvos"
+      },
+      {
+        "name": "Equipamento de Atacante",
+        "alt": "Striker's Battlegear",
+        "focus": "DPS / Cadência e Dano de Arma"
+      },
+      {
+        "name": "Iniciativa Futura",
+        "alt": "Future Initiative",
+        "focus": "Cura / Suporte de Grupo"
+      },
+      {
+        "name": "Protocolo Eclipse",
+        "alt": "Eclipse Protocol",
+        "focus": "Efeitos de Status"
+      },
+      {
+        "name": "Fúria do Caçador",
+        "alt": "Hunter's Fury",
+        "focus": "Curta Distância (SMG/Escopeta)"
+      },
+      {
+        "name": "Bastião da Fundição",
+        "alt": "Foundry Bulwark",
+        "focus": "Tanque / Regeneração de Proteção"
+      },
+      {
+        "name": "Quebra-Corações",
+        "alt": "Heartbreaker",
+        "focus": "DPS / Proteção Bônus + Pulso"
+      },
+      {
+        "name": "Dama de Ferro / Umbra",
+        "alt": "Umbra Initiative",
+        "focus": "Cobertura / Dano Crítico e Regeneração"
+      },
+      {
+        "name": "Fio Rígido",
+        "alt": "Hard Wired",
+        "focus": "Habilidades / Reset de Recarga"
+      },
+      {
+        "name": "Patriota Verdadeiro",
+        "alt": "True Patriot",
+        "focus": "Suporte / Debuffs em Inimigos"
+      },
+      {
+        "name": "Ponta de Lança",
+        "alt": "Tip of the Spear",
+        "focus": "Arma de Especialização"
+      },
+      {
+        "name": "Ás e Oito",
+        "alt": "Aces & Eights",
+        "focus": "Rifles de Precisão"
+      },
+      {
+        "name": "Aventura / Hotshot",
+        "alt": "Hotshot",
+        "focus": "Rifles de Precisão / Tiro na Cabeça"
+      },
+      {
+        "name": "Cavalier",
+        "alt": "Cavalier",
+        "focus": "Proteção contra Perigos"
+      },
+      {
+        "name": "Ortiz: Exuro",
+        "alt": "Ortiz: Exuro",
+        "focus": "Torreta Incineradora"
+      },
+      {
+        "name": "Aegis",
+        "alt": "Aegis",
+        "focus": "Tanque / Redução de Dano"
+      },
+      {
+        "name": "Breaking Point",
+        "alt": "Breaking Point",
+        "focus": "Rifles / Rifles de Precisão"
+      },
+      {
+        "name": "Virtuoso",
+        "alt": "Virtuoso",
+        "focus": "Alternância de Alcance"
+      },
+      {
+        "name": "Refractor",
+        "alt": "Refractor",
+        "focus": "Habilidades / Cura"
+      }
+    ],
+    "marcas": [
+      {
+        "name": "Grupo Sombra S.A.",
+        "alt": "Grupo Sombra S.A."
+      },
+      {
+        "name": "Ceska Vyroba s.r.o.",
+        "alt": "Ceska Vyroba s.r.o."
+      },
+      {
+        "name": "Providence Defense",
+        "alt": "Providence Defense"
+      },
+      {
+        "name": "Fenris Group AB",
+        "alt": "Fenris Group AB"
+      },
+      {
+        "name": "Sokolov Concern",
+        "alt": "Sokolov Concern"
+      },
+      {
+        "name": "Petrov Defense Group",
+        "alt": "Petrov Defense Group"
+      },
+      {
+        "name": "Overlord Armaments",
+        "alt": "Overlord Armaments"
+      },
+      {
+        "name": "Badger Tuff",
+        "alt": "Badger Tuff"
+      },
+      {
+        "name": "Airaldi Holdings",
+        "alt": "Airaldi Holdings"
+      },
+      {
+        "name": "Habsburg Guard",
+        "alt": "Habsburg Guard"
+      },
+      {
+        "name": "Gila Guard",
+        "alt": "Gila Guard"
+      },
+      {
+        "name": "Golàn Gear Ltd",
+        "alt": "Golan Gear Ltd"
+      },
+      {
+        "name": "Belstone Armory",
+        "alt": "Belstone Armory"
+      },
+      {
+        "name": "Uzina Getica",
+        "alt": "Uzina Getica"
+      },
+      {
+        "name": "Empress International",
+        "alt": "Empress International"
+      },
+      {
+        "name": "Hana-U Corporation",
+        "alt": "Hana-U Corporation"
+      },
+      {
+        "name": "Wyvern Wear",
+        "alt": "Wyvern Wear"
+      },
+      {
+        "name": "Murakami Industries",
+        "alt": "Murakami Industries"
+      },
+      {
+        "name": "Alps Summit Armaments",
+        "alt": "Alps Summit Armaments"
+      },
+      {
+        "name": "China Light Industries",
+        "alt": "China Light Industries"
+      },
+      {
+        "name": "Douglas & Harding",
+        "alt": "Douglas & Harding"
+      },
+      {
+        "name": "Richter & Kaiser GmbH",
+        "alt": "Richter & Kaiser GmbH"
+      },
+      {
+        "name": "Yaahl Gear",
+        "alt": "Yaahl Gear"
+      },
+      {
+        "name": "5.11 Tactical",
+        "alt": "5.11 Tactical"
+      },
+      {
+        "name": "Brazos de Arcabuz",
+        "alt": "Brazos de Arcabuz"
+      },
+      {
+        "name": "Electrique",
+        "alt": "Electrique"
+      },
+      {
+        "name": "Lengmo",
+        "alt": "Lengmo"
+      },
+      {
+        "name": "Palisade Steelworks",
+        "alt": "Palisade Steelworks"
+      },
+      {
+        "name": "Zwiadowka Sp. z o.o.",
+        "alt": "Zwiadowka Sp. z o.o."
+      },
+      {
+        "name": "Legatus S.p.A.",
+        "alt": "Legatus S.p.A."
+      },
+      {
+        "name": "Walker, Harris & Co.",
+        "alt": "Walker, Harris & Co."
+      }
+    ],
+    "base": [
+      {
+        "name": "M4 Policial",
+        "alt": "Police M4",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "FAMAS 2010",
+        "alt": "FAMAS 2010",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "Carabina 7",
+        "alt": "Carbine 7",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "Honey Badger",
+        "alt": "Honey Badger",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "M4 Custom",
+        "alt": "Custom P416 G3",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "P416 Militar",
+        "alt": "Military P416",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "F2000",
+        "alt": "F2000",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "AK-M Militar",
+        "alt": "Military AK-M",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "AK-M Mercado Negro",
+        "alt": "Black Market AK-M",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "G36 Aprimorada",
+        "alt": "Enhanced G36",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "G36 Militar",
+        "alt": "Military G36",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "G36 C",
+        "alt": "G36 C",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "MK16 Tática",
+        "alt": "Tactical MK16",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "MK16 SOCOM",
+        "alt": "SOCOM MK16",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "ACR",
+        "alt": "ACR",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "ACR-E",
+        "alt": "ACR-E",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "CTAR-21",
+        "alt": "CTAR-21",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "AUG A3-CQC",
+        "alt": "AUG A3-CQC",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "FAL",
+        "alt": "FAL",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "FAL SA-58",
+        "alt": "FAL SA-58",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "FAL SA-58 Para",
+        "alt": "FAL SA-58 Para",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "TKB-408",
+        "alt": "TKB-408",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "SIG 556",
+        "alt": "SIG 556",
+        "kind": "Rifle de assalto"
+      },
+      {
+        "name": "Vector SBR .45 ACP",
+        "alt": "Vector SBR .45 ACP",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "Vector SBR 9mm",
+        "alt": "Vector SBR 9mm",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "Vector .45 ACP Tática",
+        "alt": "Tactical Vector SBR .45 ACP",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "MP5A2",
+        "alt": "MP5A2",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "MP5 ST",
+        "alt": "MP5 ST",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "MP5-N",
+        "alt": "MP5-N",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "MP7",
+        "alt": "MP7",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "P90",
+        "alt": "P90",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "AUG A3 Para XS",
+        "alt": "AUG A3 Para XS",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "UMP-45 Tática",
+        "alt": "Tactical UMP-45",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "CMMG Banshee",
+        "alt": "CMMG Banshee",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "SIG MPX",
+        "alt": "SIG MPX",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "PP-19",
+        "alt": "PP-19",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "PP-19 Aprimorada",
+        "alt": "Enhanced PP-19",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "SMG-9",
+        "alt": "SMG-9",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "Converted SMG-9",
+        "alt": "Converted SMG-9",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "Uzi 9mm",
+        "alt": "Uzi 9mm",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "Tommy Gun",
+        "alt": "Tommy Gun",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "M1928",
+        "alt": "M1928",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "T821",
+        "alt": "T821",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "T821 Mercado Negro",
+        "alt": "Black Market T821",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "UMP-45 Policial",
+        "alt": "Police UMP-45",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "Vector .45 ACP",
+        "alt": "Vector .45 ACP",
+        "kind": "Submetralhadora"
+      },
+      {
+        "name": "MG5",
+        "alt": "MG5",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "MG5 de Infantaria",
+        "alt": "Infantry MG5",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "M249 B",
+        "alt": "M249 B",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "M249 Para Tática",
+        "alt": "Tactical M249 Para",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "MK46",
+        "alt": "MK46",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "M60 Militar",
+        "alt": "Military M60 E4",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "M60 Clássica",
+        "alt": "Classic M60",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "M60 Mercado Negro",
+        "alt": "Black Market M60 E6",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "RPK-74 Militar",
+        "alt": "Military RPK-74 M",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "RPK-74 Clássica",
+        "alt": "Classic RPK-74",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "RPK-74 Mercado Negro",
+        "alt": "Black Market RPK-74 E",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "L86 A2",
+        "alt": "L86 A2",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "L86 A2 Custom",
+        "alt": "Custom L86 A2",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "Negev NG7",
+        "alt": "IWI Negev",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "GR9",
+        "alt": "GR9",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "Stoner LAMG",
+        "alt": "Stoner LAMG",
+        "kind": "Metralhadora leve"
+      },
+      {
+        "name": "M1A Clássico",
+        "alt": "Classic M1A",
+        "kind": "Rifle"
+      },
+      {
+        "name": "M1A CQB",
+        "alt": "M1A CQB",
+        "kind": "Rifle"
+      },
+      {
+        "name": "M1A SOCOM",
+        "alt": "SOCOM M1A",
+        "kind": "Rifle"
+      },
+      {
+        "name": "MK17 Policial",
+        "alt": "Police Mk17",
+        "kind": "Rifle"
+      },
+      {
+        "name": "MK17 Militar",
+        "alt": "Military Mk17",
+        "kind": "Rifle"
+      },
+      {
+        "name": "SIG 716",
+        "alt": "SIG 716",
+        "kind": "Rifle"
+      },
+      {
+        "name": "SIG 716 CQB",
+        "alt": "SIG 716 CQB",
+        "kind": "Rifle"
+      },
+      {
+        "name": "M16A2",
+        "alt": "M16A2",
+        "kind": "Rifle"
+      },
+      {
+        "name": "Rifle 1886",
+        "alt": "1886",
+        "kind": "Rifle"
+      },
+      {
+        "name": "LVOA-C",
+        "alt": "LVOA-C",
+        "kind": "Rifle"
+      },
+      {
+        "name": "M4 Leve",
+        "alt": "Lightweight M4",
+        "kind": "Rifle"
+      },
+      {
+        "name": "MDR Urbano",
+        "alt": "Urban MDR",
+        "kind": "Rifle"
+      },
+      {
+        "name": "USC .45 ACP",
+        "alt": "USC .45 ACP",
+        "kind": "Rifle"
+      },
+      {
+        "name": "ACR SS",
+        "alt": "ACR SS",
+        "kind": "Rifle"
+      },
+      {
+        "name": "UIC15 MOD2",
+        "alt": "UIC15 MOD2",
+        "kind": "Rifle"
+      },
+      {
+        "name": "ACS-12",
+        "alt": "ACS-12",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "SIX12",
+        "alt": "SIX12",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "M870 Express",
+        "alt": "M870 Express",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "M870 Militar",
+        "alt": "Military M870",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "M870 Custom",
+        "alt": "Custom M870 MCS",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "Super 90",
+        "alt": "Super 90",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "Super 90 Tática",
+        "alt": "Tactical Super 90 SBS",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "Super 90 Marinha",
+        "alt": "Marine Super 90",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "SPAS-12",
+        "alt": "SPAS-12",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "SASG-12",
+        "alt": "SASG-12",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "SASG-12 Tática",
+        "alt": "Tactical SASG-12 K",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "SASG-12 Mercado Negro",
+        "alt": "Black Market SASG-12 S",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "KSG Shotgun",
+        "alt": "KSG Shotgun",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "Cano Duplo",
+        "alt": "Double Barrel Shotgun",
+        "kind": "Escopeta"
+      },
+      {
+        "name": "M44 Clássico",
+        "alt": "Classic M44 Carbine",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "M44 de Caça",
+        "alt": "Hunting M44",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "M44 Custom",
+        "alt": "Custom M44",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "Model 700",
+        "alt": "Model 700",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "M700 Carbon",
+        "alt": "M700 Carbon",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "M700 Tático",
+        "alt": "M700 Tactical",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "SR-1",
+        "alt": "SR-1",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "SRS A1",
+        "alt": "SRS A1",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "SRS A1 Covert",
+        "alt": "Covert SRS",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "SVD Paraquedista",
+        "alt": "Paratrooper SVD",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "SVD Excedente",
+        "alt": "Surplus SVD",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "SOCOM Mk20 SSR",
+        "alt": "SOCOM Mk20 SSR",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "M1A Primeiro Escalão",
+        "alt": "First Wave M1A",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "M1917",
+        "alt": "M1917",
+        "kind": "Rifle de precisão"
+      },
+      {
+        "name": "Kard .45",
+        "alt": "TDI 'Kard'",
+        "kind": "Pistola"
+      },
+      {
+        "name": "D50",
+        "alt": "D50",
+        "kind": "Pistola"
+      },
+      {
+        "name": "M1911",
+        "alt": "M1911",
+        "kind": "Pistola"
+      },
+      {
+        "name": "M1911 Tática",
+        "alt": "Tactical M1911",
+        "kind": "Pistola"
+      },
+      {
+        "name": "M45A1",
+        "alt": "M45A1",
+        "kind": "Pistola"
+      },
+      {
+        "name": "PF45",
+        "alt": "PF45",
+        "kind": "Pistola"
+      },
+      {
+        "name": "PF45 Primeiro Escalão",
+        "alt": "First Wave PF45",
+        "kind": "Pistola"
+      },
+      {
+        "name": "X-45",
+        "alt": "X-45",
+        "kind": "Pistola"
+      },
+      {
+        "name": "X-45 Primeiro Escalão",
+        "alt": "First Wave X-45",
+        "kind": "Pistola"
+      },
+      {
+        "name": "93R",
+        "alt": "93R",
+        "kind": "Pistola"
+      },
+      {
+        "name": "Px4 Storm Tipo F",
+        "alt": "Px4 Storm Type F",
+        "kind": "Pistola"
+      },
+      {
+        "name": "Px4 Storm Tipo T",
+        "alt": "Px4 Storm Type T",
+        "kind": "Pistola"
+      },
+      {
+        "name": "M9 Militar",
+        "alt": "Military M9",
+        "kind": "Pistola"
+      },
+      {
+        "name": "M9 Oficial",
+        "alt": "Officer's M9 A1",
+        "kind": "Pistola"
+      },
+      {
+        "name": "Magnum 586",
+        "alt": "586 Magnum",
+        "kind": "Pistola"
+      },
+      {
+        "name": "Magnum 686",
+        "alt": "686 Magnum",
+        "kind": "Pistola"
+      },
+      {
+        "name": "Magnum Policial",
+        "alt": "Police 686 Magnum",
+        "kind": "Pistola"
+      },
+      {
+        "name": "Diceros",
+        "alt": "Diceros",
+        "kind": "Pistola"
+      },
+      {
+        "name": "Diceros Especial",
+        "alt": "Diceros Special",
+        "kind": "Pistola"
+      },
+      {
+        "name": "Escopeta de Cano Serrado",
+        "alt": "Sawed Off Shotgun",
+        "kind": "Pistola"
+      }
+    ]
+  },
+  "en": {
+    "nomeadas": [
+      {
+        "name": "Shield Splinterer",
+        "alt": "Portador da Escuridão",
+        "kind": "Assault rifle",
+        "talent": "Otimista Perfeito"
+      },
+      {
+        "name": "Rail Splitter",
+        "alt": "Rail Splitter",
+        "kind": "Assault rifle",
+        "talent": "Precisão Perfeita"
+      },
+      {
+        "name": "Manic",
+        "alt": "Maníaco",
+        "kind": "Assault rifle",
+        "talent": "Transbordar Perfeito"
+      },
+      {
+        "name": "Pyromaniac",
+        "alt": "Queimador",
+        "kind": "Assault rifle",
+        "talent": "Ignição Perfeita"
+      },
+      {
+        "name": "Test Subject",
+        "alt": "Cobaia de Teste",
+        "kind": "Assault rifle",
+        "talent": "Sincronia Perfeita"
+      },
+      {
+        "name": "Glory Daze",
+        "alt": "Caçador de Glória",
+        "kind": "Assault rifle",
+        "talent": "Visão Clara Perfeita"
+      },
+      {
+        "name": "Invisible Hand",
+        "alt": "Invisível",
+        "kind": "Assault rifle",
+        "talent": "Alegro Perfeito"
+      },
+      {
+        "name": "Burn Out",
+        "alt": "Faca de Combate",
+        "kind": "Assault rifle",
+        "talent": "Em Mãos Perfeito"
+      },
+      {
+        "name": "Kingbreaker",
+        "alt": "Kingbreaker",
+        "kind": "Assault rifle",
+        "talent": "Paredão Perfeito"
+      },
+      {
+        "name": "Mechanical Animal",
+        "alt": "Ludovico",
+        "kind": "Assault rifle",
+        "talent": "Perfeição Futura"
+      },
+      {
+        "name": "Savage Wolverine",
+        "alt": "Honey Badger Selvagem",
+        "kind": "Assault rifle",
+        "talent": "A Queima-Roupa Perfeito"
+      },
+      {
+        "name": "Dark Winter",
+        "alt": "Inverno Sombrio",
+        "kind": "SMG",
+        "talent": "Assassino Perfeito"
+      },
+      {
+        "name": "The Apartment",
+        "alt": "O Apartamento",
+        "kind": "SMG",
+        "talent": "Medido Perfeito"
+      },
+      {
+        "name": "The Grudge",
+        "alt": "A Rancorosa",
+        "kind": "SMG",
+        "talent": "Vingativo Perfeito"
+      },
+      {
+        "name": "Swap Chain",
+        "alt": "Desligamento",
+        "kind": "SMG",
+        "talent": "Firmeza Perfeita"
+      },
+      {
+        "name": "The Mop",
+        "alt": "O Esfregão",
+        "kind": "SMG",
+        "talent": "Preservação Perfeita"
+      },
+      {
+        "name": "Cold Relations",
+        "alt": "Cold Relations",
+        "kind": "SMG",
+        "talent": "Tensão Perfeita"
+      },
+      {
+        "name": "Emeline's Guard",
+        "alt": "Emeline's Guard",
+        "kind": "SMG",
+        "talent": "Preservação Perfeita"
+      },
+      {
+        "name": "Safety Distance",
+        "alt": "Safety Distance",
+        "kind": "SMG",
+        "talent": "Forasteiro Perfeito"
+      },
+      {
+        "name": "Good Times",
+        "alt": "Boa Noite",
+        "kind": "LMG",
+        "talent": "Mão Rápida Perfeita"
+      },
+      {
+        "name": "Sleipnir",
+        "alt": "Peste Branca / Sleipnir",
+        "kind": "LMG",
+        "talent": "Frenesi Perfeito"
+      },
+      {
+        "name": "Carnage",
+        "alt": "Matador de Carnificina",
+        "kind": "LMG",
+        "talent": "Sádico Perfeito"
+      },
+      {
+        "name": "New Reliable",
+        "alt": "Novas Vidas",
+        "kind": "LMG",
+        "talent": "Otimizado Perfeito"
+      },
+      {
+        "name": "Dare",
+        "alt": "Ousado",
+        "kind": "LMG",
+        "talent": "Paredão Perfeito"
+      },
+      {
+        "name": "Quiet Roar",
+        "alt": "Quiet Roar",
+        "kind": "LMG",
+        "talent": "Opressor Perfeito"
+      },
+      {
+        "name": "Tabula Rasa",
+        "alt": "Tabula Rasa",
+        "kind": "LMG",
+        "talent": "Estabilidade Perfeita"
+      },
+      {
+        "name": "Baker's Dozen",
+        "alt": "Baker's Dozen",
+        "kind": "Rifle",
+        "talent": "Tiro da Sorte Perfeito"
+      },
+      {
+        "name": "Harmony",
+        "alt": "Harmonia",
+        "kind": "Rifle",
+        "talent": "Sincronia Perfeita"
+      },
+      {
+        "name": "Artist's Tool",
+        "alt": "Artista",
+        "kind": "Rifle",
+        "talent": "Rifleman Perfeito"
+      },
+      {
+        "name": "Everlasting Gaze",
+        "alt": "Imortal",
+        "kind": "Rifle",
+        "talent": "Perpetuação Perfeita"
+      },
+      {
+        "name": "Stage Left",
+        "alt": "Mão Leve",
+        "kind": "Rifle",
+        "talent": "Sledgehammer Perfeito"
+      },
+      {
+        "name": "Surge",
+        "alt": "Surge",
+        "kind": "Rifle",
+        "talent": "Spike Perfeito"
+      },
+      {
+        "name": "The Virginian",
+        "alt": "Virginian",
+        "kind": "Rifle",
+        "talent": "Boomerang Perfeito"
+      },
+      {
+        "name": "Rock n' Roll",
+        "alt": "Rock n' Roll",
+        "kind": "Shotgun",
+        "talent": "Extra Perfeito"
+      },
+      {
+        "name": "The Mop",
+        "alt": "O Esfregão",
+        "kind": "Shotgun",
+        "talent": "Preservação Perfeita"
+      },
+      {
+        "name": "Tsunami",
+        "alt": "Tsunami",
+        "kind": "Shotgun",
+        "talent": "Golpe de Mão Perfeito"
+      },
+      {
+        "name": "Enforcer",
+        "alt": "Enforcer",
+        "kind": "Shotgun",
+        "talent": "Pummel Perfeito"
+      },
+      {
+        "name": "Lefty",
+        "alt": "Cueball / Lefty",
+        "kind": "Shotgun",
+        "talent": "Sledgehammer Perfeito"
+      },
+      {
+        "name": "Thorn",
+        "alt": "Thorn",
+        "kind": "Shotgun",
+        "talent": "Brazen Perfeito"
+      },
+      {
+        "name": "The Send-Off",
+        "alt": "The Send-Off",
+        "kind": "Shotgun",
+        "talent": "Rooted Perfeito"
+      },
+      {
+        "name": "The White Death",
+        "alt": "Morte Branca",
+        "kind": "Marksman rifle",
+        "talent": "Dano de Tiro na Cabeça elevado"
+      },
+      {
+        "name": "Ekim's Long Stick",
+        "alt": "Ekim's Long Stick",
+        "kind": "Marksman rifle",
+        "talent": "Ranger Perfeito"
+      },
+      {
+        "name": "Relic",
+        "alt": "Relic",
+        "kind": "Marksman rifle",
+        "talent": "Determinado Perfeito"
+      },
+      {
+        "name": "Commando",
+        "alt": "Commando",
+        "kind": "Marksman rifle",
+        "talent": "Naked Perfeito"
+      },
+      {
+        "name": "Pinprick",
+        "alt": "Pinprick",
+        "kind": "Marksman rifle",
+        "talent": "First Blood Perfeito"
+      },
+      {
+        "name": "Oh Carol",
+        "alt": "Oh Carol",
+        "kind": "Marksman rifle",
+        "talent": "Headshot festivo"
+      },
+      {
+        "name": "TDI 'Kard' Custom",
+        "alt": "TDI 'Kard' Custom",
+        "kind": "Pistol",
+        "talent": "+1 Nível de Habilidade"
+      },
+      {
+        "name": "Orbit",
+        "alt": "Orbit",
+        "kind": "Pistol",
+        "talent": "Finisher Perfeito"
+      },
+      {
+        "name": "Backup Boomstick",
+        "alt": "Backup Boomstick",
+        "kind": "Pistol",
+        "talent": "Atributo de dano elevado"
+      },
+      {
+        "name": "Prophet",
+        "alt": "Prophet",
+        "kind": "Pistol",
+        "talent": "Determinado Perfeito"
+      },
+      {
+        "name": "Lightning Rod",
+        "alt": "Lightning Rod",
+        "kind": "Pistol",
+        "talent": "Salvage Perfeito"
+      },
+      {
+        "name": "Harvest",
+        "alt": "Harvest",
+        "kind": "Pistol",
+        "talent": "Dano base elevado"
+      }
+    ],
+    "equipNomeados": [
+      {
+        "name": "Punch Drunk",
+        "alt": "Máscara do Perfurador",
+        "kind": "Mask",
+        "brand": "Douglas & Harding"
+      },
+      {
+        "name": "The Hollow Man",
+        "alt": "Garras Vazias / Hollow Man",
+        "kind": "Mask",
+        "brand": "Yaahl Gear"
+      },
+      {
+        "name": "Chill Out",
+        "alt": "Chill Out",
+        "kind": "Mask",
+        "brand": "Gila Guard"
+      },
+      {
+        "name": "Nightwatcher",
+        "alt": "Nightwatcher",
+        "kind": "Mask",
+        "brand": "Gila Guard"
+      },
+      {
+        "name": "Henri",
+        "alt": "Faca de Guerra / Bloody",
+        "kind": "Mask",
+        "brand": "Electrique"
+      },
+      {
+        "name": "The Gift",
+        "alt": "O Presente",
+        "kind": "Backpack",
+        "brand": "Providence Defense"
+      },
+      {
+        "name": "Anarchist's Cookbook",
+        "alt": "Anarquista",
+        "kind": "Backpack",
+        "brand": "Golan Gear Ltd"
+      },
+      {
+        "name": "Force Multiplier",
+        "alt": "Multiplicador de Força",
+        "kind": "Backpack",
+        "brand": "Hana-U Corporation"
+      },
+      {
+        "name": "The Courier",
+        "alt": "Correio",
+        "kind": "Backpack",
+        "brand": "Habsburg Guard"
+      },
+      {
+        "name": "Matador",
+        "alt": "Matador",
+        "kind": "Backpack",
+        "brand": "Walker, Harris & Co."
+      },
+      {
+        "name": "Liquid Engineer",
+        "alt": "Liquid Engineer",
+        "kind": "Backpack",
+        "brand": "Belstone Armory"
+      },
+      {
+        "name": "Lavoisier",
+        "alt": "Lavoisier",
+        "kind": "Backpack",
+        "brand": "Electrique"
+      },
+      {
+        "name": "The Setup",
+        "alt": "Setup",
+        "kind": "Backpack",
+        "brand": "Uzina Getica"
+      },
+      {
+        "name": "Devil's Due",
+        "alt": "Devil's Due",
+        "kind": "Backpack",
+        "brand": "Ceska Vyroba s.r.o."
+      },
+      {
+        "name": "The Sacrifice",
+        "alt": "O Sacrifício",
+        "kind": "Chest",
+        "brand": "Providence Defense"
+      },
+      {
+        "name": "Chainkiller",
+        "alt": "Corrente / Chainkiller",
+        "kind": "Chest",
+        "brand": "Walker, Harris & Co."
+      },
+      {
+        "name": "Zero F's",
+        "alt": "Zero F's",
+        "kind": "Chest",
+        "brand": "Badger Tuff"
+      },
+      {
+        "name": "Pristine Example",
+        "alt": "Pristine Example",
+        "kind": "Chest",
+        "brand": "Airaldi Holdings"
+      },
+      {
+        "name": "Ferocious Calm",
+        "alt": "Ferocious Calm",
+        "kind": "Chest",
+        "brand": "Fenris Group AB"
+      },
+      {
+        "name": "Pointman",
+        "alt": "Pointman",
+        "kind": "Chest",
+        "brand": "Gila Guard"
+      },
+      {
+        "name": "Vedette",
+        "alt": "Vedette",
+        "kind": "Chest",
+        "brand": "Grupo Sombra S.A."
+      },
+      {
+        "name": "Hunter-Killer",
+        "alt": "Hunter-Killer",
+        "kind": "Chest",
+        "brand": "Golan Gear Ltd"
+      },
+      {
+        "name": "Closer",
+        "alt": "Closer",
+        "kind": "Chest",
+        "brand": "Uzina Getica"
+      },
+      {
+        "name": "Caesar's Guard",
+        "alt": "Caesar's Guard",
+        "kind": "Chest",
+        "brand": "Empress International"
+      },
+      {
+        "name": "Contractor's Gloves",
+        "alt": "Agente do Empreiteiro",
+        "kind": "Gloves",
+        "brand": "Petrov Defense Group"
+      },
+      {
+        "name": "Motherly Love",
+        "alt": "Motherly Love",
+        "kind": "Gloves",
+        "brand": "Alps Summit Armaments"
+      },
+      {
+        "name": "Deathgrips",
+        "alt": "Deathgrips",
+        "kind": "Gloves",
+        "brand": "5.11 Tactical"
+      },
+      {
+        "name": "Firm Handshake",
+        "alt": "Firm Handshake",
+        "kind": "Gloves",
+        "brand": "Sokolov Concern"
+      },
+      {
+        "name": "Eagle's Grasp",
+        "alt": "Eagle's Grasp",
+        "kind": "Gloves",
+        "brand": "Zwiadowka Sp. z o.o."
+      },
+      {
+        "name": "Picaro's Holster",
+        "alt": "Picaro's Holster",
+        "kind": "Holster",
+        "brand": "Brazos de Arcabuz"
+      },
+      {
+        "name": "Claws Out",
+        "alt": "Claws Out",
+        "kind": "Holster",
+        "brand": "Wyvern Wear"
+      },
+      {
+        "name": "Forge",
+        "alt": "Forge",
+        "kind": "Holster",
+        "brand": "Richter & Kaiser GmbH"
+      },
+      {
+        "name": "Ammo Dump",
+        "alt": "Ammo Dump",
+        "kind": "Holster",
+        "brand": "Badger Tuff"
+      },
+      {
+        "name": "Fox's Prayer",
+        "alt": "Oração da Raposa",
+        "kind": "Kneepads",
+        "brand": "Overlord Armaments"
+      },
+      {
+        "name": "Emperor's Guard",
+        "alt": "Emperor's Guard",
+        "kind": "Kneepads",
+        "brand": "Murakami Industries"
+      },
+      {
+        "name": "Turmoil",
+        "alt": "Turmoil",
+        "kind": "Kneepads",
+        "brand": "Ceska Vyroba s.r.o."
+      }
+    ],
+    "conjuntos": [
+      {
+        "name": "Negotiator's Dilemma",
+        "alt": "Dilema do Negociador",
+        "focus": "Dano Crítico / Múltiplos Alvos"
+      },
+      {
+        "name": "Striker's Battlegear",
+        "alt": "Equipamento de Atacante",
+        "focus": "DPS / Cadência e Dano de Arma"
+      },
+      {
+        "name": "Future Initiative",
+        "alt": "Iniciativa Futura",
+        "focus": "Cura / Suporte de Grupo"
+      },
+      {
+        "name": "Eclipse Protocol",
+        "alt": "Protocolo Eclipse",
+        "focus": "Efeitos de Status"
+      },
+      {
+        "name": "Hunter's Fury",
+        "alt": "Fúria do Caçador",
+        "focus": "Curta Distância (SMG/Escopeta)"
+      },
+      {
+        "name": "Foundry Bulwark",
+        "alt": "Bastião da Fundição",
+        "focus": "Tanque / Regeneração de Proteção"
+      },
+      {
+        "name": "Heartbreaker",
+        "alt": "Quebra-Corações",
+        "focus": "DPS / Proteção Bônus + Pulso"
+      },
+      {
+        "name": "Umbra Initiative",
+        "alt": "Dama de Ferro / Umbra",
+        "focus": "Cobertura / Dano Crítico e Regeneração"
+      },
+      {
+        "name": "Hard Wired",
+        "alt": "Fio Rígido",
+        "focus": "Habilidades / Reset de Recarga"
+      },
+      {
+        "name": "True Patriot",
+        "alt": "Patriota Verdadeiro",
+        "focus": "Suporte / Debuffs em Inimigos"
+      },
+      {
+        "name": "Tip of the Spear",
+        "alt": "Ponta de Lança",
+        "focus": "Arma de Especialização"
+      },
+      {
+        "name": "Aces & Eights",
+        "alt": "Ás e Oito",
+        "focus": "Rifles de Precisão"
+      },
+      {
+        "name": "Hotshot",
+        "alt": "Aventura / Hotshot",
+        "focus": "Rifles de Precisão / Tiro na Cabeça"
+      },
+      {
+        "name": "Cavalier",
+        "alt": "Cavalier",
+        "focus": "Proteção contra Perigos"
+      },
+      {
+        "name": "Ortiz: Exuro",
+        "alt": "Ortiz: Exuro",
+        "focus": "Torreta Incineradora"
+      },
+      {
+        "name": "Aegis",
+        "alt": "Aegis",
+        "focus": "Tanque / Redução de Dano"
+      },
+      {
+        "name": "Breaking Point",
+        "alt": "Breaking Point",
+        "focus": "Rifles / Rifles de Precisão"
+      },
+      {
+        "name": "Virtuoso",
+        "alt": "Virtuoso",
+        "focus": "Alternância de Alcance"
+      },
+      {
+        "name": "Refractor",
+        "alt": "Refractor",
+        "focus": "Habilidades / Cura"
+      }
+    ],
+    "marcas": [
+      {
+        "name": "Grupo Sombra S.A.",
+        "alt": "Grupo Sombra S.A."
+      },
+      {
+        "name": "Ceska Vyroba s.r.o.",
+        "alt": "Ceska Vyroba s.r.o."
+      },
+      {
+        "name": "Providence Defense",
+        "alt": "Providence Defense"
+      },
+      {
+        "name": "Fenris Group AB",
+        "alt": "Fenris Group AB"
+      },
+      {
+        "name": "Sokolov Concern",
+        "alt": "Sokolov Concern"
+      },
+      {
+        "name": "Petrov Defense Group",
+        "alt": "Petrov Defense Group"
+      },
+      {
+        "name": "Overlord Armaments",
+        "alt": "Overlord Armaments"
+      },
+      {
+        "name": "Badger Tuff",
+        "alt": "Badger Tuff"
+      },
+      {
+        "name": "Airaldi Holdings",
+        "alt": "Airaldi Holdings"
+      },
+      {
+        "name": "Habsburg Guard",
+        "alt": "Habsburg Guard"
+      },
+      {
+        "name": "Gila Guard",
+        "alt": "Gila Guard"
+      },
+      {
+        "name": "Golan Gear Ltd",
+        "alt": "Golàn Gear Ltd"
+      },
+      {
+        "name": "Belstone Armory",
+        "alt": "Belstone Armory"
+      },
+      {
+        "name": "Uzina Getica",
+        "alt": "Uzina Getica"
+      },
+      {
+        "name": "Empress International",
+        "alt": "Empress International"
+      },
+      {
+        "name": "Hana-U Corporation",
+        "alt": "Hana-U Corporation"
+      },
+      {
+        "name": "Wyvern Wear",
+        "alt": "Wyvern Wear"
+      },
+      {
+        "name": "Murakami Industries",
+        "alt": "Murakami Industries"
+      },
+      {
+        "name": "Alps Summit Armaments",
+        "alt": "Alps Summit Armaments"
+      },
+      {
+        "name": "China Light Industries",
+        "alt": "China Light Industries"
+      },
+      {
+        "name": "Douglas & Harding",
+        "alt": "Douglas & Harding"
+      },
+      {
+        "name": "Richter & Kaiser GmbH",
+        "alt": "Richter & Kaiser GmbH"
+      },
+      {
+        "name": "Yaahl Gear",
+        "alt": "Yaahl Gear"
+      },
+      {
+        "name": "5.11 Tactical",
+        "alt": "5.11 Tactical"
+      },
+      {
+        "name": "Brazos de Arcabuz",
+        "alt": "Brazos de Arcabuz"
+      },
+      {
+        "name": "Electrique",
+        "alt": "Electrique"
+      },
+      {
+        "name": "Lengmo",
+        "alt": "Lengmo"
+      },
+      {
+        "name": "Palisade Steelworks",
+        "alt": "Palisade Steelworks"
+      },
+      {
+        "name": "Zwiadowka Sp. z o.o.",
+        "alt": "Zwiadowka Sp. z o.o."
+      },
+      {
+        "name": "Legatus S.p.A.",
+        "alt": "Legatus S.p.A."
+      },
+      {
+        "name": "Walker, Harris & Co.",
+        "alt": "Walker, Harris & Co."
+      }
+    ],
+    "base": [
+      {
+        "name": "Police M4",
+        "alt": "M4 Policial",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "FAMAS 2010",
+        "alt": "FAMAS 2010",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "Carbine 7",
+        "alt": "Carabina 7",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "Honey Badger",
+        "alt": "Honey Badger",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "Custom P416 G3",
+        "alt": "M4 Custom",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "Military P416",
+        "alt": "P416 Militar",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "F2000",
+        "alt": "F2000",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "Military AK-M",
+        "alt": "AK-M Militar",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "Black Market AK-M",
+        "alt": "AK-M Mercado Negro",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "Enhanced G36",
+        "alt": "G36 Aprimorada",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "Military G36",
+        "alt": "G36 Militar",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "G36 C",
+        "alt": "G36 C",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "Tactical MK16",
+        "alt": "MK16 Tática",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "SOCOM MK16",
+        "alt": "MK16 SOCOM",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "ACR",
+        "alt": "ACR",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "ACR-E",
+        "alt": "ACR-E",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "CTAR-21",
+        "alt": "CTAR-21",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "AUG A3-CQC",
+        "alt": "AUG A3-CQC",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "FAL",
+        "alt": "FAL",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "FAL SA-58",
+        "alt": "FAL SA-58",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "FAL SA-58 Para",
+        "alt": "FAL SA-58 Para",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "TKB-408",
+        "alt": "TKB-408",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "SIG 556",
+        "alt": "SIG 556",
+        "kind": "Assault rifle"
+      },
+      {
+        "name": "Vector SBR .45 ACP",
+        "alt": "Vector SBR .45 ACP",
+        "kind": "SMG"
+      },
+      {
+        "name": "Vector SBR 9mm",
+        "alt": "Vector SBR 9mm",
+        "kind": "SMG"
+      },
+      {
+        "name": "Tactical Vector SBR .45 ACP",
+        "alt": "Vector .45 ACP Tática",
+        "kind": "SMG"
+      },
+      {
+        "name": "MP5A2",
+        "alt": "MP5A2",
+        "kind": "SMG"
+      },
+      {
+        "name": "MP5 ST",
+        "alt": "MP5 ST",
+        "kind": "SMG"
+      },
+      {
+        "name": "MP5-N",
+        "alt": "MP5-N",
+        "kind": "SMG"
+      },
+      {
+        "name": "MP7",
+        "alt": "MP7",
+        "kind": "SMG"
+      },
+      {
+        "name": "P90",
+        "alt": "P90",
+        "kind": "SMG"
+      },
+      {
+        "name": "AUG A3 Para XS",
+        "alt": "AUG A3 Para XS",
+        "kind": "SMG"
+      },
+      {
+        "name": "Tactical UMP-45",
+        "alt": "UMP-45 Tática",
+        "kind": "SMG"
+      },
+      {
+        "name": "CMMG Banshee",
+        "alt": "CMMG Banshee",
+        "kind": "SMG"
+      },
+      {
+        "name": "SIG MPX",
+        "alt": "SIG MPX",
+        "kind": "SMG"
+      },
+      {
+        "name": "PP-19",
+        "alt": "PP-19",
+        "kind": "SMG"
+      },
+      {
+        "name": "Enhanced PP-19",
+        "alt": "PP-19 Aprimorada",
+        "kind": "SMG"
+      },
+      {
+        "name": "SMG-9",
+        "alt": "SMG-9",
+        "kind": "SMG"
+      },
+      {
+        "name": "Converted SMG-9",
+        "alt": "Converted SMG-9",
+        "kind": "SMG"
+      },
+      {
+        "name": "Uzi 9mm",
+        "alt": "Uzi 9mm",
+        "kind": "SMG"
+      },
+      {
+        "name": "Tommy Gun",
+        "alt": "Tommy Gun",
+        "kind": "SMG"
+      },
+      {
+        "name": "M1928",
+        "alt": "M1928",
+        "kind": "SMG"
+      },
+      {
+        "name": "T821",
+        "alt": "T821",
+        "kind": "SMG"
+      },
+      {
+        "name": "Black Market T821",
+        "alt": "T821 Mercado Negro",
+        "kind": "SMG"
+      },
+      {
+        "name": "Police UMP-45",
+        "alt": "UMP-45 Policial",
+        "kind": "SMG"
+      },
+      {
+        "name": "Vector .45 ACP",
+        "alt": "Vector .45 ACP",
+        "kind": "SMG"
+      },
+      {
+        "name": "MG5",
+        "alt": "MG5",
+        "kind": "LMG"
+      },
+      {
+        "name": "Infantry MG5",
+        "alt": "MG5 de Infantaria",
+        "kind": "LMG"
+      },
+      {
+        "name": "M249 B",
+        "alt": "M249 B",
+        "kind": "LMG"
+      },
+      {
+        "name": "Tactical M249 Para",
+        "alt": "M249 Para Tática",
+        "kind": "LMG"
+      },
+      {
+        "name": "MK46",
+        "alt": "MK46",
+        "kind": "LMG"
+      },
+      {
+        "name": "Military M60 E4",
+        "alt": "M60 Militar",
+        "kind": "LMG"
+      },
+      {
+        "name": "Classic M60",
+        "alt": "M60 Clássica",
+        "kind": "LMG"
+      },
+      {
+        "name": "Black Market M60 E6",
+        "alt": "M60 Mercado Negro",
+        "kind": "LMG"
+      },
+      {
+        "name": "Military RPK-74 M",
+        "alt": "RPK-74 Militar",
+        "kind": "LMG"
+      },
+      {
+        "name": "Classic RPK-74",
+        "alt": "RPK-74 Clássica",
+        "kind": "LMG"
+      },
+      {
+        "name": "Black Market RPK-74 E",
+        "alt": "RPK-74 Mercado Negro",
+        "kind": "LMG"
+      },
+      {
+        "name": "L86 A2",
+        "alt": "L86 A2",
+        "kind": "LMG"
+      },
+      {
+        "name": "Custom L86 A2",
+        "alt": "L86 A2 Custom",
+        "kind": "LMG"
+      },
+      {
+        "name": "IWI Negev",
+        "alt": "Negev NG7",
+        "kind": "LMG"
+      },
+      {
+        "name": "GR9",
+        "alt": "GR9",
+        "kind": "LMG"
+      },
+      {
+        "name": "Stoner LAMG",
+        "alt": "Stoner LAMG",
+        "kind": "LMG"
+      },
+      {
+        "name": "Classic M1A",
+        "alt": "M1A Clássico",
+        "kind": "Rifle"
+      },
+      {
+        "name": "M1A CQB",
+        "alt": "M1A CQB",
+        "kind": "Rifle"
+      },
+      {
+        "name": "SOCOM M1A",
+        "alt": "M1A SOCOM",
+        "kind": "Rifle"
+      },
+      {
+        "name": "Police Mk17",
+        "alt": "MK17 Policial",
+        "kind": "Rifle"
+      },
+      {
+        "name": "Military Mk17",
+        "alt": "MK17 Militar",
+        "kind": "Rifle"
+      },
+      {
+        "name": "SIG 716",
+        "alt": "SIG 716",
+        "kind": "Rifle"
+      },
+      {
+        "name": "SIG 716 CQB",
+        "alt": "SIG 716 CQB",
+        "kind": "Rifle"
+      },
+      {
+        "name": "M16A2",
+        "alt": "M16A2",
+        "kind": "Rifle"
+      },
+      {
+        "name": "1886",
+        "alt": "Rifle 1886",
+        "kind": "Rifle"
+      },
+      {
+        "name": "LVOA-C",
+        "alt": "LVOA-C",
+        "kind": "Rifle"
+      },
+      {
+        "name": "Lightweight M4",
+        "alt": "M4 Leve",
+        "kind": "Rifle"
+      },
+      {
+        "name": "Urban MDR",
+        "alt": "MDR Urbano",
+        "kind": "Rifle"
+      },
+      {
+        "name": "USC .45 ACP",
+        "alt": "USC .45 ACP",
+        "kind": "Rifle"
+      },
+      {
+        "name": "ACR SS",
+        "alt": "ACR SS",
+        "kind": "Rifle"
+      },
+      {
+        "name": "UIC15 MOD2",
+        "alt": "UIC15 MOD2",
+        "kind": "Rifle"
+      },
+      {
+        "name": "ACS-12",
+        "alt": "ACS-12",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "SIX12",
+        "alt": "SIX12",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "M870 Express",
+        "alt": "M870 Express",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "Military M870",
+        "alt": "M870 Militar",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "Custom M870 MCS",
+        "alt": "M870 Custom",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "Super 90",
+        "alt": "Super 90",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "Tactical Super 90 SBS",
+        "alt": "Super 90 Tática",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "Marine Super 90",
+        "alt": "Super 90 Marinha",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "SPAS-12",
+        "alt": "SPAS-12",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "SASG-12",
+        "alt": "SASG-12",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "Tactical SASG-12 K",
+        "alt": "SASG-12 Tática",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "Black Market SASG-12 S",
+        "alt": "SASG-12 Mercado Negro",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "KSG Shotgun",
+        "alt": "KSG Shotgun",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "Double Barrel Shotgun",
+        "alt": "Cano Duplo",
+        "kind": "Shotgun"
+      },
+      {
+        "name": "Classic M44 Carbine",
+        "alt": "M44 Clássico",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "Hunting M44",
+        "alt": "M44 de Caça",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "Custom M44",
+        "alt": "M44 Custom",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "Model 700",
+        "alt": "Model 700",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "M700 Carbon",
+        "alt": "M700 Carbon",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "M700 Tactical",
+        "alt": "M700 Tático",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "SR-1",
+        "alt": "SR-1",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "SRS A1",
+        "alt": "SRS A1",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "Covert SRS",
+        "alt": "SRS A1 Covert",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "Paratrooper SVD",
+        "alt": "SVD Paraquedista",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "Surplus SVD",
+        "alt": "SVD Excedente",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "SOCOM Mk20 SSR",
+        "alt": "SOCOM Mk20 SSR",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "First Wave M1A",
+        "alt": "M1A Primeiro Escalão",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "M1917",
+        "alt": "M1917",
+        "kind": "Marksman rifle"
+      },
+      {
+        "name": "TDI 'Kard'",
+        "alt": "Kard .45",
+        "kind": "Pistol"
+      },
+      {
+        "name": "D50",
+        "alt": "D50",
+        "kind": "Pistol"
+      },
+      {
+        "name": "M1911",
+        "alt": "M1911",
+        "kind": "Pistol"
+      },
+      {
+        "name": "Tactical M1911",
+        "alt": "M1911 Tática",
+        "kind": "Pistol"
+      },
+      {
+        "name": "M45A1",
+        "alt": "M45A1",
+        "kind": "Pistol"
+      },
+      {
+        "name": "PF45",
+        "alt": "PF45",
+        "kind": "Pistol"
+      },
+      {
+        "name": "First Wave PF45",
+        "alt": "PF45 Primeiro Escalão",
+        "kind": "Pistol"
+      },
+      {
+        "name": "X-45",
+        "alt": "X-45",
+        "kind": "Pistol"
+      },
+      {
+        "name": "First Wave X-45",
+        "alt": "X-45 Primeiro Escalão",
+        "kind": "Pistol"
+      },
+      {
+        "name": "93R",
+        "alt": "93R",
+        "kind": "Pistol"
+      },
+      {
+        "name": "Px4 Storm Type F",
+        "alt": "Px4 Storm Tipo F",
+        "kind": "Pistol"
+      },
+      {
+        "name": "Px4 Storm Type T",
+        "alt": "Px4 Storm Tipo T",
+        "kind": "Pistol"
+      },
+      {
+        "name": "Military M9",
+        "alt": "M9 Militar",
+        "kind": "Pistol"
+      },
+      {
+        "name": "Officer's M9 A1",
+        "alt": "M9 Oficial",
+        "kind": "Pistol"
+      },
+      {
+        "name": "586 Magnum",
+        "alt": "Magnum 586",
+        "kind": "Pistol"
+      },
+      {
+        "name": "686 Magnum",
+        "alt": "Magnum 686",
+        "kind": "Pistol"
+      },
+      {
+        "name": "Police 686 Magnum",
+        "alt": "Magnum Policial",
+        "kind": "Pistol"
+      },
+      {
+        "name": "Diceros",
+        "alt": "Diceros",
+        "kind": "Pistol"
+      },
+      {
+        "name": "Diceros Special",
+        "alt": "Diceros Especial",
+        "kind": "Pistol"
+      },
+      {
+        "name": "Sawed Off Shotgun",
+        "alt": "Escopeta de Cano Serrado",
+        "kind": "Pistol"
+      }
+    ]
+  }
+}

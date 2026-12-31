@@ -21,7 +21,7 @@
       "alt": "Strega",
       "type": "Arma",
       "kind": "Rifle de assalto",
-      "talent": "Unnerve",
+      "talent": "Abalo",
       "attrs": [
         "Dano de Rifle de Assalto",
         "Dano à Vida",
@@ -75,7 +75,7 @@
       "src": "Contratos de Alvo, Saque Alvo (Rifle de Assalto), Caixas Exóticas"
     },
     {
-      "name": "The Bighorn",
+      "name": "Berrante",
       "alt": "The Bighorn",
       "type": "Arma",
       "kind": "Rifle de assalto",
@@ -92,7 +92,7 @@
       "alt": "Agitator",
       "type": "Arma",
       "kind": "Rifle de assalto",
-      "talent": "Agitator",
+      "talent": "Agitador",
       "attrs": [
         "Dano de Rifle de Assalto",
         "Dano à Vida",
@@ -160,7 +160,7 @@
       "alt": "Oxpecker",
       "type": "Arma",
       "kind": "Submetralhadora",
-      "talent": "Oxpecker",
+      "talent": "Pica-Boi",
       "attrs": [
         "Dano de Submetralhadora",
         "Chance de Acerto Crítico",
@@ -218,7 +218,7 @@
       "alt": "Underboss",
       "type": "Arma",
       "kind": "Submetralhadora",
-      "talent": "Underboss",
+      "talent": "Subchefe",
       "attrs": [
         "Dano de Submetralhadora",
         "Chance de Acerto Crítico",
@@ -309,7 +309,7 @@
       "alt": "Vertigo",
       "type": "Arma",
       "kind": "Metralhadora leve",
-      "talent": "Vertigo",
+      "talent": "Vertigem",
       "attrs": [
         "Dano de Metralhadora Leve",
         "Dano a Alvos Fora de Cobertura",
@@ -335,7 +335,7 @@
       "alt": "Doctor Home",
       "type": "Arma",
       "kind": "Rifle",
-      "talent": "Doctor Home",
+      "talent": "Médico em Casa",
       "attrs": [
         "Dano de Rifle",
         "Dano de Acerto Crítico",
@@ -403,7 +403,7 @@
       "alt": "Bittersweet",
       "type": "Arma",
       "kind": "Rifle",
-      "talent": "Bittersweet",
+      "talent": "Agridoce",
       "attrs": [
         "Dano de Rifle",
         "Dano de Acerto Crítico",
@@ -429,7 +429,7 @@
       "alt": "Sentinel",
       "type": "Arma",
       "kind": "Rifle",
-      "talent": "Sentinel",
+      "talent": "Sentinela",
       "attrs": [
         "Dano de Rifle",
         "Dano de Acerto Crítico",
@@ -497,7 +497,7 @@
       "alt": "Sheriff",
       "type": "Arma",
       "kind": "Escopeta",
-      "talent": "Sheriff",
+      "talent": "Xerife",
       "attrs": [
         "Dano de Escopeta",
         "Dano à Proteção",
@@ -578,7 +578,7 @@
       "alt": "Shroud",
       "type": "Arma",
       "kind": "Rifle de precisão",
-      "talent": "Shroud",
+      "talent": "Mortalha",
       "attrs": [
         "Dano de Rifle de Precisão",
         "Dano de Tiro na Cabeça",
@@ -652,7 +652,7 @@
       "alt": "Tempest",
       "type": "Arma",
       "kind": "Pistola",
-      "talent": "Tempest",
+      "talent": "Tempestade",
       "attrs": [
         "Dano de Pistola",
         "2º Atributo Aleatório"
@@ -664,7 +664,7 @@
       "alt": "Whiplash",
       "type": "Arma",
       "kind": "Pistola",
-      "talent": "Whiplash",
+      "talent": "Chicotada",
       "attrs": [
         "Dano de Pistola",
         "2º Atributo Aleatório"
@@ -715,7 +715,7 @@
       "alt": "The Catalyst",
       "type": "Equipamento",
       "kind": "Máscara",
-      "talent": "Catalyst",
+      "talent": "Catalisador",
       "attrs": [
         "Proteção / Dano de Arma"
       ],
@@ -726,7 +726,7 @@
       "alt": "Tinkerer",
       "type": "Equipamento",
       "kind": "Máscara",
-      "talent": "Tinkerer",
+      "talent": "Artesão",
       "attrs": [
         "Nível de Habilidade"
       ],
@@ -737,7 +737,7 @@
       "alt": "Investor",
       "type": "Equipamento",
       "kind": "Máscara",
-      "talent": "Investor",
+      "talent": "Investidor",
       "attrs": [
         "Dano de Arma"
       ],
@@ -748,7 +748,7 @@
       "alt": "Forward Observer",
       "type": "Equipamento",
       "kind": "Máscara",
-      "talent": "Forward Observer",
+      "talent": "Observador Avançado",
       "attrs": [
         "Nível de Habilidade"
       ],
@@ -802,7 +802,7 @@
       "alt": "Birdie's Quick Fix Pack",
       "type": "Equipamento",
       "kind": "Mochila",
-      "talent": "Quick Fix",
+      "talent": "Conserto Rápido",
       "attrs": [
         "Nível de Habilidade"
       ],
@@ -827,7 +827,7 @@
       "alt": "Provocator",
       "type": "Equipamento",
       "kind": "Colete",
-      "talent": "Provocator",
+      "talent": "Provocador",
       "attrs": [
         "Proteção"
       ],
@@ -860,7 +860,7 @@
       "alt": "Beacon",
       "type": "Equipamento",
       "kind": "Colete",
-      "talent": "Beacon",
+      "talent": "Farol",
       "attrs": [
         "Nível de Habilidade"
       ],
@@ -871,7 +871,7 @@
       "alt": "Iron Will",
       "type": "Equipamento",
       "kind": "Colete",
-      "talent": "Iron Will",
+      "talent": "Vontade de Ferro",
       "attrs": [
         "Proteção"
       ],
@@ -882,7 +882,7 @@
       "alt": "Exodus",
       "type": "Equipamento",
       "kind": "Luvas",
-      "talent": "Exodus",
+      "talent": "Êxodo",
       "attrs": [
         "Dano de Arma"
       ],
@@ -929,7 +929,7 @@
       "alt": "Overdogs",
       "type": "Equipamento",
       "kind": "Luvas",
-      "talent": "Overdogs",
+      "talent": "Favoritos",
       "attrs": [
         "Dano de Arma"
       ],
@@ -940,7 +940,7 @@
       "alt": "Loaded for Bear",
       "type": "Equipamento",
       "kind": "Luvas",
-      "talent": "Loaded for Bear",
+      "talent": "Preparado para o Urso",
       "attrs": [
         "Dano de Arma"
       ],
@@ -998,7 +998,7 @@
       "alt": "Centurion's Scabbard",
       "type": "Equipamento",
       "kind": "Coldre",
-      "talent": "Centurion's Scabbard",
+      "talent": "Bainha do Centurião",
       "attrs": [
         "Dano de Arma"
       ],
@@ -1009,7 +1009,7 @@
       "alt": "Nimble Holster",
       "type": "Equipamento",
       "kind": "Coldre",
-      "talent": "Nimble",
+      "talent": "Ágil",
       "attrs": [
         "Dano de Arma"
       ],
@@ -1020,7 +1020,7 @@
       "alt": "Harrier Pride",
       "type": "Equipamento",
       "kind": "Coldre",
-      "talent": "Harrier Pride",
+      "talent": "Orgulho do Harrier",
       "attrs": [
         "Dano de Arma"
       ],
@@ -1031,7 +1031,7 @@
       "alt": "Acosta's Kneepads",
       "type": "Equipamento",
       "kind": "Joelheiras",
-      "talent": "Acosta's Kneepads",
+      "talent": "Joelheiras do Acosta",
       "attrs": [
         "Proteção"
       ],
@@ -1064,7 +1064,7 @@
       "alt": "Blacklisters",
       "type": "Equipamento",
       "kind": "Joelheiras",
-      "talent": "Blacklisters",
+      "talent": "Lista Negra",
       "attrs": [
         "Dano de Arma"
       ],
@@ -1075,7 +1075,7 @@
       "alt": "Nurse's Kneepads",
       "type": "Equipamento",
       "kind": "Joelheiras",
-      "talent": "Nurse's Kneepads",
+      "talent": "Joelheiras da Enfermeira",
       "attrs": [
         "Nível de Habilidade"
       ],
@@ -1086,7 +1086,7 @@
     {
       "name": "St. Elmo's Engine",
       "alt": "Motor de Santo Elmo",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Assault rifle",
       "talent": "Actum Est",
       "attrs": [
@@ -1102,7 +1102,7 @@
     {
       "name": "Strega",
       "alt": "Strega",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Assault rifle",
       "talent": "Unnerve",
       "attrs": [
@@ -1115,7 +1115,7 @@
     {
       "name": "Capacitor",
       "alt": "Capacitor",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Assault rifle",
       "talent": "Capacitance",
       "attrs": [
@@ -1131,7 +1131,7 @@
     {
       "name": "Eagle Bearer",
       "alt": "Portadora da Águia",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Assault rifle",
       "talent": "Tenacity",
       "attrs": [
@@ -1147,7 +1147,7 @@
     {
       "name": "Chameleon",
       "alt": "Camaleão",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Assault rifle",
       "talent": "Adaptive Instincts",
       "attrs": [
@@ -1159,8 +1159,8 @@
     },
     {
       "name": "The Bighorn",
-      "alt": "The Bighorn",
-      "type": "Arma",
+      "alt": "Berrante",
+      "type": "Weapon",
       "kind": "Assault rifle",
       "talent": "Big Game Hunter",
       "attrs": [
@@ -1173,7 +1173,7 @@
     {
       "name": "Agitator",
       "alt": "Agitator",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Assault rifle",
       "talent": "Agitator",
       "attrs": [
@@ -1186,7 +1186,7 @@
     {
       "name": "Caduceus",
       "alt": "Caduceus",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Assault rifle",
       "talent": "Caduceus",
       "attrs": [
@@ -1199,7 +1199,7 @@
     {
       "name": "The Ratel",
       "alt": "The Ratel",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Assault rifle",
       "talent": "Ratel",
       "attrs": [
@@ -1212,7 +1212,7 @@
     {
       "name": "August",
       "alt": "August",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Assault rifle",
       "talent": "August",
       "attrs": [
@@ -1225,7 +1225,7 @@
     {
       "name": "Ouroboros",
       "alt": "Ouroboros",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "SMG",
       "talent": "Rule Them All",
       "attrs": [
@@ -1241,7 +1241,7 @@
     {
       "name": "Oxpecker",
       "alt": "Oxpecker",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "SMG",
       "talent": "Oxpecker",
       "attrs": [
@@ -1254,7 +1254,7 @@
     {
       "name": "Lady Death",
       "alt": "Lady Morte",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "SMG",
       "talent": "Breathe Free",
       "attrs": [
@@ -1270,7 +1270,7 @@
     {
       "name": "Backfire",
       "alt": "Tiro pela Culatra",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "SMG",
       "talent": "Payment in Kind",
       "attrs": [
@@ -1286,7 +1286,7 @@
     {
       "name": "The Chatterbox",
       "alt": "Tagarela",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "SMG",
       "talent": "Incessant Chatter",
       "attrs": [
@@ -1299,7 +1299,7 @@
     {
       "name": "Underboss",
       "alt": "Underboss",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "SMG",
       "talent": "Underboss",
       "attrs": [
@@ -1312,7 +1312,7 @@
     {
       "name": "Pestilence",
       "alt": "Pestilência",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "LMG",
       "talent": "Plague of the Outcasts",
       "attrs": [
@@ -1325,7 +1325,7 @@
     {
       "name": "Bluescreen",
       "alt": "Tela Azul",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "LMG",
       "talent": "Disruptor Rounds",
       "attrs": [
@@ -1338,7 +1338,7 @@
     {
       "name": "Bullet King",
       "alt": "Rei das Balas",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "LMG",
       "talent": "Bullet Hell",
       "attrs": [
@@ -1351,7 +1351,7 @@
     {
       "name": "Iron Lung",
       "alt": "Pulmão de Ferro",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "LMG",
       "talent": "Ardent",
       "attrs": [
@@ -1364,7 +1364,7 @@
     {
       "name": "Pakhan",
       "alt": "Pakhan",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "LMG",
       "talent": "Pakhan",
       "attrs": [
@@ -1377,7 +1377,7 @@
     {
       "name": "Big Alejandro",
       "alt": "Big Alejandro",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "LMG",
       "talent": "Cover Shooter",
       "attrs": [
@@ -1390,7 +1390,7 @@
     {
       "name": "Vertigo",
       "alt": "Vertigo",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "LMG",
       "talent": "Vertigo",
       "attrs": [
@@ -1403,7 +1403,7 @@
     {
       "name": "Vindicator",
       "alt": "Vindicator",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Rifle",
       "talent": "Ortiz Assault Interface",
       "attrs": [
@@ -1416,7 +1416,7 @@
     {
       "name": "Doctor Home",
       "alt": "Doctor Home",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Rifle",
       "talent": "Doctor Home",
       "attrs": [
@@ -1429,7 +1429,7 @@
     {
       "name": "The Ravenous",
       "alt": "A Voraz",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Rifle",
       "talent": "Geri and Freki",
       "attrs": [
@@ -1445,7 +1445,7 @@
     {
       "name": "Diamondback",
       "alt": "Cascavel",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Rifle",
       "talent": "Agonizing Bite",
       "attrs": [
@@ -1458,7 +1458,7 @@
     {
       "name": "Merciless",
       "alt": "Impiedoso",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Rifle",
       "talent": "Binary Trigger",
       "attrs": [
@@ -1471,7 +1471,7 @@
     {
       "name": "Ruthless",
       "alt": "Cruel",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Rifle",
       "talent": "Binary Trigger",
       "attrs": [
@@ -1484,7 +1484,7 @@
     {
       "name": "Bittersweet",
       "alt": "Bittersweet",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Rifle",
       "talent": "Bittersweet",
       "attrs": [
@@ -1497,7 +1497,7 @@
     {
       "name": "Steel & Sons ACR",
       "alt": "Steel & Sons ACR",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Rifle",
       "talent": "Steel & Sons",
       "attrs": [
@@ -1510,7 +1510,7 @@
     {
       "name": "Sentinel",
       "alt": "Sentinel",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Rifle",
       "talent": "Sentinel",
       "attrs": [
@@ -1523,7 +1523,7 @@
     {
       "name": "Scorpio",
       "alt": "Scorpio",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Shotgun",
       "talent": "Septic Shock",
       "attrs": [
@@ -1539,7 +1539,7 @@
     {
       "name": "Overlord",
       "alt": "Overlord",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Shotgun",
       "talent": "Underdog",
       "attrs": [
@@ -1552,7 +1552,7 @@
     {
       "name": "Sweet Dreams",
       "alt": "Bons Sonhos",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Shotgun",
       "talent": "Sandman",
       "attrs": [
@@ -1565,7 +1565,7 @@
     {
       "name": "Lullaby",
       "alt": "Cantiga de Ninar",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Shotgun",
       "talent": "Sandman",
       "attrs": [
@@ -1578,7 +1578,7 @@
     {
       "name": "Sheriff",
       "alt": "Sheriff",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Shotgun",
       "talent": "Sheriff",
       "attrs": [
@@ -1591,7 +1591,7 @@
     {
       "name": "Fafnir",
       "alt": "Fafnir",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Shotgun",
       "talent": "Fafnir",
       "attrs": [
@@ -1604,7 +1604,7 @@
     {
       "name": "Mantis",
       "alt": "Mantis",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Marksman rifle",
       "talent": "In Plain Sight",
       "attrs": [
@@ -1617,7 +1617,7 @@
     {
       "name": "Nemesis",
       "alt": "Nêmesis",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Marksman rifle",
       "talent": "Electromagnetic Accelerator",
       "attrs": [
@@ -1633,7 +1633,7 @@
     {
       "name": "Dread Edict",
       "alt": "Édito do Pavor",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Marksman rifle",
       "talent": "Full Stop",
       "attrs": [
@@ -1646,7 +1646,7 @@
     {
       "name": "Sacrum Imperium",
       "alt": "Sacrum Imperium",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Marksman rifle",
       "talent": "The Sovereign",
       "attrs": [
@@ -1659,7 +1659,7 @@
     {
       "name": "Shroud",
       "alt": "Shroud",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Marksman rifle",
       "talent": "Shroud",
       "attrs": [
@@ -1672,7 +1672,7 @@
     {
       "name": "Prima Donna",
       "alt": "Prima Donna",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Marksman rifle",
       "talent": "Prima Donna",
       "attrs": [
@@ -1685,7 +1685,7 @@
     {
       "name": "Regulus",
       "alt": "Regulus",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Pistol",
       "talent": "Regicide",
       "attrs": [
@@ -1697,7 +1697,7 @@
     {
       "name": "Liberty",
       "alt": "Liberdade",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Pistol",
       "talent": "Liberty or Death",
       "attrs": [
@@ -1709,7 +1709,7 @@
     {
       "name": "Busy Little Bee",
       "alt": "Abelha Ocupada",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Pistol",
       "talent": "Busy Little Bee",
       "attrs": [
@@ -1721,7 +1721,7 @@
     {
       "name": "Mosquito",
       "alt": "Mosquito",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Pistol",
       "talent": "Mosquito's Song",
       "attrs": [
@@ -1733,7 +1733,7 @@
     {
       "name": "Tempest",
       "alt": "Tempest",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Pistol",
       "talent": "Tempest",
       "attrs": [
@@ -1745,7 +1745,7 @@
     {
       "name": "Whiplash",
       "alt": "Whiplash",
-      "type": "Arma",
+      "type": "Weapon",
       "kind": "Pistol",
       "talent": "Whiplash",
       "attrs": [
@@ -1757,7 +1757,7 @@
     {
       "name": "Coyote's Mask",
       "alt": "Máscara do Coiote",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Mask",
       "talent": "Pack Instincts",
       "attrs": [
@@ -1768,7 +1768,7 @@
     {
       "name": "Vile",
       "alt": "Vil",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Mask",
       "talent": "Toxic Delivery",
       "attrs": [
@@ -1782,7 +1782,7 @@
     {
       "name": "Catharsis",
       "alt": "Catarse",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Mask",
       "talent": "Vicious Cycle",
       "attrs": [
@@ -1796,7 +1796,7 @@
     {
       "name": "The Catalyst",
       "alt": "The Catalyst",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Mask",
       "talent": "Catalyst",
       "attrs": [
@@ -1807,7 +1807,7 @@
     {
       "name": "Tinkerer",
       "alt": "Tinkerer",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Mask",
       "talent": "Tinkerer",
       "attrs": [
@@ -1818,7 +1818,7 @@
     {
       "name": "Investor",
       "alt": "Investor",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Mask",
       "talent": "Investor",
       "attrs": [
@@ -1829,7 +1829,7 @@
     {
       "name": "Forward Observer",
       "alt": "Forward Observer",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Mask",
       "talent": "Forward Observer",
       "attrs": [
@@ -1840,7 +1840,7 @@
     {
       "name": "Memento",
       "alt": "Memento",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Backpack",
       "talent": "Kill Confirmed",
       "attrs": [
@@ -1856,7 +1856,7 @@
     {
       "name": "Acosta's Go-Bag",
       "alt": "Mochila do Acosta",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Backpack",
       "talent": "One in Hand... / Two in the Bag",
       "attrs": [
@@ -1867,7 +1867,7 @@
     {
       "name": "NinjaBike Messenger Backpack",
       "alt": "Mochila de Mensageiro NinjaBike",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Backpack",
       "talent": "Resourceful",
       "attrs": [
@@ -1883,7 +1883,7 @@
     {
       "name": "Birdie's Quick Fix Pack",
       "alt": "Birdie's Quick Fix Pack",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Backpack",
       "talent": "Quick Fix",
       "attrs": [
@@ -1894,7 +1894,7 @@
     {
       "name": "Tardigrade Armor System",
       "alt": "Sistema de Proteção Tardígrado",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Chest",
       "talent": "Ablative Nano-Plating",
       "attrs": [
@@ -1908,7 +1908,7 @@
     {
       "name": "Provocator",
       "alt": "Provocator",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Chest",
       "talent": "Provocator",
       "attrs": [
@@ -1919,7 +1919,7 @@
     {
       "name": "Ridgeway's Pride",
       "alt": "Orgulho de Ridgeway",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Chest",
       "talent": "Bleeding Edge",
       "attrs": [
@@ -1930,7 +1930,7 @@
     {
       "name": "Collector",
       "alt": "Collector",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Chest",
       "talent": "Hoarder",
       "attrs": [
@@ -1941,7 +1941,7 @@
     {
       "name": "Beacon",
       "alt": "Beacon",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Chest",
       "talent": "Beacon",
       "attrs": [
@@ -1952,7 +1952,7 @@
     {
       "name": "Iron Will",
       "alt": "Iron Will",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Chest",
       "talent": "Iron Will",
       "attrs": [
@@ -1963,7 +1963,7 @@
     {
       "name": "Exodus",
       "alt": "Exodus",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Gloves",
       "talent": "Exodus",
       "attrs": [
@@ -1974,7 +1974,7 @@
     {
       "name": "BTSU Datagloves",
       "alt": "Luvas de Dados BTSU",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Gloves",
       "talent": "Transference Overclock",
       "attrs": [
@@ -1988,7 +1988,7 @@
     {
       "name": "Rugged Gauntlets",
       "alt": "Manoplas Robustas",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Gloves",
       "talent": "Iron Grip",
       "attrs": [
@@ -1999,7 +1999,7 @@
     {
       "name": "Bloody Knuckles",
       "alt": "Soqueira Sangrenta",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Gloves",
       "talent": "Over the Top",
       "attrs": [
@@ -2010,7 +2010,7 @@
     {
       "name": "Overdogs",
       "alt": "Overdogs",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Gloves",
       "talent": "Overdogs",
       "attrs": [
@@ -2021,7 +2021,7 @@
     {
       "name": "Loaded for Bear",
       "alt": "Loaded for Bear",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Gloves",
       "talent": "Loaded for Bear",
       "attrs": [
@@ -2032,7 +2032,7 @@
     {
       "name": "Dodge City Gunslinger's Holster",
       "alt": "Coldre de Pistoleiro de Dodge City",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Holster",
       "talent": "Quick Draw",
       "attrs": [
@@ -2043,7 +2043,7 @@
     {
       "name": "Waveform",
       "alt": "Waveform",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Holster",
       "talent": "Alternating Current",
       "attrs": [
@@ -2057,7 +2057,7 @@
     {
       "name": "Imperial Dynasty",
       "alt": "Dinastia Imperial",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Holster",
       "talent": "Dragon's Glare",
       "attrs": [
@@ -2068,7 +2068,7 @@
     {
       "name": "Shocker Punch",
       "alt": "Shocker Punch",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Holster",
       "talent": "Defibrillator",
       "attrs": [
@@ -2079,7 +2079,7 @@
     {
       "name": "Centurion's Scabbard",
       "alt": "Centurion's Scabbard",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Holster",
       "talent": "Centurion's Scabbard",
       "attrs": [
@@ -2090,7 +2090,7 @@
     {
       "name": "Nimble Holster",
       "alt": "Nimble Holster",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Holster",
       "talent": "Nimble",
       "attrs": [
@@ -2101,7 +2101,7 @@
     {
       "name": "Harrier Pride",
       "alt": "Harrier Pride",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Holster",
       "talent": "Harrier Pride",
       "attrs": [
@@ -2112,7 +2112,7 @@
     {
       "name": "Acosta's Kneepads",
       "alt": "Joelheiras do Acosta",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Kneepads",
       "talent": "Acosta's Kneepads",
       "attrs": [
@@ -2123,7 +2123,7 @@
     {
       "name": "Sawyer's Kneepads",
       "alt": "Joelheiras do Sawyer",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Kneepads",
       "talent": "Stand Your Ground",
       "attrs": [
@@ -2134,7 +2134,7 @@
     {
       "name": "NinjaBike Messenger Kneepads",
       "alt": "Joelheiras de Mensageiro NinjaBike",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Kneepads",
       "talent": "Parkour!",
       "attrs": [
@@ -2145,7 +2145,7 @@
     {
       "name": "Blacklisters",
       "alt": "Blacklisters",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Kneepads",
       "talent": "Blacklisters",
       "attrs": [
@@ -2156,7 +2156,7 @@
     {
       "name": "Nurse's Kneepads",
       "alt": "Nurse's Kneepads",
-      "type": "Equipamento",
+      "type": "Gear",
       "kind": "Kneepads",
       "talent": "Nurse's Kneepads",
       "attrs": [

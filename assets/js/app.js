@@ -96,6 +96,11 @@ function translateStatic(){
 function setLang(l){
   if(l===lang)return;
   lang=l;
+  /* Mantém o subfiltro do Arsenal ao trocar de idioma (tipo/kind traduzidos). */
+  var subMap=l==="en"
+    ?{"Arma":"Weapon","Equipamento":"Gear","Rifle de assalto":"Assault rifle","Submetralhadora":"SMG","Metralhadora leve":"LMG","Rifle de precisão":"Marksman rifle","Escopeta":"Shotgun","Pistola":"Pistol","Máscara":"Mask","Mochila":"Backpack","Colete":"Chest","Luvas":"Gloves","Coldre":"Holster","Joelheiras":"Kneepads"}
+    :{"Weapon":"Arma","Gear":"Equipamento","Assault rifle":"Rifle de assalto","SMG":"Submetralhadora","LMG":"Metralhadora leve","Marksman rifle":"Rifle de precisão","Shotgun":"Escopeta","Pistol":"Pistola","Mask":"Máscara","Backpack":"Mochila","Chest":"Colete","Gloves":"Luvas","Holster":"Coldre","Kneepads":"Joelheiras"};
+  if(typeof arsenalSub!=="undefined"&&subMap[arsenalSub])arsenalSub=subMap[arsenalSub];
   document.documentElement.lang=l==="en"?"en":"pt-BR";
   $("#langPt").classList.toggle("active",l==="pt");
   $("#langEn").classList.toggle("active",l==="en");
@@ -1047,7 +1052,9 @@ function arsenalSubFilters(){
   /* Subfiltro: exóticos por arma/equipamento; demais por tipo (kind). */
   var items=arsenalItems(arsenalCat),seen={},out=[];
   if(arsenalCat==="exoticos"){
-    return [{id:"all",label:ui("arsenalAll")},{id:"Arma",label:ui("arsenalWeapons")},{id:"Equipamento",label:ui("arsenalGear")}];
+    return [{id:"all",label:ui("arsenalAll")},
+      {id:lang==="en"?"Weapon":"Arma",label:ui("arsenalWeapons")},
+      {id:lang==="en"?"Gear":"Equipamento",label:ui("arsenalGear")}];
   }
   items.forEach(function(x){if(x.kind&&!seen[x.kind]){seen[x.kind]=1;out.push(x.kind)}});
   if(!out.length)return [];

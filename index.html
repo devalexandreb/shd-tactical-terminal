@@ -251,6 +251,9 @@ h1,h2,h3{font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;margin:0;col
 .tag.cat-healer{color:var(--green);border-color:rgba(61,255,142,.5)}
 .tag.cat-skill{color:var(--cyan);border-color:rgba(0,240,255,.45)}
 .tag.cat-tank{color:var(--gold);border-color:rgba(255,194,51,.55)}
+.tag.raid-only{color:#fff;background:linear-gradient(90deg,var(--orange),#c93a00);border-color:var(--orange2);font-weight:700;box-shadow:0 0 12px rgba(255,85,0,.45)}
+.build.raid-only{border-color:rgba(255,85,0,.75)}
+.build.raid-only .build-top{background:linear-gradient(120deg,rgba(255,85,0,.3),transparent 65%)}
 .build-top h3{
   font-size:20px;line-height:1.18;text-transform:uppercase;letter-spacing:.03em;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -261,6 +264,12 @@ h1,h2,h3{font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;margin:0;col
 }
 .build-stats b{color:#fff;font-weight:400;font-size:13.5px}
 .build-stats .s-dano b{color:var(--orange2)}
+.build-note{
+  margin:12px 16px 0;border:1px dashed rgba(194,107,255,.55);background:rgba(194,107,255,.07);
+  color:#e6d5ff;padding:9px 11px;font-size:14.5px;line-height:1.4;clip-path:var(--clip-sm);
+}
+.build-note b{color:#fff;font-family:"Share Tech Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.proto-raid-note{margin:0;padding:14px 16px;font-size:16px;line-height:1.55}
 .ratings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:14px 16px;border:1px solid var(--line);background:rgba(7,10,15,.5);clip-path:var(--clip-sm);margin:0 0 16px}
 .rating .l{font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:6px}
 .rating .l b{color:#fff;font-weight:400}
@@ -548,7 +557,20 @@ h1,h2,h3{font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;margin:0;col
 .video-facade:hover{border-color:var(--orange)}
 .video-facade>*{position:relative}
 .video-facade .v-brand{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.22em;color:var(--orange2)}
-.video-facade .v-title{display:block;font-family:"Chakra Petch","Segoe UI",sans-serif;font-weight:700;font-size:clamp(21px,3vw,27px);line-height:1.12;text-transform:uppercase;margin-top:8px;max-width:82%}
+.video-facade .v-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-family:"Chakra Petch","Segoe UI",sans-serif;font-weight:700;font-size:clamp(21px,3vw,27px);line-height:1.12;text-transform:uppercase;margin-top:8px;max-width:82%}
+.video-facade .v-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video-facade.has-thumb::before{z-index:1;background:linear-gradient(180deg,rgba(7,10,15,.62),rgba(7,10,15,.08) 42%,rgba(7,10,15,.9) 88%),repeating-linear-gradient(115deg,transparent 0 38px,rgba(0,240,255,.06) 38px 39px)}
+.video-facade.has-thumb>*{z-index:2}
+.video-facade .v-date{position:absolute;top:14px;right:14px;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;color:#fff;background:rgba(7,10,15,.72);border:1px solid rgba(0,240,255,.4);padding:3px 8px}
+.latest-videos{margin-bottom:18px}
+.latest-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.latest-head .sub{margin-bottom:0;max-width:640px}
+.latest-head .btn{padding:9px 16px;font-size:13.5px}
+.latest-status{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12.5px;color:var(--dim);letter-spacing:.05em;margin:14px 0 0}
+.latest-videos .video-grid{grid-template-columns:repeat(3,1fr)}
+.latest-videos .v-title{font-size:clamp(18px,1.8vw,22px);max-width:calc(100% - 72px)}
+@media(max-width:1020px){.latest-videos .video-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.latest-videos .video-grid{grid-template-columns:1fr}}
 .video-facade .v-play{position:absolute;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;border:2px solid var(--orange);background:rgba(255,85,0,.22);display:flex;align-items:center;justify-content:center;font-size:21px;color:#fff}
 .video-facade .v-watch{position:absolute;left:18px;bottom:18px;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.12em;color:var(--cyan)}
 .video-player{aspect-ratio:16/9;border:1px solid var(--line2);clip-path:var(--clip-sm);overflow:hidden;background:#000}
@@ -797,6 +819,20 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
         <p>Os dois raides, as duas incursões e os modos que sustentam o conteúdo final — mecânica de cada chefe, saque exclusivo e, logo abaixo, as DLCs e expansões do jogo.</p>
       </div>
     </div>
+
+    <div class="panel latest-videos" id="latestVideosPanel" data-youtube-source="fallback">
+      <div class="latest-head">
+        <div>
+          <div class="kicker">// Canal DEATHSTROKE</div>
+          <h3 style="margin-top:8px">Vídeos recentes</h3>
+          <p class="sub">Os uploads mais recentes do canal @Deathstroke_PS. Toque em um vídeo para assistir sem sair do terminal.</p>
+        </div>
+        <a class="btn ghost" href="https://www.youtube.com/@Deathstroke_PS" target="_blank" rel="noopener">Abrir canal ↗</a>
+      </div>
+      <div class="video-grid" id="latestVideos"></div>
+      <p class="latest-status" id="latestVideosStatus" aria-live="polite"></p>
+    </div>
+
     <div id="raidList"></div>
 
     <div class="sec-head" style="margin-top:38px">
@@ -987,6 +1023,30 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
 </div>
 
 <script>
+/* =====================================================================
+   YOUTUBE — COLE A CHAVE AQUI (único lugar)
+   ---------------------------------------------------------------------
+   Alexandre: substitua COLE_SUA_CHAVE_AQUI pela sua chave da
+   YouTube Data API v3, mantendo as aspas. Só isso: o site passa a
+   buscar sozinho os vídeos mais recentes do canal @Deathstroke_PS
+   e mostra em "Vídeos recentes", no topo da seção Raides e
+   Conteúdo Final (sem menu novo).
+
+   Sem a chave (ou se a API falhar), nada quebra: o site mantém os
+   vídeos embutidos nos guias, do jeito que está hoje.
+
+   IMPORTANTE — restrinja a chave no Google Cloud antes de publicar:
+   a chave de navegador fica visível no código da página, então ela
+   precisa valer só para este site e só para a API do YouTube.
+   console.cloud.google.com > APIs e serviços > Credenciais >
+   clique na chave > Restrições de aplicativo: "Sites" >
+   adicione:  shd-tactical-terminal.vercel.app/*
+   e em Restrições de API deixe só "YouTube Data API v3".
+   ===================================================================== */
+const YOUTUBE_API_KEY = "COLE_SUA_CHAVE_AQUI";
+const YOUTUBE_CHANNEL_HANDLE = "@Deathstroke_PS";
+const YOUTUBE_MAX_VIDEOS = 6;
+
 /* =====================================================================
    CAMADA DE DADOS — EDITE SOMENTE AQUI PARA ALIMENTAR O SITE
    ---------------------------------------------------------------------
@@ -1268,7 +1328,7 @@ const DADOS = {
         "tips": [
           "Posicione a torreta em altura: ela enxerga a sala inteira.",
           "Atire para manter os acúmulos do Capacitor — build de habilidade também atira.",
-          "Sem Canhão de Vidro para conteúdo novo: troque por Momento Cinético (Kinetic Momentum)."
+          "Sem Canhão de Vidro para conteúdo novo: troque por Impulso Cinético (Kinetic Momentum)."
         ]
       },
       {
@@ -1342,8 +1402,11 @@ const DADOS = {
         "catLabel": "Tanque",
         "name": "Bastião da Fundição (Foundry Bulwark)",
         "diff": "Médio",
-        "mode": "Raid / Incursão",
-        "desc": "A parede do grupo. Escudo na frente, armadura infinita e bônus de dano para quem estiver atrás de você. Ninguém passa.",
+        "mode": "Só Raid — Morozova",
+        "highlight": "★ Só Raid",
+        "desc": "Build só de raid, usada para fazer a Morozova (Iron Horse) com a especialização do Técnico (Technician). Escudo na frente, armadura infinita e bônus de dano para quem estiver atrás de você. Ninguém passa.",
+        "noteLabel": "Observação",
+        "note": "Protótipo não funciona na raid: ele perde o bônus e volta ao valor de uma peça normal, sem vantagem nenhuma, e os aumentos (augments) desligam. Por isso esta build, que é só de raid, não tem protótipo.",
         "ratings": {
           "dano": 38,
           "sobrevivencia": 99,
@@ -1367,8 +1430,8 @@ const DADOS = {
           ],
           [
             "Mochila",
-            "Sistema de Armadura Tardígrado (Tardigrade Armor System)",
-            "Salva o grupo da derrota total com armadura bônus"
+            "Belstone Armory — Protetor (Protector)",
+            "Mochila Belstone com talento Protetor (Protector)"
           ],
           [
             "Luvas",
@@ -1382,9 +1445,9 @@ const DADOS = {
           ]
         ],
         "weapons": [
-          "Liberdade (Liberty) — tiros na cabeça consertam o escudo",
-          "Bons Sonhos (Sweet Dreams) para corpo a corpo e controle",
-          "Pistola é sua arma principal com escudo levantado"
+          "Principal: O Voraz (The Ravenous)",
+          "Secundária: Lexington",
+          "Pistola: Tiro Veloz (Quickstep)"
         ],
         "attrs": [
           "6 núcleos azuis (armadura)",
@@ -1392,13 +1455,14 @@ const DADOS = {
           "Proteção contra efeitos ajuda contra fogo e sangramento"
         ],
         "skills": [
+          "Especialização: Técnico (Technician)",
           "Escudo Bastião (Bulwark Shield) (obrigatório)",
           "Colmeia Reanimadora (Revive Hive) ou Isca (Decoy)"
         ],
         "tips": [
-          "Seu trabalho é posicionamento: fique entre o chefe e o grupo.",
-          "Tiros na cabeça com a Liberdade mantêm o escudo vivo indefinidamente.",
-          "Avise quando a Tardígrado ativar — é a janela para o grupo respirar."
+          "Build só de raid: monte ela para fazer a Morozova (Iron Horse), com a especialização do Técnico (Technician).",
+          "Seu trabalho é posicionamento: fique entre a Morozova e o grupo, com o escudo levantado.",
+          "Mochila Belstone com Protetor (Protector); armas: O Voraz (The Ravenous) de principal, Lexington de secundária e Tiro Veloz (Quickstep) de pistola."
         ]
       },
       {
@@ -1866,8 +1930,11 @@ const DADOS = {
         "catLabel": "Tank",
         "name": "Foundry Bulwark",
         "diff": "Medium",
-        "mode": "Raid / Incursion",
-        "desc": "The group's wall. Shield up front, endless armor and a damage buff for everyone behind you. Nobody gets through.",
+        "mode": "Raid Only — Morozova",
+        "highlight": "★ Raid Only",
+        "desc": "A raid-only build, used for Morozova (Iron Horse) with the Technician specialization. Shield up front, endless armor and a damage buff for everyone behind you. Nobody gets through.",
+        "noteLabel": "Note",
+        "note": "Prototypes don't work in raids: they lose their bonus and go back to the value of a normal piece, with no advantage at all, and augments turn off. That's why this raid-only build has no prototype.",
         "ratings": {
           "dano": 38,
           "sobrevivencia": 99,
@@ -1891,8 +1958,8 @@ const DADOS = {
           ],
           [
             "Backpack",
-            "Tardigrade Armor System",
-            "Saves the group from a wipe with bonus armor"
+            "Belstone Armory — Protector",
+            "Belstone backpack with the Protector talent"
           ],
           [
             "Gloves",
@@ -1906,9 +1973,9 @@ const DADOS = {
           ]
         ],
         "weapons": [
-          "Liberty — headshots repair your shield",
-          "Sweet Dreams for melee and control",
-          "Your sidearm is your main weapon with the shield up"
+          "Primary: Ravenous",
+          "Secondary: Lexington",
+          "Sidearm: Quickstep"
         ],
         "attrs": [
           "6 blue cores (armor)",
@@ -1916,13 +1983,14 @@ const DADOS = {
           "Hazard protection helps against fire and bleed"
         ],
         "skills": [
+          "Specialization: Technician",
           "Bulwark Shield (mandatory)",
           "Revive Hive or Decoy"
         ],
         "tips": [
-          "Your job is positioning: stand between the boss and the group.",
-          "Headshots with Liberty keep the shield alive forever.",
-          "Call out when Tardigrade procs — that's the group's breathing window."
+          "Raid-only build: set it up for Morozova (Iron Horse), with the Technician specialization.",
+          "Your job is positioning: stand between Morozova and the group, shield up.",
+          "Belstone backpack with Protector; weapons: Ravenous primary, Lexington secondary and Quickstep sidearm."
         ]
       },
       {
@@ -2063,6 +2131,9 @@ const DADOS = {
   // em "builds", a chave é o "id" da build: "attrs" = [atributo, teto normal, teto protótipo]
   // por peça, "augments" = [nome, por que nesta build], "exoticSlots" = índices das peças
   // exóticas na lista "gear" da build (0=máscara … 5=joelheiras; exótico não converte).
+  // Build sem entrada aqui não mostra o botão Protótipo. Entrada só com
+  // "noteOnly": true (Bastião/foundry, só raid) mostra o botão no padrão,
+  // mas a janela abre só com a observação ("note" da build): sem protótipo.
   "prototipos": {
     "comum": {
       "pt": {
@@ -2071,7 +2142,8 @@ const DADOS = {
         "closeWindow": "Fechar protótipo",
         "kicker": "// Qualidade protótipo",
         "title": "Versão <span>Protótipo</span> da build",
-        "intro": "Protótipo é a qualidade acima de High-End, nomeado e conjunto: o teto antigo do atributo vira o piso e o novo teto chega a 1,5×. Um atributo já sai no novo máximo e cada peça ganha um augment (nível 1–10, escolhido no ProtoLab). A mesma build, só que empurrada além do limite.",
+        "noteTitle": "<span>Protótipo</span> na raid",
+        "intro": "Protótipo é a qualidade acima de High-End, nomeado e conjunto: o atributo parte do teto antigo e o novo teto chega a 1,5×. Um atributo já sai no novo máximo e cada peça ganha um augment (nível 1–10, escolhido no ProtoLab). A mesma build, só que empurrada além do limite.",
         "protoCol": "Build protótipo",
         "legendProto": "Converte p/ protótipo",
         "legendExotic": "Exótico — não converte",
@@ -2080,7 +2152,7 @@ const DADOS = {
         "staysHead": "Continua como está",
         "howHead": "Como conseguir",
         "how": "Drops e reservas da Escalada (tiers mais altos, rolls melhores) ou converter peça High-End, nomeada ou de conjunto elegível no ProtoLab com um Núcleo de Protótipo. Depois de converter, não dá mais para recalibrar nem otimizar — só o augment e o esquema (schematic) mudam a peça.",
-        "warn": "Em raid, incursão, Zona Cega e Conflito, o protótipo é normalizado para o piso da faixa e os aumentos (augments) desligam. O ganho cheio vale no resto do conteúdo."
+        "warn": "Em raid, incursão, Zona Cega e Conflito, o protótipo perde o bônus e volta ao valor de uma peça normal, sem vantagem nenhuma, e os aumentos (augments) desligam. O ganho cheio vale no resto do conteúdo."
       },
       "en": {
         "button": "◆ Prototype",
@@ -2088,7 +2160,8 @@ const DADOS = {
         "closeWindow": "Close prototype",
         "kicker": "// Prototype quality",
         "title": "<span>Prototype</span> version of the build",
-        "intro": "Prototype is the quality above High-End, Named and Gear Set items: the old attribute cap becomes the floor and the new cap reaches up to 1.5×. One attribute rolls straight to the new maximum and every piece gains an augment (level 1–10, picked in the ProtoLab). The same build, pushed past the limit.",
+        "noteTitle": "<span>Prototype</span> in raids",
+        "intro": "Prototype is the quality above High-End, Named and Gear Set items: attributes start at the old cap and the new cap reaches up to 1.5×. One attribute rolls straight to the new maximum and every piece gains an augment (level 1–10, picked in the ProtoLab). The same build, pushed past the limit.",
         "protoCol": "Prototype build",
         "legendProto": "Converts to prototype",
         "legendExotic": "Exotic — can't convert",
@@ -2097,7 +2170,7 @@ const DADOS = {
         "staysHead": "Stays as it is",
         "howHead": "How to get it",
         "how": "Escalation drops and caches (higher tiers, better rolls), or convert an eligible High-End, Named or Gear Set piece in the ProtoLab with a Prototype Core. Once converted, it can no longer be recalibrated or optimized — only its augment and schematic can change it.",
-        "warn": "In raids, the incursion, the Dark Zone and Conflict, prototypes are normalized to the low end of their range and augments turn off. The full gain applies everywhere else."
+        "warn": "In raids, the incursion, the Dark Zone and Conflict, prototypes lose their bonus and go back to the value of a normal piece, with no advantage at all, and augments turn off. The full gain applies everywhere else."
       }
     },
     "augments": {
@@ -2160,11 +2233,7 @@ const DADOS = {
           "stays": "A máscara Vil (Vile) e a Escorpião (Scorpio) são exóticas e não convertem — conjunto e colete viram protótipo."
         },
         "foundry": {
-          "focus": "Cada núcleo azul protótipo rende até 255 mil de armadura: a parede fica ainda mais grossa, com regeneração e proteção contra efeitos acima do teto antigo.",
-          "attrs": [["Proteção balística", "170 mil", "255 mil"], ["Regeneração de armadura", "4.925", "7.388"], ["Proteção contra efeitos", "10%", "15%"], ["Vida", "18.935", "28.403"]],
-          "augments": [["Quantum", "É aqui que ele vale: com 6 núcleos azuis bate o teto de 95% de resistência por 2s no PvE (60% no PvP), bem na frente do chefe — ainda passa 5% do dano, não é imunidade."], ["Entropy", "Vida extra proporcional à sua armadura gigante."], ["Synesthesia", "Tiros encurtando a recarga do escudo e da colmeia."]],
-          "exoticSlots": [3],
-          "stays": "A mochila Tardígrado e as armas Liberdade (Liberty) e Bons Sonhos (Sweet Dreams) são exóticas e não convertem — conjunto e colete Gila viram protótipo."
+          "noteOnly": true
         },
         "hotshot": {
           "focus": "Dano de tiro na cabeça de rifle de precisão até 166% na arma e 15% por peça de equipamento: o tiro único fica ainda mais definitivo.",
@@ -2218,11 +2287,7 @@ const DADOS = {
           "stays": "The Vile mask and Scorpio are exotic and can't convert — the set and chest become prototype."
         },
         "foundry": {
-          "focus": "Each prototype blue core is worth up to 255k armor: the wall gets even thicker, with armor regen and hazard protection above the old cap.",
-          "attrs": [["Armor", "170k", "255k"], ["Armor regen", "4,925", "7,388"], ["Hazard protection", "10%", "15%"], ["Health", "18,935", "28,403"]],
-          "augments": [["Quantum", "This is where it pays: with 6 blue cores it hits the 95% resistance cap for 2s in PvE (60% in PvP), right in the boss's face — 5% of damage still gets through, it is not immunity."], ["Entropy", "Extra health scaled off your massive armor."], ["Synesthesia", "Shots shortening shield and hive cooldowns."]],
-          "exoticSlots": [3],
-          "stays": "The Tardigrade backpack and the Liberty and Sweet Dreams weapons are exotic and can't convert — the set and Gila chest become prototype."
+          "noteOnly": true
         },
         "hotshot": {
           "focus": "Marksman headshot damage up to 166% on the weapon and 15% per gear piece: the one-shot kill gets even more final.",
@@ -2920,7 +2985,7 @@ const DADOS = {
         "src": "Mundo aberto / reservas de exótico",
         "desc": "Quando um aliado cai, o grupo inteiro ganha armadura bônus. O seguro contra derrota total nas raids e no Lendário.",
         "use": "Tanque e suporte em conteúdo de grupo difícil. Um por grupo basta.",
-        "builds": "Bastião da Fundição, suporte"
+        "builds": "Suporte de raid"
       },
       {
         "name": "Vil (Vile)",
@@ -3082,7 +3147,7 @@ const DADOS = {
         "src": "World drop / exotic caches",
         "desc": "When an ally goes down, the whole group gains bonus armor. The anti-wipe insurance of raids and Legendary.",
         "use": "Tank and support in hard group content. One per group is enough.",
-        "builds": "Foundry Bulwark, support"
+        "builds": "Raid support"
       },
       {
         "name": "Vile",
@@ -3445,6 +3510,10 @@ const DADOS = {
   // VÍDEOS DO CANAL (vira videos.json) — "guia" precisa aparecer no nome da
   // operação em "guias" (ex.: "Dark Hours"); "youtube" é só o ID do vídeo.
   // O player só carrega quando o visitante clica, para não pesar a página.
+  // Estes são os vídeos fixos dos guias e também a reserva da seção
+  // "Vídeos recentes": com a chave da YouTube Data API v3 colada no
+  // topo do script, aquela seção troca esta lista pelos uploads mais
+  // recentes do canal automaticamente.
   "videos": [
     {
       "guia": "Dark Hours",
@@ -3682,6 +3751,8 @@ const DADOS = {
         "videoTitle": "Vídeo do canal DEATHSTROKE",
         "watchHere": "▶ ASSISTIR AQUI",
         "watchYouTube": "Assistir no YouTube ↗",
+        "videosLive": "Atualizado automaticamente a partir do canal @Deathstroke_PS.",
+        "videosFallback": "Seleção de vídeos do canal DEATHSTROKE.",
         "targetAlertOne": "alvo seu está disponível esta semana",
         "targetAlertMany": "alvos seus estão disponíveis esta semana",
         "seeTargets": "Ver meus alvos →"
@@ -3750,6 +3821,8 @@ const DADOS = {
         "videoTitle": "DEATHSTROKE channel video",
         "watchHere": "▶ WATCH HERE",
         "watchYouTube": "Watch on YouTube ↗",
+        "videosLive": "Updated automatically from the @Deathstroke_PS channel.",
+        "videosFallback": "A selection of DEATHSTROKE channel videos.",
         "targetAlertOne": "of your targets is available this week",
         "targetAlertMany": "of your targets are available this week",
         "seeTargets": "See my targets →"
@@ -3790,6 +3863,10 @@ const DADOS = {
       "// Inteligência de campo": "// Field intelligence",
       "Facções em Washington": "Factions in Washington",
       "Nível de ameaça estimado por facção no cenário atual.": "Estimated threat level per faction in the current scenario.",
+      "// Canal DEATHSTROKE": "// DEATHSTROKE channel",
+      "Vídeos recentes": "Latest videos",
+      "Os uploads mais recentes do canal @Deathstroke_PS. Toque em um vídeo para assistir sem sair do terminal.": "The latest uploads from the @Deathstroke_PS channel. Tap a video to watch without leaving the terminal.",
+      "Abrir canal ↗": "Open channel ↗",
       "Mais acessado": "Most visited",
       "Equipamento do Agressor, Fúria do Caçador, curandeiro, habilidade, tanque e mais — peça por peça, com atributos e talentos.": "Striker, Hunter's Fury, healer, skill, tank and more — piece by piece, with attributes and talents.",
       "ABRIR MÓDULO →": "OPEN MODULE →",
@@ -3901,7 +3978,7 @@ function curExotics(){return DADOS["exoticos"][lang]}
 function curAlerts(){return DADOS["hub"]["alertas"][lang]}
 
 function translateStatic(){
-  var skip={prioList:1,buildGrid:1,buildCount:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1,heroKicker:1};
+  var skip={prioList:1,buildGrid:1,buildCount:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1};
   function skipped(n){var el=n.parentElement;while(el){if(el.id&&skip[el.id])return true;if(el.tagName==="SCRIPT"||el.tagName==="STYLE")return true;el=el.parentElement}return false}
   var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
@@ -3946,7 +4023,7 @@ $("#langEn").addEventListener("click",function(){setLang("en")});
 
 /* ================= HELPERS ================= */
 function $(s){return document.querySelector(s)}
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function fmt(n){return Math.round(n).toLocaleString(lang==="en"?"en-US":"pt-BR")}
 
 /* ================= ANIMAÇÕES =================
@@ -4277,10 +4354,12 @@ function protoSVG(b,d){
 /* Janelas flutuantes da build: "Ver configuração completa" e "◆ Protótipo"
    abrem centralizadas na tela (desktop e celular), sem expandir o card. Mutuamente exclusivas: abrir uma fecha a outra. */
 var protoOpenId=null,protoRenderedKey="";
+function hasProto(id){return !!(DADOS["prototipos"]["builds"][lang]&&DADOS["prototipos"]["builds"][lang][id])}
 var loadoutOpenId=null,loadoutRenderedKey="";
 function protoPanelHTML(b){
   var P=DADOS["prototipos"],c=P["comum"][lang],d=P["builds"][lang][b.id];
   if(!d)return "";
+  if(d.noteOnly)return buildNoteHTML(b,"proto-raid-note");
   return '<p class="proto-intro">'+esc(c.intro)+'</p>'+
       '<div class="proto-col is-proto"><h5>'+c.protoCol+'</h5>'+
         '<figure class="proto-visual">'+protoSVG(b,d)+'</figure>'+
@@ -4320,6 +4399,10 @@ function farmBoxHTML(b){
     (farm.cache.length?'<p class="farm-note">'+ui("cacheNote")+'</p>':"")+
   '</div>';
 }
+function buildNoteHTML(b,extraClass){
+  if(!b.note)return "";
+  return '<div class="build-note'+(extraClass?" "+extraClass:"")+'"><b>◆ '+esc(b.noteLabel||"")+'</b> — '+esc(b.note)+'</div>';
+}
 function loadoutPanelHTML(b){
   return '<p class="loadout-desc">'+esc(b.desc)+'</p>'+
     '<div class="ratings">'+ratingHTML(ui("damage"),b.ratings.dano)+ratingHTML(ui("survival"),b.ratings.sobrevivencia,1)+ratingHTML(ui("utility"),b.ratings.utilidade,1)+'</div>'+
@@ -4340,7 +4423,12 @@ function syncLoadoutButtons(){
     btn.textContent=on?ui("closeShort"):ui("viewLoadoutShort");
   });
   var toProto=$("#loadoutToProtoBtn");
-  if(toProto)toProto.textContent=DADOS["prototipos"]["comum"][lang]["button"]+" →";
+  if(toProto){
+    var showProto=!!loadoutOpenId&&hasProto(loadoutOpenId);
+    toProto.textContent=DADOS["prototipos"]["comum"][lang]["button"]+" →";
+    toProto.hidden=!showProto;
+    if(toProto.parentElement)toProto.parentElement.hidden=!showProto;
+  }
 }
 function fillLoadoutFloat(b){
   $("#loadoutFloatKicker").textContent=ui("loadoutKicker");
@@ -4362,8 +4450,9 @@ function syncProtoButtons(){
 }
 function fillProtoFloat(b){
   var c=DADOS["prototipos"]["comum"][lang];
+  var d=DADOS["prototipos"]["builds"][lang][b.id];
   $("#protoFloatKicker").textContent=c.kicker;
-  $("#protoFloatTitle").innerHTML=c.title;
+  $("#protoFloatTitle").innerHTML=(d&&d.noteOnly)?c.noteTitle:c.title;
   $("#protoFloatBuild").textContent=b.name;
   $("#protoFloatClose").setAttribute("aria-label",c.closeWindow);
   $("#protoFloatBody").innerHTML=protoPanelHTML(b);
@@ -4408,7 +4497,7 @@ function syncLoadoutFloatAfterRender(){
 }
 function openProto(id){
   var b=curBuilds().filter(function(x){return x.id===id})[0];
-  if(!b)return;
+  if(!b||!hasProto(id))return;
   closeLoadout();
   protoOpenId=id;
   var panel=$("#protoFloat");
@@ -4434,7 +4523,7 @@ function closeProto(restoreFocus){
 function syncProtoFloatAfterRender(){
   if(!protoOpenId){syncProtoButtons();return}
   var b=curBuilds().filter(function(x){return x.id===protoOpenId})[0];
-  if(!b||!$("#build-"+protoOpenId)){closeProto();return}
+  if(!b||!hasProto(protoOpenId)||!$("#build-"+protoOpenId)){closeProto();return}
   if(protoRenderedKey!==b.id+"|"+lang){
     var body=$("#protoFloatBody"),st=body?body.scrollTop:0;
     fillProtoFloat(b);
@@ -4460,7 +4549,7 @@ function renderBuilds(){
   var list=all.filter(function(b){
     if(buildCat!=="all"&&b.cat!==buildCat)return false;
     if(!q)return true;
-    var hay=norm(b.name+" "+b.catLabel+" "+b.mode+" "+b.desc+" "+
+    var hay=norm(b.name+" "+b.catLabel+" "+b.mode+" "+(b.highlight||"")+" "+b.desc+" "+(b.note||"")+" "+
       b.gear.map(function(g){return g[1]}).join(" ")+" "+
       b.weapons.join(" ")+" "+b.skills.join(" "));
     return q.split(" ").every(function(w){return hay.indexOf(w)>-1});
@@ -4475,8 +4564,10 @@ function renderBuilds(){
   $("#buildGrid").innerHTML=list.map(function(b){
     var farm=buildFarm(b),hasTarget=buildHasTarget(b);
     var protoOpen=protoOpenId===b.id,loadoutOpen=loadoutOpenId===b.id;
-    return '<article class="panel build" id="build-'+b.id+'">'+
-      '<div class="build-top"><div class="tags"><span class="tag cat-'+b.cat+'">'+b.catLabel+'</span>'+
+    return '<article class="panel build'+(b.highlight?" raid-only":"")+'" id="build-'+b.id+'">'+
+      '<div class="build-top"><div class="tags">'+
+      (b.highlight?'<span class="tag raid-only">'+esc(b.highlight)+'</span>':"")+
+      '<span class="tag cat-'+b.cat+'">'+b.catLabel+'</span>'+
       '<span class="tag">'+b.mode+'</span><span class="tag" title="'+ui("difficulty")+'">'+b.diff+'</span>'+
       (farm.direct.length?'<span class="tag green">◎ '+ui("farmable")+'</span>':"")+
       (hasTarget?'<span class="tag gold">◎ '+ui("yourTarget")+'</span>':"")+'</div>'+
@@ -4488,8 +4579,8 @@ function renderBuilds(){
       '</div>'+
       '<div class="build-foot">'+
         '<button class="btn loadout" data-toggle="'+b.id+'" aria-expanded="'+loadoutOpen+'" aria-controls="loadoutFloat" aria-label="'+ui("viewLoadout")+' — '+esc(b.name)+'">'+(loadoutOpen?ui("closeShort"):ui("viewLoadoutShort"))+'</button>'+
-        '<button class="btn proto" data-proto="'+b.id+'" aria-expanded="'+protoOpen+'" aria-controls="protoFloat">'+
-          (protoOpen?"◆ "+ui("closeShort"):DADOS["prototipos"]["comum"][lang]["button"])+'</button>'+
+        (hasProto(b.id)?'<button class="btn proto" data-proto="'+b.id+'" aria-expanded="'+protoOpen+'" aria-controls="protoFloat">'+
+          (protoOpen?"◆ "+ui("closeShort"):DADOS["prototipos"]["comum"][lang]["button"])+'</button>':"")+
         '<div class="build-utils">'+
           '<button class="mini-btn target'+(hasTarget?" on":"")+'" data-target-toggle="'+esc(b.name)+'">'+(hasTarget?"◎ "+ui("targetOn"):"＋ "+ui("targetAdd"))+'</button>'+
           '<button class="mini-btn" data-copy="'+b.id+'" title="'+ui("copySummary")+'">'+ui("copyShort")+'</button>'+
@@ -4520,6 +4611,7 @@ function renderBuilds(){
       var b=curBuilds().filter(function(x){return x.id===btn.dataset.copy})[0];
       var farm=buildFarm(b);
       var txt="Build: "+b.name+" ("+b.catLabel+" — "+b.mode+")\n"+
+        (b.note?(b.noteLabel||"")+": "+b.note+"\n":"")+
         b.gear.map(function(g){return g[0]+": "+g[1]}).join("\n")+
         "\n"+ui("weapons")+": "+b.weapons.join(" | ")+
         "\n"+ui("skills")+": "+b.skills.join(" + ")+
@@ -4552,6 +4644,122 @@ $("#buildSearchClear").addEventListener("click",function(){
   buildQuery="";$("#buildSearch").value="";renderInstant(renderBuilds);$("#buildSearch").focus();
 });
 
+/* ================= VÍDEOS DO CANAL (YouTube Data API v3) =================
+   Com a chave colada no topo do script (YOUTUBE_API_KEY), busca os
+   uploads mais recentes do canal e mostra em "Vídeos recentes", no
+   topo da seção Raides e Conteúdo Final (sem menu novo). Sem chave,
+   com erro ou sem vídeos públicos, mantém a reserva: os vídeos fixos
+   de DADOS["videos"], os mesmos embutidos nos guias. Os guias nunca
+   mudam — a API alimenta só aquela seção.
+   Custo de cota: 2 unidades por visita (channels + playlistItems),
+   bem abaixo do limite gratuito diário. */
+var latestApiVideos=null;
+function videoCardHTML(v){
+  var thumb=v.thumb&&/^https:\/\/i\.ytimg\.com\//.test(v.thumb)?v.thumb:"";
+  var dateLabel="";
+  if(v.publishedAt){
+    var d=new Date(v.publishedAt);
+    if(!isNaN(d.getTime()))dateLabel=d.toLocaleDateString(lang==="en"?"en-US":"pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"});
+  }
+  return '<div class="video-card">'+
+    '<button class="video-facade'+(thumb?" has-thumb":"")+'" data-video="'+esc(v.id)+'" data-title="'+esc(v.title)+'" aria-label="'+esc(v.title)+'">'+
+      (thumb?'<img class="v-thumb" src="'+esc(thumb)+'" alt="" loading="lazy">':"")+
+      '<span class="v-brand">DEATHSTROKE // PS5</span>'+
+      (dateLabel?'<span class="v-date">'+esc(dateLabel)+'</span>':"")+
+      '<span class="v-title">'+esc(v.title)+'</span>'+
+      '<span class="v-watch">'+ui("watchHere")+'</span>'+
+      '<span class="v-play" aria-hidden="true">▶</span>'+
+    '</button>'+
+    '<div class="video-player" hidden></div>'+
+    '<a class="video-link" href="https://www.youtube.com/watch?v='+esc(v.id)+'" target="_blank" rel="noopener">'+ui("watchYouTube")+'</a>'+
+  '</div>';
+}
+function renderLatestVideos(){
+  var box=$("#latestVideos");
+  if(!box)return;
+  var live=!!(latestApiVideos&&latestApiVideos.length);
+  var items=live?latestApiVideos:(DADOS["videos"]||[]).map(function(v){
+    return {id:v.youtube,title:(v.titulo&&(v.titulo[lang]||v.titulo.pt))||"",thumb:"",publishedAt:""};
+  });
+  box.innerHTML=items.map(videoCardHTML).join("");
+  var panel=$("#latestVideosPanel");
+  if(panel)panel.setAttribute("data-youtube-source",live?"api":"fallback");
+  var status=$("#latestVideosStatus");
+  if(status)status.textContent=live?ui("videosLive"):ui("videosFallback");
+}
+function ytFetchJson(url){
+  var controller=("AbortController" in window)?new AbortController():null;
+  var timer=controller?setTimeout(function(){controller.abort()},8000):null;
+  return fetch(url,controller?{signal:controller.signal}:undefined).then(function(res){
+    if(timer)clearTimeout(timer);
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    return res.json();
+  }).catch(function(err){
+    if(timer)clearTimeout(timer);
+    throw err;
+  });
+}
+function loadLatestVideos(){
+  var key=String(YOUTUBE_API_KEY||"").trim();
+  if(!key||key.indexOf("COLE_SUA_CHAVE")>-1||!("fetch" in window))return;
+  var base="https://www.googleapis.com/youtube/v3/";
+  var max=Math.max(1,Math.min(12,YOUTUBE_MAX_VIDEOS||6));
+  ytFetchJson(base+"channels?part=contentDetails&forHandle="+
+      encodeURIComponent(YOUTUBE_CHANNEL_HANDLE)+"&key="+encodeURIComponent(key))
+    .then(function(data){
+      var item=data&&data.items&&data.items[0];
+      var uploads=item&&item.contentDetails&&item.contentDetails.relatedPlaylists&&
+        item.contentDetails.relatedPlaylists.uploads;
+      if(!uploads)throw new Error("canal não encontrado");
+      return ytFetchJson(base+"playlistItems?part=snippet,status&maxResults="+max+
+        "&playlistId="+encodeURIComponent(uploads)+"&key="+encodeURIComponent(key));
+    })
+    .then(function(data){
+      var items=((data&&data.items)||[]).map(function(it){
+        var sn=it.snippet||{};
+        var id=sn.resourceId&&sn.resourceId.videoId;
+        var thumbs=sn.thumbnails||{};
+        var thumb=(thumbs.maxres||thumbs.high||thumbs.medium||thumbs.default||{}).url||"";
+        return {
+          id:id||"",
+          title:sn.title||"",
+          publishedAt:sn.publishedAt||"",
+          thumb:thumb,
+          privacy:it.status&&it.status.privacyStatus
+        };
+      }).filter(function(v){
+        return /^[A-Za-z0-9_-]{6,20}$/.test(v.id)&&v.title&&
+          v.title!=="Private video"&&v.title!=="Deleted video"&&
+          (!v.privacy||v.privacy==="public");
+      });
+      if(!items.length)throw new Error("sem vídeos públicos");
+      latestApiVideos=items;
+      renderLatestVideos();
+    })
+    .catch(function(err){
+      /* Falha graciosa: seção e guias seguem com os vídeos embutidos.
+         Nunca registrar a URL da requisição — ela contém a chave. */
+      if(window.console&&console.warn)console.warn("[SHD] YouTube API indisponível ("+(err&&err.message?err.message:"erro")+"). Mantendo os vídeos embutidos.");
+    });
+}
+/* Player sob demanda, por delegação: vale para os guias e para a
+   seção "Vídeos recentes",
+   inclusive cards que a API trocar depois. */
+document.addEventListener("click",function(e){
+  var facade=e.target.closest?e.target.closest("[data-video]"):null;
+  if(!facade)return;
+  var card=facade.closest(".video-card");
+  if(!card)return;
+  var player=card.querySelector(".video-player");
+  player.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+
+    encodeURIComponent(facade.dataset.video)+'?autoplay=1&rel=0" title="'+
+    esc(facade.dataset.title)+'" loading="lazy" '+
+    'sandbox="allow-scripts allow-same-origin allow-popups allow-presentation" '+
+    'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  facade.hidden=true;
+  player.hidden=false;
+});
+
 /* ================= RAIDS ================= */
 function renderRaids(){
 var existing=document.querySelectorAll(".raid");
@@ -4566,17 +4774,7 @@ $("#raidList").innerHTML=curRaids().map(function(r,i){
   if(videos.length){
     videoHTML='<div class="video-wrap"><h4>▶ '+ui("videoTitle")+'</h4><div class="video-grid">'+
       videos.map(function(v){
-        var title=v.titulo[lang]||v.titulo.pt;
-        return '<div class="video-card">'+
-          '<button class="video-facade" data-video="'+esc(v.youtube)+'" data-title="'+esc(title)+'" aria-label="'+esc(title)+'">'+
-            '<span class="v-brand">DEATHSTROKE // PS5</span>'+
-            '<span class="v-title">'+esc(title)+'</span>'+
-            '<span class="v-watch">'+ui("watchHere")+'</span>'+
-            '<span class="v-play" aria-hidden="true">▶</span>'+
-          '</button>'+
-          '<div class="video-player" hidden></div>'+
-          '<a class="video-link" href="https://www.youtube.com/watch?v='+esc(v.youtube)+'" target="_blank" rel="noopener">'+ui("watchYouTube")+'</a>'+
-        '</div>';
+        return videoCardHTML({id:v.youtube,title:v.titulo[lang]||v.titulo.pt,thumb:"",publishedAt:""});
       }).join("")+'</div></div>';
   }
   return '<article class="panel raid'+(openIdx[i]?" open":"")+'">'+
@@ -4608,19 +4806,7 @@ document.querySelectorAll("[data-raid]").forEach(function(btn){
     }
   });
 });
-document.querySelectorAll("[data-video]").forEach(function(facade){
-  facade.addEventListener("click",function(){
-    var card=facade.closest(".video-card");
-    var player=card.querySelector(".video-player");
-    player.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+
-      encodeURIComponent(facade.dataset.video)+'?autoplay=1&rel=0" title="'+
-      esc(facade.dataset.title)+'" loading="lazy" '+
-      'sandbox="allow-scripts allow-same-origin allow-popups allow-presentation" '+
-      'allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-    facade.hidden=true;
-    player.hidden=false;
-  });
-});
+renderLatestVideos();
 renderDlcs();
 armReveals();
 }
@@ -4638,6 +4824,7 @@ function renderDlcs(){
   }).join("");
 }
 renderRaids();
+loadLatestVideos();
 
 /* ================= ARSENAL ================= */
 var exoType="all",exoQuery="";

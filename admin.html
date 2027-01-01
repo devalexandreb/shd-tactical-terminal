@@ -127,8 +127,10 @@
   .toolbar select{flex:0 1 190px;width:auto}
   .item-list{display:flex;flex-direction:column;gap:10px}
   .item-list.scroll{max-height:640px;overflow-y:auto;padding-right:2px}
+  /* sem isto, a lista com rolagem encolhe os cards e o texto secundário vaza atrás do card seguinte */
+  .item-list>*{flex:0 0 auto}
   .item-card{
-    text-align:left;width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);
+    text-align:left;width:100%;height:auto;background:var(--bg2);border:1px solid var(--line);color:var(--txt);
     border-radius:10px;padding:13px 14px;display:block;
   }
   .item-card:hover{border-color:var(--line2)}

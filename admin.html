@@ -1,0 +1,1491 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>SHD Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+  :root{
+    --bg:#0b0d0e; --bg2:#101314; --panel:#15191b; --panel2:#1a1f21;
+    --line:#2b3235; --line2:#3a4246;
+    --txt:#e8ecec; --mut:#9aa6a8; --dim:#6f7c7f;
+    --org:#e86a17; --org2:#ff8438; --org-soft:rgba(232,106,23,.14);
+    --ok:#57c98a; --bad:#e5534b; --amber:#e8b93e;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:"Rajdhani",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.45;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    background-image:
+      linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+    background-size:44px 44px;
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;min-height:42px}
+  input,select,textarea{
+    width:100%;min-height:44px;background:#0d1011;border:1px solid var(--line2);
+    border-radius:8px;padding:10px 12px;outline:none;color-scheme:dark;
+  }
+  textarea{min-height:96px;resize:vertical;line-height:1.4}
+  input:focus,select:focus,textarea:focus{border-color:var(--org);box-shadow:0 0 0 3px var(--org-soft)}
+  label{display:block;font-weight:600;letter-spacing:.02em;margin:0 0 6px}
+  .hint{color:var(--mut);font-size:14.5px;margin-top:6px}
+  .mono{font-family:"Share Tech Mono",ui-monospace,monospace}
+  [hidden]{display:none!important}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:1px solid var(--line2);background:var(--panel2);color:var(--txt);
+    border-radius:8px;padding:9px 16px;font-weight:700;letter-spacing:.03em;
+    text-transform:uppercase;font-size:15px;transition:border-color .15s,background .15s;
+  }
+  .btn:hover{border-color:var(--org)}
+  .btn.primary{background:var(--org);border-color:var(--org);color:#140a03}
+  .btn.primary:hover{background:var(--org2)}
+  .btn.danger{background:transparent;border-color:#5c2b28;color:#ff8a80}
+  .btn.danger:hover{border-color:var(--bad);background:rgba(229,83,75,.1)}
+  .btn.ghost{background:transparent}
+  .btn.small{min-height:38px;padding:6px 12px;font-size:14px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  .tag{
+    display:inline-block;padding:2px 9px;border:1px solid rgba(232,106,23,.55);
+    color:var(--org2);border-radius:999px;font-size:13px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  }
+  .tag.grey{border-color:var(--line2);color:var(--mut)}
+
+  .login-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px 16px 40px}
+  .login-card{
+    width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);
+    border-top:3px solid var(--org);border-radius:14px;padding:28px 24px 24px;
+    box-shadow:0 24px 60px rgba(0,0,0,.55);
+  }
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .brand-mark{
+    width:44px;height:44px;flex:0 0 44px;border:2px solid var(--org);border-radius:10px;
+    display:grid;place-items:center;color:var(--org2);font-weight:700;font-size:20px;
+    font-family:"Share Tech Mono",monospace;background:var(--org-soft);
+  }
+  .brand h1{font-size:27px;line-height:1.05;margin:0;letter-spacing:.04em;text-transform:uppercase}
+  .brand h1 span{color:var(--org2)}
+  .brand p{margin:2px 0 0;color:var(--mut);font-size:15px}
+  .field{margin-bottom:16px}
+  .login-card .btn.primary{width:100%;min-height:50px;font-size:16px}
+  .form-error{color:#ff8a80;min-height:22px;margin:10px 0 0;font-weight:600}
+  .login-foot{color:var(--dim);font-size:14.5px;text-align:center;margin:16px 0 0}
+
+  .topbar{
+    position:sticky;top:0;z-index:20;background:rgba(11,13,14,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .topbar .brand-mark{width:38px;height:38px;flex-basis:38px;font-size:17px;border-radius:8px}
+  .topbar h1{font-size:21px;margin:0;letter-spacing:.05em;text-transform:uppercase;line-height:1.1}
+  .topbar h1 span{color:var(--org2)}
+  .topbar .sub{color:var(--mut);font-size:14px;line-height:1.2}
+  .topbar .spacer{flex:1}
+  .save-state{color:var(--mut);font-size:14px;display:flex;align-items:center;gap:7px;max-width:100%}
+  .save-state span:last-child{overflow-wrap:anywhere}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:0 0 9px}
+  .dot.busy{background:var(--amber)}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 56px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:0}
+  .stat .num{font-size:30px;font-weight:700;line-height:1;color:var(--org2)}
+  .stat .num.small-num{font-size:18px;padding-top:8px;overflow-wrap:anywhere}
+  .stat .lbl{color:var(--mut);font-size:14px;text-transform:uppercase;letter-spacing:.07em;margin-top:4px}
+  @media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tab{
+    border:1px solid var(--line2);background:var(--panel);border-radius:8px;color:var(--txt);
+    padding:9px 18px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:15px;
+  }
+  .tab[aria-selected="true"]{background:var(--org);border-color:var(--org);color:#140a03}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .panel h2{margin:0 0 4px;font-size:23px;text-transform:uppercase;letter-spacing:.04em}
+  .panel .desc{color:var(--mut);margin:0 0 16px}
+
+  .split{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:900px){.split{grid-template-columns:minmax(300px,5fr) 7fr;align-items:start}}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .toolbar .grow{flex:1 1 160px}
+  .toolbar select{flex:0 1 190px;width:auto}
+  .item-list{display:flex;flex-direction:column;gap:10px}
+  .item-list.scroll{max-height:640px;overflow-y:auto;padding-right:2px}
+  .item-card{
+    text-align:left;width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);
+    border-radius:10px;padding:13px 14px;display:block;
+  }
+  .item-card:hover{border-color:var(--line2)}
+  .item-card.active{border-color:var(--org);box-shadow:inset 3px 0 0 var(--org)}
+  .item-card .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+  .item-card h3{margin:0;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+  .item-card p{margin:6px 0 0;color:var(--mut);font-size:15px;overflow-wrap:anywhere}
+  .empty{border:1px dashed var(--line2);border-radius:10px;padding:26px 16px;text-align:center;color:var(--mut)}
+  .empty strong{color:var(--txt);display:block;font-size:18px;margin-bottom:4px}
+
+  .form-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.form-grid.two{grid-template-columns:1fr 1fr}.form-grid.three{grid-template-columns:1fr 1fr 1fr}}
+  .form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .form-actions .spacer{flex:1}
+  .section-title{font-size:17px;text-transform:uppercase;letter-spacing:.06em;color:var(--org2);margin:22px 0 10px}
+  .lang-toggle{display:flex;gap:8px;margin-bottom:16px}
+  .lang-toggle .tab{padding:7px 16px;font-size:14px}
+
+  .json-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .json-box{min-height:180px;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:13.5px}
+  .file-label{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;
+    border:1px solid var(--line2);background:var(--panel2);border-radius:8px;padding:9px 16px;
+    font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-size:15px;cursor:pointer;margin:0;
+  }
+  .file-label:hover{border-color:var(--org)}
+  .file-label input{position:absolute;opacity:0;width:1px;height:1px;min-height:1px}
+  .upload-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .upload-label{position:relative;flex:1 1 170px}
+  .upload-label.busy{opacity:.55;pointer-events:none}
+  .img-preview{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0d1011;margin-bottom:10px}
+  .img-preview img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .img-status.ok{color:var(--ok);font-weight:600}
+  .img-status.err{color:#ff8a80;font-weight:600}
+
+  .loading{padding:60px 16px;text-align:center;color:var(--mut);font-size:18px}
+  .modal-back{
+    position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;
+    display:flex;align-items:center;justify-content:center;padding:18px;
+  }
+  .modal{
+    width:100%;max-width:430px;background:var(--panel);border:1px solid var(--line2);
+    border-top:3px solid var(--bad);border-radius:12px;padding:22px;
+  }
+  .modal h2{margin:0 0 8px;font-size:22px}
+  .modal p{color:var(--mut);margin:0 0 18px;overflow-wrap:anywhere}
+  .modal .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:#1d2426;border:1px solid var(--org);color:var(--txt);border-radius:10px;
+    padding:12px 18px;font-weight:700;z-index:60;max-width:calc(100vw - 32px);text-align:center;
+    transition:opacity .2s,transform .2s;box-shadow:0 14px 40px rgba(0,0,0,.5);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="loginView" class="login-wrap" hidden>
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">◆</div>
+      <div>
+        <h1>SHD <span>Admin</span></h1>
+        <p>Painel do SHD Tactical Terminal</p>
+      </div>
+    </div>
+    <div class="field">
+      <label for="loginEmail">E-mail</label>
+      <input id="loginEmail" type="email" placeholder="seu@email.com" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="loginPass">Senha</label>
+      <input id="loginPass" type="password" placeholder="Sua senha" autocomplete="current-password" required>
+    </div>
+    <button type="submit" id="btnLogin" class="btn primary">Entrar no painel</button>
+    <p id="loginError" class="form-error" role="alert"></p>
+    <p class="login-foot">Acesso só para o administrador do site.</p>
+  </form>
+</section>
+
+<div id="bootView" class="loading">Conectando ao banco…</div>
+
+<!-- ============ PAINEL ============ -->
+<div id="panelView" hidden>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand-mark" aria-hidden="true">◆</div>
+      <div>
+        <h1>SHD <span>Admin</span></h1>
+        <div class="sub">Builds, arsenal e loot da semana</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="save-state"><span id="saveDot" class="dot"></span><span id="saveText">Conectado ao banco</span></div>
+      <button type="button" id="btnReload" class="btn ghost small">Recarregar</button>
+      <button type="button" id="btnLogout" class="btn ghost small">Sair</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="num" id="statBuilds">–</div><div class="lbl">Builds</div></div>
+      <div class="stat"><div class="num" id="statArsenal">–</div><div class="lbl">Itens do arsenal</div></div>
+      <div class="stat"><div class="num small-num" id="statLoot">–</div><div class="lbl">Loot da semana</div></div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Seções do painel">
+      <button type="button" class="tab" role="tab" id="tab-builds" aria-selected="true" data-tab="builds">Builds</button>
+      <button type="button" class="tab" role="tab" id="tab-arsenal" aria-selected="false" data-tab="arsenal">Arsenal</button>
+      <button type="button" class="tab" role="tab" id="tab-loot" aria-selected="false" data-tab="loot">Loot da semana</button>
+      <button type="button" class="tab" role="tab" id="tab-json" aria-selected="false" data-tab="json">Exportar / Importar</button>
+    </nav>
+
+    <!-- ===== BUILDS ===== -->
+    <section id="view-builds" role="tabpanel" aria-labelledby="tab-builds">
+      <div class="split">
+        <div class="panel">
+          <h2>Builds</h2>
+          <p class="desc">Toque numa build para editar, ou crie uma nova.</p>
+          <div class="toolbar">
+            <div class="grow">
+              <label class="hint" for="buildSearch" style="margin:0 0 4px">Buscar</label>
+              <input id="buildSearch" type="search" placeholder="Nome, arma, peça…">
+            </div>
+            <div>
+              <label class="hint" for="buildFilter" style="margin:0 0 4px">Categoria</label>
+              <select id="buildFilter">
+                <option value="">Todas</option>
+                <option value="dps">DPS</option>
+                <option value="tank">Tanque</option>
+                <option value="skill">Habilidade</option>
+                <option value="healer">Médico / Suporte</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" id="btnNewBuild" class="btn primary" style="width:100%;margin-bottom:12px">+ Nova build</button>
+          <div id="buildList" class="item-list"></div>
+        </div>
+
+        <form id="buildForm" class="panel" autocomplete="off">
+          <h2 id="buildFormTitle">Editar build</h2>
+          <p class="desc">Salvar grava direto no banco. O site lê daí.</p>
+
+          <div class="form-grid two">
+            <div>
+              <label for="bName">Nome da build *</label>
+              <input id="bName" type="text">
+            </div>
+            <div>
+              <label for="bCategory">Categoria</label>
+              <select id="bCategory">
+                <option value="dps">DPS</option>
+                <option value="tank">Tanque</option>
+                <option value="skill">Habilidade</option>
+                <option value="healer">Médico / Suporte</option>
+              </select>
+            </div>
+            <div>
+              <label for="bMode">Onde usar</label>
+              <input id="bMode" type="text" placeholder="Ex.: Raid / Lendário">
+            </div>
+            <div>
+              <label for="bDiff">Dificuldade</label>
+              <select id="bDiff">
+                <option>Fácil</option><option>Médio</option><option>Difícil</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-top:14px">
+            <div>
+              <label for="bDesc">Descrição</label>
+              <textarea id="bDesc" style="min-height:76px"></textarea>
+            </div>
+            <div>
+              <label for="bWeapons">Armas</label>
+              <textarea id="bWeapons"></textarea>
+              <p class="hint">Uma arma por linha.</p>
+            </div>
+            <div>
+              <label for="bGear">Peças do conjunto</label>
+              <textarea id="bGear" style="min-height:150px"></textarea>
+              <p class="hint">Uma peça por linha, neste formato: <span class="mono">Máscara | Nome da peça | Observação</span></p>
+            </div>
+            <div>
+              <label for="bSkills">Habilidades</label>
+              <textarea id="bSkills" style="min-height:66px"></textarea>
+              <p class="hint">Uma por linha.</p>
+            </div>
+            <div>
+              <label for="bAttrs">Atributos</label>
+              <textarea id="bAttrs" style="min-height:76px"></textarea>
+              <p class="hint">Um por linha.</p>
+            </div>
+            <div>
+              <label for="bTips">Dicas</label>
+              <textarea id="bTips" style="min-height:96px"></textarea>
+              <p class="hint">Uma dica por linha.</p>
+            </div>
+          </div>
+
+          <p class="section-title">Notas da build (0 a 100)</p>
+          <div class="form-grid three">
+            <div><label for="bRateDano">Dano</label><input id="bRateDano" type="number" min="0" max="100"></div>
+            <div><label for="bRateSob">Sobrevivência</label><input id="bRateSob" type="number" min="0" max="100"></div>
+            <div><label for="bRateUti">Utilidade</label><input id="bRateUti" type="number" min="0" max="100"></div>
+          </div>
+
+          <p class="section-title">Foto e selo</p>
+          <div class="form-grid two">
+            <div>
+              <label for="bImage">Foto da build</label>
+              <div id="bImagePreview" class="img-preview" hidden>
+                <img id="bImagePreviewImg" alt="Prévia da foto da build">
+              </div>
+              <div class="upload-row">
+                <label class="file-label upload-label" id="bImageUploadLabel">
+                  <span id="bImageUploadText">⬆ Enviar imagem</span>
+                  <input id="bImageFile" type="file" accept="image/*" aria-label="Escolher imagem da build">
+                </label>
+                <button type="button" id="bImageClear" class="btn ghost small" hidden>Remover</button>
+              </div>
+              <input id="bImage" type="text" placeholder="…ou cole o link da imagem aqui">
+              <p class="hint img-status" id="bImageStatus">Envie do celular ou do PC, ou cole um link. Depois toque em “Salvar no banco”.</p>
+            </div>
+            <div>
+              <label for="bHighlight">Selo em destaque</label>
+              <input id="bHighlight" type="text" placeholder="Ex.: ★ Só Raid (vazio = sem selo)">
+            </div>
+            <div>
+              <label for="bImageCaption">Legenda da foto</label>
+              <input id="bImageCaption" type="text">
+            </div>
+            <div>
+              <label for="bImageAlt">Texto da foto (acessibilidade)</label>
+              <input id="bImageAlt" type="text">
+            </div>
+          </div>
+          <div class="form-grid" style="margin-top:14px">
+            <div>
+              <label for="bNote">Observação em destaque</label>
+              <textarea id="bNote" style="min-height:66px" placeholder="Ex.: Protótipo não funciona na raid… (vazio = sem observação)"></textarea>
+            </div>
+          </div>
+
+          <p id="buildError" class="form-error" role="alert"></p>
+          <div class="form-actions">
+            <button type="submit" id="btnSaveBuild" class="btn primary">Salvar no banco</button>
+            <button type="button" id="btnDuplicateBuild" class="btn">Duplicar</button>
+            <div class="spacer"></div>
+            <button type="button" id="btnDeleteBuild" class="btn danger">Excluir</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== ARSENAL ===== -->
+    <section id="view-arsenal" role="tabpanel" aria-labelledby="tab-arsenal" hidden>
+      <div class="split">
+        <div class="panel">
+          <h2>Arsenal</h2>
+          <p class="desc">Armas, marcas e conjuntos. Toque num item para editar.</p>
+          <div class="toolbar">
+            <div class="grow">
+              <label class="hint" for="arsSearch" style="margin:0 0 4px">Buscar</label>
+              <input id="arsSearch" type="search" placeholder="Nome do item…">
+            </div>
+            <div>
+              <label class="hint" for="arsFilter" style="margin:0 0 4px">Tipo</label>
+              <select id="arsFilter">
+                <option value="">Todos</option>
+                <option value="base">Armas base</option>
+                <option value="nomeadas">Armas nomeadas</option>
+                <option value="equipNomeados">Equip. nomeados</option>
+                <option value="marcas">Marcas</option>
+                <option value="conjuntos">Conjuntos</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" id="btnNewArs" class="btn primary" style="width:100%;margin-bottom:12px">+ Novo item</button>
+          <p class="hint" id="arsCount" style="margin:0 0 10px"></p>
+          <div id="arsList" class="item-list scroll"></div>
+        </div>
+
+        <form id="arsForm" class="panel" autocomplete="off">
+          <h2>Editar item</h2>
+          <p class="desc">Salvar grava direto no banco.</p>
+          <div class="form-grid two">
+            <div>
+              <label for="aName">Nome *</label>
+              <input id="aName" type="text">
+            </div>
+            <div>
+              <label for="aType">Tipo</label>
+              <select id="aType">
+                <option value="base">Arma base</option>
+                <option value="nomeadas">Arma nomeada</option>
+                <option value="equipNomeados">Equipamento nomeado</option>
+                <option value="marcas">Marca</option>
+                <option value="conjuntos">Conjunto</option>
+              </select>
+            </div>
+            <div>
+              <label for="aAlt">Nome em inglês</label>
+              <input id="aAlt" type="text" placeholder="Ex.: Shield Splinterer">
+            </div>
+            <div>
+              <label for="aKind">Classe / peça</label>
+              <input id="aKind" type="text" placeholder="Ex.: Rifle de assalto, Máscara…">
+            </div>
+            <div>
+              <label for="aTalent">Talento (armas nomeadas)</label>
+              <input id="aTalent" type="text">
+            </div>
+            <div>
+              <label for="aBrand">Marca (equip. nomeados)</label>
+              <input id="aBrand" type="text">
+            </div>
+            <div>
+              <label for="aFocus">Foco (conjuntos)</label>
+              <input id="aFocus" type="text" placeholder="Ex.: Efeitos de Status">
+            </div>
+          </div>
+          <p class="hint">Campo que não se aplica ao tipo pode ficar vazio.</p>
+          <p id="arsError" class="form-error" role="alert"></p>
+          <div class="form-actions">
+            <button type="submit" id="btnSaveArs" class="btn primary">Salvar no banco</button>
+            <div class="spacer"></div>
+            <button type="button" id="btnDeleteArs" class="btn danger">Excluir</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== LOOT ===== -->
+    <section id="view-loot" role="tabpanel" aria-labelledby="tab-loot" hidden>
+      <form id="lootForm" class="panel" autocomplete="off">
+        <h2>Loot da semana</h2>
+        <p class="desc">Edite em português e em inglês (botões abaixo) e salve. Salvar grava direto no banco.</p>
+
+        <div class="form-grid two">
+          <div>
+            <label for="lootResetDate">Data do reset (terça, 08:00 UTC)</label>
+            <input id="lootResetDate" type="datetime-local">
+            <p class="hint">É a data que identifica a semana no banco.</p>
+          </div>
+          <div>
+            <label>Semana nova</label>
+            <button type="button" id="btnNewWeek" class="btn" style="width:100%">+ Criar semana seguinte (copia esta)</button>
+            <p class="hint">Copia o loot atual para a semana que vem. Depois é só ajustar e salvar.</p>
+          </div>
+        </div>
+
+        <p class="section-title">Idioma</p>
+        <div class="lang-toggle" role="group" aria-label="Idioma do loot">
+          <button type="button" class="tab" id="langPt" aria-selected="true">Português</button>
+          <button type="button" class="tab" id="langEn" aria-selected="false">English</button>
+        </div>
+
+        <div class="form-grid two">
+          <div>
+            <label for="lSemana">Semana (texto)</label>
+            <input id="lSemana" type="text" placeholder="Ex.: 29/12/2026 a 04/01/2027">
+          </div>
+          <div>
+            <label for="lAtualizado">Atualizado em (texto)</label>
+            <input id="lAtualizado" type="text" placeholder="Ex.: 30/12/2026">
+          </div>
+          <div>
+            <label for="lTitulo">Título</label>
+            <input id="lTitulo" type="text">
+          </div>
+          <div>
+            <label for="lAguardando">Texto “aguardando atualização”</label>
+            <input id="lAguardando" type="text">
+          </div>
+        </div>
+        <div class="form-grid" style="margin-top:14px">
+          <div>
+            <label for="lDescricao">Descrição</label>
+            <textarea id="lDescricao" style="min-height:66px"></textarea>
+          </div>
+          <div>
+            <label for="lMissoes">Missões da Escalada e loot do dia</label>
+            <textarea id="lMissoes" style="min-height:130px"></textarea>
+            <p class="hint">Uma por linha: <span class="mono">Missão | Loot selecionado</span> — acrescente <span class="mono">| prioridade</span> no fim para destacar.</p>
+          </div>
+          <div>
+            <label for="lDestaques">Destaques dos vendedores</label>
+            <textarea id="lDestaques" style="min-height:130px"></textarea>
+            <p class="hint">Um por linha: <span class="mono">Item | Observação</span></p>
+          </div>
+          <div class="form-grid two">
+            <div>
+              <label for="lCachesSem">Caches do vendedor semanal</label>
+              <textarea id="lCachesSem" style="min-height:66px"></textarea>
+              <p class="hint">Um por linha: <span class="mono">Cache | Conteúdo</span></p>
+            </div>
+            <div>
+              <label for="lCachesReq">Caches de requisição</label>
+              <textarea id="lCachesReq" style="min-height:66px"></textarea>
+              <p class="hint">Um por linha: <span class="mono">Cache | Conteúdo</span></p>
+            </div>
+          </div>
+          <div>
+            <label for="lAviso">Aviso no fim da página</label>
+            <textarea id="lAviso" style="min-height:76px"></textarea>
+          </div>
+        </div>
+
+        <p id="lootError" class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" id="btnSaveLoot" class="btn primary">Salvar loot no banco</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== JSON ===== -->
+    <section id="view-json" role="tabpanel" aria-labelledby="tab-json" hidden>
+      <div class="panel">
+        <h2>Exportar / Importar</h2>
+        <p class="desc">O JSON guarda tudo que está no banco: builds, arsenal e loot.
+        Exporte para fazer backup. Importar grava os itens do arquivo no banco
+        (atualiza os que já existem e cria os novos; não apaga nada).</p>
+
+        <div class="json-actions">
+          <button type="button" id="btnExport" class="btn primary">⬇ Exportar JSON</button>
+          <button type="button" id="btnCopy" class="btn">Copiar JSON</button>
+          <label class="file-label">⬆ Importar arquivo
+            <input id="fileImport" type="file" accept=".json,application/json">
+          </label>
+        </div>
+
+        <label for="jsonBox">JSON atual (também dá para colar um JSON aqui e importar)</label>
+        <textarea id="jsonBox" class="json-box" spellcheck="false"></textarea>
+        <div class="form-actions">
+          <button type="button" id="btnImportText" class="btn primary">Importar o JSON colado acima</button>
+          <button type="button" id="btnRefreshJson" class="btn ghost">Atualizar caixa</button>
+        </div>
+        <p id="jsonError" class="form-error" role="alert"></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div id="modalBack" class="modal-back" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+    <h2 id="modalTitle">Confirmar</h2>
+    <p id="modalText"></p>
+    <div class="row">
+      <button type="button" id="modalCancel" class="btn">Cancelar</button>
+      <button type="button" id="modalOk" class="btn danger">Sim</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SUPABASE_URL = "https://ywczolvxkicxuhzqptpv.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_H1JGFPYzS7elxmC8vQ-Vhw_iCbblrk4";
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  var CAT_LABEL = { dps:"DPS", tank:"Tanque", skill:"Habilidade", healer:"Médico / Suporte" };
+  var TIPO_LABEL = { base:"Arma base", nomeadas:"Arma nomeada", equipNomeados:"Equip. nomeado",
+                     marcas:"Marca", conjuntos:"Conjunto" };
+
+  var state = { builds:[], arsenal:[], loot:null };
+  var selBuildId = null, selArsId = null, lootLang = "pt", loaded = false;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function linesToText(arr){ return (Array.isArray(arr) ? arr : []).join("\n"); }
+  function textToLines(t){
+    return String(t || "").split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+  }
+  function rowsToText(arr){
+    return (Array.isArray(arr) ? arr : []).map(function(r){
+      return (Array.isArray(r) ? r : [r]).map(function(c){ return String(c == null ? "" : c); })
+        .join(" | ").replace(/(\s\|\s)+$/,"");
+    }).join("\n");
+  }
+  function textToRows(t, cols){
+    return textToLines(t).map(function(line){
+      var parts = line.split("|").map(function(s){ return s.trim(); });
+      while (parts.length < cols) parts.push("");
+      return parts.slice(0, cols);
+    });
+  }
+  function slugify(s){
+    return String(s || "build").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+      .replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "build";
+  }
+  function clone(o){ return JSON.parse(JSON.stringify(o == null ? {} : o)); }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3200);
+  }
+  function setStatus(text, busy){
+    $("saveText").textContent = text;
+    $("saveDot").classList.toggle("busy", !!busy);
+  }
+  function savedStatus(){
+    var d = new Date();
+    setStatus("Salvo no banco às " + d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}), false);
+  }
+  function errText(err){
+    if (!err) return "Erro desconhecido.";
+    var m = err.message || String(err);
+    if (/invalid login credentials/i.test(m)) return "E-mail ou senha incorretos.";
+    if (/email not confirmed/i.test(m)) return "E-mail ainda não confirmado no Supabase.";
+    if (/failed to fetch|network/i.test(m)) return "Sem conexão com o banco. Confira a internet e tente de novo.";
+    if (/row-level security|permission|policy/i.test(m))
+      return "O banco recusou: este usuário não tem permissão de escrita. Confira as regras (RLS) no Supabase.";
+    return m;
+  }
+  function busy(btn, on, label){
+    if (!btn) return;
+    if (on){ btn.dataset.label = btn.textContent; btn.textContent = label || "Salvando…"; btn.disabled = true; }
+    else { btn.textContent = btn.dataset.label || btn.textContent; btn.disabled = false; }
+  }
+
+  /* ---------- modal ---------- */
+  var modalAction = null;
+  function confirmModal(title, text, okLabel, action){
+    $("modalTitle").textContent = title;
+    $("modalText").textContent = text;
+    $("modalOk").textContent = okLabel;
+    modalAction = action;
+    $("modalBack").hidden = false;
+    $("modalCancel").focus();
+  }
+  function closeModal(){ $("modalBack").hidden = true; modalAction = null; }
+  $("modalCancel").addEventListener("click", closeModal);
+  $("modalBack").addEventListener("click", function(ev){ if (ev.target === this) closeModal(); });
+  $("modalOk").addEventListener("click", function(){
+    var a = modalAction; closeModal(); if (a) a();
+  });
+
+  /* ---------- abas ---------- */
+  var tabs = document.querySelectorAll(".tabs .tab");
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
+      tab.setAttribute("aria-selected","true");
+      ["builds","arsenal","loot","json"].forEach(function(name){
+        $("view-"+name).hidden = (name !== tab.getAttribute("data-tab"));
+      });
+      if (tab.getAttribute("data-tab") === "json") refreshJsonBox();
+    });
+  });
+
+  /* ---------- login / sessão ---------- */
+  function showLogin(){
+    $("bootView").hidden = true;
+    $("panelView").hidden = true;
+    $("loginView").hidden = false;
+  }
+  function showPanel(email){
+    $("bootView").hidden = true;
+    $("loginView").hidden = true;
+    $("panelView").hidden = false;
+    setStatus("Conectado ao banco" + (email ? " · " + email : ""), false);
+  }
+
+  $("loginForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var email = $("loginEmail").value.trim();
+    var pass = $("loginPass").value;
+    $("loginError").textContent = "";
+    busy($("btnLogin"), true, "Entrando…");
+    sb.auth.signInWithPassword({ email: email, password: pass }).then(function(res){
+      busy($("btnLogin"), false);
+      if (res.error){ $("loginError").textContent = errText(res.error); return; }
+      $("loginPass").value = "";
+      enterPanel(res.data.user);
+    }).catch(function(err){
+      busy($("btnLogin"), false);
+      $("loginError").textContent = errText(err);
+    });
+  });
+
+  $("btnLogout").addEventListener("click", function(){
+    sb.auth.signOut().then(function(){
+      loaded = false;
+      state = { builds:[], arsenal:[], loot:null };
+      showLogin();
+      toast("Você saiu do painel.");
+    });
+  });
+  $("btnReload").addEventListener("click", function(){ loadAll(true); });
+
+  function enterPanel(user){
+    showPanel(user && user.email);
+    if (!loaded) loadAll(false);
+  }
+
+  sb.auth.getSession().then(function(res){
+    var session = res.data && res.data.session;
+    if (session && session.user) enterPanel(session.user);
+    else showLogin();
+  }).catch(function(){ showLogin(); });
+
+  sb.auth.onAuthStateChange(function(event, session){
+    if (event === "SIGNED_OUT"){ loaded = false; showLogin(); }
+    else if (session && session.user && $("panelView").hidden) enterPanel(session.user);
+  });
+
+  /* ---------- carregar do banco ---------- */
+  function loadAll(announce){
+    setStatus("Carregando do banco…", true);
+    Promise.all([
+      sb.from("builds").select("*").order("nome", { ascending:true }),
+      sb.from("arsenal").select("*").order("nome", { ascending:true }).limit(2000),
+      sb.from("loot_semanal").select("*").order("semana", { ascending:false }).limit(1)
+    ]).then(function(results){
+      for (var i = 0; i < results.length; i++){
+        if (results[i].error) throw results[i].error;
+      }
+      state.builds = results[0].data || [];
+      state.arsenal = results[1].data || [];
+      state.loot = (results[2].data && results[2].data[0]) || null;
+      if (!state.builds.some(function(b){ return b.id === selBuildId; }))
+        selBuildId = state.builds.length ? state.builds[0].id : null;
+      if (!state.arsenal.some(function(a){ return a.id === selArsId; }))
+        selArsId = state.arsenal.length ? state.arsenal[0].id : null;
+      loaded = true;
+      renderAll();
+      setStatus("Conectado ao banco", false);
+      if (announce) toast("Dados recarregados do banco.");
+    }).catch(function(err){
+      setStatus("Erro ao carregar", false);
+      toast("Não consegui carregar: " + errText(err));
+    });
+  }
+
+  function renderStats(){
+    $("statBuilds").textContent = state.builds.length;
+    $("statArsenal").textContent = state.arsenal.length;
+    var pt = state.loot && state.loot.dados && state.loot.dados.pt;
+    $("statLoot").textContent = (pt && pt.semana) || "—";
+  }
+  function renderAll(){
+    renderStats();
+    renderBuildList(); fillBuildForm();
+    renderArsList(); fillArsForm();
+    fillLootForm();
+  }
+
+  /* ---------- BUILDS ---------- */
+  function selBuild(){
+    return state.builds.filter(function(b){ return b.id === selBuildId; })[0] || null;
+  }
+  function renderBuildList(){
+    var q = $("buildSearch").value.trim().toLowerCase();
+    var cat = $("buildFilter").value;
+    var shown = state.builds.filter(function(b){
+      if (cat && b.categoria !== cat) return false;
+      if (!q) return true;
+      return JSON.stringify(b.dados || {}).toLowerCase().indexOf(q) !== -1 ||
+             String(b.nome || "").toLowerCase().indexOf(q) !== -1;
+    });
+    var list = $("buildList");
+    if (!state.builds.length){
+      list.innerHTML = '<div class="empty"><strong>Nenhuma build no banco</strong>Toque em “+ Nova build”.</div>';
+      return;
+    }
+    if (!shown.length){
+      list.innerHTML = '<div class="empty"><strong>Nada encontrado</strong>Mude a busca ou a categoria.</div>';
+      return;
+    }
+    list.innerHTML = shown.map(function(b){
+      var d = b.dados || {};
+      return '<button type="button" class="item-card' + (b.id === selBuildId ? " active" : "") +
+        '" data-id="' + esc(b.id) + '">' +
+        '<span class="row"><h3>' + esc(b.nome) + '</h3>' +
+        '<span class="tag">' + esc(d.catLabel || CAT_LABEL[b.categoria] || b.categoria) + '</span></span>' +
+        '<p>' + esc(d.mode || "") + (d.highlight ? " · " + esc(d.highlight) : "") + '</p></button>';
+    }).join("");
+    list.querySelectorAll(".item-card").forEach(function(card){
+      card.addEventListener("click", function(){
+        if (uploadingImage){ toast("Aguarde o envio da imagem terminar."); return; }
+        selBuildId = card.getAttribute("data-id");
+        renderBuildList(); fillBuildForm();
+      });
+    });
+  }
+  $("buildSearch").addEventListener("input", renderBuildList);
+  $("buildFilter").addEventListener("change", renderBuildList);
+
+  function fillBuildForm(){
+    var b = selBuild();
+    var d = (b && b.dados) || {};
+    var has = !!b;
+    $("buildFormTitle").textContent = has ? "Editar build" : "Nenhuma build selecionada";
+    $("bName").value = has ? (b.nome || "") : "";
+    $("bCategory").value = has ? (b.categoria || "dps") : "dps";
+    if ($("bCategory").selectedIndex < 0) $("bCategory").value = "dps";
+    $("bMode").value = d.mode || "";
+    $("bDiff").value = d.diff || "Médio";
+    if ($("bDiff").selectedIndex < 0) $("bDiff").value = "Médio";
+    $("bDesc").value = d.desc || "";
+    $("bWeapons").value = linesToText(d.weapons);
+    $("bGear").value = rowsToText(d.gear);
+    $("bSkills").value = linesToText(d.skills);
+    $("bAttrs").value = linesToText(d.attrs);
+    $("bTips").value = linesToText(d.tips);
+    var r = d.ratings || {};
+    $("bRateDano").value = r.dano == null ? "" : r.dano;
+    $("bRateSob").value = r.sobrevivencia == null ? "" : r.sobrevivencia;
+    $("bRateUti").value = r.utilidade == null ? "" : r.utilidade;
+    $("bImage").value = d.image || "";
+    $("bImageCaption").value = d.imageCaption || "";
+    $("bImageAlt").value = d.imageAlt || "";
+    $("bHighlight").value = d.highlight || "";
+    $("bNote").value = d.note || "";
+    $("buildError").textContent = "";
+    $("btnSaveBuild").disabled = !has;
+    $("btnDuplicateBuild").disabled = !has;
+    $("btnDeleteBuild").disabled = !has;
+    $("bImageFile").disabled = !has;
+    setImageStatus(IMAGE_HINT, "");
+    updateImagePreview();
+  }
+
+  /* ---------- upload de foto da build (Supabase Storage) ---------- */
+  var IMAGE_HINT = "Envie do celular ou do PC, ou cole um link. Depois toque em “Salvar no banco”.";
+  var uploadingImage = false;
+
+  function setImageStatus(msg, kind){
+    var el = $("bImageStatus");
+    el.textContent = msg;
+    el.className = "hint img-status" + (kind ? " " + kind : "");
+  }
+  function updateImagePreview(){
+    var url = $("bImage").value.trim();
+    var box = $("bImagePreview"), img = $("bImagePreviewImg");
+    $("bImageClear").hidden = !url || uploadingImage;
+    /* caminho relativo (assets/…) mora no site público; aqui só dá prévia de link completo */
+    if (!/^(https?:)?\/\//i.test(url) && !/^data:image\//i.test(url)){
+      box.hidden = true;
+      img.removeAttribute("src");
+      img.removeAttribute("data-url");
+      return;
+    }
+    if (img.getAttribute("data-url") === url && img.complete && img.naturalWidth > 0){
+      box.hidden = false;
+      return;
+    }
+    img.setAttribute("data-url", url);
+    box.hidden = true;
+    img.src = url;
+  }
+  $("bImagePreviewImg").addEventListener("load", function(){
+    if (this.getAttribute("data-url") === $("bImage").value.trim())
+      $("bImagePreview").hidden = false;
+  });
+  $("bImagePreviewImg").addEventListener("error", function(){
+    $("bImagePreview").hidden = true;
+  });
+  var imagePreviewTimer = null;
+  $("bImage").addEventListener("input", function(){
+    $("bImageClear").hidden = !this.value.trim() || uploadingImage;
+    clearTimeout(imagePreviewTimer);
+    imagePreviewTimer = setTimeout(updateImagePreview, 450);
+  });
+  $("bImageClear").addEventListener("click", function(){
+    $("bImage").value = "";
+    updateImagePreview();
+    setImageStatus("Foto tirada do campo. Toque em “Salvar no banco” para confirmar.", "");
+  });
+
+  function storageErrText(err){
+    var m = (err && err.message) || String(err || "");
+    if (/bucket not found/i.test(m))
+      return "O bucket “imagens” ainda não existe no Supabase. Crie um bucket público com esse nome (Storage → New bucket) e tente de novo.";
+    if (/row-level security|policy|unauthorized|permission|not allowed/i.test(m))
+      return "O Supabase recusou o envio: falta permissão de upload no bucket “imagens” para o usuário logado.";
+    if (/too large|payload|entity/i.test(m))
+      return "Imagem grande demais para o Supabase. Tente uma menor.";
+    if (/mime|invalid.*type/i.test(m))
+      return "Esse formato de imagem não é aceito pelo bucket. Tente JPG, PNG ou WebP.";
+    return errText(err);
+  }
+
+  function imageExt(file, type){
+    var map = { "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp",
+                "image/gif":"gif", "image/avif":"avif", "image/svg+xml":"svg" };
+    if (map[type]) return map[type];
+    var m = /\.([a-z0-9]{2,5})$/i.exec(file.name || "");
+    return m ? m[1].toLowerCase() : "jpg";
+  }
+
+  /* foto grande (print do PS5) é reduzida antes de subir, para o site abrir rápido */
+  function prepareImage(file){
+    var original = { blob: file, type: file.type || "image/jpeg" };
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return Promise.resolve(original);
+    return new Promise(function(resolve){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        var max = 1920;
+        var scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        if (scale === 1 && file.size <= 2.5 * 1024 * 1024){
+          URL.revokeObjectURL(url);
+          resolve(original);
+          return;
+        }
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.naturalWidth * scale);
+        canvas.height = Math.round(img.naturalHeight * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function(blob){
+          if (blob && (scale < 1 || blob.size < file.size))
+            resolve({ blob: blob, type: "image/jpeg" });
+          else resolve(original);
+        }, "image/jpeg", 0.86);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve(original); };
+      img.src = url;
+    });
+  }
+
+  $("bImageFile").addEventListener("change", function(){
+    var file = this.files && this.files[0];
+    this.value = "";
+    if (!file || uploadingImage) return;
+    var b = selBuild();
+    if (!b){ setImageStatus("Selecione uma build antes de enviar a imagem.", "err"); return; }
+    if (!/^image\//.test(file.type || "")){
+      setImageStatus("Isso não é uma imagem. Escolha um arquivo JPG, PNG ou WebP.", "err");
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024){
+      setImageStatus("Imagem com mais de 15 MB. Tente uma menor.", "err");
+      return;
+    }
+    uploadingImage = true;
+    $("bImageUploadLabel").classList.add("busy");
+    $("bImageUploadText").textContent = "Enviando…";
+    $("bImageClear").hidden = true;
+    $("btnSaveBuild").disabled = true;
+    setImageStatus("Enviando imagem para o Supabase…", "");
+    setStatus("Enviando imagem…", true);
+
+    prepareImage(file).then(function(prepared){
+      var path = "builds/" + slugify(b.nome) + "-" + Date.now().toString(36) +
+                 "." + imageExt(file, prepared.type);
+      return sb.storage.from("imagens").upload(path, prepared.blob, {
+        contentType: prepared.type,
+        cacheControl: "31536000",
+        upsert: false
+      }).then(function(res){
+        if (res.error) throw res.error;
+        return sb.storage.from("imagens").getPublicUrl(path).data.publicUrl;
+      });
+    }).then(function(publicUrl){
+      $("bImage").value = publicUrl;
+      updateImagePreview();
+      setImageStatus("Imagem enviada ✓ Agora toque em “Salvar no banco” para gravar na build.", "ok");
+      setStatus("Imagem enviada — falta salvar a build", true);
+      toast("Imagem enviada. Salve a build para confirmar.");
+    }).catch(function(err){
+      setImageStatus(storageErrText(err), "err");
+      setStatus("Erro ao enviar imagem", false);
+      toast("Não consegui enviar a imagem.");
+    }).then(function(){
+      uploadingImage = false;
+      $("bImageUploadLabel").classList.remove("busy");
+      $("bImageUploadText").textContent = "⬆ Enviar imagem";
+      $("btnSaveBuild").disabled = !selBuild();
+      updateImagePreview();
+    });
+  });
+
+  function collectBuildDados(b){
+    var d = clone(b.dados); /* mantém campos que a tela não edita (ex.: modes) */
+    var name = $("bName").value.trim();
+    var cat = $("bCategory").value;
+    d.name = name;
+    d.cat = cat;
+    d.catLabel = CAT_LABEL[cat] || cat;
+    d.mode = $("bMode").value.trim();
+    d.diff = $("bDiff").value;
+    d.desc = $("bDesc").value.trim();
+    d.weapons = textToLines($("bWeapons").value);
+    d.gear = textToRows($("bGear").value, 3);
+    d.skills = textToLines($("bSkills").value);
+    d.attrs = textToLines($("bAttrs").value);
+    d.tips = textToLines($("bTips").value);
+    function rate(id){
+      var v = parseInt($(id).value, 10);
+      return isNaN(v) ? 0 : Math.max(0, Math.min(100, v));
+    }
+    d.ratings = { dano: rate("bRateDano"), sobrevivencia: rate("bRateSob"), utilidade: rate("bRateUti") };
+    [["image","bImage"],["imageCaption","bImageCaption"],["imageAlt","bImageAlt"],["highlight","bHighlight"]]
+      .forEach(function(pair){
+        var v = $(pair[1]).value.trim();
+        if (v) d[pair[0]] = v; else delete d[pair[0]];
+      });
+    var note = $("bNote").value.trim();
+    if (note){ d.note = note; if (!d.noteLabel) d.noteLabel = "Observação"; }
+    else { delete d.note; delete d.noteLabel; }
+    if (!d.id) d.id = slugify(name);
+    return { nome: name, categoria: cat, dados: d };
+  }
+
+  $("buildForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (uploadingImage){ toast("Aguarde o envio da imagem terminar."); return; }
+    var b = selBuild();
+    if (!b) return;
+    if (!$("bName").value.trim()){
+      $("buildError").textContent = "Dê um nome para a build antes de salvar.";
+      $("bName").focus();
+      return;
+    }
+    $("buildError").textContent = "";
+    var payload = collectBuildDados(b);
+    busy($("btnSaveBuild"), true);
+    setStatus("Salvando no banco…", true);
+    sb.from("builds").update(payload).eq("id", b.id).select().single().then(function(res){
+      busy($("btnSaveBuild"), false);
+      if (res.error){ setStatus("Erro ao salvar", false); $("buildError").textContent = errText(res.error); return; }
+      Object.assign(b, res.data);
+      state.builds.sort(function(x,y){ return String(x.nome).localeCompare(String(y.nome), "pt-BR"); });
+      renderStats(); renderBuildList();
+      savedStatus();
+      toast("Build “" + b.nome + "” salva no banco.");
+    });
+  });
+
+  function insertBuild(payload, okMsg){
+    setStatus("Salvando no banco…", true);
+    return sb.from("builds").insert(payload).select().single().then(function(res){
+      if (res.error){ setStatus("Erro ao salvar", false); toast(errText(res.error)); return null; }
+      state.builds.push(res.data);
+      state.builds.sort(function(x,y){ return String(x.nome).localeCompare(String(y.nome), "pt-BR"); });
+      selBuildId = res.data.id;
+      renderStats(); renderBuildList(); fillBuildForm();
+      savedStatus();
+      toast(okMsg);
+      return res.data;
+    });
+  }
+
+  $("btnNewBuild").addEventListener("click", function(){
+    if (uploadingImage){ toast("Aguarde o envio da imagem terminar."); return; }
+    var name = "Nova build";
+    insertBuild({
+      nome: name, categoria: "dps",
+      dados: {
+        id: slugify(name) + "-" + Date.now().toString(36),
+        name: name, cat: "dps", catLabel: "DPS", mode: "", diff: "Médio", desc: "",
+        weapons: [], gear: [["Máscara","",""],["Colete","",""],["Coldre","",""],
+                            ["Mochila","",""],["Luvas","",""],["Joelheiras","",""]],
+        skills: [], attrs: [], tips: [],
+        ratings: { dano: 50, sobrevivencia: 50, utilidade: 50 }
+      }
+    }, "Build criada no banco. Agora é só editar.").then(function(row){
+      if (row){ $("bName").focus(); $("bName").select(); }
+    });
+  });
+
+  $("btnDuplicateBuild").addEventListener("click", function(){
+    if (uploadingImage){ toast("Aguarde o envio da imagem terminar."); return; }
+    var b = selBuild();
+    if (!b) return;
+    var d = clone(b.dados);
+    d.name = b.nome + " (cópia)";
+    d.id = slugify(d.name) + "-" + Date.now().toString(36);
+    insertBuild({ nome: d.name, categoria: b.categoria, dados: d }, "Build duplicada no banco.");
+  });
+
+  $("btnDeleteBuild").addEventListener("click", function(){
+    if (uploadingImage){ toast("Aguarde o envio da imagem terminar."); return; }
+    var b = selBuild();
+    if (!b) return;
+    confirmModal("Excluir build?",
+      "A build “" + b.nome + "” sai do banco e do site. Exporte o JSON antes se quiser guardar.",
+      "Sim, excluir",
+      function(){
+        setStatus("Excluindo do banco…", true);
+        sb.from("builds").delete().eq("id", b.id).then(function(res){
+          if (res.error){ setStatus("Erro ao excluir", false); toast(errText(res.error)); return; }
+          state.builds = state.builds.filter(function(x){ return x.id !== b.id; });
+          selBuildId = state.builds.length ? state.builds[0].id : null;
+          renderStats(); renderBuildList(); fillBuildForm();
+          savedStatus();
+          toast("Build excluída do banco.");
+        });
+      });
+  });
+
+  /* ---------- ARSENAL ---------- */
+  function selArs(){
+    return state.arsenal.filter(function(a){ return a.id === selArsId; })[0] || null;
+  }
+  function renderArsList(){
+    var q = $("arsSearch").value.trim().toLowerCase();
+    var tipo = $("arsFilter").value;
+    var shown = state.arsenal.filter(function(a){
+      if (tipo && a.tipo !== tipo) return false;
+      if (!q) return true;
+      return JSON.stringify(a.dados || {}).toLowerCase().indexOf(q) !== -1 ||
+             String(a.nome || "").toLowerCase().indexOf(q) !== -1;
+    });
+    $("arsCount").textContent = shown.length + " de " + state.arsenal.length + " itens";
+    var list = $("arsList");
+    if (!shown.length){
+      list.innerHTML = '<div class="empty"><strong>Nada encontrado</strong>Mude a busca ou o tipo.</div>';
+      return;
+    }
+    list.innerHTML = shown.map(function(a){
+      var d = a.dados || {};
+      var sub = [d.kind, d.talent, d.brand, d.focus].filter(Boolean).join(" · ");
+      return '<button type="button" class="item-card' + (a.id === selArsId ? " active" : "") +
+        '" data-id="' + esc(a.id) + '">' +
+        '<span class="row"><h3>' + esc(a.nome) + '</h3>' +
+        '<span class="tag grey">' + esc(TIPO_LABEL[a.tipo] || a.tipo) + '</span></span>' +
+        (sub ? '<p>' + esc(sub) + '</p>' : '') + '</button>';
+    }).join("");
+    list.querySelectorAll(".item-card").forEach(function(card){
+      card.addEventListener("click", function(){
+        selArsId = card.getAttribute("data-id");
+        renderArsList(); fillArsForm();
+      });
+    });
+  }
+  $("arsSearch").addEventListener("input", renderArsList);
+  $("arsFilter").addEventListener("change", renderArsList);
+
+  function fillArsForm(){
+    var a = selArs();
+    var d = (a && a.dados) || {};
+    var has = !!a;
+    $("aName").value = has ? (a.nome || "") : "";
+    $("aType").value = has ? (a.tipo || "base") : "base";
+    if ($("aType").selectedIndex < 0) $("aType").value = "base";
+    $("aAlt").value = d.alt || "";
+    $("aKind").value = d.kind || "";
+    $("aTalent").value = d.talent || "";
+    $("aBrand").value = d.brand || "";
+    $("aFocus").value = d.focus || "";
+    $("arsError").textContent = "";
+    $("btnSaveArs").disabled = !has;
+    $("btnDeleteArs").disabled = !has;
+  }
+
+  $("arsForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var a = selArs();
+    if (!a) return;
+    var name = $("aName").value.trim();
+    if (!name){
+      $("arsError").textContent = "Dê um nome para o item antes de salvar.";
+      $("aName").focus();
+      return;
+    }
+    $("arsError").textContent = "";
+    var d = clone(a.dados);
+    d.name = name;
+    [["alt","aAlt"],["kind","aKind"],["talent","aTalent"],["brand","aBrand"],["focus","aFocus"]]
+      .forEach(function(pair){
+        var v = $(pair[1]).value.trim();
+        if (v) d[pair[0]] = v; else delete d[pair[0]];
+      });
+    if (!d.alt) d.alt = name;
+    var payload = { nome: name, tipo: $("aType").value, dados: d };
+    busy($("btnSaveArs"), true);
+    setStatus("Salvando no banco…", true);
+    sb.from("arsenal").update(payload).eq("id", a.id).select().single().then(function(res){
+      busy($("btnSaveArs"), false);
+      if (res.error){ setStatus("Erro ao salvar", false); $("arsError").textContent = errText(res.error); return; }
+      Object.assign(a, res.data);
+      state.arsenal.sort(function(x,y){ return String(x.nome).localeCompare(String(y.nome), "pt-BR"); });
+      renderArsList();
+      savedStatus();
+      toast("Item “" + a.nome + "” salvo no banco.");
+    });
+  });
+
+  $("btnNewArs").addEventListener("click", function(){
+    setStatus("Salvando no banco…", true);
+    sb.from("arsenal").insert({
+      nome: "Novo item", tipo: "base",
+      dados: { name: "Novo item", alt: "Novo item", kind: "" }
+    }).select().single().then(function(res){
+      if (res.error){ setStatus("Erro ao salvar", false); toast(errText(res.error)); return; }
+      state.arsenal.push(res.data);
+      state.arsenal.sort(function(x,y){ return String(x.nome).localeCompare(String(y.nome), "pt-BR"); });
+      selArsId = res.data.id;
+      renderStats(); renderArsList(); fillArsForm();
+      savedStatus();
+      toast("Item criado no banco. Agora é só editar.");
+      $("aName").focus(); $("aName").select();
+    });
+  });
+
+  $("btnDeleteArs").addEventListener("click", function(){
+    var a = selArs();
+    if (!a) return;
+    confirmModal("Excluir item do arsenal?",
+      "O item “" + a.nome + "” sai do banco e do site.",
+      "Sim, excluir",
+      function(){
+        setStatus("Excluindo do banco…", true);
+        sb.from("arsenal").delete().eq("id", a.id).then(function(res){
+          if (res.error){ setStatus("Erro ao excluir", false); toast(errText(res.error)); return; }
+          state.arsenal = state.arsenal.filter(function(x){ return x.id !== a.id; });
+          selArsId = state.arsenal.length ? state.arsenal[0].id : null;
+          renderStats(); renderArsList(); fillArsForm();
+          savedStatus();
+          toast("Item excluído do banco.");
+        });
+      });
+  });
+
+  /* ---------- LOOT ---------- */
+  function lootLangData(){
+    if (!state.loot) return {};
+    state.loot.dados = state.loot.dados || {};
+    state.loot.dados[lootLang] = state.loot.dados[lootLang] || {};
+    return state.loot.dados[lootLang];
+  }
+  function fillLootForm(){
+    var has = !!state.loot;
+    $("btnSaveLoot").disabled = !has;
+    $("btnNewWeek").disabled = !has;
+    if (has && state.loot.semana){
+      var d = new Date(state.loot.semana);
+      /* datetime-local em UTC para bater com o reset das 08:00 UTC */
+      $("lootResetDate").value = isNaN(d) ? "" : d.toISOString().slice(0,16);
+    } else {
+      $("lootResetDate").value = "";
+    }
+    fillLootLang();
+    $("lootError").textContent = has ? "" : "Nenhuma semana de loot no banco ainda.";
+  }
+  function fillLootLang(){
+    var d = lootLangData();
+    $("lSemana").value = d.semana || "";
+    $("lAtualizado").value = d.atualizado || "";
+    $("lTitulo").value = d.titulo || "";
+    $("lAguardando").value = d.aguardando || "";
+    $("lDescricao").value = d.descricao || "";
+    $("lMissoes").value = rowsToText(d.missoes);
+    $("lDestaques").value = rowsToText(d.destaques);
+    $("lCachesSem").value = rowsToText(d.cachesSem);
+    $("lCachesReq").value = rowsToText(d.cachesReq);
+    $("lAviso").value = d.aviso || "";
+    $("langPt").setAttribute("aria-selected", lootLang === "pt" ? "true" : "false");
+    $("langEn").setAttribute("aria-selected", lootLang === "en" ? "true" : "false");
+  }
+  function collectLootLang(){
+    var d = lootLangData();
+    d.semana = $("lSemana").value.trim();
+    d.atualizado = $("lAtualizado").value.trim();
+    d.titulo = $("lTitulo").value.trim();
+    d.aguardando = $("lAguardando").value.trim();
+    d.descricao = $("lDescricao").value.trim();
+    d.missoes = textToRows($("lMissoes").value, 3);
+    d.destaques = textToRows($("lDestaques").value, 2);
+    d.cachesSem = textToRows($("lCachesSem").value, 2);
+    d.cachesReq = textToRows($("lCachesReq").value, 2);
+    d.aviso = $("lAviso").value.trim();
+  }
+  function switchLootLang(lang){
+    if (lang === lootLang) return;
+    collectLootLang();
+    lootLang = lang;
+    fillLootLang();
+  }
+  $("langPt").addEventListener("click", function(){ switchLootLang("pt"); });
+  $("langEn").addEventListener("click", function(){ switchLootLang("en"); });
+
+  $("lootForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (!state.loot) return;
+    collectLootLang();
+    var dateVal = $("lootResetDate").value;
+    var payload = { dados: state.loot.dados };
+    if (dateVal) payload.semana = dateVal + ":00Z";
+    $("lootError").textContent = "";
+    busy($("btnSaveLoot"), true);
+    setStatus("Salvando no banco…", true);
+    sb.from("loot_semanal").update(payload).eq("id", state.loot.id).select().single().then(function(res){
+      busy($("btnSaveLoot"), false);
+      if (res.error){ setStatus("Erro ao salvar", false); $("lootError").textContent = errText(res.error); return; }
+      state.loot = res.data;
+      renderStats(); fillLootForm();
+      savedStatus();
+      toast("Loot da semana salvo no banco.");
+    });
+  });
+
+  $("btnNewWeek").addEventListener("click", function(){
+    if (!state.loot) return;
+    collectLootLang();
+    var base = state.loot.semana ? new Date(state.loot.semana) : new Date();
+    var next = new Date(base.getTime() + 7 * 24 * 60 * 60 * 1000);
+    confirmModal("Criar semana seguinte?",
+      "Cria uma cópia do loot atual com reset em " +
+      next.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"UTC"}) +
+      ". A semana atual continua no banco como histórico.",
+      "Sim, criar",
+      function(){
+        setStatus("Salvando no banco…", true);
+        sb.from("loot_semanal").insert({
+          semana: next.toISOString(), dados: clone(state.loot.dados)
+        }).select().single().then(function(res){
+          if (res.error){ setStatus("Erro ao salvar", false); toast(errText(res.error)); return; }
+          state.loot = res.data;
+          renderStats(); fillLootForm();
+          savedStatus();
+          toast("Semana nova criada. Ajuste os textos e salve.");
+        });
+      });
+  });
+
+  /* ---------- JSON ---------- */
+  function exportData(){
+    return JSON.stringify({
+      app: "shd-admin", version: 2, exportedAt: new Date().toISOString(),
+      builds: state.builds, arsenal: state.arsenal,
+      loot_semanal: state.loot ? [state.loot] : []
+    }, null, 2);
+  }
+  function refreshJsonBox(){ $("jsonBox").value = exportData(); }
+  $("btnRefreshJson").addEventListener("click", function(){
+    refreshJsonBox(); toast("Caixa atualizada com o que está no banco.");
+  });
+
+  $("btnExport").addEventListener("click", function(){
+    var blob = new Blob([exportData()], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    var d = new Date();
+    a.href = url;
+    a.download = "shd-banco-" + d.getFullYear() + "-" +
+      String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0") + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    toast("JSON exportado. Guarde o arquivo.");
+  });
+
+  $("btnCopy").addEventListener("click", function(){
+    var text = exportData();
+    $("jsonBox").value = text;
+    function done(){ toast("JSON copiado."); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){
+        $("jsonBox").select(); document.execCommand("copy"); done();
+      });
+    } else {
+      $("jsonBox").select(); document.execCommand("copy"); done();
+    }
+  });
+
+  function upsertChunks(table, rows){
+    var chain = Promise.resolve();
+    for (var i = 0; i < rows.length; i += 200){
+      (function(chunk){
+        chain = chain.then(function(){
+          return sb.from(table).upsert(chunk).then(function(res){
+            if (res.error) throw res.error;
+          });
+        });
+      })(rows.slice(i, i + 200));
+    }
+    return chain;
+  }
+
+  function importFromText(text, origin){
+    var data;
+    try { data = JSON.parse(text); }
+    catch(e){
+      $("jsonError").textContent = "Esse " + origin + " não é um JSON válido. Confira e tente de novo.";
+      return;
+    }
+    var builds = Array.isArray(data.builds) ? data.builds : [];
+    var arsenal = Array.isArray(data.arsenal) ? data.arsenal : [];
+    var loot = Array.isArray(data.loot_semanal) ? data.loot_semanal : [];
+    if (!builds.length && !arsenal.length && !loot.length){
+      $("jsonError").textContent = "JSON válido, mas sem builds, arsenal ou loot do SHD Admin. Importe um arquivo exportado daqui.";
+      return;
+    }
+    $("jsonError").textContent = "";
+    confirmModal("Importar para o banco?",
+      "Isso grava no banco " + builds.length + " build(s), " + arsenal.length +
+      " item(ns) do arsenal e " + loot.length + " semana(s) de loot do " + origin +
+      ". Itens que já existem são atualizados; nada é apagado.",
+      "Sim, importar",
+      function(){
+        setStatus("Importando para o banco…", true);
+        var bRows = builds.filter(function(b){ return b && b.nome; }).map(function(b){
+          var row = { nome: b.nome, categoria: b.categoria || "dps", dados: b.dados || {} };
+          if (b.id) row.id = b.id;
+          return row;
+        });
+        var aRows = arsenal.filter(function(a){ return a && a.nome; }).map(function(a){
+          var row = { nome: a.nome, tipo: a.tipo || "base", dados: a.dados || {} };
+          if (a.id) row.id = a.id;
+          return row;
+        });
+        var lRows = loot.filter(function(l){ return l && l.semana; }).map(function(l){
+          var row = { semana: l.semana, dados: l.dados || {} };
+          if (l.id) row.id = l.id;
+          return row;
+        });
+        upsertChunks("builds", bRows)
+          .then(function(){ return upsertChunks("arsenal", aRows); })
+          .then(function(){ return upsertChunks("loot_semanal", lRows); })
+          .then(function(){
+            savedStatus();
+            toast("Importado para o banco.");
+            loadAll(false);
+          })
+          .catch(function(err){
+            setStatus("Erro ao importar", false);
+            $("jsonError").textContent = errText(err);
+          });
+      });
+  }
+  $("btnImportText").addEventListener("click", function(){
+    importFromText($("jsonBox").value, "texto colado");
+  });
+  $("fileImport").addEventListener("change", function(){
+    var file = this.files && this.files[0];
+    this.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){ importFromText(String(reader.result || ""), "arquivo"); };
+    reader.onerror = function(){ $("jsonError").textContent = "Não consegui ler esse arquivo."; };
+    reader.readAsText(file);
+  });
+})();
+</script>
+</body>
+</html>

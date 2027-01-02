@@ -4,6 +4,49 @@
     "titulo": "Atualizações e Novidades",
     "descricao": "Temporada, atualizações, eventos e as melhorias do próprio terminal — o que mudou no jogo e aqui, sem enrolação.",
     "todas": "Todas",
+    "terminalKicker": "// Do terminal",
+    "division": {
+      "kicker": "// Notícias do Division",
+      "titulo": "Notícias do Division",
+      "descricao": "As manchetes oficiais mais recentes de The Division 2. Toque em uma notícia para ler a matéria completa no site da Ubisoft.",
+      "fonte": "Fonte: Ubisoft · atualizado em 02/01/2027",
+      "verTodas": "Ver todas na Ubisoft ↗",
+      "verTodasUrl": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates",
+      "ler": "Ler matéria ↗",
+      "hubBotao": "Ver notícias →",
+      "itens": [
+        {
+          "data": "17/12/2026",
+          "titulo": "Echoes of Central Park ganha novos desafios e desconto por tempo limitado",
+          "texto": "A DLC recebeu dificuldade Lendária no mundo aberto, em The Hunt e em Containment, uma nova arma exótica e ameaças escondidas no Upper West Side. A Ubisoft também colocou a DLC com até 40% de desconto por tempo limitado.",
+          "link": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3LLDq9Yg50neq8igZpQUsq/the-division-2-echoes-of-central-park-gets-new-challenges-and-a-limitedtime-discount"
+        },
+        {
+          "data": "16/12/2026",
+          "titulo": "[TUY8S4.1] Evento Polar Light, novidades no Central Park e mais",
+          "texto": "As notas da atualização Y8S4.1 detalham o evento de inverno Polar Light em Lower Manhattan, os ajustes em Echoes of Central Park, eventos multiplicadores, melhorias e correções.",
+          "link": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-polar-light-event-central-park-updates-more"
+        },
+        {
+          "data": "08/12/2026",
+          "titulo": "Survive Fest está de volta",
+          "texto": "O evento Survive Fest 2026 está de volta, com recompensas exclusivas para os agentes que participarem.",
+          "link": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/2Hb68bOM0WcYoynpff1ubU/survive-fest-returns"
+        },
+        {
+          "data": "25/11/2026",
+          "titulo": "The Division 2: Spearfall — a nova temporada",
+          "texto": "Natalya Sokolova faz o próximo movimento: Spearfall chegou em 26 de novembro com a White Tusk nas ruas de Washington, nova dificuldade Lendária e grandes mudanças na Escalada e no equipamento Protótipo.",
+          "link": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3PTrbamgqs4rzoxSJ3bKQd/the-division-2-spearfall"
+        },
+        {
+          "data": "25/11/2026",
+          "titulo": "Recompensas de Veterano de volta até 6 de janeiro",
+          "texto": "As Recompensas de Veterano voltaram de 26 de novembro a 6 de janeiro: o rifle The Quartermaster e até três skins de arma para celebrar seu tempo em The Division.",
+          "link": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/7lCywjM0kOmdl90EI9dweB/celebrating-our-agents-with-veteran-rewards"
+        }
+      ]
+    },
     "itens": [
       {
         "data": "30/12/2026",
@@ -54,6 +97,49 @@
     "titulo": "Updates & News",
     "descricao": "Season, patches, events and improvements to the terminal itself — what changed in the game and here, no fluff.",
     "todas": "All",
+    "terminalKicker": "// From the terminal",
+    "division": {
+      "kicker": "// Division news",
+      "titulo": "Division News",
+      "descricao": "The latest official The Division 2 headlines. Tap a story to read the full article on Ubisoft's site.",
+      "fonte": "Source: Ubisoft · updated Jan 2, 2027",
+      "verTodas": "See all on Ubisoft ↗",
+      "verTodasUrl": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates",
+      "ler": "Read article ↗",
+      "hubBotao": "See the news →",
+      "itens": [
+        {
+          "data": "Dec 17, 2026",
+          "titulo": "The Division 2: Echoes of Central Park Gets New Challenges and a Limited-Time Discount",
+          "texto": "The DLC adds Legendary difficulty across the open world, The Hunt and Containment, a new exotic weapon and hidden threats beneath the Upper West Side — plus up to 40% off the DLC for a limited time.",
+          "link": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3LLDq9Yg50neq8igZpQUsq/the-division-2-echoes-of-central-park-gets-new-challenges-and-a-limitedtime-discount"
+        },
+        {
+          "data": "Dec 16, 2026",
+          "titulo": "[TUY8S4.1] Polar Light Event, Central Park Updates & More",
+          "texto": "The Y8S4.1 patch notes cover the Polar Light winter event in Lower Manhattan, Echoes of Central Park updates, multiplier events, improvements and fixes.",
+          "link": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-polar-light-event-central-park-updates-more"
+        },
+        {
+          "data": "Dec 8, 2026",
+          "titulo": "Survive Fest Returns",
+          "texto": "Survive Fest 2026 is back, with exclusive rewards for agents who jump in.",
+          "link": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/2Hb68bOM0WcYoynpff1ubU/survive-fest-returns"
+        },
+        {
+          "data": "Nov 25, 2026",
+          "titulo": "The Division 2: Spearfall",
+          "texto": "Natalya Sokolova is making her next move: Spearfall launched November 26, bringing White Tusk to D.C.'s streets, new Legendary difficulty, and major updates to Escalation and Prototype Gear.",
+          "link": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3PTrbamgqs4rzoxSJ3bKQd/the-division-2-spearfall"
+        },
+        {
+          "data": "Nov 25, 2026",
+          "titulo": "Celebrating Our Agents With Veteran Rewards",
+          "texto": "Veteran Rewards are back from November 26 to January 6, with The Quartermaster rifle and up to three weapon skins celebrating your time with The Division.",
+          "link": "https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/7lCywjM0kOmdl90EI9dweB/celebrating-our-agents-with-veteran-rewards"
+        }
+      ]
+    },
     "itens": [
       {
         "data": "Dec 30, 2026",

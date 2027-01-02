@@ -28,7 +28,7 @@ body::after{ /* scanlines */
   mix-blend-mode:multiply;
 }
 ::selection{background:var(--orange);color:#fff}
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer;min-height:44px}
 a{color:var(--cyan)}
 .mono{font-family:"Share Tech Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -514,6 +514,94 @@ h1,h2,h3{font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;margin:0;col
 .week-note .sources a:hover{text-decoration:underline}
 .week-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
+/* mapa de saque selecionado por região (combobox + distritos) */
+.loot-map-panel{margin-bottom:18px;border-color:rgba(0,240,255,.35)}
+.region-picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 16px}
+.region-picker label{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.region-picker select{
+  flex:1;min-width:220px;max-width:420px;background:rgba(7,10,15,.75);border:1px solid var(--cyan-dim);color:#fff;
+  padding:13px 14px;font-family:"Chakra Petch","Segoe UI",sans-serif;font-weight:600;font-size:17px;letter-spacing:.04em;
+  clip-path:var(--clip-sm);min-height:52px;cursor:pointer;
+}
+.region-picker select:focus{outline:1px solid var(--cyan);border-color:var(--cyan)}
+.region-picker select option{background:#0c131d;color:#fff}
+.loot-map-real{
+  position:relative;margin:0;border:1px solid var(--line2);clip-path:var(--clip);
+  background:#070a0f;line-height:0;
+}
+.loot-map-real img{width:100%;height:auto;display:block}
+.loot-map-real::after{ /* vinheta leve p/ os marcadores lerem sobre o mapa */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(7,10,15,.45));
+}
+.map-pin{
+  position:absolute;z-index:2;transform:translate(-50%,-50%);line-height:1.15;
+  display:flex;align-items:center;gap:7px;max-width:190px;
+  background:rgba(7,12,20,.88);border:1px solid rgba(0,240,255,.55);
+  padding:6px 9px 6px 6px;clip-path:var(--clip-sm);
+  box-shadow:0 4px 14px rgba(0,0,0,.55);
+}
+.map-pin .pin-label{display:flex;flex-direction:column;gap:1px;min-width:0}
+.map-pin .z-name{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase;overflow-wrap:anywhere}
+.map-pin .z-loot{font-family:"Chakra Petch","Segoe UI",sans-serif;font-weight:700;font-size:14.5px;color:#fff;overflow-wrap:anywhere}
+.pin-num{
+  flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:50%;background:var(--cyan-dim);color:#fff;
+  font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12px;line-height:1;
+  box-shadow:0 0 0 2px rgba(7,10,15,.85);
+}
+.map-pin.priority{border-color:rgba(255,85,0,.9);background:rgba(43,18,4,.92)}
+.map-pin.priority .pin-num{background:var(--orange)}
+.map-pin.priority .z-loot{color:var(--gold)}
+.map-pin.choice{border-color:rgba(61,255,142,.75)}
+.map-pin.choice .pin-num{background:#0d7a43}
+.map-pin.choice .z-name{color:var(--green)}
+.map-pin.target-hit{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 4px 14px rgba(0,0,0,.55)}
+.map-zoom{
+  position:absolute;z-index:3;bottom:10px;right:10px;line-height:1.2;text-decoration:none;
+  background:rgba(7,12,20,.9);border:1px solid var(--cyan-dim);color:var(--cyan);
+  font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.1em;
+  text-transform:uppercase;padding:9px 12px;clip-path:var(--clip-sm);
+}
+.map-zoom:hover{border-color:var(--cyan);color:#fff}
+.map-credit{
+  display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin-top:10px;
+  font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.06em;color:var(--dim);
+}
+.map-credit a{text-decoration:none}
+.map-credit a:hover{text-decoration:underline}
+.map-legend-title{margin:18px 0 6px;font-family:"Share Tech Mono",ui-monospace,monospace;font-weight:400;font-size:12px;letter-spacing:.2em;color:var(--orange2);text-transform:uppercase}
+.map-legend{display:grid;grid-template-columns:repeat(2,1fr);column-gap:28px}
+.map-legend-row{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;
+  padding:8px 0;border-bottom:1px solid var(--line);
+}
+.map-legend-row .lg-district{font-family:"Chakra Petch",sans-serif;font-weight:600;color:#fff;letter-spacing:.03em}
+.map-legend-row .arrow{color:var(--orange2);font-family:"Share Tech Mono",monospace}
+.map-legend-row .lg-loot{color:var(--gold);font-weight:600}
+.map-legend-row.priority .pin-num{background:var(--orange)}
+.map-legend-row.choice .pin-num{background:#0d7a43}
+.map-legend-row.target-hit{background:rgba(255,194,51,.07);box-shadow:inset 3px 0 0 var(--gold);padding-left:8px}
+.map-note{color:var(--dim);font-size:14.5px;margin:12px 0 0}
+.map-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.map-group:only-child{grid-column:1/-1}
+.map-group{border:1px solid var(--line);background:rgba(7,10,15,.45);padding:14px 16px;clip-path:var(--clip-sm);min-width:0}
+.map-group h4{margin:0 0 4px;font-family:"Share Tech Mono",ui-monospace,monospace;font-weight:400;font-size:12px;letter-spacing:.2em;color:var(--orange2);text-transform:uppercase}
+.map-group.wide{grid-column:1/-1}
+.map-group.wide .map-rows{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
+.map-row{padding:9px 0}
+.map-row .mission{min-width:150px}
+.map-row .mission b{font-size:16px}
+@media(max-width:760px){
+  .region-picker select{max-width:none}
+  .map-pin{padding:0;background:transparent;border:0;box-shadow:none;clip-path:none}
+  .map-pin .pin-label{display:none}
+  .map-pin .pin-num{width:26px;height:26px;font-size:13px}
+  .map-legend{grid-template-columns:1fr}
+  .map-groups{grid-template-columns:1fr}
+  .map-group.wide .map-rows{grid-template-columns:1fr}
+}
+
 
 /* ---------- farm link / targets / videos / news / card ---------- */
 .nav-badge{margin-left:auto;background:var(--orange);color:#fff;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:11px;line-height:1;padding:4px 7px;border-radius:99px;flex:none}
@@ -592,12 +680,68 @@ h1,h2,h3{font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;margin:0;col
 .video-player iframe{width:100%;height:100%;border:0;display:block}
 .video-link{display:inline-block;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12.5px;text-decoration:none;padding:9px 0 2px}
 .video-link:hover{text-decoration:underline}
+/* notícias oficiais do Division: hub (3 recentes) e Atualizações (lista) */
+.hub-news{margin-bottom:18px}
+.hub-news-head,.division-news-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.hub-news-head .btn,.division-news-head .btn{flex:none}
+.hub-news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1020px){.hub-news-grid{grid-template-columns:1fr}}
+.hub-news-item{display:flex;flex-direction:column;gap:7px;border:1px solid var(--line2);background:rgba(7,10,15,.55);padding:16px;clip-path:var(--clip-sm);text-decoration:none}
+.hub-news-item:hover{border-color:var(--orange)}
+.hub-news-date{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:13px;color:var(--cyan)}
+.hub-news-item strong{font-family:"Chakra Petch",sans-serif;font-size:18px;letter-spacing:.02em;color:#fff;line-height:1.25}
+.hub-news-texto{color:var(--muted);font-size:15px}
+.hub-news-ler{margin-top:auto;padding-top:6px;font-family:"Share Tech Mono",monospace;font-size:12.5px;letter-spacing:.12em;color:var(--orange2);text-transform:uppercase}
+.division-news{margin-bottom:36px}
+.division-news-title{font-size:clamp(24px,3vw,32px);letter-spacing:.04em;text-transform:uppercase;margin-top:8px}
+.division-news-desc{color:var(--muted);max-width:640px;margin:6px 0 0;font-size:16.5px}
+.division-news-fonte{color:var(--dim);font-family:"Share Tech Mono",ui-monospace,monospace;font-size:13px;margin:14px 0 0}
+.news-link{margin-top:14px}
 .news-list{display:flex;flex-direction:column;gap:14px}
 .news-item{display:grid;grid-template-columns:118px 1fr;gap:18px;padding:20px}
 .news-item .n-date{font-family:"Share Tech Mono",ui-monospace,monospace;color:var(--cyan);font-size:14px;padding-top:4px}
 .news-item h3{font-size:23px;letter-spacing:.02em;margin:8px 0 6px}
 .news-item p{color:#c3d4e8;margin:0;max-width:820px}
 @media(max-width:640px){.news-item{grid-template-columns:1fr;gap:8px;padding:16px}}
+
+/* ---------- ajuda / faq ---------- */
+.faq-searchbox{flex:1;max-width:560px}
+.faq-contato-topo{flex:none}
+.faq-group{margin-bottom:26px}
+.faq-group>h3{font-size:20px;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:0 0 12px}
+.faq-group>h3::before{content:"// ";color:var(--orange2);font-family:"Share Tech Mono",ui-monospace,monospace;font-size:15px}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-item{padding:0;overflow:hidden}
+.faq-item.open{border-color:var(--orange)}
+.faq-q{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;color:#fff;text-align:left;padding:16px 20px;font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:18px;letter-spacing:.02em}
+.faq-q:hover{color:var(--orange2)}
+.faq-n{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:13px;color:var(--cyan);flex:none}
+.faq-q-text{flex:1}
+.faq-chevron{flex:none;color:var(--orange2);font-size:16px;transition:transform .25s ease}
+.faq-item.open .faq-chevron{transform:rotate(180deg)}
+.faq-a{padding:0 20px 18px 58px}
+.faq-a p{color:#c3d4e8;margin:0;max-width:820px}
+.faq-goto{margin-top:14px;text-decoration:none}
+@media(max-width:640px){.faq-q{padding:14px 16px;font-size:17px;gap:10px}.faq-a{padding:0 16px 16px}}
+@media(prefers-reduced-motion:reduce){.faq-chevron{transition:none}}
+
+/* ---------- formulário de contato (dentro do card de Suporte) ---------- */
+.contato-wrap{margin-top:18px;max-width:760px;padding-top:18px;
+  border-top:1px solid rgba(255,85,0,.4);scroll-margin-top:24px}
+@media(max-width:900px){.contato-wrap{scroll-margin-top:242px}}
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.contato-grid{grid-template-columns:1fr;gap:0}}
+.contato-wrap textarea{
+  width:100%;background:rgba(7,10,15,.75);border:1px solid var(--line2);color:#fff;
+  padding:13px 14px;font-size:16px;clip-path:var(--clip-sm);resize:vertical;min-height:120px;
+}
+.contato-wrap textarea::placeholder{color:var(--dim)}
+.contato-wrap textarea:focus{outline:1px solid var(--cyan);border-color:var(--cyan)}
+.contato-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.contato-msg{border:1px solid var(--line2);padding:14px 16px;margin-bottom:18px;
+  clip-path:var(--clip-sm);font-size:16.5px;background:var(--panel)}
+.contato-msg.ok{border-color:rgba(61,255,142,.6);color:#c9ffe0;background:rgba(61,255,142,.07)}
+.contato-msg.erro{border-color:rgba(255,59,78,.65);color:#ffd7dc;background:rgba(255,59,78,.08)}
 .card-preview img{width:auto;max-width:100%;height:auto;max-height:60vh;object-fit:contain;background:#070a0f;display:block;margin:0 auto;border:1px solid var(--line2);clip-path:var(--clip-sm)}
 .card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .card-actions .btn{flex:1;justify-content:center}

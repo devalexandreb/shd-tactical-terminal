@@ -91,6 +91,437 @@
         "Na loja Castle"
       ]
     ],
+    "mapa": {
+      "kicker": "// Saque selecionado por região",
+      "titulo": "Mapa de loot do dia",
+      "sub": "Escolha uma região na lista abaixo — Washington, Nova York, Brooklyn ou Central Park — e o mapa do jogo mostra o saque selecionado marcado em cada distrito e, logo abaixo, o das missões, fortalezas e Zonas Cegas da região. Gira todo dia no reinício diário (08:00 UTC).",
+      "regiaoLabel": "Escolha a região",
+      "dataLabel": "Saque de",
+      "data": "01/01/2027",
+      "prioridadeNota": "★ = loot prioritário do dia. No celular os distritos viram números no mapa — a legenda logo abaixo diz o saque de cada um.",
+      "rioHudson": "Rio Hudson",
+      "rioEast": "East River",
+      "legenda": "N ↑",
+      "regioes": [
+        {
+          "id": "washington",
+          "nome": "Washington, D.C.",
+          "distritos": [
+            [
+              "West End",
+              "Grupo Sombra S.A.",
+              ""
+            ],
+            [
+              "Downtown West",
+              "Concentrated Company",
+              "prioridade"
+            ],
+            [
+              "Downtown East",
+              "Metralhadoras leves",
+              "prioridade"
+            ],
+            [
+              "Judiciary Square",
+              "Measured Assembly",
+              ""
+            ],
+            [
+              "Foggy Bottom",
+              "Douglas & Harding",
+              ""
+            ],
+            [
+              "White House",
+              "Golan Gear Ltd.",
+              ""
+            ],
+            [
+              "Federal Triangle",
+              "Badger Tuff",
+              ""
+            ],
+            [
+              "East Mall",
+              "Ember Engine",
+              ""
+            ],
+            [
+              "West Potomac Park",
+              "Rifles",
+              "prioridade"
+            ],
+            [
+              "Constitution Hall",
+              "Alps Summit Armament",
+              ""
+            ],
+            [
+              "Southwest",
+              "Uzina Getica",
+              ""
+            ]
+          ],
+          "grupos": [
+            {
+              "titulo": "Fortalezas",
+              "itens": [
+                [
+                  "Prédio do Capitólio (Capitol Building)",
+                  "Walker, Harris & Co.",
+                  "prioridade"
+                ],
+                [
+                  "District Union Arena",
+                  "Ongoing Directive",
+                  "prioridade"
+                ],
+                [
+                  "Zoológico Nacional Manning (Manning National Zoo)",
+                  "Palisade Steelworks",
+                  ""
+                ],
+                [
+                  "Ilha Roosevelt (Roosevelt Island)",
+                  "Ás e Oito (Aces & Eights)",
+                  "prioridade"
+                ],
+                [
+                  "Bacia de Maré (Tidal Basin)",
+                  "Agressor (Striker's Battlegear)",
+                  "prioridade"
+                ]
+              ]
+            },
+            {
+              "titulo": "Zonas Cegas",
+              "itens": [
+                [
+                  "Zona Cega Leste (Dark Zone East)",
+                  "Airaldi Holdings",
+                  "prioridade"
+                ],
+                [
+                  "Zona Cega Sul (Dark Zone South)",
+                  "Bastião da Fundição (Foundry Bulwark)",
+                  ""
+                ],
+                [
+                  "Zona Cega Oeste (Dark Zone West)",
+                  "Ortiz: Exuro",
+                  ""
+                ]
+              ]
+            },
+            {
+              "titulo": "Missões",
+              "itens": [
+                [
+                  "Museu do Ar e Espaço (Air & Space Museum)",
+                  "Empress International",
+                  ""
+                ],
+                [
+                  "Museu de História Americana (American History Museum)",
+                  "Zwiadowka Sp. z o.o.",
+                  ""
+                ],
+                [
+                  "Sede do Banco (Bank Headquarters)",
+                  "Quebra-Corações (Heartbreaker)",
+                  "prioridade"
+                ],
+                [
+                  "Camp White Oak",
+                  "Gila Guard",
+                  ""
+                ],
+                [
+                  "Parque de Diversões de Coney Island (Coney Island Amusement Park)",
+                  "Fenris Group AB",
+                  ""
+                ],
+                [
+                  "Estádio de Coney Island (Coney Island Ballpark)",
+                  "Mods de habilidade",
+                  ""
+                ],
+                [
+                  "Laboratórios de Pesquisa DARPA (DARPA Research Labs)",
+                  "Brazos de Arcabuz",
+                  ""
+                ],
+                [
+                  "Sede do DCD (DCD Headquarters)",
+                  "Česká Výroba s.r.o.",
+                  "prioridade"
+                ],
+                [
+                  "Bunker Federal de Emergência (Federal Emergency Bunker)",
+                  "Royal Works",
+                  ""
+                ],
+                [
+                  "Grand Washington Hotel",
+                  "Wyvern Wear",
+                  ""
+                ],
+                [
+                  "Praça Jefferson (Jefferson Plaza)",
+                  "Refactor",
+                  ""
+                ],
+                [
+                  "Centro Comercial Jefferson (Jefferson Trade Center)",
+                  "Habsburg Guard",
+                  ""
+                ],
+                [
+                  "Memorial Lincoln (Lincoln Memorial)",
+                  "Sokolov Concern",
+                  ""
+                ],
+                [
+                  "Centro de Eventos Potomac (Potomac Event Center)",
+                  "Máscaras",
+                  ""
+                ],
+                [
+                  "Sede da Administração Espacial (Space Administration HQ)",
+                  "Mods de equipamento",
+                  ""
+                ],
+                [
+                  "Tens Nightclub: Zodiac",
+                  "Ortiz: Reficere",
+                  ""
+                ],
+                [
+                  "O Pentágono (The Pentagon)",
+                  "Hana-U Corporation",
+                  ""
+                ],
+                [
+                  "O Pentágono: O Diretor (The Pentagon: The Director)",
+                  "Joelheiras",
+                  ""
+                ],
+                [
+                  "United Ironworks: General Anderson",
+                  "Murakami Industries",
+                  ""
+                ],
+                [
+                  "Museu ViewPoint (ViewPoint Museum)",
+                  "Patriota Verdadeiro (True Patriot)",
+                  ""
+                ],
+                [
+                  "Aeroporto Nacional de Washington: Bobby Guzmán",
+                  "Urban Lookout",
+                  ""
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nova-york",
+          "nome": "Nova York (NY)",
+          "distritos": [
+            [
+              "Civic Center",
+              "Dilema do Negociador (Negotiator's Dilemma)",
+              "prioridade"
+            ],
+            [
+              "Two Bridges",
+              "Luvas",
+              ""
+            ],
+            [
+              "Battery Park",
+              "Richter & Kaiser GmbH",
+              ""
+            ],
+            [
+              "Financial District",
+              "Petrov Defense Group",
+              ""
+            ]
+          ],
+          "grupos": [
+            {
+              "titulo": "Missões principais",
+              "itens": [
+                [
+                  "Ilha da Liberdade (Liberty Island)",
+                  "Electrique",
+                  ""
+                ],
+                [
+                  "Pathway Park",
+                  "Imminence Armaments",
+                  "prioridade"
+                ],
+                [
+                  "Navio-Tanque Encalhado (Stranded Tanker)",
+                  "Unit Alloys",
+                  "prioridade"
+                ],
+                [
+                  "As Tumbas (The Tombs)",
+                  "Rigger",
+                  ""
+                ],
+                [
+                  "Wall Street",
+                  "Protocolo Eclipse (Eclipse Protocol)",
+                  ""
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "brooklyn",
+          "nome": "Brooklyn",
+          "distritos": [
+            [
+              "DUMBO",
+              "Rifles de assalto",
+              ""
+            ],
+            [
+              "Brooklyn Heights",
+              "Lengmo",
+              ""
+            ]
+          ],
+          "grupos": [
+            {
+              "titulo": "Missões principais (fora do mapa)",
+              "itens": [
+                [
+                  "Army Terminal",
+                  "Iniciativa Futura (Future Initiative)",
+                  ""
+                ],
+                [
+                  "Refinaria H5 (H5 Refinery)",
+                  "Fio Rígido (Hard Wired)",
+                  ""
+                ],
+                [
+                  "Museu de Arte (The Art Museum)",
+                  "Escopetas",
+                  ""
+                ]
+              ]
+            },
+            {
+              "titulo": "Missões repetíveis",
+              "itens": [
+                [
+                  "Píer do Bridge Park (Bridge Park Pier)",
+                  "Shiny Monkey Gear",
+                  ""
+                ],
+                [
+                  "Clínica CERA (CERA Clinic)",
+                  "China Light Industries Corporation",
+                  ""
+                ],
+                [
+                  "Clark Street",
+                  "Overlord Armaments",
+                  ""
+                ],
+                [
+                  "Pista de Skate do DUMBO (DUMBO Skate Park)",
+                  "Tipping Scales",
+                  "prioridade"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "central-park",
+          "nome": "Central Park",
+          "distritos": [
+            [
+              "Dakota District",
+              "Rifles de precisão",
+              ""
+            ],
+            [
+              "Lincoln Square",
+              "Submetralhadoras",
+              ""
+            ],
+            [
+              "Central Park",
+              "Saque à sua escolha",
+              "escolha"
+            ]
+          ],
+          "grupos": [
+            {
+              "titulo": "Missões principais",
+              "itens": [
+                [
+                  "Central Park",
+                  "Cavalier",
+                  ""
+                ],
+                [
+                  "Lincoln Center",
+                  "General de Campo (Field General)",
+                  ""
+                ],
+                [
+                  "Museu de História Natural de Nova York (Natural History Museum of New York)",
+                  "Aegis",
+                  ""
+                ],
+                [
+                  "One Columbus Circle",
+                  "Providence Defense",
+                  ""
+                ]
+              ]
+            },
+            {
+              "titulo": "Missões repetíveis",
+              "itens": [
+                [
+                  "Matthew May College of Criminal Justice",
+                  "Edelweiss GpZ",
+                  ""
+                ],
+                [
+                  "The Apthorp",
+                  "Coletes",
+                  ""
+                ],
+                [
+                  "The Majestic",
+                  "Fúria do Caçador (Hunter's Fury)",
+                  "prioridade"
+                ]
+              ]
+            }
+          ],
+          "nota": "Na área do Central Park o saque selecionado é o que você escolher; a missão principal do parque gira todo dia."
+        }
+      ],
+      "ampliar": "Ampliar mapa",
+      "interativo": "Mapa interativo (SHD Intel)",
+      "fonte": "Imagem do mapa:",
+      "legendaTitulo": "Saque por distrito"
+    },
     "avisoLabel": "Aviso",
     "aviso": "Dados coletados da comunidade e atualizados manualmente após o reinício — não vêm de API oficial da Ubisoft. O saque selecionado muda todo dia e o estoque dos vendedores gira toda terça: confira no jogo antes de farmar ou gastar créditos.",
     "fontesLabel": "Fontes"
@@ -186,6 +617,437 @@
         "At the Castle"
       ]
     ],
+    "mapa": {
+      "kicker": "// Targeted loot by region",
+      "titulo": "Today's loot map",
+      "sub": "Choose a region from the list below — Washington, New York, Brooklyn or Central Park — and the in-game map shows each district's targeted loot marked on it and, right below, the loot for that region's missions, strongholds and Dark Zones. It rotates every day at the daily reset (08:00 UTC).",
+      "regiaoLabel": "Choose a region",
+      "dataLabel": "Loot for",
+      "data": "Jan 1, 2027",
+      "prioridadeNota": "★ = today's priority loot. On phones the districts become numbers on the map — the legend right below lists each one's loot.",
+      "rioHudson": "Hudson River",
+      "rioEast": "East River",
+      "legenda": "N ↑",
+      "regioes": [
+        {
+          "id": "washington",
+          "nome": "Washington, D.C.",
+          "distritos": [
+            [
+              "West End",
+              "Grupo Sombra S.A.",
+              ""
+            ],
+            [
+              "Downtown West",
+              "Concentrated Company",
+              "prioridade"
+            ],
+            [
+              "Downtown East",
+              "Light Machine Guns",
+              "prioridade"
+            ],
+            [
+              "Judiciary Square",
+              "Measured Assembly",
+              ""
+            ],
+            [
+              "Foggy Bottom",
+              "Douglas & Harding",
+              ""
+            ],
+            [
+              "White House",
+              "Golan Gear Ltd.",
+              ""
+            ],
+            [
+              "Federal Triangle",
+              "Badger Tuff",
+              ""
+            ],
+            [
+              "East Mall",
+              "Ember Engine",
+              ""
+            ],
+            [
+              "West Potomac Park",
+              "Rifles",
+              "prioridade"
+            ],
+            [
+              "Constitution Hall",
+              "Alps Summit Armament",
+              ""
+            ],
+            [
+              "Southwest",
+              "Uzina Getica",
+              ""
+            ]
+          ],
+          "grupos": [
+            {
+              "titulo": "Strongholds",
+              "itens": [
+                [
+                  "Capitol Building",
+                  "Walker, Harris & Co.",
+                  "prioridade"
+                ],
+                [
+                  "District Union Arena",
+                  "Ongoing Directive",
+                  "prioridade"
+                ],
+                [
+                  "Manning National Zoo",
+                  "Palisade Steelworks",
+                  ""
+                ],
+                [
+                  "Roosevelt Island",
+                  "Aces & Eights",
+                  "prioridade"
+                ],
+                [
+                  "Tidal Basin",
+                  "Striker's Battlegear",
+                  "prioridade"
+                ]
+              ]
+            },
+            {
+              "titulo": "Dark Zones",
+              "itens": [
+                [
+                  "Dark Zone East",
+                  "Airaldi Holdings",
+                  "prioridade"
+                ],
+                [
+                  "Dark Zone South",
+                  "Foundry Bulwark",
+                  ""
+                ],
+                [
+                  "Dark Zone West",
+                  "Ortiz: Exuro",
+                  ""
+                ]
+              ]
+            },
+            {
+              "titulo": "Missions",
+              "itens": [
+                [
+                  "Air & Space Museum",
+                  "Empress International",
+                  ""
+                ],
+                [
+                  "American History Museum",
+                  "Zwiadowka Sp. z o.o.",
+                  ""
+                ],
+                [
+                  "Bank Headquarters",
+                  "Heartbreaker",
+                  "prioridade"
+                ],
+                [
+                  "Camp White Oak",
+                  "Gila Guard",
+                  ""
+                ],
+                [
+                  "Coney Island Amusement Park",
+                  "Fenris Group AB",
+                  ""
+                ],
+                [
+                  "Coney Island Ballpark",
+                  "Skill Mods",
+                  ""
+                ],
+                [
+                  "DARPA Research Labs",
+                  "Brazos de Arcabuz",
+                  ""
+                ],
+                [
+                  "DCD Headquarters",
+                  "Česká Výroba s.r.o.",
+                  "prioridade"
+                ],
+                [
+                  "Federal Emergency Bunker",
+                  "Royal Works",
+                  ""
+                ],
+                [
+                  "Grand Washington Hotel",
+                  "Wyvern Wear",
+                  ""
+                ],
+                [
+                  "Jefferson Plaza",
+                  "Refactor",
+                  ""
+                ],
+                [
+                  "Jefferson Trade Center",
+                  "Habsburg Guard",
+                  ""
+                ],
+                [
+                  "Lincoln Memorial",
+                  "Sokolov Concern",
+                  ""
+                ],
+                [
+                  "Potomac Event Center",
+                  "Masks",
+                  ""
+                ],
+                [
+                  "Space Administration HQ",
+                  "Gear Mods",
+                  ""
+                ],
+                [
+                  "Tens Nightclub: Zodiac",
+                  "Ortiz: Reficere",
+                  ""
+                ],
+                [
+                  "The Pentagon",
+                  "Hana-U Corporation",
+                  ""
+                ],
+                [
+                  "The Pentagon: The Director",
+                  "Kneepads",
+                  ""
+                ],
+                [
+                  "United Ironworks: General Anderson",
+                  "Murakami Industries",
+                  ""
+                ],
+                [
+                  "ViewPoint Museum",
+                  "True Patriot",
+                  ""
+                ],
+                [
+                  "Washington National Airport: Bobby Guzmán",
+                  "Urban Lookout",
+                  ""
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nova-york",
+          "nome": "New York (NY)",
+          "distritos": [
+            [
+              "Civic Center",
+              "Negotiator's Dilemma",
+              "prioridade"
+            ],
+            [
+              "Two Bridges",
+              "Gloves",
+              ""
+            ],
+            [
+              "Battery Park",
+              "Richter & Kaiser GmbH",
+              ""
+            ],
+            [
+              "Financial District",
+              "Petrov Defense Group",
+              ""
+            ]
+          ],
+          "grupos": [
+            {
+              "titulo": "Main missions",
+              "itens": [
+                [
+                  "Liberty Island",
+                  "Electrique",
+                  ""
+                ],
+                [
+                  "Pathway Park",
+                  "Imminence Armaments",
+                  "prioridade"
+                ],
+                [
+                  "Stranded Tanker",
+                  "Unit Alloys",
+                  "prioridade"
+                ],
+                [
+                  "The Tombs",
+                  "Rigger",
+                  ""
+                ],
+                [
+                  "Wall Street",
+                  "Eclipse Protocol",
+                  ""
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "brooklyn",
+          "nome": "Brooklyn",
+          "distritos": [
+            [
+              "DUMBO",
+              "Assault Rifles",
+              ""
+            ],
+            [
+              "Brooklyn Heights",
+              "Lengmo",
+              ""
+            ]
+          ],
+          "grupos": [
+            {
+              "titulo": "Off-site main missions",
+              "itens": [
+                [
+                  "Army Terminal",
+                  "Future Initiative",
+                  ""
+                ],
+                [
+                  "H5 Refinery",
+                  "Hard Wired",
+                  ""
+                ],
+                [
+                  "The Art Museum",
+                  "Shotguns",
+                  ""
+                ]
+              ]
+            },
+            {
+              "titulo": "Replayable world missions",
+              "itens": [
+                [
+                  "Bridge Park Pier",
+                  "Shiny Monkey Gear",
+                  ""
+                ],
+                [
+                  "CERA Clinic",
+                  "China Light Industries Corporation",
+                  ""
+                ],
+                [
+                  "Clark Street",
+                  "Overlord Armaments",
+                  ""
+                ],
+                [
+                  "DUMBO Skate Park",
+                  "Tipping Scales",
+                  "prioridade"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "central-park",
+          "nome": "Central Park",
+          "distritos": [
+            [
+              "Dakota District",
+              "Marksman Rifles",
+              ""
+            ],
+            [
+              "Lincoln Square",
+              "Submachine Guns",
+              ""
+            ],
+            [
+              "Central Park",
+              "Player-selected loot",
+              "escolha"
+            ]
+          ],
+          "grupos": [
+            {
+              "titulo": "Main missions",
+              "itens": [
+                [
+                  "Central Park",
+                  "Cavalier",
+                  ""
+                ],
+                [
+                  "Lincoln Center",
+                  "Field General",
+                  ""
+                ],
+                [
+                  "Natural History Museum of New York",
+                  "Aegis",
+                  ""
+                ],
+                [
+                  "One Columbus Circle",
+                  "Providence Defense",
+                  ""
+                ]
+              ]
+            },
+            {
+              "titulo": "Replayable world missions",
+              "itens": [
+                [
+                  "Matthew May College of Criminal Justice",
+                  "Edelweiss GpZ",
+                  ""
+                ],
+                [
+                  "The Apthorp",
+                  "Chest Pieces",
+                  ""
+                ],
+                [
+                  "The Majestic",
+                  "Hunter's Fury",
+                  "prioridade"
+                ]
+              ]
+            }
+          ],
+          "nota": "In the Central Park area the targeted loot is whatever you select; the park's main mission rotates daily."
+        }
+      ],
+      "ampliar": "Enlarge map",
+      "interativo": "Interactive map (SHD Intel)",
+      "fonte": "Map image:",
+      "legendaTitulo": "Loot by district"
+    },
     "avisoLabel": "Notice",
     "aviso": "Data collected from the community and updated manually after the reset — it does not come from an official Ubisoft API. Targeted loot changes every day and vendor stock rotates every Tuesday: check in game before farming or spending credits.",
     "fontesLabel": "Sources"
@@ -194,6 +1056,10 @@
     [
       "ProtoTrack.gg",
       "https://prototrack.gg/escalation-info.php"
+    ],
+    [
+      "ProtoTrack — saque selecionado por região",
+      "https://prototrack.gg/target-loot/global-target-loot-current.txt"
     ],
     [
       "Hi-Dep",

@@ -37,12 +37,14 @@ O **SHD Tactical Terminal** é um site interativo de fã para **The Division 2**
 - **🔫 Arsenal Completo** — 348 itens com busca e filtro: 85 exóticos, armas e equipamentos nomeados, conjuntos verdes, marcas e armas base
 - **🏴‍☠️ Guias de Raids e Incursões** — Terra de Cego, Cavalo de Ferro, Paraíso Perdido e mais
 - **📦 Loot da Semana** — loot direcionado, vendedores e destaques, atualizado após o reset semanal
+- **🗺️ Mapa de loot do dia** — escolha a região (Washington, Nova York, Brooklyn ou Central Park) e veja o mapa do jogo com o saque selecionado de cada distrito
 - **🧮 Calculadora de DPS** — burst e sustentado com recarga, crítico e headshot
 - **◆ Protótipos** — tetos, augments e como conseguir
 - **🎬 Vídeos** — vídeos de The Division 2 carregados automaticamente do YouTube
 - **🃏 Card de build** — imagem PNG da build para compartilhar
 - **⭐ Meus Alvos** — marque os itens que procura e veja se estão disponíveis na semana
-- **📰 Atualizações e Novidades** — temporada, patches e changelog do site
+- **📰 Atualizações e Novidades** — notícias oficiais do The Division 2 (também na tela principal), temporada, patches e changelog do site
+- **❓ Ajuda / FAQ** — perguntas frequentes com busca e formulário de contato
 - **📱 Leve no celular** — pensado para consultar no meio da partida
 
 ## 🗂️ Estrutura
@@ -56,7 +58,8 @@ assets/
   css/estilo.css            visual do terminal
   js/app.js                 lógica do site (encapsulada em módulos)
   js/supabase.min.js        biblioteca do Supabase (conta de usuário)
-  dados/*.json              builds, arsenal, exóticos, guias, loot e textos PT/EN
+  dados/*.json              builds, arsenal, exóticos, guias, loot, ajuda, novidades e textos PT/EN
+  mapas/*.jpg               mapas das regiões (Washington, Nova York, Brooklyn, Central Park)
   *.jpg                     imagens reais das builds
 ```
 

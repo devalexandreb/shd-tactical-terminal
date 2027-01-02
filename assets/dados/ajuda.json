@@ -1,0 +1,266 @@
+{
+  "pt": {
+    "buscaLabel": "Buscar na ajuda",
+    "buscaPlaceholder": "Buscar na ajuda… ex.: salvar build, senha, loot",
+    "descricao": "Respostas rápidas sobre como usar o terminal: builds, loot da semana, conta, vídeos e ferramentas. Não achou o que procurava? Use a busca abaixo ou manda uma mensagem no formulário de contato do card de Suporte, no fim desta página.",
+    "grupos": [
+      {
+        "itens": [
+          {
+            "pergunta": "O que é o SHD Tactical Terminal?",
+            "resposta": "É um site de fã de The Division 2, feito para decidir rápido e jogar melhor: builds meta peça por peça, guias de raid e incursão, o arsenal completo do jogo, o loot da semana, os vídeos de The Division 2 e uma calculadora de DPS. Não tem afiliação com a Ubisoft."
+          },
+          {
+            "pergunta": "Preciso criar conta para usar o site?",
+            "resposta": "Não. Todas as seções são abertas, sem login. A conta serve só para salvar as suas builds favoritas e encontrá-las depois em qualquer aparelho, no filtro ★ Minhas salvas."
+          },
+          {
+            "pergunta": "Como mudo o idioma do site?",
+            "resposta": "Nos botões PT e EN no topo da página. O terminal inteiro troca de idioma na hora: menus, builds, arsenal, loot e esta ajuda."
+          }
+        ],
+        "titulo": "Começando"
+      },
+      {
+        "itens": [
+          {
+            "goto": "builds",
+            "gotoLabel": "Abrir Meta Builds →",
+            "pergunta": "Como encontro a build certa para mim?",
+            "resposta": "Na seção Meta Builds, use a busca pelo nome da build ou da arma, ou filtre por papel: DPS, Médico / Suporte, Habilidade, Tanque, PVP, RAIDS e Incursões. Também dá para buscar no site inteiro com o botão Buscar no topo (ou Ctrl + K no teclado)."
+          },
+          {
+            "pergunta": "Qual a diferença entre Configuração e ◆ Protótipo?",
+            "resposta": "Configuração mostra a build completa peça por peça: armas, equipamentos, atributos, talentos e habilidades. ◆ Protótipo mostra a mesma build na qualidade protótipo, acima de High-End, nomeado e conjunto: teto de atributo até 1,5× o normal e um augment por peça. As duas abrem em janela flutuante, sem sair da lista de builds."
+          },
+          {
+            "pergunta": "Como salvo uma build?",
+            "resposta": "Toque em ☆ Salvar no card da build. Se você ainda não estiver logado, o terminal leva para a tela de login; depois de entrar, a build fica salva na sua conta e aparece no filtro ★ Minhas salvas. Para remover, toque na estrela de novo."
+          },
+          {
+            "pergunta": "Posso comparar e compartilhar builds?",
+            "resposta": "Pode. Toque em Comparar em até duas builds e depois em Comparar agora para ver as duas lado a lado. O botão Compartilhar copia o link direto da build, e também dá para baixar a imagem PNG da build para mandar no WhatsApp ou no Discord."
+          }
+        ],
+        "titulo": "Builds"
+      },
+      {
+        "itens": [
+          {
+            "goto": "weekly",
+            "gotoLabel": "Abrir Loot da Semana →",
+            "pergunta": "Quando o loot da semana atualiza?",
+            "resposta": "Toda terça-feira, às 05:00 de Brasília, no reinício semanal do jogo: vendedores, projetos e missões da Escalada renovam. O saque selecionado das missões gira todo dia, também às 05:00. A seção Loot da Semana mostra o que vale farmar antes do próximo reinício."
+          },
+          {
+            "goto": "weekly",
+            "gotoLabel": "Ver Meus alvos →",
+            "pergunta": "O que são os Meus alvos?",
+            "resposta": "É a sua lista de caça: marque o item, conjunto ou marca que você procura e o terminal destaca quando ele aparece no loot da Escalada, nas reservas ou nos vendedores da semana, inclusive com aviso no hub. Os alvos ficam salvos neste navegador."
+          },
+          {
+            "goto": "arsenal",
+            "gotoLabel": "Abrir Arsenal →",
+            "pergunta": "Onde consigo um exótico específico?",
+            "resposta": "No Arsenal, busque pelo nome do item e abra a ficha: ela mostra onde conseguir, o que o talento faz e em quais builds ele brilha. Se o item estiver farmável na semana, a ficha avisa onde farmar."
+          }
+        ],
+        "titulo": "Loot da semana e arsenal"
+      },
+      {
+        "itens": [
+          {
+            "goto": "conta",
+            "gotoLabel": "Abrir tela de login →",
+            "pergunta": "Esqueci minha senha. E agora?",
+            "resposta": "Na tela de login, use a opção de recuperar a senha: o terminal envia um e-mail para você criar uma nova. Confira também a caixa de spam se o e-mail demorar."
+          },
+          {
+            "pergunta": "Minhas builds salvas somem se eu trocar de aparelho?",
+            "resposta": "Não. As builds salvas ficam na sua conta, não no aparelho. É só entrar com o mesmo e-mail e senha no celular, no computador ou onde for, que a lista ★ Minhas salvas está lá."
+          }
+        ],
+        "titulo": "Conta"
+      },
+      {
+        "itens": [
+          {
+            "goto": "videos",
+            "gotoLabel": "Abrir Vídeos →",
+            "pergunta": "Por que a seção Vídeos só mostra The Division 2?",
+            "resposta": "Os vídeos são filtrados para mostrar só The Division 2, sem outros jogos no meio. Toque em um vídeo para assistir sem sair do terminal."
+          },
+          {
+            "goto": "tools",
+            "gotoLabel": "Abrir Ferramentas →",
+            "pergunta": "A calculadora de DPS é exata?",
+            "resposta": "É uma estimativa bem próxima: considera crítico, tiro na cabeça, dano a alvo fora de cobertura, dano a armadura, % de acerto, tamanho do pente e tempo de recarga. Ela não inclui talentos de empilhamento (como os acúmulos do Agressor) nem bônus de grupo, então no jogo o número pode passar do calculado."
+          }
+        ],
+        "titulo": "Vídeos e ferramentas"
+      },
+      {
+        "itens": [
+          {
+            "contato": true,
+            "pergunta": "Achei um erro ou tenho uma sugestão. Como aviso?",
+            "resposta": "É só preencher o formulário de contato aqui mesmo, logo abaixo: a mensagem cai direto no meu e-mail. Diga em qual seção e em qual build ou item você viu o problema que a correção entra nas próximas atualizações do terminal."
+          }
+        ],
+        "titulo": "Suporte"
+      }
+    ],
+    "kicker": "// Suporte ao agente",
+    "titulo": "Ajuda / FAQ",
+    "vazio": "NENHUMA RESPOSTA ENCONTRADA PARA ESSA BUSCA. TENTE OUTRA PALAVRA, AGENTE.",
+    "contato": {
+      "kicker": "// Fale comigo",
+      "titulo": "Entrar em contato",
+      "descricao": "Achou um erro, tem uma sugestão de build ou quer falar sobre o terminal? Manda a mensagem aqui que ela cai direto no meu e-mail. Respondo assim que der, agente.",
+      "nome": "Seu nome",
+      "nomePh": "Ex.: Agente Silva",
+      "email": "Seu e-mail",
+      "emailPh": "voce@email.com",
+      "assunto": "Assunto (opcional)",
+      "assuntoPh": "Ex.: Sugestão de build",
+      "mensagem": "Mensagem",
+      "mensagemPh": "Escreva sua mensagem…",
+      "enviar": "Enviar mensagem",
+      "enviando": "Enviando…",
+      "sucesso": "Mensagem enviada! Valeu pelo contato, agente — respondo no e-mail que você deixou.",
+      "erro": "Não consegui enviar agora. Confira a conexão e tente de novo em instantes."
+    }
+  },
+  "en": {
+    "buscaLabel": "Search the help",
+    "buscaPlaceholder": "Search the help… e.g.: save build, password, loot",
+    "descricao": "Quick answers on how to use the terminal: builds, weekly loot, account, videos and tools. Can't find what you need? Use the search below or send a message through the contact form in the Support card at the bottom of this page.",
+    "grupos": [
+      {
+        "itens": [
+          {
+            "pergunta": "What is the SHD Tactical Terminal?",
+            "resposta": "A fan-made The Division 2 site, built to decide fast and play better: meta builds piece by piece, raid and incursion guides, the full game arsenal, the weekly loot, The Division 2 videos and a DPS calculator. It is not affiliated with Ubisoft."
+          },
+          {
+            "pergunta": "Do I need an account to use the site?",
+            "resposta": "No. Every section is open, no login required. The account only saves your favorite builds so you can find them later on any device, under the ★ My saved filter."
+          },
+          {
+            "pergunta": "How do I change the site language?",
+            "resposta": "Use the PT and EN buttons at the top of the page. The whole terminal switches language instantly: menus, builds, arsenal, loot and this help page."
+          }
+        ],
+        "titulo": "Getting started"
+      },
+      {
+        "itens": [
+          {
+            "goto": "builds",
+            "gotoLabel": "Open Meta Builds →",
+            "pergunta": "How do I find the right build for me?",
+            "resposta": "In the Meta Builds section, search by build or weapon name, or filter by role: DPS, Medic / Support, Skill, Tank, PVP, RAIDS and Incursions. You can also search the whole site with the Search button at the top (or Ctrl + K on the keyboard)."
+          },
+          {
+            "pergunta": "What's the difference between Loadout and ◆ Prototype?",
+            "resposta": "Loadout shows the full build piece by piece: weapons, gear, attributes, talents and skills. ◆ Prototype shows the same build at prototype quality, above High-End, named and gear set: attribute caps up to 1.5× the normal ceiling and one augment per piece. Both open in a floating window, without leaving the build list."
+          },
+          {
+            "pergunta": "How do I save a build?",
+            "resposta": "Tap ☆ Save on the build card. If you're not logged in yet, the terminal takes you to the login screen; once you're in, the build is saved to your account and shows up under the ★ My saved filter. Tap the star again to remove it."
+          },
+          {
+            "pergunta": "Can I compare and share builds?",
+            "resposta": "Yes. Tap Compare on up to two builds, then Compare now to see them side by side. The Share button copies a direct link to the build, and you can also download a PNG image of the build to send on WhatsApp or Discord."
+          }
+        ],
+        "titulo": "Builds"
+      },
+      {
+        "itens": [
+          {
+            "goto": "weekly",
+            "gotoLabel": "Open Weekly Loot →",
+            "pergunta": "When does the weekly loot update?",
+            "resposta": "Every Tuesday at 08:00 UTC, at the game's weekly reset: vendors, projects and Escalation missions refresh. Targeted loot on missions rotates daily, also at 08:00 UTC. The Weekly Loot section shows what's worth farming before the next reset."
+          },
+          {
+            "goto": "weekly",
+            "gotoLabel": "See My targets →",
+            "pergunta": "What are My targets?",
+            "resposta": "Your hunting list: mark the item, set or brand you're after and the terminal highlights it when it shows up in Escalation loot, caches or the week's vendors, with an alert on the hub too. Targets are saved in this browser."
+          },
+          {
+            "goto": "arsenal",
+            "gotoLabel": "Open Arsenal →",
+            "pergunta": "Where do I get a specific exotic?",
+            "resposta": "In the Arsenal, search the item name and open its card: it shows where to get it, what the talent does and which builds it shines in. If the item is farmable this week, the card tells you where to farm it."
+          }
+        ],
+        "titulo": "Weekly loot and arsenal"
+      },
+      {
+        "itens": [
+          {
+            "goto": "conta",
+            "gotoLabel": "Open login screen →",
+            "pergunta": "I forgot my password. Now what?",
+            "resposta": "On the login screen, use the password recovery option: the terminal emails you a link to create a new one. Check your spam folder too if the email takes a while."
+          },
+          {
+            "pergunta": "Do my saved builds disappear if I switch devices?",
+            "resposta": "No. Saved builds live in your account, not on the device. Just log in with the same email and password on your phone, computer or anywhere else and the ★ My saved list is there."
+          }
+        ],
+        "titulo": "Account"
+      },
+      {
+        "itens": [
+          {
+            "goto": "videos",
+            "gotoLabel": "Open Videos →",
+            "pergunta": "Why does the Videos section only show The Division 2?",
+            "resposta": "The videos are filtered to show The Division 2 only, with no other games mixed in. Tap a video to watch without leaving the terminal."
+          },
+          {
+            "goto": "tools",
+            "gotoLabel": "Open Tools →",
+            "pergunta": "Is the DPS calculator exact?",
+            "resposta": "It's a close estimate: it accounts for critical hits, headshots, damage to targets out of cover, damage to armor, hit %, magazine size and reload time. It doesn't include stacking talents (like Striker stacks) or group bonuses, so in game the number can go above the calculated one."
+          }
+        ],
+        "titulo": "Videos and tools"
+      },
+      {
+        "itens": [
+          {
+            "contato": true,
+            "pergunta": "I found an error or have a suggestion. How do I report it?",
+            "resposta": "Just fill in the contact form right here, below: the message lands straight in my inbox. Say which section and which build or item has the problem, and the fix goes into the terminal's next updates."
+          }
+        ],
+        "titulo": "Support"
+      }
+    ],
+    "kicker": "// Agent support",
+    "titulo": "Help / FAQ",
+    "vazio": "NO ANSWERS FOUND FOR THAT SEARCH. TRY ANOTHER WORD, AGENT.",
+    "contato": {
+      "kicker": "// Talk to me",
+      "titulo": "Get in touch",
+      "descricao": "Found an error, have a build suggestion or want to talk about the terminal? Send a message here and it lands straight in my inbox. I'll reply as soon as I can, agent.",
+      "nome": "Your name",
+      "nomePh": "E.g.: Agent Silva",
+      "email": "Your email",
+      "emailPh": "you@email.com",
+      "assunto": "Subject (optional)",
+      "assuntoPh": "E.g.: Build suggestion",
+      "mensagem": "Message",
+      "mensagemPh": "Write your message…",
+      "enviar": "Send message",
+      "enviando": "Sending…",
+      "sucesso": "Message sent! Thanks for reaching out, agent — I'll reply to the email you left.",
+      "erro": "Couldn't send right now. Check your connection and try again in a moment."
+    }
+  }
+}

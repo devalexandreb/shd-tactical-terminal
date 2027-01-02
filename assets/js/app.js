@@ -37,11 +37,17 @@ const YOUTUBE_MAX_VIDEOS = 6;
 const SUPABASE_URL = "https://ywczolvxkicxuhzqptpv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_H1JGFPYzS7elxmC8vQ-Vhw_iCbblrk4";
 
+/* Formulário de contato (Ajuda / FAQ): mesmo formulário Formspree do
+   portfólio — a mensagem cai no e-mail do Alexandre sem o endereço
+   aparecer no site. O assunto vai com o prefixo do terminal para ele
+   saber de onde veio. */
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xnpvrpnb";
+
 /* ================= CARREGADOR DE DADOS =================
    Busca cada seção em assets/dados/<seção>.json e monta o objeto
    DADOS no mesmo formato de antes. Só então a lógica roda. */
 var DADOS = null;
-const ARQUIVOS_DADOS = Object.freeze(["builds","prototipos","guias","dlcs","exoticos","arsenal","hub","semanal","videos","cruzamento","novidades","textos"]);
+const ARQUIVOS_DADOS = Object.freeze(["builds","prototipos","guias","dlcs","exoticos","arsenal","hub","semanal","videos","cruzamento","novidades","ajuda","textos"]);
 
 function carregarDados() {
   return Promise.all(ARQUIVOS_DADOS.map(function (nome) {
@@ -88,7 +94,7 @@ function curExotics(){return DADOS["exoticos"][lang]}
 function curAlerts(){return DADOS["hub"]["alertas"][lang]}
 
 function translateStatic(){
-  var skip={prioList:1,buildGrid:1,buildCount:1,buildPager:1,buildEmpty:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,arsenalCats:1,exoChips:1,arsenalCount:1,arsenalMore:1,exoEmpty:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1,anoNovoBack:1,acessoLiberado:1,contaContent:1,accountBtn:1,searchBack:1,compareTray:1};
+  var skip={prioList:1,buildGrid:1,buildCount:1,buildPager:1,buildEmpty:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,arsenalCats:1,exoChips:1,arsenalCount:1,arsenalMore:1,exoEmpty:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,helpContent:1,hubNews:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1,anoNovoBack:1,acessoLiberado:1,contaContent:1,accountBtn:1,searchBack:1,compareTray:1};
   function skipped(n){var el=n.parentElement;while(el){if(el.id&&skip[el.id])return true;if(el.tagName==="SCRIPT"||el.tagName==="STYLE")return true;el=el.parentElement}return false}
   var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
@@ -125,7 +131,7 @@ function setLang(l){
   $("#langEn").classList.toggle("active",l==="en");
   $("#langPt").setAttribute("aria-pressed",l==="pt");
   $("#langEn").setAttribute("aria-pressed",l==="en");
-  translateStatic();renderHub();renderBuilds();Conta.renderizar();Conta.sincronizarBotao();BuscaCompararCompartilhar.sincronizarTextosBusca();BuscaCompararCompartilhar.renderizarBandejaComparacao();renderRaids();renderExotics();renderWeekly();renderNews();calc();atualizarAnoNovo();
+  translateStatic();renderHub();renderBuilds();Conta.renderizar();Conta.sincronizarBotao();BuscaCompararCompartilhar.sincronizarTextosBusca();BuscaCompararCompartilhar.renderizarBandejaComparacao();renderRaids();renderExotics();renderWeekly();renderNews();renderHelp();calc();atualizarAnoNovo();
   $("#alertTicker").textContent=curAlerts()[alertIdx%curAlerts().length];
   closeModal();
   var mainEl=document.querySelector("main");
@@ -960,7 +966,10 @@ var revealObserver=("IntersectionObserver" in window&&!reducedMotion)?new Inters
   });
 },{threshold:0.01,rootMargin:"0px 0px -4% 0px"}):null;
 function armReveals(){
-  var els=document.querySelectorAll("main .hero,main .hstat,main .ticker,main .panel,main .reset-box,main .benefit,main .highlight,main .boss");
+  /* FAQ e formulário de contato ficam fora da animação de entrada:
+     são a tela de ajuda — nunca podem nascer invisíveis esperando o
+     IntersectionObserver. */
+  var els=document.querySelectorAll("main .hero,main .hstat,main .ticker,main .panel:not(.faq-item),main .reset-box,main .benefit,main .highlight,main .boss");
   els.forEach(function(el){
     if(el.dataset.revealArmed)return;
     el.dataset.revealArmed="1";
@@ -1217,6 +1226,34 @@ function openBuild(id){
   }
 }
 
+/* ================= NOTÍCIAS DO DIVISION =================
+   Manchetes oficiais de The Division 2 (fonte: Ubisoft), guardadas em
+   assets/dados/novidades.json, no bloco "division" de cada idioma.
+   As 3 mais recentes aparecem na tela principal (hub) e a lista
+   inteira fica em Atualizações e Novidades, acima das novidades do
+   próprio terminal. Para atualizar, edite o JSON — título, resumo,
+   data e link da matéria, nos dois idiomas. */
+function renderHubNews(){
+  var box=$("#hubNews");
+  if(!box)return;
+  var n=DADOS["novidades"][lang];
+  var d=n&&n.division;
+  if(!d||!d.itens||!d.itens.length){box.innerHTML="";return}
+  box.innerHTML='<section class="panel hub-news">'+
+    '<div class="hub-news-head"><div><div class="kicker">'+esc(d.kicker)+'</div>'+
+    '<h3 style="margin-top:8px">'+esc(d.titulo)+'</h3></div>'+
+    '<button class="btn ghost" id="hubNewsGo" type="button">'+esc(d.hubBotao)+'</button></div>'+
+    '<div class="hub-news-grid">'+d.itens.slice(0,3).map(function(it){
+      return '<a class="hub-news-item" href="'+esc(it.link)+'" target="_blank" rel="noopener">'+
+        '<span class="hub-news-date">'+esc(it.data)+'</span>'+
+        '<strong>'+esc(it.titulo)+'</strong>'+
+        '<span class="hub-news-texto">'+esc(it.texto)+'</span>'+
+        '<span class="hub-news-ler">'+esc(d.ler)+'</span></a>';
+    }).join("")+'</div></section>';
+  var go=$("#hubNewsGo");
+  if(go)go.addEventListener("click",function(){gotoScreen("news")});
+}
+
 /* ================= HUB ================= */
 function renderHub(){
 $("#prioList").innerHTML=DADOS["hub"]["prioridades"][lang].map(function(p,i){
@@ -1229,6 +1266,7 @@ $("#threats").innerHTML=DADOS["hub"]["ameacas"][lang].map(function(t){
 }).join("");
 var tickerHTML=DADOS["hub"]["ticker"][lang].map(function(t){return "<span><b>"+t[0]+"</b> — "+t[1]+"</span>"}).join("");
 $("#tickerTrack").innerHTML=tickerHTML+tickerHTML;
+renderHubNews();
 renderTargetAlert();updateWeeklyBadge();
 armReveals();
 }
@@ -2020,6 +2058,116 @@ function tickCountdowns(){
   if(w)w.textContent=fmtCountdown(nextResetUTC(true)-new Date());
   if(d)d.textContent=fmtCountdown(nextResetUTC(false)-new Date());
 }
+/* Mapa de saque selecionado por região (Washington, Nova York,
+   Brooklyn e Central Park): combobox + imagem do mapa do jogo com o
+   saque marcado sobre cada distrito e, abaixo, a legenda numerada e
+   as missões/fortalezas/Zonas Cegas da região escolhida.
+   Dados em DADOS["semanal"][lang].mapa — gira todo dia, então é só
+   trocar os loots e a data no JSON. As imagens ficam em
+   assets/mapas/ e a posição de cada distrito nelas (em % da imagem)
+   fica em MAPA_REAL, pelo nome do distrito. */
+var MAPA_REAL={
+  "washington":{img:"assets/mapas/washington.jpg",w:1400,h:880,
+    fonte:"Polygon",fonteUrl:"https://www.polygon.com/division-2-guide/2019/3/18/18271297/map-interactive-shd-tech-echo-comms-artifacts",
+    interativo:"https://shd.gg/d2/map",
+    pinos:{"west-end":[8,25],"downtown-west":[23.5,30],"downtown-east":[55,30],
+      "judiciary-square":[76,41],"foggy-bottom":[11,47],"white-house":[41,43],
+      "federal-triangle":[61,51],"east-mall":[72,70],"west-potomac-park":[20,71],
+      "constitution-hall":[27,48],"southwest":[73,86]}},
+  "nova-york":{img:"assets/mapas/nova-york.jpg",w:1660,h:1320,
+    fonte:"KingBoost",fonteUrl:"https://kingboost.net/blog/division-2/division-2-polar-light-event-guide/",
+    interativo:"https://shd.gg/d2/map/new-york",
+    pinos:{"civic-center":[63,22],"two-bridges":[74,45],"battery-park":[15,64],
+      "financial-district":[43,74]}},
+  "brooklyn":{img:"assets/mapas/brooklyn.jpg",w:1290,h:615,
+    fonte:"GamingBolt",fonteUrl:"https://gamingbolt.com/tom-clancys-the-division-2-battle-for-brooklyn-everything-you-need-to-know",
+    interativo:"https://shd.gg/d2/map/brooklyn",
+    pinos:{"dumbo":[66,26],"brooklyn-heights":[30,54]}},
+  "central-park":{img:"assets/mapas/central-park.jpg",w:1200,h:1000,
+    fonte:"Ragequit.GR",fonteUrl:"https://ragequit.gr/reviews/item/tom-clancys-the-division-2-echoes-of-central-park-review/",
+    interativo:"https://shd.gg/d2/map/upper-west-side",
+    pinos:{"dakota-district":[33,20],"lincoln-square":[23,74],"central-park":[76,50]}}
+};
+var lootRegion="washington";
+function regionMapHTML(s){
+  var m=s.mapa;
+  if(!m||!m.regioes||!m.regioes.length)return "";
+  var region=m.regioes.filter(function(r){return r.id===lootRegion})[0]||m.regioes[0];
+  lootRegion=region.id;
+  var real=MAPA_REAL[region.id]||MAPA_REAL.washington;
+  function zoneSlug(name){return norm(name).replace(/ /g,"-")}
+  var pins=region.distritos.map(function(d,i){
+    var pos=real.pinos[zoneSlug(d[0])]||[50,50];
+    var prio=d[2]==="prioridade",choice=d[2]==="escolha",hit=isTarget(d[1]);
+    return '<div class="map-pin'+(prio?" priority":"")+(choice?" choice":"")+(hit?" target-hit":"")+
+      '" style="left:'+pos[0]+'%;top:'+pos[1]+'%" title="'+esc(d[0]+" — "+d[1])+'">'+
+      '<span class="pin-num" aria-hidden="true">'+(i+1)+'</span>'+
+      '<span class="pin-label"><span class="z-name">'+esc(d[0])+'</span>'+
+      '<span class="z-loot">'+(prio?"★ ":"")+esc(d[1])+'</span></span></div>';
+  }).join("");
+  var legend=region.distritos.map(function(d,i){
+    var prio=d[2]==="prioridade",choice=d[2]==="escolha",hit=isTarget(d[1]);
+    return '<div class="map-legend-row'+(prio?" priority":"")+(choice?" choice":"")+(hit?" target-hit":"")+'">'+
+      '<span class="pin-num" aria-hidden="true">'+(i+1)+'</span>'+
+      '<span class="lg-district">'+esc(d[0])+'</span>'+
+      '<span class="arrow" aria-hidden="true">▸</span>'+
+      '<span class="lg-loot">'+(prio?"★ ":"")+esc(d[1])+'</span>'+
+      (prio?'<span class="tag orange">'+esc(s.prioridade)+'</span>':"")+
+      (hit?'<span class="tag gold">◎ '+ui("yourTarget")+'</span>':"")+
+      '</div>';
+  }).join("");
+  var groups=(region.grupos||[]).map(function(g){
+    return '<div class="map-group'+(g.itens.length>8?" wide":"")+'"><h4>'+esc(g.titulo)+'</h4>'+
+      '<div class="map-rows">'+g.itens.map(function(it){
+        var prio=it[2]==="prioridade",hit=isTarget(it[1]);
+        return '<div class="loot-row map-row'+(hit?" target-hit":"")+'"><div class="mission"><b>'+esc(it[0])+'</b></div>'+
+          '<span class="arrow">▸</span><span class="tag gold">'+(prio?"★ ":"")+esc(it[1])+'</span>'+
+          (prio?'<span class="tag orange">'+esc(s.prioridade)+'</span>':"")+
+          (hit?'<span class="tag gold">◎ '+ui("yourTarget")+'</span>':"")+
+          '</div>';
+      }).join("")+'</div></div>';
+  }).join("");
+  return '<div class="panel loot-map-panel" id="lootMapPanel">'+
+    '<div class="kicker">'+esc(m.kicker)+'</div>'+
+    '<h3 style="margin-top:8px">'+esc(m.titulo)+'</h3>'+
+    '<p class="sub">'+esc(m.sub)+'</p>'+
+    '<div class="region-picker">'+
+      '<label for="regionSelect">'+esc(m.regiaoLabel)+'</label>'+
+      '<select id="regionSelect" aria-label="'+esc(m.regiaoLabel)+'">'+
+        m.regioes.map(function(r){
+          return '<option value="'+esc(r.id)+'"'+(r.id===region.id?" selected":"")+'>'+esc(r.nome)+'</option>';
+        }).join("")+
+      '</select>'+
+      '<span class="tag orange">'+esc(m.dataLabel)+' '+esc(m.data)+'</span>'+
+    '</div>'+
+    '<figure class="loot-map-real" data-region="'+esc(region.id)+'">'+
+      '<img src="'+real.img+'" width="'+real.w+'" height="'+real.h+'" loading="lazy" alt="'+esc(m.titulo+" — "+region.nome)+'">'+
+      pins+
+      '<a class="map-zoom" href="'+real.img+'" target="_blank" rel="noopener">⤢ '+esc(m.ampliar||"Ampliar mapa")+'</a>'+
+    '</figure>'+
+    '<div class="map-credit"><span>'+esc(m.fonte||"Imagem do mapa:")+' <a href="'+real.fonteUrl+'" target="_blank" rel="noopener">'+esc(real.fonte)+' ↗</a></span>'+
+      '<a href="'+real.interativo+'" target="_blank" rel="noopener">'+esc(m.interativo||"Mapa interativo (SHD Intel)")+' ↗</a></div>'+
+    '<p class="map-note">'+esc(m.prioridadeNota)+'</p>'+
+    '<h4 class="map-legend-title">'+esc(m.legendaTitulo||"Saque por distrito")+'</h4>'+
+    '<div class="map-legend">'+legend+'</div>'+
+    (groups?'<div class="map-groups">'+groups+'</div>':"")+
+    (region.nota?'<p class="map-note">'+esc(region.nota)+'</p>':"")+
+  '</div>';
+}
+/* Trocar a região troca só o painel do mapa, sem redesenhar a tela
+   inteira (nada de pular a rolagem nem reanimar os outros painéis). */
+function wireRegionSelect(){
+  var regionSelect=$("#regionSelect");
+  if(!regionSelect)return;
+  regionSelect.addEventListener("change",function(){
+    lootRegion=regionSelect.value;
+    var panel=$("#lootMapPanel");
+    if(panel)panel.outerHTML=regionMapHTML(DADOS["semanal"][lang]);
+    wireRegionSelect();
+    var fresh=$("#regionSelect");
+    if(fresh){try{fresh.focus({preventScroll:true})}catch(e){fresh.focus()}}
+  });
+}
 function renderWeekly(){
   var s=DADOS["semanal"][lang];
   var stale=new Date()>new Date(DADOS["semanal"]["validoAte"]);
@@ -2117,7 +2265,7 @@ function renderWeekly(){
         '<div class="countdown" id="cdDaily">--</div>'+
         '<div class="when">'+esc(s.resetDiarioQuando)+'</div></div>'+
     '</div>'+
-    targetsHTML+beneficialHTML+
+    regionMapHTML(s)+targetsHTML+beneficialHTML+
     '<div class="grid2" style="margin-bottom:18px">'+
       '<div class="panel"><h3>'+esc(s.escaladaTitulo)+'</h3>'+
         '<p class="sub">'+esc(s.escaladaSub)+'</p>'+
@@ -2152,6 +2300,7 @@ function renderWeekly(){
       '</div></div>';
   var input=$("#targetInput");
   if(input&&prevValue)input.value=prevValue;
+  wireRegionSelect();
   $("#targetForm").addEventListener("submit",function(e){
     e.preventDefault();
     var name=input.value.trim();
@@ -2191,11 +2340,33 @@ function renderNews(){
   if(newsCat!=="all"&&cats.indexOf(newsCat)<0)newsCat="all";
   var catClass={"Temporada":"orange","Season":"orange","Patch":"","Evento":"gold","Event":"gold","Site":"green"};
   var list=n.itens.filter(function(it){return newsCat==="all"||it.categoria===newsCat});
+  /* Notícias oficiais do Division primeiro; os filtros abaixo valem
+     só para as novidades do terminal, logo depois delas. */
+  var d=n.division;
+  var divisionHTML="";
+  if(d&&d.itens&&d.itens.length){
+    divisionHTML='<section class="division-news">'+
+      '<div class="division-news-head"><div><div class="kicker">'+esc(d.kicker)+'</div>'+
+      '<h3 class="division-news-title">'+esc(d.titulo)+'</h3>'+
+      '<p class="division-news-desc">'+esc(d.descricao)+'</p></div>'+
+      '<a class="btn ghost" href="'+esc(d.verTodasUrl)+'" target="_blank" rel="noopener">'+esc(d.verTodas)+'</a></div>'+
+      '<div class="news-list">'+d.itens.map(function(it){
+        return '<article class="panel news-item">'+
+          '<div class="n-date">'+esc(it.data)+'</div>'+
+          '<div><span class="tag orange">The Division 2</span>'+
+          '<h3>'+esc(it.titulo)+'</h3><p>'+esc(it.texto)+'</p>'+
+          '<a class="btn ghost news-link" href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(d.ler)+'</a>'+
+          '</div></article>';
+      }).join("")+'</div>'+
+      '<p class="division-news-fonte">'+esc(d.fonte)+'</p></section>'+
+      '<div class="kicker" style="margin-bottom:14px">'+esc(n.terminalKicker||"")+'</div>';
+  }
   $("#newsContent").innerHTML=
     '<div class="sec-head"><div>'+
       '<div class="kicker">'+esc(n.kicker)+'</div>'+
       '<h2>'+esc(n.titulo)+'</h2><p>'+esc(n.descricao)+'</p>'+
     '</div></div>'+
+    divisionHTML+
     '<div class="toolbar"><div class="chips" id="newsChips">'+
       '<button class="chip'+(newsCat==="all"?" active":"")+'" data-news-cat="all">'+esc(n.todas)+'</button>'+
       cats.map(function(c){
@@ -2215,6 +2386,171 @@ function renderNews(){
   armReveals();
 }
 renderNews();
+
+/* ================= AJUDA / FAQ =================
+   Perguntas frequentes agrupadas, com busca e acordeão (uma resposta
+   aberta por vez; buscando, as respostas que casam já abrem). O
+   formulário simples de contato mora dentro do card de Suporte, e o
+   botão "Entrar em contato ↓" fica lá em cima, no topo da Ajuda,
+   abrindo esse card e rolando até o formulário. O texto vive em
+   assets/dados/ajuda.json, nos dois idiomas. */
+var faqQuery="";
+var faqOpen="0-0";
+/* Rascunho e aviso do formulário de contato sobrevivem às
+   re-renderizações da tela (busca da FAQ, troca de idioma). */
+var contatoDraft={nome:"",email:"",assunto:"",mensagem:""};
+var contatoStatus=null;
+var contatoEnviando=false;
+function contatoHTML(c){
+  if(!c)return "";
+  /* Sem título próprio: o formulário mora direto dentro do card de
+     Suporte, logo abaixo da resposta — nada de painel separado. */
+  return '<div class="contato-wrap" id="contatoPanel">'+
+    (contatoStatus?'<div class="contato-msg '+contatoStatus.tipo+'" role="status" aria-live="polite">'+esc(contatoStatus.texto)+'</div>':"")+
+    '<form id="contatoForm" novalidate>'+
+      '<div class="contato-grid">'+
+        '<div class="conta-field"><label for="contatoNome">'+esc(c.nome)+'</label>'+
+          '<input id="contatoNome" name="nome" type="text" autocomplete="name" maxlength="80" required placeholder="'+esc(c.nomePh)+'" value="'+esc(contatoDraft.nome)+'"></div>'+
+        '<div class="conta-field"><label for="contatoEmail">'+esc(c.email)+'</label>'+
+          '<input id="contatoEmail" name="email" type="email" autocomplete="email" maxlength="120" required placeholder="'+esc(c.emailPh)+'" value="'+esc(contatoDraft.email)+'"></div>'+
+      '</div>'+
+      '<div class="conta-field"><label for="contatoAssunto">'+esc(c.assunto)+'</label>'+
+        '<input id="contatoAssunto" name="assunto" type="text" maxlength="120" placeholder="'+esc(c.assuntoPh)+'" value="'+esc(contatoDraft.assunto)+'"></div>'+
+      '<div class="conta-field"><label for="contatoMensagem">'+esc(c.mensagem)+'</label>'+
+        '<textarea id="contatoMensagem" name="mensagem" rows="5" maxlength="2000" required placeholder="'+esc(c.mensagemPh)+'">'+esc(contatoDraft.mensagem)+'</textarea></div>'+
+      '<input class="contato-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      '<button class="btn conta-submit" id="contatoEnviar" type="submit"'+(contatoEnviando?" disabled":"")+'>'+
+        ic("mail")+(contatoEnviando?esc(c.enviando):esc(c.enviar))+'</button>'+
+    '</form>'+
+  '</div>';
+}
+function bindContato(c){
+  var form=$("#contatoForm");
+  if(!form||!c)return;
+  ["nome","email","assunto","mensagem"].forEach(function(campo){
+    var el=form.elements[campo];
+    if(el)el.addEventListener("input",function(){contatoDraft[campo]=el.value});
+  });
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    if(contatoEnviando)return;
+    if(!form.checkValidity()){form.reportValidity();return}
+    if(form.elements._gotcha.value)return;
+    contatoEnviando=true;
+    contatoStatus=null;
+    renderHelp();
+    var assunto=contatoDraft.assunto.trim();
+    fetch(FORMSPREE_ENDPOINT,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({
+        nome:contatoDraft.nome.trim(),
+        email:contatoDraft.email.trim(),
+        _replyto:contatoDraft.email.trim(),
+        assunto:assunto,
+        mensagem:contatoDraft.mensagem.trim(),
+        origem:"SHD Tactical Terminal — Ajuda / FAQ",
+        _subject:"[SHD Tactical Terminal] "+(assunto||(lang==="en"?"Message from the site":"Mensagem do site"))
+      })
+    }).then(function(r){
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      contatoDraft={nome:"",email:"",assunto:"",mensagem:""};
+      contatoStatus={tipo:"ok",texto:c.sucesso};
+    }).catch(function(){
+      contatoStatus={tipo:"erro",texto:c.erro};
+    }).then(function(){
+      contatoEnviando=false;
+      renderHelp();
+      var painel=$("#contatoPanel");
+      if(painel)painel.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"center"});
+    });
+  });
+}
+function faqNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function renderHelp(){
+  var h=DADOS["ajuda"][lang];
+  var q=faqNorm(faqQuery.trim());
+  var total=0;
+  /* Chave do item de Suporte (o que carrega o formulário), para o
+     botão do topo abrir o card certo mesmo com busca ativa. */
+  var contatoKey="";
+  h.grupos.forEach(function(g,gi){
+    g.itens.forEach(function(it,ii){if(it.contato)contatoKey=gi+"-"+ii});
+  });
+  var gruposHTML=h.grupos.map(function(g,gi){
+    var itens=g.itens.map(function(it,ii){
+      if(q&&faqNorm(it.pergunta+" "+it.resposta+" "+g.titulo).indexOf(q)<0)return "";
+      total++;
+      var key=gi+"-"+ii;
+      var open=q?true:faqOpen===key;
+      var acao="";
+      if(it.goto)acao='<button class="btn ghost faq-goto" type="button" data-help-goto="'+esc(it.goto)+'">'+esc(it.gotoLabel||"")+'</button>';
+      else if(it.contato)acao=contatoHTML(h.contato);
+      else if(it.link)acao='<a class="btn ghost faq-goto" href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.linkLabel||"")+'</a>';
+      return '<div class="panel faq-item'+(open?" open":"")+'">'+
+        '<button class="faq-q" type="button" data-faq="'+key+'" aria-expanded="'+open+'">'+
+          '<span class="faq-n">'+String(ii+1).padStart(2,"0")+'</span>'+
+          '<span class="faq-q-text">'+esc(it.pergunta)+'</span>'+
+          '<span class="faq-chevron" aria-hidden="true">▾</span>'+
+        '</button>'+
+        '<div class="faq-a"'+(open?"":" hidden")+'>'+
+          '<p>'+esc(it.resposta)+'</p>'+acao+
+        '</div>'+
+      '</div>';
+    }).join("");
+    if(!itens)return "";
+    return '<div class="faq-group"><h3>'+esc(g.titulo)+'</h3><div class="faq-list">'+itens+'</div></div>';
+  }).join("");
+  $("#helpContent").innerHTML=
+    '<div class="sec-head"><div>'+
+      '<div class="kicker">'+esc(h.kicker)+'</div>'+
+      '<h2>'+esc(h.titulo)+'</h2><p>'+esc(h.descricao)+'</p>'+
+    '</div>'+
+    (h.contato&&contatoKey?'<button class="btn faq-contato-topo" id="faqContatoTopo" type="button">'+
+      ic("mail")+esc(h.contato.titulo)+' ↓</button>':"")+
+    '</div>'+
+    '<div class="toolbar"><div class="searchbox faq-searchbox">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'+
+      '<input id="faqSearch" type="search" placeholder="'+esc(h.buscaPlaceholder)+'" aria-label="'+esc(h.buscaLabel)+'" value="'+esc(faqQuery)+'">'+
+      '<button class="search-clear" id="faqSearchClear" aria-label="'+esc(lang==="en"?"Clear search":"Limpar busca")+'"'+(faqQuery?"":" hidden")+'>✕</button>'+
+    '</div></div>'+
+    (total?gruposHTML:'<div class="empty">'+esc(h.vazio)+'</div>');
+  var input=$("#faqSearch");
+  input.addEventListener("input",function(){
+    faqQuery=input.value;
+    var pos=input.selectionStart;
+    renderHelp();
+    var novo=$("#faqSearch");
+    novo.focus({preventScroll:true});
+    try{novo.setSelectionRange(pos,pos)}catch(e){}
+  });
+  var clear=$("#faqSearchClear");
+  if(clear)clear.addEventListener("click",function(){faqQuery="";renderHelp();$("#faqSearch").focus({preventScroll:true})});
+  /* Botão do topo: limpa a busca (senão o card pode estar filtrado),
+     abre o item de Suporte e rola até o formulário dentro dele. */
+  var topo=$("#faqContatoTopo");
+  if(topo)topo.addEventListener("click",function(){
+    faqQuery="";
+    faqOpen=contatoKey;
+    renderHelp();
+    var painel=$("#contatoPanel");
+    if(painel)painel.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"});
+    var nome=$("#contatoNome");
+    if(nome)nome.focus({preventScroll:true});
+  });
+  document.querySelectorAll("[data-faq]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      faqOpen=faqOpen===btn.dataset.faq?"":btn.dataset.faq;
+      renderHelp();
+    });
+  });
+  document.querySelectorAll("[data-help-goto]").forEach(function(btn){
+    btn.addEventListener("click",function(){gotoScreen(btn.dataset.helpGoto)});
+  });
+  bindContato(h.contato);
+  armReveals();
+}
+renderHelp();
 
 /* ================= CARD DE BUILD (PNG) =================
    Gera uma imagem 1080×1350 da build no canvas do navegador, pronta

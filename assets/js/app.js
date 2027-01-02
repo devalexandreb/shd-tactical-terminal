@@ -94,7 +94,7 @@ function curExotics(){return DADOS["exoticos"][lang]}
 function curAlerts(){return DADOS["hub"]["alertas"][lang]}
 
 function translateStatic(){
-  var skip={prioList:1,buildGrid:1,buildCount:1,buildPager:1,buildEmpty:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,arsenalCats:1,exoChips:1,arsenalCount:1,arsenalMore:1,exoEmpty:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,helpContent:1,hubNews:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1,anoNovoBack:1,acessoLiberado:1,contaContent:1,accountBtn:1,searchBack:1,compareTray:1};
+  var skip={prioList:1,buildGrid:1,buildCount:1,buildPager:1,buildEmpty:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,arsenalCats:1,exoChips:1,arsenalCount:1,arsenalMore:1,exoEmpty:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,helpContent:1,hubNews:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1,anoNovoBack:1,acessoLiberado:1,contaContent:1,accountBtn:1,searchBack:1,compareTray:1,criadorContent:1,lootBellBtn:1,lootToast:1};
   function skipped(n){var el=n.parentElement;while(el){if(el.id&&skip[el.id])return true;if(el.tagName==="SCRIPT"||el.tagName==="STYLE")return true;el=el.parentElement}return false}
   var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
@@ -131,7 +131,8 @@ function setLang(l){
   $("#langEn").classList.toggle("active",l==="en");
   $("#langPt").setAttribute("aria-pressed",l==="pt");
   $("#langEn").setAttribute("aria-pressed",l==="en");
-  translateStatic();renderHub();renderBuilds();Conta.renderizar();Conta.sincronizarBotao();BuscaCompararCompartilhar.sincronizarTextosBusca();BuscaCompararCompartilhar.renderizarBandejaComparacao();renderRaids();renderExotics();renderWeekly();renderNews();renderHelp();calc();atualizarAnoNovo();
+  hideLootToast();
+  translateStatic();renderHub();renderBuilds();if(typeof Criador!=="undefined"&&Criador)Criador.renderizar();Conta.renderizar();Conta.sincronizarBotao();BuscaCompararCompartilhar.sincronizarTextosBusca();BuscaCompararCompartilhar.renderizarBandejaComparacao();renderRaids();renderExotics();renderWeekly();renderNews();renderHelp();calc();atualizarAnoNovo();
   $("#alertTicker").textContent=curAlerts()[alertIdx%curAlerts().length];
   closeModal();
   var mainEl=document.querySelector("main");
@@ -165,6 +166,7 @@ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
 copy:'<rect x="9" y="9" width="11" height="11"/><path d="M5 15H4V4h11v1"/>',
 image:'<rect x="3" y="5" width="18" height="14"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/>',
 crosshair:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>',
+bell:'<path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/>',
 layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
 check:'<path d="M4 12.5l5 5L20 6.5"/>',
 gamepad:'<path d="M7 8h10a5 5 0 0 1 5 5c0 2.8-2.2 5-4.6 5-1.5 0-2.4-.7-3.4-1.7H10c-1 1-1.9 1.7-3.4 1.7C4.2 18 2 15.8 2 13a5 5 0 0 1 5-5z"/><path d="M7 11v4M5 13h4"/><circle cx="15.8" cy="11.8" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="14.2" r="1" fill="currentColor" stroke="none"/>'
@@ -346,6 +348,7 @@ function syncContaUI(){
   if(!appPronto)return;
   renderConta();
   renderInstant(renderBuilds);
+  if(typeof Criador!=="undefined"&&Criador)Criador.renderizar();
 }
 function aplicarUsuario(user){
   contaUser=user||null;
@@ -441,6 +444,7 @@ function renderConta(){
     var valor=this.value;
     var dados={plataforma:valor,builds_salvas:contaSalvas};
     if(contaMeta().nome)dados.nome=contaMeta().nome;
+    if(Array.isArray(contaMeta().criador_builds))dados.criador_builds=contaMeta().criador_builds;
     sbConta.auth.updateUser({data:dados}).then(function(res){
       if(res.error)throw res.error;
       if(res.data&&res.data.user)contaUser=res.data.user;
@@ -534,6 +538,7 @@ function toggleSalvarBuild(id){
   var dados={builds_salvas:contaSalvas};
   if(contaMeta().nome)dados.nome=contaMeta().nome;
   if(contaMeta().plataforma)dados.plataforma=contaMeta().plataforma;
+  if(Array.isArray(contaMeta().criador_builds))dados.criador_builds=contaMeta().criador_builds;
   sbConta.auth.updateUser({data:dados}).then(function(res){
     if(res.error)throw res.error;
     if(res.data&&res.data.user)contaUser=res.data.user;
@@ -564,6 +569,24 @@ if(sbConta){
   }).catch(function(){});
 }
 
+/* Builds montadas no Criador de Build: ficam no mesmo perfil
+   (user_metadata.criador_builds), ao lado das meta builds salvas. */
+function criadorBuildsSalvas(){
+  var lista=contaMeta().criador_builds;
+  return Array.isArray(lista)?lista.filter(function(b){return b&&typeof b==="object"&&b.estado}):[];
+}
+function salvarCriadorBuilds(lista){
+  if(!contaUser||!sbConta)return Promise.reject(new Error("sem-login"));
+  var dados={builds_salvas:contaSalvas,criador_builds:lista};
+  if(contaMeta().nome)dados.nome=contaMeta().nome;
+  if(contaMeta().plataforma)dados.plataforma=contaMeta().plataforma;
+  return sbConta.auth.updateUser({data:dados}).then(function(res){
+    if(res.error)throw res.error;
+    if(res.data&&res.data.user)contaUser=res.data.user;
+    return lista;
+  });
+}
+
 return Object.freeze({
   texto: ct,
   renderizar: renderConta,
@@ -571,6 +594,8 @@ return Object.freeze({
   estaLogado: function () { return !!contaUser; },
   estaSalva: isSalva,
   alternarSalva: toggleSalvarBuild,
+  criadorBuilds: criadorBuildsSalvas,
+  salvarCriadorBuilds: salvarCriadorBuilds,
   iniciar: function () {
     appPronto = true;
     renderConta();
@@ -1010,6 +1035,7 @@ function gotoScreen(name){
   window.scrollTo({top:0,behavior:reducedMotion?"auto":"smooth"});
   if(name==="hub")typeHeroKicker();
   if(name==="conta")Conta.renderizar();
+  if(name==="criador"&&typeof Criador!=="undefined"&&Criador)Criador.renderizar();
 }
 document.querySelectorAll(".navbtn").forEach(function(b){b.addEventListener("click",function(){gotoScreen(b.dataset.screen)})});
 document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){gotoScreen(b.dataset.goto)})});
@@ -1071,6 +1097,35 @@ function weeklySources(){
       out.push({kind:"cache",group:pair[1],namePt:c[1],nameEn:e[1],wherePt:c[0],whereEn:e[0]});
     });
   });
+  /* Saque selecionado de hoje (mapa por região): distritos e os itens
+     de missões/fortalezas/Zonas Cegas das 4 regiões. É o que faz o
+     alerta acender quando o alvo entra no loot do dia, não só no
+     vendedor da semana. "Saque à sua escolha" fica fora: não é item. */
+  var mapaPt=pt.mapa,mapaEn=en.mapa;
+  if(mapaPt&&mapaPt.regioes){
+    var hojePt=DADOS["textos"]["interface"]["pt"]["targetedToday"];
+    var hojeEn=DADOS["textos"]["interface"]["en"]["targetedToday"];
+    mapaPt.regioes.forEach(function(region){
+      var regionEn=(mapaEn&&mapaEn.regioes||[]).filter(function(r){return r.id===region.id})[0]||region;
+      (region.distritos||[]).forEach(function(d,i){
+        if(d[2]==="escolha")return;
+        var e=(regionEn.distritos||[])[i]||d;
+        out.push({kind:"targeted",namePt:d[1],nameEn:e[1],
+          wherePt:hojePt+" · "+region.nome+" — "+d[0],
+          whereEn:hojeEn+" · "+regionEn.nome+" — "+e[0]});
+      });
+      (region.grupos||[]).forEach(function(g,gi){
+        var gEn=(regionEn.grupos||[])[gi]||g;
+        (g.itens||[]).forEach(function(it,i){
+          if(it[2]==="escolha")return;
+          var e=(gEn.itens||[])[i]||it;
+          out.push({kind:"targeted",namePt:it[1],nameEn:e[1],
+            wherePt:hojePt+" · "+region.nome+" · "+g.titulo+" — "+it[0],
+            whereEn:hojeEn+" · "+regionEn.nome+" · "+gEn.titulo+" — "+e[0]});
+        });
+      });
+    });
+  }
   return out;
 }
 function srcName(src){return lang==="en"?src.nameEn:src.namePt}
@@ -1113,6 +1168,10 @@ function cacheLabelForBuild(src,b){
 function buildFarm(b){
   var direct=[],cache=[];
   weeklySources().forEach(function(src){
+    /* O painel "farmável esta semana" é Escalada + vendedores; o
+       saque selecionado do dia entra nos alertas, não aqui, senão
+       toda build acende todo dia e o selo perde o sentido. */
+    if(src.kind==="targeted")return;
     if(src.kind==="cache"){
       var label=cacheLabelForBuild(src,b);
       if(label)cache.push({src:src,label:label});
@@ -1136,17 +1195,30 @@ function pieceSummary(pieces){
   return pieces.map(function(x){return x.split(":")[0]}).join(" · ");
 }
 
-/* ---- Meus alvos (salvos neste navegador) ---- */
+/* ---- Alertas de loot / meus alvos (salvos neste navegador) ----
+   O visitante marca item, conjunto, marca ou build inteira. A cada
+   abertura o terminal cruza os alvos com vendedores da semana,
+   Escalada, reservas e o saque selecionado de hoje (weeklySources):
+   o sino no topo acende com a contagem, o hub avisa, e o que entrou
+   desde a última visita ganha selo NOVO + aviso flutuante. Sem
+   servidor não há push com o site fechado: a conferência é na
+   abertura, e a interface diz isso. */
 var TARGET_KEY="shd-terminal-targets-v1";
-var targets=(function(){
+var SEEN_KEY="shd-terminal-targets-seen-v1";
+function loadStringList(key){
   try{
-    var raw=window.localStorage.getItem(TARGET_KEY);
+    var raw=window.localStorage.getItem(key);
     var arr=raw?JSON.parse(raw):[];
     return Array.isArray(arr)?arr.filter(function(x){return typeof x==="string"&&x.trim()}):[];
   }catch(e){return []}
-})();
+}
+var targets=loadStringList(TARGET_KEY);
+var seenHits=loadStringList(SEEN_KEY);
 function saveTargets(){
   try{window.localStorage.setItem(TARGET_KEY,JSON.stringify(targets))}catch(e){}
+}
+function saveSeen(){
+  try{window.localStorage.setItem(SEEN_KEY,JSON.stringify(seenHits))}catch(e){}
 }
 function isTarget(name){
   return targets.some(function(t){return phraseMatch(t,name)});
@@ -1154,16 +1226,166 @@ function isTarget(name){
 function toggleTarget(name){
   if(isTarget(name)){
     targets=targets.filter(function(t){return !phraseMatch(t,name)});
+    pruneSeen(name);
   }else{
     targets.push(name);
   }
   saveTargets();
 }
+function removeTarget(name){
+  targets=targets.filter(function(t){return t!==name});
+  pruneSeen(name);
+  saveTargets();
+}
+function pruneSeen(name){
+  var prefix=norm(name)+"|";
+  seenHits=seenHits.filter(function(sig){return sig.indexOf(prefix)!==0});
+  saveSeen();
+}
+/* Alvo que é nome de build: o alerta vale pelas peças e armas dela,
+   não pelo nome — "me avisa quando peça da minha build aparecer". */
+function buildPiecesForTarget(name){
+  var id=null;
+  /* Nome exato da build (o botão do card e a sugestão do campo
+     gravam assim): nome parecido de conjunto, tipo "Vulcão
+     (Hotshot)", é alvo do conjunto, não da build inteira. */
+  ["pt","en"].forEach(function(l){
+    (DADOS["builds"][l]||[]).forEach(function(b){
+      if(!id&&norm(b.name)===norm(name))id=b.id;
+    });
+  });
+  if(!id)return null;
+  var pieces=[];
+  ["pt","en"].forEach(function(l){
+    (DADOS["builds"][l]||[]).forEach(function(b){
+      if(b.id!==id)return;
+      b.gear.forEach(function(g){pieces.push(g[1])});
+      b.weapons.forEach(function(w){pieces.push(w)});
+    });
+  });
+  return {id:id,pieces:pieces};
+}
+var ALERT_KIND_RANK={vendor:0,mission:1,targeted:2,cache:3};
 function targetHits(){
   var sources=weeklySources();
   return targets.map(function(name){
-    return {name:name,hits:sources.filter(function(src){return matchSource(src,name)})};
+    var seenSig={},hits=[];
+    function push(src){
+      var sig=norm(src.namePt)+"|"+norm(src.wherePt);
+      if(!seenSig[sig]){seenSig[sig]=1;hits.push(src)}
+    }
+    sources.forEach(function(src){if(matchSource(src,name))push(src)});
+    var bp=buildPiecesForTarget(name);
+    if(bp){
+      sources.forEach(function(src){
+        if(src.kind==="cache")return;
+        if(bp.pieces.some(function(p){return matchSource(src,p)})){push(src);return}
+        var alias=(DADOS["cruzamento"]||[]).some(function(r){
+          return r.builds.indexOf(bp.id)>-1&&
+            (phraseMatch(r.item,src.namePt)||phraseMatch(r.item,src.nameEn));
+        });
+        if(alias)push(src);
+      });
+    }
+    hits.sort(function(a,b){
+      var ra=ALERT_KIND_RANK[a.kind],rb=ALERT_KIND_RANK[b.kind];
+      return (ra===undefined?9:ra)-(rb===undefined?9:rb);
+    });
+    return {name:name,hits:hits,isBuild:!!bp};
   });
+}
+function hitSignature(name,src){
+  return norm(name)+"|"+norm(src.namePt)+"|"+norm(src.wherePt);
+}
+function isNewHit(name,src){
+  return seenHits.indexOf(hitSignature(name,src))<0;
+}
+function newHitsList(){
+  return targetHits().map(function(t){
+    return {name:t.name,hits:t.hits.filter(function(src){return isNewHit(t.name,src)})};
+  }).filter(function(t){return t.hits.length});
+}
+function markTargetSeen(t){
+  t.hits.forEach(function(src){
+    var sig=hitSignature(t.name,src);
+    if(seenHits.indexOf(sig)<0)seenHits.push(sig);
+  });
+  saveSeen();
+}
+function markAllSeen(){
+  seenHits=[];
+  targetHits().forEach(function(t){
+    t.hits.forEach(function(src){seenHits.push(hitSignature(t.name,src))});
+  });
+  saveSeen();
+}
+function alertKindLabel(src){
+  if(src.kind==="vendor")return ui("alertKindVendor");
+  if(src.kind==="mission")return ui("alertKindMission");
+  if(src.kind==="targeted")return ui("alertKindTargeted");
+  return ui("alertKindCache");
+}
+function alertKindClass(src){
+  if(src.kind==="vendor")return "gold";
+  if(src.kind==="mission")return "orange";
+  if(src.kind==="cache")return "green";
+  return "";
+}
+function alertHitLine(src){
+  return '<span class="alert-hit-line"><span class="tag '+alertKindClass(src)+'">'+
+    esc(alertKindLabel(src))+'</span><span><b>'+esc(srcName(src))+'</b> · '+
+    esc(srcWhere(src))+'</span></span>';
+}
+function alertHitsHTML(t,cap){
+  var shown=t.hits.slice(0,cap),rest=t.hits.length-shown.length;
+  return shown.map(alertHitLine).join("")+
+    (rest>0?'<span class="alert-more-places">'+
+      esc(rest===1?ui("alertMorePlaceOne"):ui("alertMorePlacesMany").replace("{n}",rest))+
+      '</span>':"");
+}
+function targetSuggestionNames(){
+  var suggestions={};
+  curBuilds().forEach(function(b){
+    suggestions[b.name]=1;
+    b.gear.forEach(function(g){suggestions[g[1].split("—")[0].trim()]=1});
+  });
+  curExotics().forEach(function(x){suggestions[x.name]=1});
+  ["nomeadas","equipNomeados","conjuntos","marcas"].forEach(function(cat){
+    arsenalItems(cat).forEach(function(x){suggestions[x.name]=1});
+  });
+  weeklySources().forEach(function(src){suggestions[srcName(src)]=1});
+  return Object.keys(suggestions).sort();
+}
+/* Exemplos reais de hoje/semana para testar o alerta na hora:
+   um item de vendedor, um da Escalada e um do saque selecionado. */
+function alertExamples(){
+  var s=DADOS["semanal"][lang],out=[];
+  function add(n){if(n&&!isTarget(n)&&out.indexOf(n)<0)out.push(n)}
+  if(s.destaques&&s.destaques[0])add(s.destaques[0][0]);
+  if(s.missoes&&s.missoes.length){
+    add((s.missoes.filter(function(m){return m[2]==="prioridade"})[0]||s.missoes[0])[1]);
+  }
+  var washington=s.mapa&&s.mapa.regioes&&s.mapa.regioes[0];
+  if(washington&&washington.distritos&&washington.distritos.length){
+    add((washington.distritos.filter(function(d){return d[2]==="prioridade"})[0]||
+      washington.distritos[0])[1]);
+  }
+  return out.slice(0,3);
+}
+function alertExamplesHTML(){
+  var ex=alertExamples();
+  if(!ex.length)return "";
+  return '<div class="alert-examples"><span>'+esc(ui("alertTryExample"))+'</span>'+
+    ex.map(function(n){
+      return '<button type="button" class="mini-btn example-chip" data-alert-example="'+
+        esc(n)+'">＋ '+esc(n)+'</button>';
+    }).join("")+'</div>';
+}
+function addTarget(name){
+  name=String(name||"").trim();
+  if(!name)return null;
+  if(!isTarget(name)){targets.push(name);saveTargets()}
+  return targetHits().filter(function(t){return t.name===name})[0]||null;
 }
 function buildHasTarget(b){
   return targets.some(function(t){
@@ -1176,17 +1398,149 @@ function renderTargetAlert(){
   var box=$("#targetAlert");if(!box)return;
   var found=targetHits().filter(function(t){return t.hits.length});
   if(!found.length){box.hidden=true;box.innerHTML="";return}
+  var hasNew=newHitsList().length>0;
   box.hidden=false;
   box.innerHTML="<b>◎ "+found.length+" "+(found.length===1?ui("targetAlertOne"):ui("targetAlertMany"))+"</b>"+
+    (hasNew?'<span class="tag red">'+esc(ui("alertNew"))+'</span>':"")+
     "<span>"+found.map(function(t){return esc(t.name)}).join(" · ")+"</span>"+
     '<button class="btn" id="targetAlertGo">'+ui("seeTargets")+"</button>";
-  $("#targetAlertGo").addEventListener("click",function(){gotoScreen("weekly")});
+  $("#targetAlertGo").addEventListener("click",openLootAlerts);
 }
 function updateWeeklyBadge(){
-  var badge=$("#weeklyBadge");if(!badge)return;
-  var n=targetHits().filter(function(t){return t.hits.length}).length;
-  badge.hidden=n===0;badge.textContent=n;
+  var found=targetHits().filter(function(t){return t.hits.length});
+  var n=found.length;
+  var badge=$("#weeklyBadge");
+  if(badge){badge.hidden=n===0;badge.textContent=n}
+  var bell=$("#lootBellBtn"),bellBadge=$("#lootBellBadge"),bellLabel=$("#lootBellLabel");
+  if(!bell)return;
+  if(bellLabel)bellLabel.textContent=ui("lootAlertsShort");
+  if(bellBadge){bellBadge.hidden=n===0;bellBadge.textContent=n}
+  bell.classList.toggle("has-hits",n>0);
+  bell.classList.toggle("has-new",newHitsList().length>0);
+  var label=ui("lootAlerts")+(n?": "+n+" "+(n===1?ui("targetAlertOne"):ui("targetAlertMany")):"");
+  bell.setAttribute("aria-label",label);
+  bell.title=label;
 }
+/* Aviso flutuante: entrou alvo novo desde a última visita, ou o
+   alvo que a pessoa acabou de marcar já está disponível. */
+var lootToastTimer=null;
+function hideLootToast(){
+  var box=$("#lootToast");
+  if(box){box.hidden=true;box.innerHTML=""}
+  if(lootToastTimer){clearTimeout(lootToastTimer);lootToastTimer=null}
+}
+function showLootToast(list,isNew){
+  var box=$("#lootToast");
+  if(!box||!list.length)return;
+  var first=list[0],src=first.hits[0],rest=list.length-1;
+  box.innerHTML=
+    '<span class="loot-toast-icon">'+ic("bell")+'</span>'+
+    '<div class="loot-toast-main">'+
+      '<div class="kicker">'+esc(isNew?ui("alertToastNewTitle"):ui("alertToastTitle"))+'</div>'+
+      '<b>'+esc(first.name)+'</b>'+
+      '<span>'+esc(alertKindLabel(src))+' · '+esc(srcName(src))+' — '+esc(srcWhere(src))+'</span>'+
+      (rest>0?'<span class="loot-toast-more">'+
+        esc(rest===1?ui("alertToastMoreOne"):ui("alertToastMoreMany").replace("{n}",rest))+
+        '</span>':"")+
+      '<div class="loot-toast-actions"><button class="btn" id="lootToastOpen" type="button">'+
+        esc(ui("lootAlerts"))+' →</button></div>'+
+    '</div>'+
+    '<button class="loot-toast-close" id="lootToastClose" type="button" aria-label="'+
+      esc(ui("closeShort"))+'">✕</button>';
+  box.hidden=false;
+  box.classList.remove("in");void box.offsetWidth;box.classList.add("in");
+  $("#lootToastOpen").addEventListener("click",function(){
+    hideLootToast();openLootAlerts();
+  });
+  $("#lootToastClose").addEventListener("click",hideLootToast);
+  if(lootToastTimer)clearTimeout(lootToastTimer);
+  lootToastTimer=setTimeout(hideLootToast,9000);
+}
+function checkNewLootAlerts(){
+  var list=newHitsList();
+  if(list.length)showLootToast(list,true);
+  updateWeeklyBadge();
+}
+/* Central de alertas (sino no topo): o que está disponível agora,
+   o que ainda aguarda, e adicionar alvo sem sair da janela. */
+function openLootAlerts(){
+  var hits=targetHits();
+  var avail=hits.filter(function(t){return t.hits.length});
+  var waiting=hits.filter(function(t){return !t.hits.length});
+  function itemHTML(t,available){
+    var hasNew=available&&t.hits.some(function(src){return isNewHit(t.name,src)});
+    return '<li class="alert-item'+(available?" hit":"")+'">'+
+      '<div class="alert-item-main"><span class="t-name">◎ '+esc(t.name)+
+        (hasNew?' <span class="tag red">'+esc(ui("alertNew"))+'</span>':"")+'</span>'+
+        (available?'<span class="t-hits">'+alertHitsHTML(t,3)+'</span>'
+                  :'<span class="t-status">'+esc(ui("targetNotFound"))+'</span>')+
+      '</div>'+
+      '<button class="mini-btn" data-alert-remove="'+esc(t.name)+'">'+ui("targetRemove")+'</button>'+
+    '</li>';
+  }
+  $("#modalContent").innerHTML=
+    '<div id="alertCenter">'+
+    '<span class="tag gold">◎ '+esc(ui("lootAlerts"))+'</span>'+
+    '<h3 id="modalTitle">'+esc(ui("lootAlerts"))+'</h3>'+
+    '<p>'+esc(ui("lootAlertsSub"))+'</p>'+
+    (targets.length?
+      '<h4 class="alert-sec-title">'+esc(ui("alertAvailableNow"))+' ('+avail.length+')</h4>'+
+      (avail.length?'<ul class="alert-list">'+avail.map(function(t){return itemHTML(t,true)}).join("")+'</ul>'
+                   :'<p class="alert-none">'+esc(ui("alertNoneAvailable"))+'</p>')+
+      (waiting.length?
+        '<h4 class="alert-sec-title">'+esc(ui("alertWaiting"))+' ('+waiting.length+')</h4>'+
+        '<ul class="alert-list">'+waiting.map(function(t){return itemHTML(t,false)}).join("")+'</ul>'
+        :"")
+    :
+      '<ol class="alert-how"><li>'+esc(ui("alertHow1"))+'</li><li>'+esc(ui("alertHow2"))+
+        '</li><li>'+esc(ui("alertHow3"))+'</li></ol>'+alertExamplesHTML())+
+    '<form class="target-form" id="alertForm">'+
+      '<input id="alertInput" list="alertSuggestions" autocomplete="off" placeholder="'+
+        esc(ui("targetPlaceholder"))+'" aria-label="'+esc(ui("targetAddBtn"))+'">'+
+      '<datalist id="alertSuggestions">'+
+        targetSuggestionNames().map(function(n){return '<option value="'+esc(n)+'">'}).join("")+
+      '</datalist>'+
+      '<button class="btn" type="submit">＋ '+ui("targetAddBtn")+'</button>'+
+    '</form>'+
+    '<div class="modal-actions" style="margin-top:14px">'+
+      '<button class="btn ghost" id="alertGoWeekly" type="button">'+esc(ui("alertOpenWeekly"))+'</button>'+
+    '</div>'+
+    '<p class="alert-note">'+esc(ui("alertCheckNote"))+' · '+esc(ui("savedBrowser"))+'</p>'+
+    '</div>';
+  $("#modalBack").classList.add("show");
+  $("#alertForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=$("#alertInput").value.trim();
+    if(!name)return;
+    addTarget(name);
+    refreshTargetUI();
+    openLootAlerts();
+  });
+  document.querySelectorAll("[data-alert-remove]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      removeTarget(btn.dataset.alertRemove);
+      refreshTargetUI();
+      openLootAlerts();
+    });
+  });
+  $("#alertGoWeekly").addEventListener("click",function(){
+    closeModal();
+    gotoScreen("weekly");
+    var panel=$("#targetPanel");
+    /* Espera a rolagem pro topo da troca de tela terminar, senão ela
+       cancela a rolagem até o painel de alertas. */
+    if(panel)setTimeout(function(){
+      panel.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"});
+    },520);
+  });
+  $("#modalClose").focus();
+  /* Viu a central: o selo NOVO sai, o contador do sino fica. */
+  markAllSeen();
+  updateWeeklyBadge();
+  renderTargetAlert();
+}
+var lootBellBtn=$("#lootBellBtn");
+if(lootBellBtn)lootBellBtn.addEventListener("click",openLootAlerts);
 function refreshTargetUI(){
   var y=window.scrollY;
   renderInstant(function(){
@@ -1195,16 +1549,36 @@ function refreshTargetUI(){
   window.scrollTo(0,y);
 }
 document.addEventListener("click",function(e){
+  var example=e.target.closest?e.target.closest("[data-alert-example]"):null;
+  if(example){
+    var added=addTarget(example.dataset.alertExample);
+    if(added&&added.hits.length)markTargetSeen(added);
+    refreshTargetUI();
+    if($("#alertCenter")&&$("#modalBack").classList.contains("show")){
+      openLootAlerts();
+    }else if(added&&added.hits.length){
+      showLootToast([added],false);
+      updateWeeklyBadge();renderTargetAlert();
+    }
+    return;
+  }
   var btn=e.target.closest?e.target.closest("[data-target-toggle]"):null;
   if(!btn)return;
-  toggleTarget(btn.dataset.targetToggle);
+  var name=btn.dataset.targetToggle,wasOn=isTarget(name);
+  toggleTarget(name);
   var modalBtn=$("#modalTargetBtn");
-  if(modalBtn&&modalBtn.dataset.targetToggle===btn.dataset.targetToggle){
-    var on=isTarget(btn.dataset.targetToggle);
+  if(modalBtn&&modalBtn.dataset.targetToggle===name){
+    var on=isTarget(name);
     modalBtn.textContent=(on?"◎ ":"＋ ")+(on?ui("targetOn"):ui("targetAdd"));
     modalBtn.classList.toggle("target-on",on);
   }
+  var t=!wasOn?targetHits().filter(function(x){return x.name===name})[0]:null;
+  if(t&&t.hits.length)markTargetSeen(t);
   refreshTargetUI();
+  if(t&&t.hits.length){
+    showLootToast([t],false);
+    updateWeeklyBadge();renderTargetAlert();
+  }
 });
 function openBuild(id){
   buildCat="all";buildQuery="";
@@ -2096,6 +2470,15 @@ function regionMapHTML(s){
   lootRegion=region.id;
   var real=MAPA_REAL[region.id]||MAPA_REAL.washington;
   function zoneSlug(name){return norm(name).replace(/ /g,"-")}
+  /* Marcar alerta direto do mapa: botão compacto ◎/＋ na legenda e
+     nas linhas de missões/fortalezas/Zonas Cegas. */
+  function mapTargetBtn(name){
+    var on=isTarget(name);
+    var label=(on?ui("targetOn"):ui("targetAdd"))+" — "+name;
+    return '<button type="button" class="mini-btn map-target-btn'+(on?" on":"")+
+      '" data-target-toggle="'+esc(name)+'" aria-pressed="'+on+'" title="'+esc(label)+
+      '" aria-label="'+esc(label)+'">'+(on?"◎":"＋")+'</button>';
+  }
   var pins=region.distritos.map(function(d,i){
     var pos=real.pinos[zoneSlug(d[0])]||[50,50];
     var prio=d[2]==="prioridade",choice=d[2]==="escolha",hit=isTarget(d[1]);
@@ -2113,7 +2496,7 @@ function regionMapHTML(s){
       '<span class="arrow" aria-hidden="true">▸</span>'+
       '<span class="lg-loot">'+(prio?"★ ":"")+esc(d[1])+'</span>'+
       (prio?'<span class="tag orange">'+esc(s.prioridade)+'</span>':"")+
-      (hit?'<span class="tag gold">◎ '+ui("yourTarget")+'</span>':"")+
+      (choice?"":mapTargetBtn(d[1]))+
       '</div>';
   }).join("");
   var groups=(region.grupos||[]).map(function(g){
@@ -2123,7 +2506,7 @@ function regionMapHTML(s){
         return '<div class="loot-row map-row'+(hit?" target-hit":"")+'"><div class="mission"><b>'+esc(it[0])+'</b></div>'+
           '<span class="arrow">▸</span><span class="tag gold">'+(prio?"★ ":"")+esc(it[1])+'</span>'+
           (prio?'<span class="tag orange">'+esc(s.prioridade)+'</span>':"")+
-          (hit?'<span class="tag gold">◎ '+ui("yourTarget")+'</span>':"")+
+          mapTargetBtn(it[1])+
           '</div>';
       }).join("")+'</div></div>';
   }).join("");
@@ -2189,42 +2572,35 @@ function renderWeekly(){
           targetBtn(srcName(src),hit)+'</div>';
       }).join("");
   }
-  /* Meus alvos */
+  /* Alertas de loot / meus alvos */
   var hits=targetHits();
-  var suggestions={};
-  curBuilds().forEach(function(b){
-    suggestions[b.name]=1;
-    b.gear.forEach(function(g){suggestions[g[1].split("—")[0].trim()]=1});
-  });
-  curExotics().forEach(function(x){suggestions[x.name]=1});
-  ["nomeadas","equipNomeados","conjuntos","marcas"].forEach(function(cat){arsenalItems(cat).forEach(function(x){suggestions[x.name]=1})});
-  sources.forEach(function(src){suggestions[srcName(src)]=1});
   var targetsHTML=
-    '<div class="panel target-panel"><div class="kicker">// '+ui("myTargets")+'</div>'+
-      '<h3 style="margin-top:8px">'+ui("myTargets")+'</h3>'+
-      '<p class="sub">'+ui("myTargetsSub")+'</p>'+
+    '<div class="panel target-panel" id="targetPanel"><div class="kicker">// '+ui("lootAlerts")+'</div>'+
+      '<h3 style="margin-top:8px">'+ui("lootAlerts")+'</h3>'+
+      '<p class="sub">'+ui("lootAlertsSub")+'</p>'+
       '<form class="target-form" id="targetForm">'+
         '<input id="targetInput" list="targetSuggestions" autocomplete="off" placeholder="'+esc(ui("targetPlaceholder"))+'" aria-label="'+ui("myTargets")+'">'+
         '<datalist id="targetSuggestions">'+
-          Object.keys(suggestions).sort().map(function(n){return '<option value="'+esc(n)+'">'}).join("")+
+          targetSuggestionNames().map(function(n){return '<option value="'+esc(n)+'">'}).join("")+
         '</datalist>'+
         '<button class="btn" type="submit">＋ '+ui("targetAddBtn")+'</button>'+
       '</form>'+
       (hits.length?
         '<ul class="target-list">'+hits.map(function(t){
+          var hasNew=t.hits.some(function(src){return isNewHit(t.name,src)});
           return '<li class="target-item'+(t.hits.length?" hit":"")+'">'+
-            '<span class="t-name">◎ '+esc(t.name)+'</span>'+
+            '<span class="t-name">◎ '+esc(t.name)+
+              (hasNew?' <span class="tag red">'+esc(ui("alertNew"))+'</span>':"")+'</span>'+
             '<span class="t-status">'+(t.hits.length?
-              '<b>'+ui("targetFound")+'</b> — '+t.hits.map(function(src){
-                return esc(srcName(src))+" · "+esc(srcWhere(src))}).join(" | "):
+              '<b>'+ui("targetFound")+'</b><span class="t-hits">'+alertHitsHTML(t,3)+'</span>':
               ui("targetNotFound"))+'</span>'+
             '<button class="mini-btn" data-target-remove="'+esc(t.name)+'">'+ui("targetRemove")+'</button>'+
           '</li>';
         }).join("")+'</ul>'+
         '<div class="target-tools"><button class="mini-btn" id="clearTargets">'+ui("clearTargets")+'</button>'+
-        '<span class="saved-note">'+ui("savedBrowser")+'</span></div>'
-      :'<p class="sub" style="margin:12px 0 0">'+ui("targetEmpty")+'</p>'+
-        '<div class="target-tools"><span class="saved-note">'+ui("savedBrowser")+'</span></div>')+
+        '<span class="saved-note">'+ui("alertCheckNote")+' · '+ui("savedBrowser")+'</span></div>'
+      :'<p class="sub" style="margin:12px 0 0">'+ui("targetEmpty")+'</p>'+alertExamplesHTML()+
+        '<div class="target-tools"><span class="saved-note">'+ui("alertCheckNote")+' · '+ui("savedBrowser")+'</span></div>')+
     '</div>';
   /* Builds beneficiadas */
   var beneficial=curBuilds().map(function(b){
@@ -2305,21 +2681,26 @@ function renderWeekly(){
     e.preventDefault();
     var name=input.value.trim();
     if(!name)return;
-    if(!isTarget(name)){targets.push(name);saveTargets()}
+    var added=addTarget(name);
+    if(added&&added.hits.length)markTargetSeen(added);
     input.value="";
     refreshTargetUI();
     var fresh=$("#targetInput");
     if(fresh)fresh.focus();
+    if(added&&added.hits.length){
+      showLootToast([added],false);
+      updateWeeklyBadge();renderTargetAlert();
+    }
   });
   document.querySelectorAll("[data-target-remove]").forEach(function(btn){
     btn.addEventListener("click",function(){
-      targets=targets.filter(function(t){return t!==btn.dataset.targetRemove});
-      saveTargets();refreshTargetUI();
+      removeTarget(btn.dataset.targetRemove);
+      refreshTargetUI();
     });
   });
   var clearBtn=$("#clearTargets");
   if(clearBtn)clearBtn.addEventListener("click",function(){
-    targets=[];saveTargets();refreshTargetUI();
+    targets=[];seenHits=[];saveTargets();saveSeen();refreshTargetUI();
   });
   document.querySelectorAll("[data-open-build]").forEach(function(btn){
     btn.addEventListener("click",function(){openBuild(btn.dataset.openBuild)});
@@ -2894,7 +3275,813 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Tab"){e.preventDefault();$("#anoNovoFechar").focus()}
 });
 
+/* ================= CRIADOR DE BUILD =================
+   Monta a build peça por peça a partir do Arsenal real do terminal
+   (exóticos, nomeados, conjuntos, marcas e armas base dos JSON),
+   com núcleo/atributos/mod por peça, leitura automática (perfil,
+   bônus de conjunto, regra 1 exótico de arma + 1 de equipamento,
+   sugestões), montagem automática por perfil, link compartilhável,
+   PNG, rascunho neste navegador e salvamento na conta do agente
+   (user_metadata.criador_builds, via módulo Conta).
+   Os itens são guardados por fonte+índice nos JSON PT/EN (listas
+   paralelas), então trocar o idioma traduz a build inteira. */
+var Criador = (function () {
+var SITE_CRIADOR = "https://shd-tactical-terminal.vercel.app/";
+var RASCUNHO_KEY = "shd-criador-rascunho";
+
+var SLOTS = [
+  { id: "w1", grupo: "armas" }, { id: "w2", grupo: "armas" }, { id: "pistol", grupo: "armas" },
+  { id: "mask", grupo: "equip", kindPt: "Máscara", kindEn: "Mask" },
+  { id: "chest", grupo: "equip", kindPt: "Colete", kindEn: "Chest" },
+  { id: "backpack", grupo: "equip", kindPt: "Mochila", kindEn: "Backpack" },
+  { id: "gloves", grupo: "equip", kindPt: "Luvas", kindEn: "Gloves" },
+  { id: "holster", grupo: "equip", kindPt: "Coldre", kindEn: "Holster" },
+  { id: "kneepads", grupo: "equip", kindPt: "Joelheiras", kindEn: "Kneepads" }
+];
+var ATTRS = [
+  ["Chance de crítico", "Critical Hit Chance"], ["Dano crítico", "Critical Hit Damage"],
+  ["Dano de tiro na cabeça", "Headshot Damage"], ["Dano de arma", "Weapon Damage"],
+  ["Dano a alvo fora de cobertura", "Damage to Targets Out of Cover"],
+  ["Dano a armadura", "Damage to Armor"], ["Dano à vida", "Health Damage"],
+  ["Regeneração de armadura", "Armor Regeneration"], ["Proteção contra perigos", "Hazard Protection"],
+  ["Vida", "Health"], ["Dano de habilidade", "Skill Damage"],
+  ["Aceleração de habilidade", "Skill Haste"], ["Reparo de habilidades", "Repair Skills"],
+  ["Efeitos de status", "Status Effects"], ["Resistência a explosões", "Explosive Resistance"],
+  ["Manuseio de arma", "Weapon Handling"]
+];
+var MODS = [
+  ["Mod de chance de crítico", "Critical Hit Chance mod"], ["Mod de dano crítico", "Critical Hit Damage mod"],
+  ["Mod de dano de tiro na cabeça", "Headshot Damage mod"], ["Mod de proteção contra perigos", "Hazard Protection mod"],
+  ["Mod de regeneração de armadura", "Armor Regeneration mod"], ["Mod de aceleração de habilidade", "Skill Haste mod"],
+  ["Mod de dano de habilidade", "Skill Damage mod"], ["Mod de efeitos de status", "Status Effects mod"],
+  ["Mod de resistência a explosões", "Explosive Resistance mod"]
+];
+var SPECS = [
+  ["Sobrevivência (Survivalist)", "Survivalist"], ["Demolidor (Demolitionist)", "Demolitionist"],
+  ["Franco-atirador (Sharpshooter)", "Sharpshooter"], ["Artilheiro (Gunner)", "Gunner"],
+  ["Técnico (Technician)", "Technician"], ["Firewall", "Firewall"]
+];
+var SKILLS = [
+  ["Colmeia Reanimadora (Revive Hive)", "Revive Hive"], ["Isca (Decoy)", "Decoy"],
+  ["Torreta Agressor (Assault Turret)", "Assault Turret"], ["Torreta Incineradora (Incinerator Turret)", "Incinerator Turret"],
+  ["Colmeia Restauradora (Restorer Hive)", "Restorer Hive"], ["Colmeia Estimulante (Booster Hive)", "Booster Hive"],
+  ["Escudo Balístico (Ballistic Shield)", "Ballistic Shield"], ["Escudo Defletor (Deflector Shield)", "Deflector Shield"],
+  ["Drone Atirador (Striker Drone)", "Striker Drone"], ["Drone Defensor (Defender Drone)", "Defender Drone"],
+  ["Drone Reparador (Fixer Drone)", "Fixer Drone"], ["Lançador de Químicos — Oxidante (Oxidizer)", "Chem Launcher — Oxidizer"],
+  ["Lançador de Químicos — Incendiário (Firestarter)", "Chem Launcher — Firestarter"],
+  ["Lançador de Químicos — Reforçador (Reinforcer)", "Chem Launcher — Reinforcer"],
+  ["Mina Rastreadora (Seeker Mine)", "Seeker Mine"], ["Armadilha (Trap)", "Trap"],
+  ["Pulso (Pulse)", "Pulse"], ["Lança-granadas (Grenade Launcher)", "Grenade Launcher"]
+];
+
+var T = {
+  pt: {
+    kicker: "// Monte a sua configuração", titulo: "Criador de Build",
+    sub: "Escolha as 3 armas e as 6 peças direto do Arsenal do terminal, defina núcleo, atributos e mods — o terminal lê a build ao vivo, avisa o que falta e salva na sua conta.",
+    nome: "Nome da build", nomePh: "Ex.: Minha Striker de raid",
+    spec: "Especialização", modelo: "Começar de uma meta build", modeloVazio: "Build do zero…",
+    carregarModelo: "Carregar modelo", montaPraMim: "Monta pra mim:",
+    armas: "// Armas", equip: "// Equipamentos", habilidades: "// Habilidades e notas",
+    slot: { w1: "Arma principal", w2: "Arma secundária", pistol: "Pistola", mask: "Máscara", chest: "Colete", backpack: "Mochila", gloves: "Luvas", holster: "Coldre", kneepads: "Joelheiras" },
+    escolher: "Escolher", trocar: "Trocar", limparSlot: "Limpar",
+    vazioArma: "Nenhuma arma escolhida", vazioPeca: "Nenhuma peça escolhida",
+    nucleo: "Núcleo", vermelho: "Dano", azul: "Armadura", amarelo: "Habilidade",
+    attr1: "Atributo 1", attr2: "Atributo 2", mod: "Mod", talento: "Talento",
+    talentoPh: "Ex.: Comedido (Measured)", nenhum: "— nenhum —",
+    skill1: "Habilidade 1", skill2: "Habilidade 2", notas: "Notas de como jogar",
+    notasPh: "Ex.: acumular antes do chefe, trocar a isca por colmeia em raid…",
+    resumo: "Leitura do agente", perfil: "Perfil", completa: "Peças escolhidas",
+    conjuntos: "Conjuntos", marcas: "Marcas", nenhumConjunto: "nenhum ainda",
+    pecas: "peças", bonus4: "bônus de 4 ativo", bonus3: "bônus de 3 ativo", bonus2: "bônus de 2 ativo",
+    semBonus: "sem bônus ainda",
+    dano: "Dano", sobrevivencia: "Sobrevivência", utilidade: "Utilidade",
+    exArma: "Exótico de arma", exEquip: "Exótico de equipamento",
+    avisoExArma: "Regra do jogo: só 1 arma exótica equipada por vez. Tire uma das duas.",
+    avisoExEquip: "Regra do jogo: só 1 equipamento exótico equipado por vez. Tire um dos dois.",
+    avisoConjunto6: "Conjunto com 5–6 peças: colete e mochila quase sempre rendem mais com talento de marca. Vale testar 4 peças + 2 marcas.",
+    avisoNucleo: "Tem peça sem núcleo definido — a leitura fica incompleta.",
+    sugestoes: "Sugestões do terminal",
+    sugCompleta4: function (n, f) { return "Faltam " + f + (f === 1 ? " peça" : " peças") + " de " + n + " para fechar o bônus de 4 — é onde o conjunto paga de verdade."; },
+    sugCritico: "Muitos atributos de chance de crítico: lembre do teto de 60%. O que passar disso vira dano crítico.",
+    sugColmeia: "Sem Colmeia Reanimadora: em raid e lendário ela é praticamente obrigatória.",
+    sugDano: "Build de dano sem arma exótica: um exótico de arma costuma ser o maior salto de DPS.",
+    sugTanque: "Muitos núcleos azuis e nenhuma peça de conjunto: um conjunto de tanque fecha a build melhor que marcas soltas.",
+    sugOk: "Build fechada e coerente, agente. Salva na conta e vai testar em campo.",
+    perfilDps: "DPS", perfilTanque: "Tanque", perfilHab: "Habilidade", perfilHibrido: "Híbrido", perfilMontando: "Em montagem",
+    salvarConta: "Salvar na minha conta", entrarSalvar: "Entrar para salvar na conta",
+    copiarResumo: "Copiar resumo", copiarLink: "Copiar link da build", baixarPng: "Baixar imagem PNG",
+    limparTudo: "Limpar tudo", confirmarLimpar: "Toque de novo para limpar",
+    salvoOk: "Build salva na sua conta, agente.", salvoErro: "Não deu para salvar agora. Confira a conexão e tente de novo.",
+    copiado: "Copiado!", linkCopiado: "Link copiado — quem abrir cai direto nesta build.",
+    rascunho: "Rascunho salvo neste navegador automaticamente.",
+    minhas: "Minhas builds criadas", minhasSub: "Salvas na sua conta, em qualquer aparelho.",
+    abrir: "Abrir no criador", excluir: "Excluir", semSalvas: "Nenhuma build criada salva ainda. Monte a primeira acima e salve na conta.",
+    limiteSalvas: "Limite de 20 builds salvas. Exclua uma para salvar outra.",
+    semNome: "Build sem nome", criadaEm: "salva em",
+    pickerTitulo: "Escolher para", pickerPh: "Buscar por nome, talento, marca…",
+    pickerVazio: "Nada encontrado para essa busca.",
+    livrePh: "Ou escreva o nome da peça…", usarLivre: "Usar texto livre",
+    grupos: { exo: "Exóticos", nomeada: "Armas nomeadas", equipNomeado: "Equipamentos nomeados", conjunto: "Conjuntos verdes", marca: "Marcas", base: "Armas base" },
+    tags: { exo: "Exótico", nomeada: "Nomeada", equipNomeado: "Nomeado", conjunto: "Conjunto", marca: "Marca", base: "Base", livre: "Texto livre" },
+    autoDps: "DPS", autoTanque: "Tanque", autoHab: "Habilidade",
+    autoNome: { dps: "DPS montada pelo terminal", tanque: "Tanque montado pelo terminal", habilidade: "Habilidade montada pelo terminal" },
+    autoMsg: "Monte uma base pra você, agente. Troca o que não curtir.",
+    modeloMsg: "Modelo carregado como texto livre — troque as peças pelo Arsenal quando quiser.",
+    linkMsg: "Build carregada do link compartilhado."
+  },
+  en: {
+    kicker: "// Build your loadout", titulo: "Build Creator",
+    sub: "Pick your 3 weapons and 6 gear pieces straight from the terminal's Arsenal, set cores, attributes and mods — the terminal reads the build live, flags what's missing and saves it to your account.",
+    nome: "Build name", nomePh: "E.g.: My raid Striker",
+    spec: "Specialization", modelo: "Start from a meta build", modeloVazio: "Build from scratch…",
+    carregarModelo: "Load template", montaPraMim: "Build it for me:",
+    armas: "// Weapons", equip: "// Gear", habilidades: "// Skills and notes",
+    slot: { w1: "Primary weapon", w2: "Secondary weapon", pistol: "Pistol", mask: "Mask", chest: "Chest", backpack: "Backpack", gloves: "Gloves", holster: "Holster", kneepads: "Kneepads" },
+    escolher: "Choose", trocar: "Change", limparSlot: "Clear",
+    vazioArma: "No weapon chosen", vazioPeca: "No piece chosen",
+    nucleo: "Core", vermelho: "Damage", azul: "Armor", amarelo: "Skill",
+    attr1: "Attribute 1", attr2: "Attribute 2", mod: "Mod", talento: "Talent",
+    talentoPh: "E.g.: Measured", nenhum: "— none —",
+    skill1: "Skill 1", skill2: "Skill 2", notas: "How-to-play notes",
+    notasPh: "E.g.: stack before the boss, swap decoy for hive on raids…",
+    resumo: "Agent readout", perfil: "Profile", completa: "Pieces chosen",
+    conjuntos: "Gear sets", marcas: "Brands", nenhumConjunto: "none yet",
+    pecas: "pieces", bonus4: "4-piece bonus active", bonus3: "3-piece bonus active", bonus2: "2-piece bonus active",
+    semBonus: "no bonus yet",
+    dano: "Damage", sobrevivencia: "Survival", utilidade: "Utility",
+    exArma: "Exotic weapon", exEquip: "Exotic gear",
+    avisoExArma: "Game rule: only 1 exotic weapon equipped at a time. Remove one of them.",
+    avisoExEquip: "Game rule: only 1 exotic gear piece equipped at a time. Remove one of them.",
+    avisoConjunto6: "Set with 5–6 pieces: chest and backpack usually pay more with a brand talent. Try 4 pieces + 2 brands.",
+    avisoNucleo: "A piece has no core set — the readout is incomplete.",
+    sugestoes: "Terminal suggestions",
+    sugCompleta4: function (n, f) { return f + (f === 1 ? " more piece" : " more pieces") + " of " + n + " closes the 4-piece bonus — that's where the set really pays."; },
+    sugCritico: "Lots of critical hit chance attributes: remember the 60% cap. Anything above it becomes critical damage instead.",
+    sugColmeia: "No Revive Hive: on raids and legendary it's practically mandatory.",
+    sugDano: "Damage build with no exotic weapon: an exotic weapon is usually the biggest DPS jump.",
+    sugTanque: "Many blue cores and no set piece: a tank set closes the build better than loose brands.",
+    sugOk: "Build is closed and coherent, agent. Save it to your account and test it in the field.",
+    perfilDps: "DPS", perfilTanque: "Tank", perfilHab: "Skill", perfilHibrido: "Hybrid", perfilMontando: "In progress",
+    salvarConta: "Save to my account", entrarSalvar: "Sign in to save to account",
+    copiarResumo: "Copy summary", copiarLink: "Copy build link", baixarPng: "Download PNG image",
+    limparTudo: "Clear all", confirmarLimpar: "Tap again to clear",
+    salvoOk: "Build saved to your account, agent.", salvoErro: "Could not save right now. Check your connection and try again.",
+    copiado: "Copied!", linkCopiado: "Link copied — whoever opens it lands right on this build.",
+    rascunho: "Draft saved automatically in this browser.",
+    minhas: "My created builds", minhasSub: "Saved to your account, on any device.",
+    abrir: "Open in creator", excluir: "Delete", semSalvas: "No created builds saved yet. Build the first one above and save it to your account.",
+    limiteSalvas: "Limit of 20 saved builds. Delete one to save another.",
+    semNome: "Unnamed build", criadaEm: "saved on",
+    pickerTitulo: "Choose for", pickerPh: "Search by name, talent, brand…",
+    pickerVazio: "Nothing found for that search.",
+    livrePh: "Or type the piece name…", usarLivre: "Use free text",
+    grupos: { exo: "Exotics", nomeada: "Named weapons", equipNomeado: "Named gear", conjunto: "Gear sets", marca: "Brands", base: "Base weapons" },
+    tags: { exo: "Exotic", nomeada: "Named", equipNomeado: "Named", conjunto: "Set", marca: "Brand", base: "Base", livre: "Free text" },
+    autoDps: "DPS", autoTanque: "Tank", autoHab: "Skill",
+    autoNome: { dps: "DPS built by the terminal", tanque: "Tank built by the terminal", habilidade: "Skill build by the terminal" },
+    autoMsg: "Built you a starting point, agent. Swap whatever you don't like.",
+    modeloMsg: "Template loaded as free text — swap pieces from the Arsenal whenever you want.",
+    linkMsg: "Build loaded from the shared link."
+  }
+};
+function ct2(k) { return T[lang][k] || T.pt[k] || k; }
+function par(lista, idx) { return idx == null || idx === "" || !lista[idx] ? "" : lista[idx][lang === "en" ? 1 : 0]; }
+
+function slotVazio() { return { item: null, nucleo: "", attr1: "", attr2: "", mod: "", talento: "" }; }
+function estadoVazio() {
+  var s = { nome: "", spec: "", skill1: "", skill2: "", notas: "", slots: {} };
+  SLOTS.forEach(function (sl) { s.slots[sl.id] = slotVazio(); });
+  return s;
+}
+var estado = estadoVazio();
+var msg = "", limparArmado = false, salvando = false;
+
+function normalizarEstado(e) {
+  var base = estadoVazio();
+  if (!e || typeof e !== "object") return base;
+  ["nome", "spec", "skill1", "skill2", "notas"].forEach(function (k) {
+    if (typeof e[k] === "string" || typeof e[k] === "number") base[k] = e[k];
+  });
+  SLOTS.forEach(function (sl) {
+    var s = e.slots && e.slots[sl.id];
+    if (!s || typeof s !== "object") return;
+    var alvo = base.slots[sl.id];
+    if (s.item && typeof s.item === "object") {
+      if (typeof s.item.custom === "string" && s.item.custom) alvo.item = { custom: s.item.custom.slice(0, 120) };
+      else if (typeof s.item.src === "string" && typeof s.item.idx === "number") alvo.item = { src: s.item.src, idx: s.item.idx };
+    }
+    ["nucleo", "attr1", "attr2", "mod", "talento"].forEach(function (k) {
+      if (typeof s[k] === "string" || typeof s[k] === "number") alvo[k] = s[k];
+    });
+  });
+  return base;
+}
+function salvarRascunho() {
+  try { window.localStorage.setItem(RASCUNHO_KEY, JSON.stringify(estado)); } catch (e) {}
+}
+function carregarRascunho() {
+  try {
+    var raw = window.localStorage.getItem(RASCUNHO_KEY);
+    if (raw) estado = normalizarEstado(JSON.parse(raw));
+  } catch (e) {}
+}
+
+var SRC_CHAVE = { nomeada: "nomeadas", equipNomeado: "equipNomeados", conjunto: "conjuntos", marca: "marcas", base: "base" };
+/* Resolve o item guardado (fonte+índice) no idioma atual. */
+function itemDoSlot(slotId) {
+  var item = estado.slots[slotId].item;
+  if (!item) return null;
+  if (item.custom) return { name: item.custom, src: "livre" };
+  var dados = null;
+  if (item.src === "exo") dados = DADOS["exoticos"][lang][item.idx];
+  else if (SRC_CHAVE[item.src]) dados = DADOS["arsenal"][lang][SRC_CHAVE[item.src]][item.idx];
+  if (!dados) return { name: item.custom || "?", src: item.src };
+  return { name: dados.name, alt: dados.alt, kind: dados.kind, talent: dados.talent,
+           brand: dados.brand, focus: dados.focus, src: item.src, idx: item.idx };
+}
+function opcoesDoSlot(slotId) {
+  var sl = SLOTS.filter(function (s) { return s.id === slotId; })[0];
+  var grupos = [];
+  function grupo(src, itens) { if (itens.length) grupos.push({ src: src, itens: itens }); }
+  function mapear(lista, src, filtro) {
+    var out = [];
+    lista.forEach(function (x, i) { if (!filtro || filtro(x)) out.push({ src: src, idx: i, dados: x }); });
+    return out;
+  }
+  var exo = DADOS["exoticos"][lang], ars = DADOS["arsenal"][lang];
+  if (sl.grupo === "armas") {
+    var pistola = slotId === "pistol";
+    var ehPistola = function (x) { return x.kind === (lang === "en" ? "Pistol" : "Pistola"); };
+    var filtroArma = function (x) { return pistola ? ehPistola(x) : !ehPistola(x); };
+    grupo("exo", mapear(exo, "exo", function (x) {
+      return x.type === (lang === "en" ? "Weapon" : "Arma") && filtroArma(x);
+    }));
+    grupo("nomeada", mapear(ars.nomeadas, "nomeada", filtroArma));
+    grupo("base", mapear(ars.base, "base", filtroArma));
+  } else {
+    var kind = lang === "en" ? sl.kindEn : sl.kindPt;
+    grupo("exo", mapear(exo, "exo", function (x) {
+      return x.type === (lang === "en" ? "Gear" : "Equipamento") && x.kind === kind;
+    }));
+    grupo("equipNomeado", mapear(ars.equipNomeados, "equipNomeado", function (x) { return x.kind === kind; }));
+    grupo("conjunto", mapear(ars.conjuntos, "conjunto"));
+    grupo("marca", mapear(ars.marcas, "marca"));
+  }
+  return grupos;
+}
+
+/* ---------- leitura automática ---------- */
+function leitura() {
+  var cores = { vermelho: 0, azul: 0, amarelo: 0 }, semNucleo = 0, escolhidas = 0;
+  var conjuntos = {}, marcas = {}, exArma = 0, exEquip = 0, critChanceAttrs = 0;
+  SLOTS.forEach(function (sl) {
+    var s = estado.slots[sl.id], item = itemDoSlot(sl.id);
+    if (!item) return;
+    escolhidas++;
+    if (item.src === "exo") { if (sl.grupo === "armas") exArma++; else exEquip++; }
+    if (item.src === "conjunto") conjuntos[item.name] = (conjuntos[item.name] || 0) + 1;
+    if (item.src === "marca") marcas[item.name] = (marcas[item.name] || 0) + 1;
+    if (sl.grupo === "equip") {
+      if (cores[s.nucleo] != null) cores[s.nucleo]++; else semNucleo++;
+      [s.attr1, s.attr2].forEach(function (a) { if (String(a) === "0") critChanceAttrs++; });
+    }
+  });
+  var perfil = ct2("perfilMontando");
+  if (cores.vermelho >= 4) perfil = ct2("perfilDps");
+  else if (cores.azul >= 4) perfil = ct2("perfilTanque");
+  else if (cores.amarelo >= 4) perfil = ct2("perfilHab");
+  else if (escolhidas >= 6 && cores.vermelho + cores.azul + cores.amarelo >= 4) perfil = ct2("perfilHibrido");
+  var maxConjunto = Math.max.apply(null, [0].concat(Object.keys(conjuntos).map(function (k) { return conjuntos[k]; })));
+  var dano = Math.min(100, cores.vermelho * 13 + exArma * 10 + (maxConjunto >= 4 ? 14 : maxConjunto * 3) + escolhidas);
+  var sobrev = Math.min(100, 18 + cores.azul * 13 + exEquip * 6 + (maxConjunto >= 4 ? 8 : 0));
+  var util = Math.min(100, 14 + cores.amarelo * 13 + (estado.skill1 !== "" ? 9 : 0) + (estado.skill2 !== "" ? 9 : 0) + Object.keys(marcas).length * 4);
+  var avisos = [], sugestoes = [];
+  if (exArma > 1) avisos.push(ct2("avisoExArma"));
+  if (exEquip > 1) avisos.push(ct2("avisoExEquip"));
+  if (maxConjunto >= 5) avisos.push(ct2("avisoConjunto6"));
+  if (semNucleo > 0 && escolhidas >= 4) avisos.push(ct2("avisoNucleo"));
+  Object.keys(conjuntos).forEach(function (nome) {
+    var n = conjuntos[nome];
+    if (n === 2 || n === 3) sugestoes.push(T[lang].sugCompleta4(nome, 4 - n));
+  });
+  if (critChanceAttrs >= 5) sugestoes.push(ct2("sugCritico"));
+  var temColmeia = String(estado.skill1) === "0" || String(estado.skill2) === "0";
+  if (escolhidas >= 7 && !temColmeia) sugestoes.push(ct2("sugColmeia"));
+  if (cores.vermelho >= 4 && exArma === 0) sugestoes.push(ct2("sugDano"));
+  if (cores.azul >= 4 && maxConjunto === 0) sugestoes.push(ct2("sugTanque"));
+  if (!avisos.length && !sugestoes.length && escolhidas === 9) sugestoes.push(ct2("sugOk"));
+  return { cores: cores, escolhidas: escolhidas, conjuntos: conjuntos, marcas: marcas,
+           exArma: exArma, exEquip: exEquip, perfil: perfil,
+           dano: dano, sobrev: sobrev, util: util, avisos: avisos, sugestoes: sugestoes };
+}
+
+/* ---------- montagem automática por perfil ---------- */
+function acharItem(src, nomePt) {
+  var lista = src === "exo" ? DADOS["exoticos"].pt : DADOS["arsenal"].pt[SRC_CHAVE[src]];
+  for (var i = 0; i < lista.length; i++) if (lista[i].name === nomePt) return { src: src, idx: i };
+  return null;
+}
+function montarAutomatica(perfil) {
+  var e = estadoVazio();
+  function por(slot, item, nucleo, attr1, attr2) {
+    if (!item) return;
+    e.slots[slot].item = item;
+    if (nucleo) e.slots[slot].nucleo = nucleo;
+    if (attr1 != null) e.slots[slot].attr1 = attr1;
+    if (attr2 != null) e.slots[slot].attr2 = attr2;
+  }
+  if (perfil === "dps") {
+    por("w1", acharItem("exo", "Motor de Santo Elmo"));
+    por("w2", acharItem("nomeada", "Portador da Escuridão"));
+    por("pistol", acharItem("nomeada", "TDI 'Kard' Custom"));
+    ["mask", "holster", "backpack", "kneepads"].forEach(function (s) {
+      por(s, acharItem("conjunto", "Equipamento de Atacante"), "vermelho", 0, 1);
+    });
+    por("chest", acharItem("equipNomeado", "O Sacrifício"), "vermelho", 0, 1);
+    por("gloves", acharItem("marca", "Grupo Sombra S.A."), "vermelho", 0, 1);
+    e.spec = 3; e.skill1 = 0; e.skill2 = 1;
+  } else if (perfil === "tanque") {
+    por("w1", acharItem("base", "M4 Policial"));
+    por("w2", acharItem("base", "MP7"));
+    por("pistol", acharItem("base", "M1911"));
+    ["mask", "chest", "backpack", "kneepads"].forEach(function (s) {
+      por(s, acharItem("conjunto", "Bastião da Fundição"), "azul", 7, 8);
+    });
+    por("gloves", acharItem("marca", "Gila Guard"), "azul", 7, 8);
+    por("holster", acharItem("marca", "Gila Guard"), "azul", 7, 9);
+    e.spec = 5; e.skill1 = 6; e.skill2 = 0;
+  } else {
+    por("w1", acharItem("base", "M4 Policial"));
+    por("w2", acharItem("nomeada", "Portador da Escuridão"));
+    por("pistol", acharItem("nomeada", "TDI 'Kard' Custom"));
+    ["mask", "chest", "backpack", "kneepads"].forEach(function (s) {
+      por(s, acharItem("conjunto", "Protocolo Eclipse"), "amarelo", 12, 10);
+    });
+    por("gloves", acharItem("marca", "Empress International"), "amarelo", 11, 10);
+    por("holster", acharItem("marca", "Empress International"), "amarelo", 11, 13);
+    e.spec = 4; e.skill1 = 11; e.skill2 = 3;
+  }
+  e.nome = T[lang].autoNome[perfil];
+  estado = e;
+  msg = ct2("autoMsg");
+  salvarRascunho(); render();
+}
+
+/* ---------- modelo a partir de uma meta build ---------- */
+function carregarModelo(buildId) {
+  var b = curBuilds().filter(function (x) { return x.id === buildId; })[0];
+  if (!b) return;
+  var e = estadoVazio();
+  e.nome = b.name;
+  var ordemGear = { "Máscara": "mask", "Mask": "mask", "Colete": "chest", "Chest": "chest",
+    "Coldre": "holster", "Holster": "holster", "Mochila": "backpack", "Backpack": "backpack",
+    "Luvas": "gloves", "Gloves": "gloves", "Joelheiras": "kneepads", "Kneepads": "kneepads" };
+  (b.gear || []).forEach(function (g) {
+    var slot = ordemGear[g[0]];
+    if (slot) e.slots[slot].item = { custom: g[1] };
+  });
+  var armas = (b.weapons || []).filter(function (w) {
+    return !/^(Sugestão|Alternative)/i.test(w);
+  });
+  ["w1", "w2", "pistol"].forEach(function (slot, i) {
+    if (armas[i]) e.slots[slot].item = { custom: armas[i].replace(/^(Pistola|Pistol):\s*/i, "") };
+  });
+  e.notas = [(b.attrs || []).join(" • "), (b.skills || []).join(" • ")].filter(Boolean).join("\n");
+  estado = e;
+  msg = ct2("modeloMsg");
+  salvarRascunho(); render();
+}
+
+/* ---------- resumo em texto / link / PNG ---------- */
+function linhaSlot(sl) {
+  var s = estado.slots[sl.id], item = itemDoSlot(sl.id);
+  var rotulo = T[lang].slot[sl.id];
+  if (!item) return rotulo + ": —";
+  var partes = [item.name];
+  if (sl.grupo === "equip") {
+    if (s.nucleo) partes.push(ct2("nucleo") + " " + ct2(s.nucleo));
+    [par(ATTRS, s.attr1), par(ATTRS, s.attr2), par(MODS, s.mod)].forEach(function (x) { if (x) partes.push(x); });
+  } else {
+    var talento = item.talent || s.talento;
+    if (talento) partes.push(ct2("talento") + ": " + talento);
+  }
+  return rotulo + ": " + partes.join(" • ");
+}
+function resumoTexto() {
+  var l = leitura();
+  var linhas = ["SHD TACTICAL TERMINAL — " + ct2("titulo"),
+    (estado.nome || ct2("semNome")) + " (" + l.perfil + ")"];
+  if (estado.spec !== "") linhas.push(ct2("spec") + ": " + par(SPECS, estado.spec));
+  SLOTS.forEach(function (sl) { linhas.push(linhaSlot(sl)); });
+  if (estado.skill1 !== "" || estado.skill2 !== "")
+    linhas.push(ct2("habilidades").replace("// ", "") + ": " +
+      [par(SKILLS, estado.skill1), par(SKILLS, estado.skill2)].filter(Boolean).join(" + "));
+  if (estado.notas) linhas.push(estado.notas);
+  linhas.push(SITE_CRIADOR + "#criador=" + codificarEstado());
+  return linhas.join("\n");
+}
+function codificarEstado() {
+  var json = JSON.stringify(estado);
+  return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodificarEstado(codigo) {
+  var b64 = codigo.replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+  return normalizarEstado(JSON.parse(decodeURIComponent(escape(atob(b64)))));
+}
+function copiarTexto(texto, okMsg) {
+  function ok() { msg = okMsg; render(); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).then(ok).catch(function () { fallback(); });
+  } else fallback();
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = texto; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); ok(); } catch (e) {}
+    ta.remove();
+  }
+}
+function baixarPng() {
+  var l = leitura();
+  var canvas = document.createElement("canvas");
+  canvas.width = 1080; canvas.height = 1350;
+  var ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#070a0f"; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "#ff5500"; ctx.fillRect(0, 0, 1080, 10);
+  ctx.fillStyle = "#00f0ff"; ctx.fillRect(0, 1340, 1080, 10);
+  ctx.fillStyle = "#8fa5bd"; ctx.font = "28px 'Share Tech Mono', monospace";
+  ctx.fillText("// SHD TACTICAL TERMINAL", 64, 84);
+  ctx.fillStyle = "#fff"; ctx.font = "700 58px 'Chakra Petch', sans-serif";
+  var titulo = estado.nome || ct2("semNome");
+  while (ctx.measureText(titulo).width > 950 && titulo.length > 4) titulo = titulo.slice(0, -2);
+  ctx.fillText(titulo, 64, 156);
+  ctx.fillStyle = "#ff8a3d"; ctx.font = "600 34px 'Chakra Petch', sans-serif";
+  ctx.fillText(l.perfil + (estado.spec !== "" ? " • " + par(SPECS, estado.spec) : ""), 64, 208);
+  var y = 286;
+  SLOTS.forEach(function (sl) {
+    var item = itemDoSlot(sl.id);
+    ctx.fillStyle = "#5d728c"; ctx.font = "24px 'Share Tech Mono', monospace";
+    ctx.fillText(T[lang].slot[sl.id].toUpperCase(), 64, y);
+    ctx.fillStyle = item && item.src === "exo" ? "#ffc233" : "#fff";
+    ctx.font = "600 36px 'Rajdhani', sans-serif";
+    var nome = item ? item.name : "—";
+    while (ctx.measureText(nome).width > 950 && nome.length > 4) nome = nome.slice(0, -2);
+    ctx.fillText(nome, 64, y + 42);
+    y += 104;
+  });
+  ctx.fillStyle = "#8fa5bd"; ctx.font = "26px 'Share Tech Mono', monospace";
+  ctx.fillText("shd-tactical-terminal.vercel.app", 64, 1296);
+  var a = document.createElement("a");
+  a.href = canvas.toDataURL("image/png");
+  a.download = "build-shd.png";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- render ---------- */
+function selectHTML(id, lista, atual, rotulo) {
+  var opts = '<option value="">' + esc(ct2("nenhum")) + "</option>" + lista.map(function (par2, i) {
+    return '<option value="' + i + '"' + (String(atual) === String(i) ? " selected" : "") + ">" +
+      esc(par2[lang === "en" ? 1 : 0]) + "</option>";
+  }).join("");
+  return '<div class="criador-campo"><label for="' + id + '">' + esc(rotulo) + '</label>' +
+    '<select id="' + id + '">' + opts + "</select></div>";
+}
+function slotHTML(sl) {
+  var s = estado.slots[sl.id], item = itemDoSlot(sl.id);
+  var classe = "criador-slot" + (!item ? " vazio" : item.src === "exo" ? " exotico" : item.src === "conjunto" ? " conjunto" : "");
+  var html = '<article class="' + classe + '"><div class="criador-slot-head">' +
+    '<span class="criador-slot-label">' + esc(T[lang].slot[sl.id]) + "</span>" +
+    (item ? '<span class="tag ' + (item.src === "exo" ? "gold" : item.src === "conjunto" ? "green" : "") + '">' +
+      esc(T[lang].tags[item.src] || "") + "</span>" : "") + "</div>";
+  if (!item) {
+    html += '<div class="criador-slot-sub">' + esc(sl.grupo === "armas" ? ct2("vazioArma") : ct2("vazioPeca")) + "</div>" +
+      '<button class="btn ghost criador-escolher" type="button" data-criador-escolher="' + sl.id + '">' +
+      ic("search") + esc(ct2("escolher")) + "</button></article>";
+    return html;
+  }
+  var sub = [item.kind, item.brand, item.focus, item.talent ? ct2("talento") + ": " + item.talent : ""]
+    .filter(Boolean).join(" • ");
+  html += '<div class="criador-slot-nome">' + esc(item.name) + "</div>" +
+    (sub ? '<div class="criador-slot-sub">' + esc(sub) + "</div>" : "");
+  if (sl.grupo === "equip") {
+    html += '<div class="criador-campo"><label>' + esc(ct2("nucleo")) + '</label><div class="nucleos">' +
+      ["vermelho", "azul", "amarelo"].map(function (cor) {
+        return '<button type="button" class="nucleo ' + cor + (s.nucleo === cor ? " on" : "") +
+          '" data-criador-nucleo="' + sl.id + ":" + cor + '" aria-pressed="' + (s.nucleo === cor) + '"><i></i>' +
+          esc(ct2(cor)) + "</button>";
+      }).join("") + "</div></div>" +
+      selectHTML("criador-attr1-" + sl.id, ATTRS, s.attr1, ct2("attr1")) +
+      selectHTML("criador-attr2-" + sl.id, ATTRS, s.attr2, ct2("attr2")) +
+      selectHTML("criador-mod-" + sl.id, MODS, s.mod, ct2("mod"));
+  } else if (!item.talent) {
+    html += '<div class="criador-campo"><label for="criador-talento-' + sl.id + '">' + esc(ct2("talento")) + "</label>" +
+      '<input type="text" id="criador-talento-' + sl.id + '" maxlength="80" placeholder="' + esc(ct2("talentoPh")) +
+      '" value="' + esc(s.talento) + '"></div>';
+  }
+  html += '<div class="criador-acoes">' +
+    '<button class="btn ghost" type="button" data-criador-escolher="' + sl.id + '">' + esc(ct2("trocar")) + "</button>" +
+    '<button class="btn ghost" type="button" data-criador-limpar="' + sl.id + '">' + esc(ct2("limparSlot")) + "</button>" +
+    "</div></article>";
+  return html;
+}
+function resumoHTML() {
+  var l = leitura();
+  function listaContagem(obj, comBonus) {
+    var chaves = Object.keys(obj);
+    if (!chaves.length) return esc(ct2("nenhumConjunto"));
+    return chaves.map(function (nome) {
+      var n = obj[nome], extra = "";
+      if (comBonus) extra = " — " + (n >= 4 ? ct2("bonus4") : n === 3 ? ct2("bonus3") : n === 2 ? ct2("bonus2") : ct2("semBonus"));
+      return esc(nome) + " ×" + n + extra;
+    }).join("<br>");
+  }
+  function barra(rotulo, valor, cy) {
+    return '<div class="rating" style="margin-bottom:10px"><div class="l"><span>' + esc(rotulo) +
+      "</span><b>" + valor + '</b></div><div class="bar' + (cy ? " cy" : "") +
+      '"><i style="width:' + valor + '%"></i></div></div>';
+  }
+  var logado = Conta.estaLogado();
+  return '<aside class="panel criador-resumo"><div class="kicker">// ' + esc(ct2("resumo")) + "</div>" +
+    '<h3 style="margin-top:8px">' + esc(estado.nome || ct2("semNome")) + "</h3>" +
+    '<div class="resumo-cores">' +
+      '<div class="resumo-cor vermelho"><b>' + l.cores.vermelho + "</b><span>" + esc(ct2("vermelho")) + "</span></div>" +
+      '<div class="resumo-cor azul"><b>' + l.cores.azul + "</b><span>" + esc(ct2("azul")) + "</span></div>" +
+      '<div class="resumo-cor amarelo"><b>' + l.cores.amarelo + "</b><span>" + esc(ct2("amarelo")) + "</span></div>" +
+    "</div>" +
+    barra(ct2("dano"), l.dano, false) + barra(ct2("sobrevivencia"), l.sobrev, true) + barra(ct2("utilidade"), l.util, true) +
+    '<div class="resumo-linha"><span>' + esc(ct2("perfil")) + "</span><b>" + esc(l.perfil) + "</b></div>" +
+    '<div class="resumo-linha"><span>' + esc(ct2("completa")) + "</span><b>" + l.escolhidas + "/9</b></div>" +
+    '<div class="resumo-linha"><span>' + esc(ct2("exArma")) + "</span><b>" + l.exArma + "/1</b></div>" +
+    '<div class="resumo-linha"><span>' + esc(ct2("exEquip")) + "</span><b>" + l.exEquip + "/1</b></div>" +
+    '<div class="resumo-linha"><span>' + esc(ct2("conjuntos")) + "</span><b>" + listaContagem(l.conjuntos, true) + "</b></div>" +
+    '<div class="resumo-linha"><span>' + esc(ct2("marcas")) + "</span><b>" + listaContagem(l.marcas, false) + "</b></div>" +
+    l.avisos.map(function (a) { return '<div class="criador-aviso">⚠ ' + esc(a) + "</div>"; }).join("") +
+    (l.sugestoes.length ? '<div class="criador-ok"><b>' + esc(ct2("sugestoes")) + "</b><br>" +
+      l.sugestoes.map(esc).join("<br>") + "</div>" : "") +
+    '<div class="criador-botoes">' +
+      '<button class="btn" type="button" id="criadorSalvar"' + (salvando ? " disabled" : "") + ">" +
+        ic("bookmark") + esc(logado ? ct2("salvarConta") : ct2("entrarSalvar")) + "</button>" +
+      '<button class="btn ghost" type="button" id="criadorCopiar">' + ic("copy") + esc(ct2("copiarResumo")) + "</button>" +
+      '<button class="btn ghost" type="button" id="criadorLink">' + ic("share") + esc(ct2("copiarLink")) + "</button>" +
+      '<button class="btn ghost" type="button" id="criadorPng">' + ic("image") + esc(ct2("baixarPng")) + "</button>" +
+      '<button class="btn ghost" type="button" id="criadorLimpar">' + ic("trash") +
+        esc(limparArmado ? ct2("confirmarLimpar") : ct2("limparTudo")) + "</button>" +
+    "</div>" +
+    '<div class="criador-msg" role="status" aria-live="polite">' + esc(msg) + "</div>" +
+    '<p class="sub" style="margin:6px 0 0;text-align:center;font-size:14px">' + esc(ct2("rascunho")) + "</p>" +
+    "</aside>";
+}
+function salvasHTML() {
+  if (!Conta.estaLogado()) return "";
+  var lista = Conta.criadorBuilds();
+  var cards = lista.map(function (b, i) {
+    var data = b.criadoEm ? new Date(b.criadoEm).toLocaleDateString(lang === "en" ? "en-US" : "pt-BR") : "";
+    return '<article class="panel criador-salva"><h4>' + esc(b.nome || ct2("semNome")) + "</h4>" +
+      "<p>" + esc(ct2("criadaEm")) + " " + esc(data) + "</p>" +
+      '<div class="criador-acoes">' +
+      '<button class="btn ghost" type="button" data-criador-abrir="' + i + '">' + esc(ct2("abrir")) + "</button>" +
+      '<button class="btn ghost" type="button" data-criador-excluir="' + i + '">' + ic("trash") + esc(ct2("excluir")) + "</button>" +
+      "</div></article>";
+  }).join("");
+  return '<div class="sec-head" style="margin-top:34px"><div><h2 style="font-size:clamp(24px,3.4vw,34px)">★ ' +
+    esc(ct2("minhas")) + ' <span class="conta-count">' + lista.length + "</span></h2><p>" + esc(ct2("minhasSub")) +
+    "</p></div></div>" + (lista.length ? '<div class="criador-salvas">' + cards + "</div>"
+      : '<div class="empty">' + esc(ct2("semSalvas")) + "</div>");
+}
+function render() {
+  var box = $("#criadorContent");
+  if (!box) return;
+  var modelos = curBuilds().map(function (b) {
+    return '<option value="' + esc(b.id) + '">' + esc(b.name) + "</option>";
+  }).join("");
+  box.innerHTML =
+    '<div class="sec-head"><div><div class="kicker">' + esc(ct2("kicker")) + "</div>" +
+    "<h2>" + esc(ct2("titulo")) + "</h2><p>" + esc(ct2("sub")) + "</p></div></div>" +
+    '<div class="criador-top">' +
+      '<div class="criador-campo"><label for="criadorNome">' + esc(ct2("nome")) + "</label>" +
+      '<input type="text" id="criadorNome" maxlength="60" placeholder="' + esc(ct2("nomePh")) +
+      '" value="' + esc(estado.nome) + '"></div>' +
+      '<div class="criador-campo"><label for="criadorSpec">' + esc(ct2("spec")) + "</label>" +
+      '<select id="criadorSpec"><option value="">' + esc(ct2("nenhum")) + "</option>" +
+      SPECS.map(function (s, i) {
+        return '<option value="' + i + '"' + (String(estado.spec) === String(i) ? " selected" : "") + ">" +
+          esc(s[lang === "en" ? 1 : 0]) + "</option>";
+      }).join("") + "</select></div>" +
+      '<div class="criador-campo"><label for="criadorModelo">' + esc(ct2("modelo")) + "</label>" +
+      '<div class="criador-modelo"><select id="criadorModelo">' +
+      '<option value="">' + esc(ct2("modeloVazio")) + "</option>" + modelos + "</select>" +
+      '<button class="btn ghost" type="button" id="criadorModeloBtn" style="flex:none">' + esc(ct2("carregarModelo")) + "</button></div></div>" +
+    "</div>" +
+    '<div class="chips" style="margin-bottom:18px"><span class="criador-slot-label" style="align-self:center">' +
+      esc(ct2("montaPraMim")) + "</span>" +
+      '<button class="chip" type="button" data-criador-auto="dps">' + esc(ct2("autoDps")) + "</button>" +
+      '<button class="chip" type="button" data-criador-auto="tanque">' + esc(ct2("autoTanque")) + "</button>" +
+      '<button class="chip" type="button" data-criador-auto="habilidade">' + esc(ct2("autoHab")) + "</button></div>" +
+    '<div class="criador-layout"><div>' +
+      '<div class="criador-grupo">' + esc(ct2("armas")) + '</div><div class="criador-slots">' +
+      SLOTS.filter(function (s) { return s.grupo === "armas"; }).map(slotHTML).join("") + "</div>" +
+      '<div class="criador-grupo">' + esc(ct2("equip")) + '</div><div class="criador-slots">' +
+      SLOTS.filter(function (s) { return s.grupo === "equip"; }).map(slotHTML).join("") + "</div>" +
+      '<div class="criador-grupo">' + esc(ct2("habilidades")) + "</div>" +
+      '<div class="criador-slots criador-skills">' +
+        selectHTML("criadorSkill1", SKILLS, estado.skill1, ct2("skill1")) +
+        selectHTML("criadorSkill2", SKILLS, estado.skill2, ct2("skill2")) +
+      "</div>" +
+      '<div class="criador-campo criador-notas" style="margin-top:12px"><label for="criadorNotas">' + esc(ct2("notas")) + "</label>" +
+      '<textarea id="criadorNotas" rows="3" maxlength="600" placeholder="' + esc(ct2("notasPh")) + '">' +
+      esc(estado.notas) + "</textarea></div>" +
+    "</div>" + resumoHTML() + "</div>" + salvasHTML();
+  ligarEventos();
+}
+function atualizar(mutacao) {
+  mutacao();
+  limparArmado = false;
+  salvarRascunho();
+  render();
+}
+function ligarEventos() {
+  var box = $("#criadorContent");
+  $("#criadorNome").addEventListener("input", function () {
+    estado.nome = this.value; salvarRascunho();
+    var h = box.querySelector(".criador-resumo h3");
+    if (h) h.textContent = estado.nome || ct2("semNome");
+  });
+  $("#criadorSpec").addEventListener("change", function () {
+    var v = this.value; atualizar(function () { estado.spec = v; });
+  });
+  $("#criadorModeloBtn").addEventListener("click", function () {
+    var id = $("#criadorModelo").value;
+    if (id) carregarModelo(id);
+  });
+  box.querySelectorAll("[data-criador-auto]").forEach(function (btn) {
+    btn.addEventListener("click", function () { montarAutomatica(btn.dataset.criadorAuto); });
+  });
+  box.querySelectorAll("[data-criador-escolher]").forEach(function (btn) {
+    btn.addEventListener("click", function () { abrirPicker(btn.dataset.criadorEscolher); });
+  });
+  box.querySelectorAll("[data-criador-limpar]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.dataset.criadorLimpar;
+      atualizar(function () { estado.slots[id] = slotVazio(); });
+    });
+  });
+  box.querySelectorAll("[data-criador-nucleo]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var partes = btn.dataset.criadorNucleo.split(":");
+      atualizar(function () {
+        estado.slots[partes[0]].nucleo = estado.slots[partes[0]].nucleo === partes[1] ? "" : partes[1];
+      });
+    });
+  });
+  SLOTS.forEach(function (sl) {
+    [["attr1", "criador-attr1-"], ["attr2", "criador-attr2-"], ["mod", "criador-mod-"]].forEach(function (par2) {
+      var el = document.getElementById(par2[1] + sl.id);
+      if (el) el.addEventListener("change", function () {
+        var v = this.value;
+        atualizar(function () { estado.slots[sl.id][par2[0]] = v; });
+      });
+    });
+    var talento = document.getElementById("criador-talento-" + sl.id);
+    if (talento) talento.addEventListener("input", function () {
+      estado.slots[sl.id].talento = this.value; salvarRascunho();
+    });
+  });
+  [["criadorSkill1", "skill1"], ["criadorSkill2", "skill2"]].forEach(function (par2) {
+    document.getElementById(par2[0]).addEventListener("change", function () {
+      var v = this.value;
+      atualizar(function () { estado[par2[1]] = v; });
+    });
+  });
+  $("#criadorNotas").addEventListener("input", function () {
+    estado.notas = this.value; salvarRascunho();
+  });
+  $("#criadorSalvar").addEventListener("click", salvarNaConta);
+  $("#criadorCopiar").addEventListener("click", function () { copiarTexto(resumoTexto(), ct2("copiado")); });
+  $("#criadorLink").addEventListener("click", function () {
+    copiarTexto(SITE_CRIADOR + "#criador=" + codificarEstado(), ct2("linkCopiado"));
+  });
+  $("#criadorPng").addEventListener("click", baixarPng);
+  $("#criadorLimpar").addEventListener("click", function () {
+    if (!limparArmado) { limparArmado = true; render(); return; }
+    estado = estadoVazio(); msg = ""; limparArmado = false;
+    salvarRascunho(); render();
+  });
+  box.querySelectorAll("[data-criador-abrir]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var b = Conta.criadorBuilds()[+btn.dataset.criadorAbrir];
+      if (!b) return;
+      estado = normalizarEstado(b.estado); msg = "";
+      salvarRascunho(); render();
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+  });
+  box.querySelectorAll("[data-criador-excluir]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var lista = Conta.criadorBuilds().slice();
+      lista.splice(+btn.dataset.criadorExcluir, 1);
+      Conta.salvarCriadorBuilds(lista).then(function () { render(); })
+        .catch(function () { msg = ct2("salvoErro"); render(); });
+    });
+  });
+}
+function salvarNaConta() {
+  if (!Conta.estaLogado()) { gotoScreen("conta"); return; }
+  var lista = Conta.criadorBuilds().slice();
+  if (lista.length >= 20) { msg = ct2("limiteSalvas"); render(); return; }
+  lista.unshift({ nome: estado.nome || ct2("semNome"), criadoEm: new Date().toISOString(),
+                  estado: JSON.parse(JSON.stringify(estado)) });
+  salvando = true; render();
+  Conta.salvarCriadorBuilds(lista).then(function () {
+    salvando = false; msg = ct2("salvoOk"); render();
+  }).catch(function () {
+    salvando = false; msg = ct2("salvoErro"); render();
+  });
+}
+
+/* ---------- seletor de peça (modal) ---------- */
+function abrirPicker(slotId) {
+  var grupos = opcoesDoSlot(slotId);
+  $("#modalContent").innerHTML =
+    '<span class="tag orange">' + esc(ct2("pickerTitulo")) + " " + esc(T[lang].slot[slotId]) + "</span>" +
+    '<h3 id="modalTitle">' + esc(T[lang].slot[slotId]) + "</h3>" +
+    '<input class="picker-busca" id="pickerBusca" type="search" placeholder="' + esc(ct2("pickerPh")) +
+    '" aria-label="' + esc(ct2("pickerPh")) + '">' +
+    '<div id="pickerResultados"></div>' +
+    '<div class="picker-livre"><input type="text" id="pickerLivre" maxlength="120" placeholder="' +
+    esc(ct2("livrePh")) + '"><button class="btn ghost" type="button" id="pickerLivreBtn">' +
+    esc(ct2("usarLivre")) + "</button></div>";
+  $("#modalBack").classList.add("show");
+  function desenhar() {
+    var q = norm($("#pickerBusca").value || "");
+    var html = "", total = 0;
+    grupos.forEach(function (g) {
+      var itens = g.itens.filter(function (op) {
+        if (!q) return true;
+        var alvo = norm([op.dados.name, op.dados.alt, op.dados.kind, op.dados.talent,
+                         op.dados.brand, op.dados.focus].filter(Boolean).join(" "));
+        return alvo.indexOf(q) > -1;
+      });
+      if (!itens.length) return;
+      total += itens.length;
+      html += '<div class="picker-grupo">' + esc(T[lang].grupos[g.src]) + " (" + itens.length + ")</div>" +
+        '<div class="picker-lista">' + itens.map(function (op) {
+          var sub = [op.dados.kind, op.dados.brand, op.dados.focus,
+                     op.dados.talent ? ct2("talento") + ": " + op.dados.talent : "",
+                     op.dados.alt && op.dados.alt !== op.dados.name ? op.dados.alt : ""]
+            .filter(Boolean).join(" • ");
+          return '<button type="button" class="picker-item" data-picker-src="' + op.src +
+            '" data-picker-idx="' + op.idx + '"><span class="pi-nome"><b>' + esc(op.dados.name) +
+            "</b>" + (sub ? "<span>" + esc(sub) + "</span>" : "") + '</span>' +
+            '<span class="tag ' + (op.src === "exo" ? "gold" : op.src === "conjunto" ? "green" : "") + '">' +
+            esc(T[lang].tags[op.src]) + "</span></button>";
+        }).join("") + "</div>";
+    });
+    $("#pickerResultados").innerHTML = total ? html : '<div class="empty">' + esc(ct2("pickerVazio")) + "</div>";
+    $("#pickerResultados").querySelectorAll("[data-picker-src]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var src = btn.dataset.pickerSrc, idx = +btn.dataset.pickerIdx;
+        closeModal();
+        atualizar(function () {
+          estado.slots[slotId].item = { src: src, idx: idx };
+          estado.slots[slotId].talento = "";
+        });
+      });
+    });
+  }
+  $("#pickerBusca").addEventListener("input", desenhar);
+  $("#pickerLivreBtn").addEventListener("click", function () {
+    var texto = $("#pickerLivre").value.trim();
+    if (!texto) return;
+    closeModal();
+    atualizar(function () { estado.slots[slotId].item = { custom: texto }; });
+  });
+  desenhar();
+  $("#pickerBusca").focus();
+}
+
+/* ---------- entrada: rascunho ou link compartilhado ---------- */
+function iniciar() {
+  carregarRascunho();
+  var hash = window.location.hash || "";
+  if (hash.indexOf("#criador=") === 0) {
+    try {
+      estado = decodificarEstado(hash.slice("#criador=".length));
+      msg = ct2("linkMsg");
+      salvarRascunho();
+      render();
+      gotoScreen("criador");
+      return;
+    } catch (e) { /* link inválido: segue com o rascunho */ }
+  }
+  render();
+}
+return Object.freeze({ renderizar: render, iniciar: iniciar });
+})();
+
+
 Conta.iniciar();
+Criador.iniciar();
 BuscaCompararCompartilhar.sincronizarTextosBusca();
 BuscaCompararCompartilhar.renderizarBandejaComparacao();
 BuscaCompararCompartilhar.abrirBuildDoLink();
@@ -2902,5 +4089,6 @@ calc();
 armReveals();
 typeHeroKicker();
 mostrarAnoNovo();
+checkNewLootAlerts();
 }
 })();

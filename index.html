@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20270102-mapa-real2">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20270102-alertas1">
 </head>
 <body>
 
@@ -41,6 +41,7 @@
   <span class="item warn hide-m">ALERTA <b id="alertTicker">PATA NEGRA (BLACK TUSK) NO CAPITÓLIO</b></span>
   <span class="spacer"></span>
   <button class="search-btn" id="globalSearchBtn" type="button" aria-label="Busca global"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
+  <button class="loot-bell-btn" id="lootBellBtn" type="button" aria-label="Alertas de loot"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span id="lootBellLabel">Alertas</span><span class="loot-bell-badge" id="lootBellBadge" aria-hidden="true" hidden>0</span></button>
   <button class="account-btn" id="accountBtn" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span>Entrar</span></button>
   <div class="lang-toggle" role="group" aria-label="Idioma / Language">
     <button id="langPt" class="active" aria-pressed="true">PT</button>
@@ -59,6 +60,9 @@
     <button class="navbtn" data-screen="builds">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V9l8-6 8 6v11"/><path d="M9 20v-7h6v7"/></svg>
       Meta Builds</button>
+    <button class="navbtn" data-screen="criador">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.7l-3 3 1.4 2.8 3.5-.7a4 4 0 0 1-5.3 4.6L7 22l-2-2 9.5-13.5z"/><path d="M4 20l-1.5 1.5"/></svg>
+      Criador de Build</button>
     <button class="navbtn" data-screen="raids">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
       Raides e Conteúdo Final</button>
@@ -96,6 +100,7 @@
       <div class="hero-actions">
         <button class="btn" data-goto="builds"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Ver meta builds →</button>
         <button class="btn ghost" data-goto="raids"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/></svg>Guias de raide</button>
+        <button class="btn ghost" data-goto="criador"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.7l-3 3 1.4 2.8 3.5-.7a4 4 0 0 1-5.3 4.6L7 22l-2-2 9.5-13.5z"/></svg>Criar minha build</button>
       </div>
       <button class="hero-search" id="heroSearchBtn" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Buscar build, arma, exótico, raid…</span><kbd>Ctrl K</kbd></button>
       <div class="hero-stats">
@@ -181,6 +186,11 @@
     <div class="build-grid" id="buildGrid"></div>
     <div class="empty" id="buildEmpty" hidden>NENHUMA BUILD ENCONTRADA PARA ESSE FILTRO. AJUSTE A BUSCA, AGENTE.</div>
     <nav class="build-pager" id="buildPager" hidden></nav>
+  </section>
+
+  <!-- ===== CRIADOR DE BUILD ===== -->
+  <section class="screen" id="screen-criador">
+    <div id="criadorContent"></div>
   </section>
 
   <!-- ===== RAIDS ===== -->
@@ -447,6 +457,9 @@
   <button class="btn compare-now" id="compareNow" type="button"></button>
 </div>
 
+<!-- ===== ALERTA DE LOOT (aviso flutuante) ===== -->
+<div class="loot-toast" id="lootToast" role="status" aria-live="polite" hidden></div>
+
 <!-- ===== MODAL ===== -->
 <div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="panel modal">
@@ -456,7 +469,7 @@
 </div>
 
 <script src="assets/js/supabase.min.js"></script>
-<script src="assets/js/app.js?v=20270102-mapa-real2"></script>
+<script src="assets/js/app.js?v=20270102-alertas1"></script>
 <script defer src="assets/vercel-insights.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 
 ### O terminal tático do The Division 2 em português — com opção em inglês
 
-**Builds · Arsenal completo · Guias de raid e incursão · Loot da semana · Calculadora de DPS**
+**Builds · Criador de Build · Arsenal completo · Alertas de loot · Guias de raid e incursão · Loot da semana**
 
 ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -33,6 +33,7 @@ O **SHD Tactical Terminal** é um site interativo de fã para **The Division 2**
 - **👤 Conta de usuário** — cadastro e login com nome de agente e plataforma que joga (PlayStation, Xbox ou PC); salve builds na sua conta e filtre por **★ Minhas salvas**
 - **🔍 Busca global** — um campo só (ou `Ctrl+K`) para achar builds, itens do arsenal, raides e DLCs
 - **⚖️ Comparar builds** — duas builds lado a lado
+- **🧩 Criador de Build** — monte armas e equipamentos do Arsenal, veja a leitura da build, compartilhe por link, baixe em PNG ou salve na conta
 - **🔗 Compartilhar build** — link direto para a build, em PT ou EN
 - **🔫 Arsenal Completo** — 348 itens com busca e filtro: 85 exóticos, armas e equipamentos nomeados, conjuntos verdes, marcas e armas base
 - **🏴‍☠️ Guias de Raids e Incursões** — Terra de Cego, Cavalo de Ferro, Paraíso Perdido e mais
@@ -43,6 +44,7 @@ O **SHD Tactical Terminal** é um site interativo de fã para **The Division 2**
 - **🎬 Vídeos** — vídeos de The Division 2 carregados automaticamente do YouTube
 - **🃏 Card de build** — imagem PNG da build para compartilhar
 - **⭐ Meus Alvos** — marque os itens que procura e veja se estão disponíveis na semana
+- **🔔 Alertas de loot** — sino no topo avisando, ao abrir o site, quando um item, conjunto, marca ou build marcada está disponível e onde farmar
 - **📰 Atualizações e Novidades** — notícias oficiais do The Division 2 (também na tela principal), temporada, patches e changelog do site
 - **❓ Ajuda / FAQ** — perguntas frequentes com busca e formulário de contato
 - **📱 Leve no celular** — pensado para consultar no meio da partida

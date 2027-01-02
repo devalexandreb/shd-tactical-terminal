@@ -21,27 +21,30 @@ jobs:
           set -euo pipefail
           test -f shd-tactical-terminal.zip
           test -f index.html
-          KEY=$(grep -oE 'AIza[0-9A-Za-z_-]{20,}' index.html | head -n 1)
-          test -n "$KEY"
+          KEY=$(grep -m 1 -oE 'AIza[0-9A-Za-z_-]{20,}' index.html || true)
+          if [ -z "$KEY" ]; then echo 'Chave real nao localizada no index atual.'; exit 1; fi
           echo "::add-mask::$KEY"
           rm -rf /tmp/shd-pacote
           mkdir -p /tmp/shd-pacote
           unzip -q shd-tactical-terminal.zip -d /tmp/shd-pacote
+          echo 'Arquivos do pacote:'
+          find /tmp/shd-pacote -maxdepth 3 -type f -printf '%P\n' | sort
           SRC=/tmp/shd-pacote
           if [ ! -f "$SRC/index.html" ]; then
-            CANDIDATE=$(find "$SRC" -mindepth 2 -maxdepth 2 -name index.html -print -quit)
-            test -n "$CANDIDATE"
+            CANDIDATE=$(find "$SRC" -mindepth 2 -maxdepth 3 -name index.html -print -quit)
+            if [ -z "$CANDIDATE" ]; then echo 'index.html nao localizado no pacote.'; exit 1; fi
             SRC=$(dirname "$CANDIDATE")
           fi
-          test -f "$SRC/index.html"
-          grep -RIl --exclude=admin.html 'COLE_SUA_CHAVE_AQUI' "$SRC" > /tmp/shd-placeholder.txt
-          test -s /tmp/shd-placeholder.txt
+          echo "Origem do pacote: ${SRC#/tmp/shd-pacote/}"
+          grep -RIl --exclude=admin.html 'COLE_SUA_CHAVE_AQUI' "$SRC" > /tmp/shd-placeholder.txt || true
+          echo 'Arquivos com placeholder:'
+          cat /tmp/shd-placeholder.txt
+          if [ ! -s /tmp/shd-placeholder.txt ]; then echo 'Placeholder nao localizado no pacote.'; exit 1; fi
           while IFS= read -r arquivo; do
             KEY="$KEY" python3 -c 'import os,pathlib,sys; p=pathlib.Path(sys.argv[1]); p.write_text(p.read_text(encoding="utf-8", errors="strict").replace("COLE_SUA_CHAVE_AQUI", os.environ["KEY"]), encoding="utf-8")' "$arquivo"
           done < /tmp/shd-placeholder.txt
-          if grep -RIl --exclude=admin.html 'COLE_SUA_CHAVE_AQUI' "$SRC" | grep -q .; then
-            echo 'Placeholder ainda presente apos a substituicao.'
-            exit 1
+          if grep -RIl --exclude=admin.html 'COLE_SUA_CHAVE_AQUI' "$SRC" > /tmp/restante.txt && [ -s /tmp/restante.txt ]; then
+            echo 'Placeholder ainda presente apos a substituicao:'; cat /tmp/restante.txt; exit 1
           fi
           rm -f "$SRC/admin.html"
           rm -rf "$SRC/.github" "$SRC/__MACOSX"
@@ -49,11 +52,11 @@ jobs:
           rm -f shd-tactical-terminal.zip .github/workflows/publish-shd.yml
           test -f index.html
           test -f admin.html
-          if grep -RIl --exclude=admin.html --exclude-dir=.git 'COLE_SUA_CHAVE_AQUI' . | grep -q .; then
-            echo 'Placeholder ainda presente no repositorio.'
-            exit 1
+          if grep -RIl --exclude=admin.html --exclude-dir=.git 'COLE_SUA_CHAVE_AQUI' . > /tmp/restante-repo.txt && [ -s /tmp/restante-repo.txt ]; then
+            echo 'Placeholder ainda presente no repositorio:'; cat /tmp/restante-repo.txt; exit 1
           fi
           grep -qE 'AIza[0-9A-Za-z_-]{20,}' index.html
+          echo 'Validacao concluida sem expor a chave.'
       - name: Commit direto na main
         shell: bash
         run: |
@@ -61,9 +64,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          if git diff --cached --quiet; then
-            echo 'Nenhuma alteracao para publicar.'
-            exit 1
-          fi
+          if git diff --cached --quiet; then echo 'Nenhuma alteracao para publicar.'; exit 1; fi
+          git status --short
           git commit -m 'Ajuste no criador'
           git push origin HEAD:main

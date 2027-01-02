@@ -88,7 +88,7 @@ function curExotics(){return DADOS["exoticos"][lang]}
 function curAlerts(){return DADOS["hub"]["alertas"][lang]}
 
 function translateStatic(){
-  var skip={prioList:1,buildGrid:1,buildCount:1,buildPager:1,buildEmpty:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,arsenalCats:1,exoChips:1,arsenalCount:1,arsenalMore:1,exoEmpty:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1,anoNovoBack:1,contaContent:1,accountBtn:1,searchBack:1,compareTray:1};
+  var skip={prioList:1,buildGrid:1,buildCount:1,buildPager:1,buildEmpty:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,arsenalCats:1,exoChips:1,arsenalCount:1,arsenalMore:1,exoEmpty:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1,anoNovoBack:1,acessoLiberado:1,contaContent:1,accountBtn:1,searchBack:1,compareTray:1};
   function skipped(n){var el=n.parentElement;while(el){if(el.id&&skip[el.id])return true;if(el.tagName==="SCRIPT"||el.tagName==="STYLE")return true;el=el.parentElement}return false}
   var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
@@ -191,9 +191,11 @@ pt:{
   enterBtn:"Entrar",needLogin:"Entre ou crie sua conta para salvar builds no seu perfil.",
   saveBtn:"Salvar na minha conta",savedBtn:"Salva na minha conta",savedTag:"Salva",
   emptySaved:"NENHUMA BUILD SALVA AINDA. TOQUE EM ☆ SALVAR NUMA BUILD PARA ELA APARECER AQUI.",
-  emptySavedLogin:"ENTRE NA SUA CONTA PARA VER SUAS BUILDS SALVAS. SEM CONTA? CRIE A SUA EM MINHA CONTA.",
+  emptySavedLogin:"ENTRE NA SUA CONTA PARA VER SUAS BUILDS SALVAS. SEM CONTA? TOQUE EM ENTRAR, NO TOPO, E CRIE A SUA.",
   unavailable:"O login está indisponível agora (a biblioteca de acesso não carregou). Confira a conexão e recarregue a página.",
-  wait:"Aguarde…",welcome:"Bem-vindo ao terminal, agente. Suas builds salvas estão logo abaixo.",
+  wait:"Aguarde…",welcome:"Liberando acesso. Bem-vindo ao terminal, agente. Suas builds salvas estão logo abaixo.",
+  accessKicker:"// Rede SHD — identidade confirmada",accessGranted:"Liberando acesso",
+  accessSub:"Bem-vindo ao terminal, agente",accessClose:"Toque para fechar",
   confirmEmail:"Conta criada! Confira seu e-mail e clique no link de confirmação. Depois volte aqui e entre com seu e-mail e senha.",
   already:"Esse e-mail já pode ter uma conta. Tente entrar — ou use \"Esqueci minha senha\" se não lembrar dela.",
   resetSent:"Se esse e-mail tiver conta, enviamos um link para redefinir a senha. Confira sua caixa de entrada.",
@@ -229,9 +231,11 @@ en:{
   enterBtn:"Sign in",needLogin:"Sign in or create your account to save builds to your profile.",
   saveBtn:"Save to my account",savedBtn:"Saved to my account",savedTag:"Saved",
   emptySaved:"NO SAVED BUILDS YET. TAP ☆ SAVE ON A BUILD AND IT WILL SHOW UP HERE.",
-  emptySavedLogin:"SIGN IN TO SEE YOUR SAVED BUILDS. NO ACCOUNT? CREATE ONE UNDER MY ACCOUNT.",
+  emptySavedLogin:"SIGN IN TO SEE YOUR SAVED BUILDS. NO ACCOUNT? TAP SIGN IN, AT THE TOP, AND CREATE ONE.",
   unavailable:"Sign-in is unavailable right now (the access library did not load). Check your connection and reload the page.",
-  wait:"Please wait…",welcome:"Welcome to the terminal, agent. Your saved builds are right below.",
+  wait:"Please wait…",welcome:"Granting access. Welcome to the terminal, agent. Your saved builds are right below.",
+  accessKicker:"// SHD network — identity confirmed",accessGranted:"Granting access",
+  accessSub:"Welcome to the terminal, agent",accessClose:"Tap to close",
   confirmEmail:"Account created! Check your email and click the confirmation link. Then come back here and sign in with your email and password.",
   already:"That email may already have an account. Try signing in — or use \"Forgot my password\" if you do not remember it.",
   resetSent:"If that email has an account, we sent a link to reset the password. Check your inbox.",
@@ -252,7 +256,7 @@ try{
   if(window.supabase&&window.supabase.createClient)
     sbConta=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 }catch(e){sbConta=null}
-var contaUser=null,contaSalvas=[],contaMsg=null,contaBusy=false,contaEmailTemp="",appPronto=false;
+var contaUser=null,contaSalvas=[],contaMsg=null,contaBusy=false,contaEmailTemp="",appPronto=false,acessoTimer=null;
 function contaMeta(){return (contaUser&&contaUser.user_metadata)||{}}
 function contaNome(){
   var nome=contaMeta().nome;
@@ -287,6 +291,33 @@ function contaErro(err){
   return ct("errGeneric");
 }
 function setContaMsg(tipo,texto){contaMsg={tipo:tipo,texto:texto}}
+/* Carimbo "ACESSO LIBERADO" ao logar: aparece só no login/cadastro
+   recém-feito (não ao reabrir a página já logado), fica ~3s na tela
+   (tempo de ler com calma) e fecha no toque ou no Esc, sem travar
+   o restante da tela. */
+function esconderAcessoLiberado(){
+  var box=$("#acessoLiberado");
+  if(acessoTimer){clearTimeout(acessoTimer);acessoTimer=null}
+  if(box){box.hidden=true;box.classList.remove("show","saindo")}
+}
+function mostrarAcessoLiberado(){
+  var box=$("#acessoLiberado");
+  if(!box)return;
+  var nome=contaNome();
+  $("#acessoKicker").textContent=ct("accessKicker");
+  $("#acessoTitulo").textContent=ct("accessGranted");
+  $("#acessoSub").textContent=ct("accessSub")+(nome?", "+nome:"")+".";
+  box.querySelector(".acesso-card").title=ct("accessClose");
+  if(acessoTimer)clearTimeout(acessoTimer);
+  box.classList.remove("show","saindo");
+  box.hidden=false;
+  void box.offsetWidth;
+  box.classList.add("show");
+  acessoTimer=setTimeout(function(){
+    box.classList.add("saindo");
+    acessoTimer=setTimeout(esconderAcessoLiberado,300);
+  },3000);
+}
 function syncContaBtn(){
   var btn=$("#accountBtn");
   if(btn){
@@ -299,6 +330,10 @@ function syncContaBtn(){
     badge.hidden=!(contaUser&&contaSalvas.length);
     badge.textContent=contaSalvas.length;
   }
+  /* "Minha conta" no menu só aparece logado; sem login, a entrada é
+     o botão Entrar no topo, que abre a mesma tela (login/cadastro). */
+  var navBtn=$("#contaNavBtn");
+  if(navBtn)navBtn.hidden=!contaUser;
 }
 function syncContaUI(){
   syncContaBtn();
@@ -428,6 +463,7 @@ function contaEntrar(){
     if(res.error){setContaMsg("erro",contaErro(res.error));renderConta();return}
     setContaMsg("ok",ct("welcome"));
     aplicarUsuario(res.data.user);
+    mostrarAcessoLiberado();
   }).catch(function(err){
     contaBusy=false;setContaMsg("erro",contaErro(err));renderConta();
   });
@@ -443,7 +479,7 @@ function contaRegistrar(){
     contaBusy=false;
     if(res.error){setContaMsg("erro",contaErro(res.error));renderConta();return}
     if(res.data.session&&res.data.user){
-      setContaMsg("ok",ct("welcome"));aplicarUsuario(res.data.user);return;
+      setContaMsg("ok",ct("welcome"));aplicarUsuario(res.data.user);mostrarAcessoLiberado();return;
     }
     var identidades=res.data.user&&res.data.user.identities;
     setContaMsg("ok",(identidades&&identidades.length===0)?ct("already"):ct("confirmEmail"));
@@ -505,6 +541,11 @@ function toggleSalvarBuild(id){
   if(btn&&document.querySelector("#screen-builds.active"))btn.focus({preventScroll:true});
 }
 $("#accountBtn").addEventListener("click",function(){gotoScreen("conta")});
+var acessoBox=$("#acessoLiberado");
+if(acessoBox)acessoBox.addEventListener("click",esconderAcessoLiberado);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&acessoBox&&!acessoBox.hidden)esconderAcessoLiberado();
+});
 if(sbConta){
   sbConta.auth.onAuthStateChange(function(evento,session){
     if(evento==="SIGNED_OUT"){aplicarUsuario(null);return}

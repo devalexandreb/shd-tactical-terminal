@@ -1,0 +1,70 @@
+name: Publicar SHD
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar zip preservando chave e admin
+        run: |
+          python3 - <<'PY'
+          import os, re, shutil, zipfile, pathlib
+          root = pathlib.Path.cwd()
+          app = root/'assets/js/app.js'
+          m = re.search(r"YOUTUBE_API_KEY\s*=\s*['\"]([^'\"]+)['\"]", app.read_text(encoding='utf-8', errors='ignore'))
+          assert m, 'chave atual nao encontrada'
+          chave = m.group(1)
+          print(f'::add-mask::{chave}')
+          admin = (root/'admin.html').read_bytes() if (root/'admin.html').exists() else None
+          assert admin, 'admin.html atual nao encontrado'
+          zips = list(root.glob('*.zip'))
+          assert len(zips)==1, f'zips encontrados: {len(zips)}'
+          dest = pathlib.Path('/tmp/shd-unzip')
+          if dest.exists(): shutil.rmtree(dest)
+          dest.mkdir(parents=True)
+          with zipfile.ZipFile(zips[0]) as z:
+              for n in z.namelist():
+                  assert not n.startswith('/') and '..' not in pathlib.PurePosixPath(n).parts, n
+              z.extractall(dest)
+          if (dest/'index.html').exists():
+              src = dest
+          else:
+              cands = sorted(dest.rglob('index.html'), key=lambda p: len(p.parts))
+              assert cands, 'index.html nao encontrado no zip'
+              src = cands[0].parent
+          print('arquivos no zip:', sum(1 for p in src.rglob('*') if p.is_file()))
+          for p in list(root.iterdir()):
+              if p.name == '.git': continue
+              shutil.rmtree(p) if p.is_dir() else p.unlink()
+          shutil.copytree(src, root, dirs_exist_ok=True)
+          if not (root/'admin.html').exists():
+              (root/'admin.html').write_bytes(admin)
+              print('admin.html preservado (ausente no zip)')
+          trocas = 0
+          for p in root.rglob('*'):
+              if '.git' in p.parts or not p.is_file() or p.suffix.lower() not in {'.js','.html','.json','.txt','.md'}: continue
+              try: t = p.read_text(encoding='utf-8')
+              except Exception: continue
+              novo, n = re.subn(r"(YOUTUBE_API_KEY\s*=\s*['\"])[^'\"]*(['\"])", lambda mm: mm.group(1)+chave+mm.group(2), t)
+              if n and novo != t:
+                  p.write_text(novo, encoding='utf-8'); trocas += n
+          print('atribuicoes de chave atualizadas:', trocas)
+          assert (root/'index.html').exists() and (root/'admin.html').exists()
+          vals = []
+          for p in root.rglob('*.js'):
+              if '.git' in p.parts: continue
+              vals += re.findall(r"YOUTUBE_API_KEY\s*=\s*['\"]([^'\"]*)['\"]", p.read_text(encoding='utf-8', errors='ignore'))
+          assert vals and all(v==chave for v in vals), 'placeholder ainda presente ou chave divergente'
+          print('verificacao ok: index, admin e chave preservada')
+          PY
+      - name: Commit e push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short | head -100
+          git commit -m "Conta de usuário e busca global"
+          git push

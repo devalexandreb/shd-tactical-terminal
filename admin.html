@@ -102,12 +102,53 @@
   .dot.busy{background:var(--amber)}
 
   .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 56px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:0;text-align:left;width:100%}
+  button.stat:hover{border-color:var(--org)}
+  .stat .sub{color:var(--dim);font-size:13.5px;margin-top:2px;overflow-wrap:anywhere}
   .stat .num{font-size:30px;font-weight:700;line-height:1;color:var(--org2)}
   .stat .num.small-num{font-size:18px;padding-top:8px;overflow-wrap:anywhere}
   .stat .lbl{color:var(--mut);font-size:14px;text-transform:uppercase;letter-spacing:.07em;margin-top:4px}
-  @media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
+  @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+
+  /* dashboard */
+  .dash-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+  @media(min-width:900px){.dash-grid.two{grid-template-columns:1fr 1fr;align-items:start}}
+  .dash-grid .panel{height:100%}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .quick .btn{flex:1 1 150px}
+  .bar-row{display:grid;grid-template-columns:minmax(110px,1fr) 2fr 44px;align-items:center;gap:12px;
+    width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 2px;text-align:left;color:var(--txt)}
+  .bar-row:last-child{border-bottom:0}
+  .bar-row:hover .bar-lbl{color:var(--org2)}
+  .bar-lbl{font-weight:600;overflow-wrap:anywhere}
+  .bar-track{height:10px;background:#0d1011;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--org);border-radius:999px;min-width:2px}
+  .bar-num{font-family:"Share Tech Mono",monospace;text-align:right;color:var(--mut)}
+  .loot-head{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+  .loot-count{font-size:30px;font-weight:700;color:var(--org2);line-height:1.1}
+  .pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13.5px;font-weight:700;
+    letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line2);color:var(--mut)}
+  .pill.ok{border-color:rgba(87,201,138,.6);color:var(--ok)}
+  .pill.warn{border-color:rgba(232,185,62,.65);color:var(--amber)}
+  .pill.bad{border-color:rgba(229,83,75,.65);color:#ff8a80}
+  .dash-meta{display:flex;gap:8px 22px;flex-wrap:wrap;color:var(--mut);margin-top:12px;font-size:15.5px}
+  .dash-meta strong{color:var(--txt)}
+  .pend-row{display:flex;gap:12px;align-items:flex-start;width:100%;background:var(--bg2);
+    border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:left;color:var(--txt);margin-bottom:10px}
+  .pend-row:hover{border-color:var(--org)}
+  .pend-row:last-child{margin-bottom:0}
+  .pend-num{font-family:"Share Tech Mono",monospace;font-size:19px;color:var(--amber);min-width:40px;text-align:center;
+    border:1px solid rgba(232,185,62,.5);border-radius:8px;padding:4px 6px}
+  .pend-row h3{margin:0;font-size:17.5px;line-height:1.2}
+  .pend-row p{margin:3px 0 0;color:var(--mut);font-size:14.5px;overflow-wrap:anywhere}
+  .all-ok{border:1px solid rgba(87,201,138,.5);border-radius:10px;padding:18px;text-align:center;color:var(--ok);font-weight:700;font-size:18px}
+  .recent-row{display:flex;justify-content:space-between;gap:12px;width:100%;background:none;border:0;
+    border-bottom:1px solid var(--line);padding:10px 2px;text-align:left;color:var(--txt);align-items:baseline}
+  .recent-row:last-child{border-bottom:0}
+  .recent-row:hover .r-name{color:var(--org2)}
+  .recent-row .r-name{font-weight:600;overflow-wrap:anywhere}
+  .recent-row .r-when{color:var(--dim);font-size:14px;white-space:nowrap}
 
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
   .tab{
@@ -186,6 +227,24 @@
     transition:opacity .2s,transform .2s;box-shadow:0 14px 40px rgba(0,0,0,.5);
   }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* agentes */
+  .agent-row{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);
+    border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+  .agent-row:last-child{margin-bottom:0}
+  .agent-avatar{width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(232,106,23,.55);
+    border-radius:9px;display:grid;place-items:center;color:var(--org2);font-weight:700;
+    font-size:19px;background:var(--org-soft)}
+  .agent-main{flex:1;min-width:0}
+  .agent-main h3{margin:0;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+  .agent-main p{margin:2px 0 0;color:var(--mut);font-size:14.5px;overflow-wrap:anywhere}
+  .agent-meta{text-align:right;flex:0 0 auto}
+  .agent-meta .n{font-size:22px;font-weight:700;color:var(--org2);line-height:1.1}
+  .agent-meta .l{color:var(--dim);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  .setup-steps{margin:0 0 14px;padding-left:22px;color:var(--mut)}
+  .setup-steps li{margin-bottom:6px}
+  .setup-steps strong{color:var(--txt)}
+  .sql-box{min-height:220px;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12.5px;line-height:1.5}
+  @media(max-width:560px){.agent-meta .l{display:none}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -224,7 +283,7 @@
       <div class="brand-mark" aria-hidden="true">◆</div>
       <div>
         <h1>SHD <span>Admin</span></h1>
-        <div class="sub">Builds, arsenal e loot da semana</div>
+        <div class="sub">Dashboard, builds, arsenal, loot e agentes</div>
       </div>
       <div class="spacer"></div>
       <div class="save-state"><span id="saveDot" class="dot"></span><span id="saveText">Conectado ao banco</span></div>
@@ -234,21 +293,98 @@
   </header>
 
   <main class="wrap">
-    <div class="stats">
-      <div class="stat"><div class="num" id="statBuilds">–</div><div class="lbl">Builds</div></div>
-      <div class="stat"><div class="num" id="statArsenal">–</div><div class="lbl">Itens do arsenal</div></div>
-      <div class="stat"><div class="num small-num" id="statLoot">–</div><div class="lbl">Loot da semana</div></div>
-    </div>
-
     <nav class="tabs" role="tablist" aria-label="Seções do painel">
-      <button type="button" class="tab" role="tab" id="tab-builds" aria-selected="true" data-tab="builds">Builds</button>
+      <button type="button" class="tab" role="tab" id="tab-dashboard" aria-selected="true" data-tab="dashboard">Dashboard</button>
+      <button type="button" class="tab" role="tab" id="tab-builds" aria-selected="false" data-tab="builds">Builds</button>
       <button type="button" class="tab" role="tab" id="tab-arsenal" aria-selected="false" data-tab="arsenal">Arsenal</button>
       <button type="button" class="tab" role="tab" id="tab-loot" aria-selected="false" data-tab="loot">Loot da semana</button>
+      <button type="button" class="tab" role="tab" id="tab-agentes" aria-selected="false" data-tab="agentes">Agentes</button>
       <button type="button" class="tab" role="tab" id="tab-json" aria-selected="false" data-tab="json">Exportar / Importar</button>
     </nav>
 
+
+    <!-- ===== DASHBOARD ===== -->
+    <section id="view-dashboard" role="tabpanel" aria-labelledby="tab-dashboard">
+      <div class="stats">
+        <button type="button" class="stat" data-goto="builds"><span class="num" id="statBuilds">–</span><span class="lbl" style="display:block">Builds</span><span class="sub" id="statBuildsSub"></span></button>
+        <button type="button" class="stat" data-goto="arsenal"><span class="num" id="statArsenal">–</span><span class="lbl" style="display:block">Itens do arsenal</span><span class="sub" id="statArsenalSub"></span></button>
+        <button type="button" class="stat" data-goto="loot"><span class="num small-num" id="statLoot" style="display:block">–</span><span class="lbl" style="display:block">Loot da semana</span><span class="sub" id="statLootSub"></span></button>
+        <button type="button" class="stat" id="statPendCard"><span class="num" id="statPend">–</span><span class="lbl" style="display:block">Pendências</span><span class="sub">toque para ver a lista</span></button>
+      </div>
+
+      <div class="quick">
+        <button type="button" class="btn primary" id="dashNewBuild">+ Nova build</button>
+        <button type="button" class="btn" id="dashNewArs">+ Novo item do arsenal</button>
+        <button type="button" class="btn" data-goto="loot">Editar loot da semana</button>
+        <button type="button" class="btn" id="dashExport">⬇ Exportar backup JSON</button>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="loot-head">
+            <div>
+              <h2>Loot da semana</h2>
+              <p class="desc" id="dashLootWeek" style="margin-bottom:6px">Carregando…</p>
+              <span class="pill" id="dashLootPill">…</span>
+            </div>
+            <div style="text-align:right">
+              <div class="loot-count" id="dashLootCount">–</div>
+              <div class="hint" id="dashLootCountLbl" style="margin-top:2px"></div>
+            </div>
+          </div>
+          <div class="dash-meta" id="dashLootMeta"></div>
+        </div>
+      </div>
+
+      <div class="dash-grid two">
+        <div class="panel">
+          <h2>Builds por categoria</h2>
+          <p class="desc">Toque numa categoria para abrir a lista já filtrada.</p>
+          <div id="dashCatBars"></div>
+        </div>
+        <div class="panel">
+          <h2>Arsenal por tipo</h2>
+          <p class="desc">Toque num tipo para abrir o arsenal já filtrado.</p>
+          <div id="dashTipoBars"></div>
+        </div>
+      </div>
+
+      <div class="dash-grid two">
+        <div class="panel" id="dashPendPanel">
+          <h2>Pendências</h2>
+          <p class="desc">O que falta completar no conteúdo. Toque para ir direto ao item.</p>
+          <div id="dashPend"></div>
+        </div>
+        <div>
+          <div class="panel" style="margin-bottom:16px">
+            <h2>Últimas alterações</h2>
+            <p class="desc">Builds mexidas por último no banco.</p>
+            <div id="dashRecent"></div>
+          </div>
+          <div class="panel">
+            <h2>Maior nota de dano</h2>
+            <p class="desc">As 5 builds com a maior nota de dano (0 a 100).</p>
+            <div id="dashTopDano"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid two">
+        <div class="panel">
+          <h2>Agentes cadastrados</h2>
+          <p class="desc">Contas criadas no site.</p>
+          <div id="dashAgentes"></div>
+        </div>
+        <div class="panel">
+          <h2>Builds mais salvas</h2>
+          <p class="desc">As que os agentes mais guardaram na conta.</p>
+          <div id="dashMaisSalvas"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== BUILDS ===== -->
-    <section id="view-builds" role="tabpanel" aria-labelledby="tab-builds">
+    <section id="view-builds" role="tabpanel" aria-labelledby="tab-builds" hidden>
       <div class="split">
         <div class="panel">
           <h2>Builds</h2>
@@ -408,6 +544,7 @@
                 <option value="base">Armas base</option>
                 <option value="nomeadas">Armas nomeadas</option>
                 <option value="equipNomeados">Equip. nomeados</option>
+                <option value="exoticos">Exóticos</option>
                 <option value="marcas">Marcas</option>
                 <option value="conjuntos">Conjuntos</option>
               </select>
@@ -432,6 +569,7 @@
                 <option value="base">Arma base</option>
                 <option value="nomeadas">Arma nomeada</option>
                 <option value="equipNomeados">Equipamento nomeado</option>
+                <option value="exoticos">Exótico</option>
                 <option value="marcas">Marca</option>
                 <option value="conjuntos">Conjunto</option>
               </select>
@@ -455,6 +593,21 @@
             <div>
               <label for="aFocus">Foco (conjuntos)</label>
               <input id="aFocus" type="text" placeholder="Ex.: Efeitos de Status">
+            </div>
+          </div>
+          <p class="section-title">Descrição (principalmente exóticos)</p>
+          <div class="form-grid">
+            <div>
+              <label for="aDesc">Descrição</label>
+              <textarea id="aDesc" style="min-height:66px" placeholder="O que o item faz, em uma ou duas frases"></textarea>
+            </div>
+            <div>
+              <label for="aUse">Como usar</label>
+              <textarea id="aUse" style="min-height:66px" placeholder="Quando e como vale a pena usar"></textarea>
+            </div>
+            <div>
+              <label for="aBuildsIdeais">Builds ideais</label>
+              <input id="aBuildsIdeais" type="text" placeholder="Ex.: Agressor, Dilema do Negociador">
             </div>
           </div>
           <p class="hint">Campo que não se aplica ao tipo pode ficar vazio.</p>
@@ -551,6 +704,68 @@
       </form>
     </section>
 
+    <!-- ===== AGENTES ===== -->
+    <section id="view-agentes" role="tabpanel" aria-labelledby="tab-agentes" hidden>
+      <div id="agentesSetup" class="panel" style="margin-bottom:16px" hidden>
+        <h2>Ativar a lista de agentes</h2>
+        <p class="desc">As contas e as builds salvas ficam guardadas no perfil de cada
+        usuário no Supabase, e o painel ainda não consegue ler isso. Falta um passo
+        único: rodar o código abaixo no Supabase. Ele cria uma tabela espelho
+        (<span class="mono">perfis</span>) que se atualiza sozinha a cada cadastro ou
+        build salva, e que <strong>só o seu e-mail de admin consegue ler</strong> —
+        nenhum visitante ou usuário do site vê a lista.</p>
+        <ol class="setup-steps">
+          <li>Abra o <strong>Supabase</strong> do projeto SHD e entre em <strong>SQL Editor</strong>.</li>
+          <li>Toque em <strong>Copiar código</strong> aqui embaixo e cole lá.</li>
+          <li>Toque em <strong>Run</strong> no Supabase. Deve aparecer “Success”.</li>
+          <li>Volte aqui e toque em <strong>Já rodei — carregar agentes</strong>.</li>
+        </ol>
+        <div class="json-actions">
+          <button type="button" id="btnCopySql" class="btn primary">Copiar código</button>
+          <button type="button" id="btnLoadAgentes" class="btn">Já rodei — carregar agentes</button>
+        </div>
+        <label for="sqlBox">Código para o SQL Editor do Supabase (já vem com o seu e-mail)</label>
+        <textarea id="sqlBox" class="sql-box" readonly spellcheck="false"></textarea>
+        <p class="hint" id="agentesSetupMsg"></p>
+      </div>
+
+      <div id="agentesMain" hidden>
+        <div class="stats">
+          <div class="stat"><span class="num" id="statAgentes">–</span><span class="lbl" style="display:block">Agentes cadastrados</span><span class="sub" id="statAgentesSub"></span></div>
+          <div class="stat"><span class="num" id="statNovos">–</span><span class="lbl" style="display:block">Novos (7 dias)</span><span class="sub" id="statNovosSub"></span></div>
+          <div class="stat"><span class="num" id="statSalvamentos">–</span><span class="lbl" style="display:block">Builds salvas (total)</span><span class="sub" id="statSalvamentosSub"></span></div>
+          <div class="stat"><span class="num small-num" id="statTopBuild" style="display:block">–</span><span class="lbl" style="display:block">Build mais salva</span><span class="sub" id="statTopBuildSub"></span></div>
+        </div>
+
+        <div class="dash-grid two">
+          <div class="panel">
+            <h2>Builds mais salvas</h2>
+            <p class="desc">Quantas contas guardaram cada build. Toque para abrir a build.</p>
+            <div id="agentesRanking"></div>
+          </div>
+          <div class="panel">
+            <h2>Plataformas</h2>
+            <p class="desc">Onde os agentes jogam, pelo que escolheram no cadastro.</p>
+            <div id="agentesPlataformas"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Usuários cadastrados</h2>
+          <p class="desc">Do cadastro mais novo para o mais antigo. Só você vê esta lista.</p>
+          <div class="toolbar">
+            <div class="grow">
+              <label class="hint" for="agenteSearch" style="margin:0 0 4px">Buscar</label>
+              <input id="agenteSearch" type="search" placeholder="Nome, e-mail ou plataforma…">
+            </div>
+            <button type="button" id="btnReloadAgentes" class="btn" style="align-self:flex-end">Recarregar</button>
+          </div>
+          <p class="hint" id="agentesCount" style="margin:0 0 10px"></p>
+          <div id="agentesList"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== JSON ===== -->
     <section id="view-json" role="tabpanel" aria-labelledby="tab-json" hidden>
       <div class="panel">
@@ -603,9 +818,13 @@
 
   var CAT_LABEL = { dps:"DPS", tank:"Tanque", skill:"Habilidade", healer:"Médico / Suporte" };
   var TIPO_LABEL = { base:"Arma base", nomeadas:"Arma nomeada", equipNomeados:"Equip. nomeado",
-                     marcas:"Marca", conjuntos:"Conjunto" };
+                     exoticos:"Exótico", marcas:"Marca", conjuntos:"Conjunto" };
+  var TIPO_PLURAL = { base:"Armas base", nomeadas:"Armas nomeadas", equipNomeados:"Equip. nomeados",
+                      exoticos:"Exóticos", marcas:"Marcas", conjuntos:"Conjuntos" };
 
-  var state = { builds:[], arsenal:[], loot:null };
+  var state = { builds:[], arsenal:[], loot:null, agentes:null, adminEmail:"" };
+  var PLATAFORMA_LABEL = { playstation:"PlayStation (PS4 / PS5)", xbox:"Xbox (One / Series X|S)",
+                           pc:"PC", multi:"Mais de uma plataforma" };
   var selBuildId = null, selArsId = null, lootLang = "pt", loaded = false;
 
   function $(id){ return document.getElementById(id); }
@@ -689,15 +908,19 @@
 
   /* ---------- abas ---------- */
   var tabs = document.querySelectorAll(".tabs .tab");
-  tabs.forEach(function(tab){
-    tab.addEventListener("click", function(){
-      tabs.forEach(function(t){ t.setAttribute("aria-selected","false"); });
-      tab.setAttribute("aria-selected","true");
-      ["builds","arsenal","loot","json"].forEach(function(name){
-        $("view-"+name).hidden = (name !== tab.getAttribute("data-tab"));
-      });
-      if (tab.getAttribute("data-tab") === "json") refreshJsonBox();
+  function switchTab(name){
+    tabs.forEach(function(t){
+      t.setAttribute("aria-selected", t.getAttribute("data-tab") === name ? "true" : "false");
     });
+    ["dashboard","builds","arsenal","loot","agentes","json"].forEach(function(n){
+      $("view-"+n).hidden = (n !== name);
+    });
+    if (name === "json") refreshJsonBox();
+    if (name === "dashboard") renderDashboard();
+    if (name === "agentes") renderAgentes();
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){ switchTab(tab.getAttribute("data-tab")); });
   });
 
   /* ---------- login / sessão ---------- */
@@ -707,6 +930,7 @@
     $("loginView").hidden = false;
   }
   function showPanel(email){
+    if (email) state.adminEmail = email;
     $("bootView").hidden = true;
     $("loginView").hidden = true;
     $("panelView").hidden = false;
@@ -733,7 +957,7 @@
   $("btnLogout").addEventListener("click", function(){
     sb.auth.signOut().then(function(){
       loaded = false;
-      state = { builds:[], arsenal:[], loot:null };
+      state = { builds:[], arsenal:[], loot:null, agentes:null, adminEmail:"" };
       showLogin();
       toast("Você saiu do painel.");
     });
@@ -776,6 +1000,7 @@
         selArsId = state.arsenal.length ? state.arsenal[0].id : null;
       loaded = true;
       renderAll();
+      loadAgentes(false);
       setStatus("Conectado ao banco", false);
       if (announce) toast("Dados recarregados do banco.");
     }).catch(function(err){
@@ -789,7 +1014,252 @@
     $("statArsenal").textContent = state.arsenal.length;
     var pt = state.loot && state.loot.dados && state.loot.dados.pt;
     $("statLoot").textContent = (pt && pt.semana) || "—";
+    renderDashboard();
   }
+
+  /* ---------- DASHBOARD ---------- */
+  function fmtWhen(iso){
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    var hoje = new Date();
+    var mesmoDia = d.toDateString() === hoje.toDateString();
+    var hora = d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    if (mesmoDia) return "hoje às " + hora;
+    return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"}) + " às " + hora;
+  }
+  function fmtDur(ms){
+    var abs = Math.abs(ms);
+    var dias = Math.floor(abs / 86400000);
+    var horas = Math.floor((abs % 86400000) / 3600000);
+    var mins = Math.floor((abs % 3600000) / 60000);
+    if (dias > 0) return dias + (dias === 1 ? " dia" : " dias") + (horas ? " e " + horas + "h" : "");
+    if (horas > 0) return horas + "h" + (mins ? " " + mins + "min" : "");
+    return Math.max(1, mins) + " min";
+  }
+  function barRows(items, total, attr){
+    return items.map(function(it){
+      var pct = total ? Math.round(it.n * 100 / total) : 0;
+      return '<button type="button" class="bar-row" ' + attr + '="' + esc(it.key) + '">' +
+        '<span class="bar-lbl">' + esc(it.label) + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="display:block;width:' + pct + '%"></span></span>' +
+        '<span class="bar-num">' + it.n + '</span></button>';
+    }).join("");
+  }
+  function pendencias(){
+    var out = [];
+    function addBuilds(label, test){
+      var hit = state.builds.filter(function(b){ return test(b.dados || {}); });
+      if (hit.length) out.push({ n: hit.length, label: label, kind: "build", id: hit[0].id,
+        names: hit.map(function(b){ return b.nome; }) });
+    }
+    addBuilds("Builds sem foto", function(d){ return !d.image; });
+    addBuilds("Builds sem descrição", function(d){ return !d.desc; });
+    addBuilds("Builds sem armas", function(d){ return !(d.weapons || []).length; });
+    addBuilds("Builds com conjunto incompleto", function(d){
+      var g = d.gear || [];
+      return g.length < 6 || g.some(function(r){ return !r || !r[1]; });
+    });
+    addBuilds("Builds sem dicas", function(d){ return !(d.tips || []).length; });
+    addBuilds("Builds com notas zeradas", function(d){
+      var r = d.ratings || {};
+      return !r.dano && !r.sobrevivencia && !r.utilidade;
+    });
+    var exo = state.arsenal.filter(function(a){
+      return a.tipo === "exoticos" && !(a.dados || {}).desc;
+    });
+    if (exo.length) out.push({ n: exo.length, label: "Exóticos sem descrição", kind: "arsenal",
+      filter: "exoticos", id: exo[0].id, names: exo.map(function(a){ return a.nome; }) });
+    var semAlt = state.arsenal.filter(function(a){ return !(a.dados || {}).alt; });
+    if (semAlt.length) out.push({ n: semAlt.length, label: "Itens sem nome em inglês", kind: "arsenal",
+      filter: "", id: semAlt[0].id, names: semAlt.map(function(a){ return a.nome; }) });
+    if (state.loot){
+      var pt = (state.loot.dados || {}).pt || {}, en = (state.loot.dados || {}).en || {};
+      if ((pt.missoes || []).length && !(en.missoes || []).length)
+        out.push({ n: 1, label: "Loot em inglês incompleto", kind: "loot", names: ["Faltam as missões em inglês"] });
+      var validoAte = (state.loot.dados || {}).validoAte || state.loot.semana;
+      var semana = validoAte ? new Date(validoAte) : null;
+      if (semana && !isNaN(semana) && semana.getTime() < Date.now())
+        out.push({ n: 1, label: "Loot da semana vencido", kind: "loot",
+          names: ["O reset já passou — crie a semana seguinte"] });
+    }
+    return out;
+  }
+  function renderDashboard(){
+    if (!$("dashCatBars")) return;
+    var cats = ["dps","tank","skill","healer"].map(function(c){
+      return { key: c, label: CAT_LABEL[c],
+               n: state.builds.filter(function(b){ return b.categoria === c; }).length };
+    });
+    $("dashCatBars").innerHTML = state.builds.length
+      ? barRows(cats, state.builds.length, "data-cat")
+      : '<div class="empty"><strong>Nenhuma build ainda</strong>Toque em “+ Nova build”.</div>';
+    var tipos = ["base","nomeadas","equipNomeados","exoticos","marcas","conjuntos"].map(function(t){
+      return { key: t, label: TIPO_PLURAL[t],
+               n: state.arsenal.filter(function(a){ return a.tipo === t; }).length };
+    }).filter(function(it){ return it.n > 0; });
+    $("dashTipoBars").innerHTML = state.arsenal.length
+      ? barRows(tipos, state.arsenal.length, "data-tipo")
+      : '<div class="empty"><strong>Arsenal vazio</strong>Toque em “+ Novo item do arsenal”.</div>';
+    var comFoto = state.builds.filter(function(b){ return (b.dados || {}).image; }).length;
+    $("statBuildsSub").textContent = state.builds.length
+      ? comFoto + " com foto · " + cats.map(function(c){ return c.n + " " + c.label; }).join(" · ") : "";
+    var exoTotal = state.arsenal.filter(function(a){ return a.tipo === "exoticos"; }).length;
+    $("statArsenalSub").textContent = exoTotal ? exoTotal + " exóticos" : "";
+
+    /* loot: status e contagem para o reset */
+    var pt = (state.loot && state.loot.dados && state.loot.dados.pt) || {};
+    var en = (state.loot && state.loot.dados && state.loot.dados.en) || {};
+    $("dashLootWeek").textContent = pt.semana ? "Semana de " + pt.semana : "Nenhuma semana no banco";
+    var pill = $("dashLootPill"), count = $("dashLootCount"), countLbl = $("dashLootCountLbl");
+    /* a data guardada é o "validoAte": o próximo reset, fim da semana */
+    var validoAte = state.loot && ((state.loot.dados || {}).validoAte || state.loot.semana);
+    var semana = validoAte ? new Date(validoAte) : null;
+    var sub = "";
+    if (semana && !isNaN(semana)){
+      var agora = Date.now(), fim = semana.getTime(), inicio = fim - 7*86400000;
+      var resetFmt = function(ts){
+        return new Date(ts).toLocaleString("pt-BR",
+          {weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+      };
+      if (agora < inicio){
+        pill.textContent = "Semana preparada"; pill.className = "pill warn";
+        count.textContent = fmtDur(inicio - agora);
+        countLbl.textContent = "para entrar no ar · reset " + resetFmt(inicio);
+        sub = "entra " + resetFmt(inicio);
+      } else if (agora < fim){
+        pill.textContent = "Semana atual no ar"; pill.className = "pill ok";
+        count.textContent = fmtDur(fim - agora);
+        countLbl.textContent = "para o próximo reset · " + resetFmt(fim);
+        sub = "reset " + resetFmt(fim);
+      } else {
+        pill.textContent = "Vencido — atualizar"; pill.className = "pill bad";
+        count.textContent = fmtDur(agora - fim);
+        countLbl.textContent = "desde que o reset passou · era " + resetFmt(fim);
+        sub = "vencido há " + fmtDur(agora - fim);
+      }
+    } else {
+      pill.textContent = "Sem loot"; pill.className = "pill bad";
+      count.textContent = "—"; countLbl.textContent = "";
+    }
+    $("statLootSub").textContent = sub;
+    $("dashLootMeta").innerHTML =
+      "<span>Missões: <strong>" + (pt.missoes || []).length + " PT · " + (en.missoes || []).length + " EN</strong></span>" +
+      "<span>Destaques dos vendedores: <strong>" + (pt.destaques || []).length + "</strong></span>" +
+      "<span>Caches: <strong>" + ((pt.cachesSem || []).length + (pt.cachesReq || []).length) + "</strong></span>" +
+      (pt.atualizado ? "<span>Atualizado em: <strong>" + esc(pt.atualizado) + "</strong></span>" : "") +
+      (state.loot && state.loot.atualizado_em
+        ? "<span>Última edição no banco: <strong>" + esc(fmtWhen(state.loot.atualizado_em)) + "</strong></span>" : "");
+
+    /* pendências */
+    var pend = pendencias();
+    var totalPend = pend.reduce(function(s2, x){ return s2 + x.n; }, 0);
+    $("statPend").textContent = totalPend;
+    $("dashPend").innerHTML = pend.length ? pend.map(function(x, i){
+      var shown = x.names.slice(0, 3).join(" · ") + (x.names.length > 3 ? " · +" + (x.names.length - 3) : "");
+      return '<button type="button" class="pend-row" data-pend="' + i + '">' +
+        '<span class="pend-num">' + x.n + '</span><span><h3>' + esc(x.label) + '</h3>' +
+        '<p>' + esc(shown) + '</p></span></button>';
+    }).join("") : '<div class="all-ok">Tudo completo. Nenhuma pendência.</div>';
+    $("dashPend").querySelectorAll("[data-pend]").forEach(function(el){
+      el.addEventListener("click", function(){
+        var x = pend[Number(el.getAttribute("data-pend"))];
+        if (!x) return;
+        if (x.kind === "build"){
+          selBuildId = x.id; $("buildFilter").value = ""; $("buildSearch").value = "";
+          renderBuildList(); fillBuildForm(); switchTab("builds");
+        } else if (x.kind === "arsenal"){
+          selArsId = x.id; $("arsFilter").value = x.filter || ""; $("arsSearch").value = "";
+          renderArsList(); fillArsForm(); switchTab("arsenal");
+        } else switchTab("loot");
+      });
+    });
+
+    /* últimas alterações */
+    var recent = state.builds.filter(function(b){ return b.atualizado_em; })
+      .sort(function(a, b){ return String(b.atualizado_em).localeCompare(String(a.atualizado_em)); })
+      .slice(0, 5);
+    $("dashRecent").innerHTML = recent.length ? recent.map(function(b){
+      return '<button type="button" class="recent-row" data-build="' + esc(b.id) + '">' +
+        '<span class="r-name">' + esc(b.nome) + '</span>' +
+        '<span class="r-when">' + esc(fmtWhen(b.atualizado_em)) + '</span></button>';
+    }).join("") : '<p class="hint" style="margin:0">Sem registro de alteração ainda.</p>';
+
+    /* maior nota de dano */
+    var top = state.builds.slice().sort(function(a, b){
+      return (((b.dados || {}).ratings || {}).dano || 0) - (((a.dados || {}).ratings || {}).dano || 0);
+    }).slice(0, 5);
+    $("dashTopDano").innerHTML = top.length ? top.map(function(b){
+      var dano = ((b.dados || {}).ratings || {}).dano || 0;
+      return '<button type="button" class="bar-row" data-build="' + esc(b.id) + '">' +
+        '<span class="bar-lbl">' + esc(b.nome) + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="display:block;width:' + dano + '%"></span></span>' +
+        '<span class="bar-num">' + dano + '</span></button>';
+    }).join("") : '<p class="hint" style="margin:0">Nenhuma build ainda.</p>';
+
+    renderDashAgentes();
+  }
+  function renderDashAgentes(){
+    var boxA = $("dashAgentes"), boxB = $("dashMaisSalvas");
+    if (!boxA || !boxB) return;
+    if (!state.agentes || !state.agentes.length){
+      var ativar = '<div class="empty"><strong>Lista ainda não ativada</strong>' +
+        'Falta rodar um código uma única vez no Supabase.' +
+        '<div style="margin-top:12px"><button type="button" class="btn primary small" data-goto="agentes">Ativar na aba Agentes</button></div></div>';
+      boxA.innerHTML = ativar;
+      boxB.innerHTML = '<div class="empty"><strong>Ranking aguardando ativação</strong>' +
+        'Ele aparece aqui assim que a lista de agentes for ativada.</div>';
+      return;
+    }
+    var novos7 = agentesNovos(7);
+    var comSalvas = state.agentes.filter(function(a){ return salvasDe(a).length; }).length;
+    boxA.innerHTML =
+      '<div class="loot-count">' + state.agentes.length + '</div>' +
+      '<div class="dash-meta"><span>Novos em 7 dias: <strong>' + novos7 + '</strong></span>' +
+      '<span>Com build salva: <strong>' + comSalvas + '</strong></span></div>' +
+      '<div style="margin-top:14px"><button type="button" class="btn small" data-goto="agentes">Ver usuários cadastrados</button></div>';
+    var rank = rankingSalvas().slice(0, 3);
+    boxB.innerHTML = rank.length ? rank.map(function(r){
+      var max = rank[0].n || 1;
+      var inner = '<span class="bar-lbl">' + esc(r.nome) + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="display:block;width:' +
+        Math.round(r.n * 100 / max) + '%"></span></span>' +
+        '<span class="bar-num">' + r.n + '</span>';
+      return r.buildId
+        ? '<button type="button" class="bar-row" data-build="' + esc(r.buildId) + '">' + inner + '</button>'
+        : '<div class="bar-row">' + inner + '</div>';
+    }).join("") : '<p class="hint" style="margin:0">Ninguém salvou build ainda.</p>';
+  }
+  /* cliques do dashboard (delegação: o conteúdo é redesenhado) */
+  $("view-dashboard").addEventListener("click", function(ev){
+    var el = ev.target.closest("[data-goto],[data-cat],[data-tipo],[data-build]");
+    if (!el) return;
+    if (el.hasAttribute("data-cat")){
+      $("buildFilter").value = el.getAttribute("data-cat");
+      renderBuildList(); switchTab("builds");
+    } else if (el.hasAttribute("data-tipo")){
+      $("arsFilter").value = el.getAttribute("data-tipo");
+      renderArsList(); switchTab("arsenal");
+    } else if (el.hasAttribute("data-build")){
+      selBuildId = el.getAttribute("data-build");
+      $("buildFilter").value = ""; $("buildSearch").value = "";
+      renderBuildList(); fillBuildForm(); switchTab("builds");
+    } else switchTab(el.getAttribute("data-goto"));
+  });
+  $("statPendCard").addEventListener("click", function(){
+    $("dashPendPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("dashNewBuild").addEventListener("click", function(){
+    switchTab("builds"); $("btnNewBuild").click();
+  });
+  $("dashNewArs").addEventListener("click", function(){
+    switchTab("arsenal"); $("btnNewArs").click();
+  });
+  $("dashExport").addEventListener("click", function(){ $("btnExport").click(); });
+  /* contagem do reset anda sozinha */
+  setInterval(function(){
+    if (loaded && !$("panelView").hidden && !$("view-dashboard").hidden) renderDashboard();
+  }, 60000);
   function renderAll(){
     renderStats();
     renderBuildList(); fillBuildForm();
@@ -1193,6 +1663,9 @@
     $("aTalent").value = d.talent || "";
     $("aBrand").value = d.brand || "";
     $("aFocus").value = d.focus || "";
+    $("aDesc").value = d.desc || "";
+    $("aUse").value = d.use || "";
+    $("aBuildsIdeais").value = d.builds || "";
     $("arsError").textContent = "";
     $("btnSaveArs").disabled = !has;
     $("btnDeleteArs").disabled = !has;
@@ -1211,7 +1684,8 @@
     $("arsError").textContent = "";
     var d = clone(a.dados);
     d.name = name;
-    [["alt","aAlt"],["kind","aKind"],["talent","aTalent"],["brand","aBrand"],["focus","aFocus"]]
+    [["alt","aAlt"],["kind","aKind"],["talent","aTalent"],["brand","aBrand"],["focus","aFocus"],
+     ["desc","aDesc"],["use","aUse"],["builds","aBuildsIdeais"]]
       .forEach(function(pair){
         var v = $(pair[1]).value.trim();
         if (v) d[pair[0]] = v; else delete d[pair[0]];
@@ -1225,7 +1699,7 @@
       if (res.error){ setStatus("Erro ao salvar", false); $("arsError").textContent = errText(res.error); return; }
       Object.assign(a, res.data);
       state.arsenal.sort(function(x,y){ return String(x.nome).localeCompare(String(y.nome), "pt-BR"); });
-      renderArsList();
+      renderStats(); renderArsList();
       savedStatus();
       toast("Item “" + a.nome + "” salvo no banco.");
     });
@@ -1367,6 +1841,234 @@
           toast("Semana nova criada. Ajuste os textos e salve.");
         });
       });
+  });
+
+  /* ---------- AGENTES (usuários cadastrados + builds mais salvas) ----------
+     As contas vivem no Auth do Supabase e as builds salvas no perfil de
+     cada usuário (user_metadata.builds_salvas): o painel não lê isso direto.
+     A tabela public.perfis é um espelho mantido por gatilho no banco, com
+     leitura só para o e-mail do admin. O código de ativação é gerado aqui,
+     já com o e-mail de quem está logado, para rodar uma vez no SQL Editor. */
+  function salvasDe(a){
+    return Array.isArray(a && a.builds_salvas)
+      ? a.builds_salvas.filter(function(id){ return typeof id === "string"; }) : [];
+  }
+  function agentesNovos(dias){
+    var limite = Date.now() - dias * 86400000;
+    return (state.agentes || []).filter(function(a){
+      var t = a.criado_em ? new Date(a.criado_em).getTime() : NaN;
+      return !isNaN(t) && t >= limite;
+    }).length;
+  }
+  function rankingSalvas(){
+    var porSlug = {};
+    state.builds.forEach(function(b){
+      var slug = (b.dados || {}).id;
+      if (slug) porSlug[slug] = b;
+    });
+    var contagem = {};
+    (state.agentes || []).forEach(function(a){
+      salvasDe(a).forEach(function(slug){ contagem[slug] = (contagem[slug] || 0) + 1; });
+    });
+    return Object.keys(contagem).map(function(slug){
+      var b = porSlug[slug];
+      return { slug: slug, n: contagem[slug], nome: b ? b.nome : slug, buildId: b ? b.id : null };
+    }).sort(function(x, y){ return y.n - x.n || String(x.nome).localeCompare(String(y.nome), "pt-BR"); });
+  }
+  function sqlAtivacao(){
+    var email = (state.adminEmail || "seu-email-admin@exemplo.com").replace(/'/g, "''");
+    return [
+      "-- SHD Admin: ativa a lista de agentes e as builds mais salvas.",
+      "-- Rodar uma vez no SQL Editor do Supabase. Só o e-mail abaixo lê a lista.",
+      "",
+      "create table if not exists public.perfis (",
+      "  id uuid primary key,",
+      "  email text,",
+      "  nome text,",
+      "  plataforma text,",
+      "  builds_salvas jsonb not null default '[]'::jsonb,",
+      "  criado_em timestamptz,",
+      "  atualizado_em timestamptz not null default now()",
+      ");",
+      "",
+      "alter table public.perfis enable row level security;",
+      "revoke all on public.perfis from anon;",
+      "grant select on public.perfis to authenticated;",
+      "",
+      "drop policy if exists \"admin le perfis\" on public.perfis;",
+      "create policy \"admin le perfis\" on public.perfis",
+      "  for select to authenticated",
+      "  using ((auth.jwt() ->> 'email') = '" + email + "');",
+      "",
+      "create or replace function public.sincronizar_perfil()",
+      "returns trigger",
+      "language plpgsql",
+      "security definer",
+      "set search_path = public",
+      "as $$",
+      "begin",
+      "  if tg_op = 'DELETE' then",
+      "    delete from public.perfis where id = old.id;",
+      "    return old;",
+      "  end if;",
+      "  insert into public.perfis (id, email, nome, plataforma, builds_salvas, criado_em, atualizado_em)",
+      "  values (",
+      "    new.id,",
+      "    new.email,",
+      "    new.raw_user_meta_data ->> 'nome',",
+      "    new.raw_user_meta_data ->> 'plataforma',",
+      "    case when jsonb_typeof(new.raw_user_meta_data -> 'builds_salvas') = 'array'",
+      "         then new.raw_user_meta_data -> 'builds_salvas' else '[]'::jsonb end,",
+      "    new.created_at,",
+      "    now()",
+      "  )",
+      "  on conflict (id) do update set",
+      "    email = excluded.email,",
+      "    nome = excluded.nome,",
+      "    plataforma = excluded.plataforma,",
+      "    builds_salvas = excluded.builds_salvas,",
+      "    atualizado_em = now();",
+      "  return new;",
+      "end;",
+      "$$;",
+      "",
+      "drop trigger if exists sincronizar_perfil_trigger on auth.users;",
+      "create trigger sincronizar_perfil_trigger",
+      "  after insert or update of email, raw_user_meta_data or delete on auth.users",
+      "  for each row execute function public.sincronizar_perfil();",
+      "",
+      "-- Traz quem já tem conta:",
+      "insert into public.perfis (id, email, nome, plataforma, builds_salvas, criado_em, atualizado_em)",
+      "select id, email,",
+      "       raw_user_meta_data ->> 'nome',",
+      "       raw_user_meta_data ->> 'plataforma',",
+      "       case when jsonb_typeof(raw_user_meta_data -> 'builds_salvas') = 'array'",
+      "            then raw_user_meta_data -> 'builds_salvas' else '[]'::jsonb end,",
+      "       created_at, now()",
+      "from auth.users",
+      "on conflict (id) do update set",
+      "  email = excluded.email, nome = excluded.nome,",
+      "  plataforma = excluded.plataforma, builds_salvas = excluded.builds_salvas,",
+      "  atualizado_em = now();"
+    ].join("\n");
+  }
+  function loadAgentes(announce){
+    sb.from("perfis").select("*").order("criado_em", { ascending:false }).limit(2000)
+      .then(function(res){
+        if (res.error) throw res.error;
+        state.agentes = res.data || [];
+        renderAgentes();
+        renderDashAgentes();
+        if (announce){
+          if (state.agentes.length)
+            toast(state.agentes.length + " agente(s) carregado(s).");
+          else
+            $("agentesSetupMsg").textContent =
+              "A tabela respondeu, mas veio vazia. Confira se o código rodou sem erro " +
+              "e se o e-mail dentro dele é o mesmo que você usa para entrar aqui (" +
+              (state.adminEmail || "—") + ").";
+        }
+      }).catch(function(err){
+        state.agentes = null;
+        renderAgentes();
+        renderDashAgentes();
+        if (announce)
+          $("agentesSetupMsg").textContent =
+            "Ainda não consegui ler a lista (" + errText(err) + "). " +
+            "Confira se o código rodou até o fim no SQL Editor e tente de novo.";
+      });
+  }
+  function renderAgentes(){
+    if (!$("agentesSetup")) return;
+    var tem = !!(state.agentes && state.agentes.length);
+    $("agentesSetup").hidden = tem;
+    $("agentesMain").hidden = !tem;
+    if (!tem){
+      $("sqlBox").value = sqlAtivacao();
+      return;
+    }
+    var total = state.agentes.length;
+    var salvamentos = state.agentes.reduce(function(s, a){ return s + salvasDe(a).length; }, 0);
+    var comSalvas = state.agentes.filter(function(a){ return salvasDe(a).length; }).length;
+    $("statAgentes").textContent = total;
+    $("statAgentesSub").textContent = comSalvas + " com build salva";
+    $("statNovos").textContent = agentesNovos(7);
+    $("statNovosSub").textContent = agentesNovos(30) + " nos últimos 30 dias";
+    $("statSalvamentos").textContent = salvamentos;
+    $("statSalvamentosSub").textContent = total
+      ? "média de " + (salvamentos / total).toFixed(1).replace(".", ",") + " por agente" : "";
+    var rank = rankingSalvas();
+    $("statTopBuild").textContent = rank.length ? rank[0].nome : "—";
+    $("statTopBuildSub").textContent = rank.length
+      ? "salva por " + rank[0].n + (rank[0].n === 1 ? " agente" : " agentes") : "ninguém salvou ainda";
+    $("agentesRanking").innerHTML = rank.length
+      ? rank.slice(0, 10).map(function(r){
+          var inner = '<span class="bar-lbl">' + esc(r.nome) + '</span>' +
+            '<span class="bar-track"><span class="bar-fill" style="display:block;width:' +
+            Math.round(r.n * 100 / (rank[0].n || 1)) + '%"></span></span>' +
+            '<span class="bar-num">' + r.n + '</span>';
+          return r.buildId
+            ? '<button type="button" class="bar-row" data-buildrow="' + esc(r.buildId) + '">' + inner + '</button>'
+            : '<div class="bar-row">' + inner + '</div>';
+        }).join("")
+      : '<div class="empty"><strong>Nenhuma build salva ainda</strong>Quando um agente salvar uma build no site, ela aparece aqui.</div>';
+    var plats = ["playstation","xbox","pc","multi"].map(function(p){
+      return { key: p, label: PLATAFORMA_LABEL[p],
+               n: state.agentes.filter(function(a){ return a.plataforma === p; }).length };
+    });
+    var semPlat = state.agentes.filter(function(a){ return !PLATAFORMA_LABEL[a.plataforma]; }).length;
+    if (semPlat) plats.push({ key: "", label: "Não informou", n: semPlat });
+    $("agentesPlataformas").innerHTML =
+      barRows(plats.filter(function(p){ return p.n > 0; }), total, "data-plat");
+    renderAgentesList();
+  }
+  function renderAgentesList(){
+    if (!state.agentes) return;
+    var q = $("agenteSearch").value.trim().toLowerCase();
+    var shown = state.agentes.filter(function(a){
+      if (!q) return true;
+      return [a.nome, a.email, PLATAFORMA_LABEL[a.plataforma] || a.plataforma]
+        .join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+    $("agentesCount").textContent = shown.length + " de " + state.agentes.length + " agentes";
+    $("agentesList").innerHTML = shown.length ? shown.map(function(a){
+      var nome = a.nome || (a.email ? String(a.email).split("@")[0] : "Agente");
+      var n = salvasDe(a).length;
+      var plat = PLATAFORMA_LABEL[a.plataforma];
+      return '<div class="agent-row">' +
+        '<span class="agent-avatar" aria-hidden="true">' + esc(nome.charAt(0).toUpperCase()) + '</span>' +
+        '<span class="agent-main"><h3>' + esc(nome) + '</h3>' +
+        '<p>' + esc(a.email || "sem e-mail") + '</p>' +
+        '<p>' + (plat ? esc(plat) + " · " : "") +
+        (a.criado_em ? "cadastro em " + esc(new Date(a.criado_em)
+          .toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"})) : "") +
+        '</p></span>' +
+        '<span class="agent-meta"><span class="n">' + n + '</span>' +
+        '<span class="l" style="display:block">builds salvas</span></span></div>';
+    }).join("")
+      : '<div class="empty"><strong>Nada encontrado</strong>Mude a busca.</div>';
+  }
+  $("agenteSearch").addEventListener("input", renderAgentesList);
+  $("btnLoadAgentes").addEventListener("click", function(){ loadAgentes(true); });
+  $("btnReloadAgentes").addEventListener("click", function(){ loadAgentes(true); });
+  $("btnCopySql").addEventListener("click", function(){
+    var text = sqlAtivacao();
+    $("sqlBox").value = text;
+    function done(){ toast("Código copiado. Cole no SQL Editor do Supabase."); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){
+        $("sqlBox").select(); document.execCommand("copy"); done();
+      });
+    } else {
+      $("sqlBox").select(); document.execCommand("copy"); done();
+    }
+  });
+  $("view-agentes").addEventListener("click", function(ev){
+    var el = ev.target.closest("[data-buildrow]");
+    if (!el) return;
+    selBuildId = el.getAttribute("data-buildrow");
+    $("buildFilter").value = ""; $("buildSearch").value = "";
+    renderBuildList(); fillBuildForm(); switchTab("builds");
   });
 
   /* ---------- JSON ---------- */

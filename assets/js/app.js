@@ -14,16 +14,34 @@
 
    Ao publicar, preserve a chave real do YouTube no lugar do
    placeholder abaixo — nunca sobrescreva com o placeholder.
+
+   Encapsulamento:
+     - o arquivo inteiro roda numa IIFE em modo estrito: configurações,
+       dados carregados, estado e funções não vazam para o escopo global;
+     - Conta e Busca/Comparar/Compartilhar são módulos internos, cada um
+       com estado privado e uma interface pequena para o restante do app;
+     - as telas restantes vivem dentro de iniciarApp(), também sem expor
+       funções ou variáveis para outros scripts da página.
    ===================================================================== */
+(function () {
+"use strict";
 const YOUTUBE_API_KEY = "AIzaSyA6vpwAQEw7ziVKjk42-wFdfDfNDGCe0P4";
 const YOUTUBE_CHANNEL_HANDLE = "@Deathstroke_PS";
 const YOUTUBE_MAX_VIDEOS = 6;
+
+/* Conta do agente (login/cadastro) no mesmo projeto Supabase do admin.
+   A chave abaixo é a publishable (pública, feita para o navegador) — quem
+   protege os dados são as regras do Supabase (Auth + RLS), não o sigilo
+   dela. As builds salvas de cada pessoa ficam no perfil dela
+   (user_metadata.builds_salvas), então não precisa de tabela nova. */
+const SUPABASE_URL = "https://ywczolvxkicxuhzqptpv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_H1JGFPYzS7elxmC8vQ-Vhw_iCbblrk4";
 
 /* ================= CARREGADOR DE DADOS =================
    Busca cada seção em assets/dados/<seção>.json e monta o objeto
    DADOS no mesmo formato de antes. Só então a lógica roda. */
 var DADOS = null;
-var ARQUIVOS_DADOS = ["builds","prototipos","guias","dlcs","exoticos","arsenal","hub","semanal","videos","cruzamento","novidades","textos"];
+const ARQUIVOS_DADOS = Object.freeze(["builds","prototipos","guias","dlcs","exoticos","arsenal","hub","semanal","videos","cruzamento","novidades","textos"]);
 
 function carregarDados() {
   return Promise.all(ARQUIVOS_DADOS.map(function (nome) {
@@ -36,6 +54,7 @@ function carregarDados() {
   })).then(function (pares) {
     DADOS = {};
     pares.forEach(function (p) { DADOS[p[0]] = p[1]; });
+    Object.freeze(DADOS);
   });
 }
 
@@ -69,7 +88,7 @@ function curExotics(){return DADOS["exoticos"][lang]}
 function curAlerts(){return DADOS["hub"]["alertas"][lang]}
 
 function translateStatic(){
-  var skip={prioList:1,buildGrid:1,buildCount:1,buildPager:1,buildEmpty:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,arsenalCats:1,exoChips:1,arsenalCount:1,arsenalMore:1,exoEmpty:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1,anoNovoBack:1};
+  var skip={prioList:1,buildGrid:1,buildCount:1,buildPager:1,buildEmpty:1,dlcList:1,protoFloat:1,loadoutFloat:1,raidList:1,exoGrid:1,arsenalCats:1,exoChips:1,arsenalCount:1,arsenalMore:1,exoEmpty:1,threats:1,tickerTrack:1,modalContent:1,alertTicker:1,clock:1,ping:1,weeklyContent:1,newsContent:1,targetAlert:1,heroKicker:1,latestVideos:1,latestVideosStatus:1,anoNovoBack:1,contaContent:1,accountBtn:1,searchBack:1,compareTray:1};
   function skipped(n){var el=n.parentElement;while(el){if(el.id&&skip[el.id])return true;if(el.tagName==="SCRIPT"||el.tagName==="STYLE")return true;el=el.parentElement}return false}
   var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
   while(walker.nextNode())nodes.push(walker.currentNode);
@@ -106,7 +125,7 @@ function setLang(l){
   $("#langEn").classList.toggle("active",l==="en");
   $("#langPt").setAttribute("aria-pressed",l==="pt");
   $("#langEn").setAttribute("aria-pressed",l==="en");
-  translateStatic();renderHub();renderBuilds();renderRaids();renderExotics();renderWeekly();renderNews();calc();atualizarAnoNovo();
+  translateStatic();renderHub();renderBuilds();Conta.renderizar();Conta.sincronizarBotao();BuscaCompararCompartilhar.sincronizarTextosBusca();BuscaCompararCompartilhar.renderizarBandejaComparacao();renderRaids();renderExotics();renderWeekly();renderNews();calc();atualizarAnoNovo();
   $("#alertTicker").textContent=curAlerts()[alertIdx%curAlerts().length];
   closeModal();
   var mainEl=document.querySelector("main");
@@ -121,6 +140,759 @@ $("#langEn").addEventListener("click",function(){setLang("en")});
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function fmt(n){return Math.round(n).toLocaleString(lang==="en"?"en-US":"pt-BR")}
+/* ================= MINHA CONTA =================
+   Login e cadastro de usuário (Supabase Auth, e-mail + senha) e as
+   builds salvas de cada agente. Salvar uma build grava o id dela no
+   perfil do usuário logado (user_metadata.builds_salvas), no servidor:
+   a lista acompanha a conta em qualquer aparelho, diferente dos
+   "meus alvos", que ficam só neste navegador. Sem login, o botão
+   ☆ Salvar leva para esta tela. */
+var ICONS={
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+userPlus:'<circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-6.5 8-6.5 2 0 3.8.5 5.2 1.5"/><path d="M18 5v6M15 8h6"/>',
+mail:'<rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/>',
+lock:'<rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>',
+key:'<circle cx="8" cy="16" r="4.5"/><path d="M11.2 12.8L20 4M16.5 7.5l3 3M14 10l2.5 2.5"/>',
+bookmark:'<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+logout:'<path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4M20 12H9"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+copy:'<rect x="9" y="9" width="11" height="11"/><path d="M5 15H4V4h11v1"/>',
+image:'<rect x="3" y="5" width="18" height="14"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/>',
+crosshair:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>',
+layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+check:'<path d="M4 12.5l5 5L20 6.5"/>',
+gamepad:'<path d="M7 8h10a5 5 0 0 1 5 5c0 2.8-2.2 5-4.6 5-1.5 0-2.4-.7-3.4-1.7H10c-1 1-1.9 1.7-3.4 1.7C4.2 18 2 15.8 2 13a5 5 0 0 1 5-5z"/><path d="M7 11v4M5 13h4"/><circle cx="15.8" cy="11.8" r="1" fill="currentColor" stroke="none"/><circle cx="18.2" cy="14.2" r="1" fill="currentColor" stroke="none"/>'
+};
+function ic(nome){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[nome]||"")+'</svg>'}
+
+/* Módulo encapsulado da conta. Usuário, builds salvas, mensagens e o
+   cliente Supabase só existem aqui dentro; o restante do terminal usa
+   apenas a interface retornada no fim do módulo. */
+const Conta = (function () {
+var CONTA_TXT={
+pt:{
+  kicker:"// Acesso do agente",title:"Minha conta",
+  subOut:"Crie sua conta gratuita ou entre para salvar as builds que você usa. Elas ficam guardadas no seu perfil e aparecem aqui e no filtro ★ Minhas salvas, em qualquer aparelho.",
+  loginTitle:"Entrar",loginSub:"Já tem conta? Entre com seu e-mail e senha.",
+  email:"E-mail",password:"Senha",loginBtn:"Entrar no terminal",forgot:"Esqueci minha senha",
+  registerTitle:"Criar conta",registerSub:"Novo por aqui? Registre-se em menos de um minuto.",
+  agentName:"Nome de agente (opcional)",agentNamePh:"Ex.: DEATHSTROKE",
+  platform:"Plataforma que você joga",platformPh:"Selecione sua plataforma",platformSaved:"Plataforma atualizada no seu perfil.",
+  registerBtn:"Criar minha conta",
+  registerNote:"Depois de criar, confira seu e-mail e clique no link de confirmação. Aí é só voltar aqui e entrar.",
+  howTitle:"Como funciona",
+  step1:"Crie a conta e confirme pelo e-mail.",
+  step2:"Na tela de builds, toque em ☆ Salvar nas builds que você usa.",
+  step3:"Elas ficam na sua conta: abra Minha conta ou o filtro ★ Minhas salvas para achar rápido.",
+  hello:"Agente conectado",savedTitle:"Minhas builds salvas",
+  savedSub:"Toque em Configuração para abrir a build completa, ou remova as que não usa mais.",
+  savedEmpty:"Nenhuma build salva ainda. Abra as Meta Builds e toque em ☆ Salvar nas que você usa.",
+  seeBuilds:"Ver meta builds →",logout:"Sair da conta",remove:"Remover",
+  enterBtn:"Entrar",needLogin:"Entre ou crie sua conta para salvar builds no seu perfil.",
+  saveBtn:"Salvar na minha conta",savedBtn:"Salva na minha conta",savedTag:"Salva",
+  emptySaved:"NENHUMA BUILD SALVA AINDA. TOQUE EM ☆ SALVAR NUMA BUILD PARA ELA APARECER AQUI.",
+  emptySavedLogin:"ENTRE NA SUA CONTA PARA VER SUAS BUILDS SALVAS. SEM CONTA? CRIE A SUA EM MINHA CONTA.",
+  unavailable:"O login está indisponível agora (a biblioteca de acesso não carregou). Confira a conexão e recarregue a página.",
+  wait:"Aguarde…",welcome:"Bem-vindo ao terminal, agente. Suas builds salvas estão logo abaixo.",
+  confirmEmail:"Conta criada! Confira seu e-mail e clique no link de confirmação. Depois volte aqui e entre com seu e-mail e senha.",
+  already:"Esse e-mail já pode ter uma conta. Tente entrar — ou use \"Esqueci minha senha\" se não lembrar dela.",
+  resetSent:"Se esse e-mail tiver conta, enviamos um link para redefinir a senha. Confira sua caixa de entrada.",
+  resetNeedEmail:"Preencha seu e-mail no campo acima e toque em \"Esqueci minha senha\" de novo.",
+  loggedOutMsg:"Você saiu da conta. Suas builds continuam salvas no seu perfil.",
+  saveError:"Não foi possível salvar agora. Confira a conexão e tente de novo.",
+  errInvalid:"E-mail ou senha incorretos. Confira e tente de novo.",
+  errNotConfirmed:"Sua conta ainda não foi confirmada. Clique no link que enviamos para seu e-mail e depois entre.",
+  errRegistered:"Já existe uma conta com esse e-mail. Tente entrar.",
+  errPassword:"A senha precisa ter pelo menos 6 caracteres.",
+  errRate:"Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente de novo.",
+  errSignupOff:"O cadastro está fechado no momento. Tente mais tarde.",
+  errGeneric:"Algo deu errado. Tente de novo em instantes."
+},
+en:{
+  kicker:"// Agent access",title:"My account",
+  subOut:"Create your free account or sign in to save the builds you run. They stay on your profile and show up here and under the ★ My saved filter, on any device.",
+  loginTitle:"Sign in",loginSub:"Already have an account? Sign in with your email and password.",
+  email:"Email",password:"Password",loginBtn:"Enter the terminal",forgot:"Forgot my password",
+  registerTitle:"Create account",registerSub:"New here? Register in under a minute.",
+  agentName:"Agent name (optional)",agentNamePh:"E.g.: DEATHSTROKE",
+  platform:"Platform you play on",platformPh:"Select your platform",platformSaved:"Platform updated on your profile.",
+  registerBtn:"Create my account",
+  registerNote:"After registering, check your email and click the confirmation link. Then come back here and sign in.",
+  howTitle:"How it works",
+  step1:"Create the account and confirm it by email.",
+  step2:"On the builds screen, tap ☆ Save on the builds you run.",
+  step3:"They stay on your account: open My account or the ★ My saved filter to find them fast.",
+  hello:"Agent connected",savedTitle:"My saved builds",
+  savedSub:"Tap Loadout to open the full build, or remove the ones you no longer run.",
+  savedEmpty:"No saved builds yet. Open Meta Builds and tap ☆ Save on the ones you run.",
+  seeBuilds:"View meta builds →",logout:"Sign out",remove:"Remove",
+  enterBtn:"Sign in",needLogin:"Sign in or create your account to save builds to your profile.",
+  saveBtn:"Save to my account",savedBtn:"Saved to my account",savedTag:"Saved",
+  emptySaved:"NO SAVED BUILDS YET. TAP ☆ SAVE ON A BUILD AND IT WILL SHOW UP HERE.",
+  emptySavedLogin:"SIGN IN TO SEE YOUR SAVED BUILDS. NO ACCOUNT? CREATE ONE UNDER MY ACCOUNT.",
+  unavailable:"Sign-in is unavailable right now (the access library did not load). Check your connection and reload the page.",
+  wait:"Please wait…",welcome:"Welcome to the terminal, agent. Your saved builds are right below.",
+  confirmEmail:"Account created! Check your email and click the confirmation link. Then come back here and sign in with your email and password.",
+  already:"That email may already have an account. Try signing in — or use \"Forgot my password\" if you do not remember it.",
+  resetSent:"If that email has an account, we sent a link to reset the password. Check your inbox.",
+  resetNeedEmail:"Fill in your email above and tap \"Forgot my password\" again.",
+  loggedOutMsg:"You signed out. Your builds stay saved on your profile.",
+  saveError:"Could not save right now. Check your connection and try again.",
+  errInvalid:"Incorrect email or password. Check them and try again.",
+  errNotConfirmed:"Your account is not confirmed yet. Click the link we emailed you, then sign in.",
+  errRegistered:"An account with that email already exists. Try signing in.",
+  errPassword:"The password needs at least 6 characters.",
+  errRate:"Too many attempts in a short time. Wait a few minutes and try again.",
+  errSignupOff:"Registration is closed right now. Try again later.",
+  errGeneric:"Something went wrong. Try again in a moment."
+}};
+function ct(k){return CONTA_TXT[lang][k]||CONTA_TXT.pt[k]||k}
+var sbConta=null;
+try{
+  if(window.supabase&&window.supabase.createClient)
+    sbConta=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+}catch(e){sbConta=null}
+var contaUser=null,contaSalvas=[],contaMsg=null,contaBusy=false,contaEmailTemp="",appPronto=false;
+function contaMeta(){return (contaUser&&contaUser.user_metadata)||{}}
+function contaNome(){
+  var nome=contaMeta().nome;
+  if(nome)return String(nome);
+  if(contaUser&&contaUser.email)return contaUser.email.split("@")[0];
+  return "";
+}
+var PLATAFORMAS=[
+  {id:"playstation",pt:"PlayStation (PS4 / PS5)",en:"PlayStation (PS4 / PS5)"},
+  {id:"xbox",pt:"Xbox (One / Series X|S)",en:"Xbox (One / Series X|S)"},
+  {id:"pc",pt:"PC",en:"PC"},
+  {id:"multi",pt:"Mais de uma plataforma",en:"More than one platform"}];
+function plataformaLabel(id){
+  var p=PLATAFORMAS.filter(function(x){return x.id===id})[0];
+  return p?p[lang]:"";
+}
+function plataformaOptions(atual){
+  return '<option value="">'+ct("platformPh")+'</option>'+
+    PLATAFORMAS.map(function(p){
+      return '<option value="'+p.id+'"'+(p.id===atual?" selected":"")+'>'+p[lang]+'</option>';
+    }).join("");
+}
+function isSalva(id){return contaSalvas.indexOf(id)>-1}
+function contaErro(err){
+  var m=String((err&&err.message)||err||"").toLowerCase();
+  if(m.indexOf("invalid login")>-1)return ct("errInvalid");
+  if(m.indexOf("not confirmed")>-1)return ct("errNotConfirmed");
+  if(m.indexOf("already registered")>-1||m.indexOf("already exists")>-1)return ct("errRegistered");
+  if(m.indexOf("password")>-1&&m.indexOf("6")>-1)return ct("errPassword");
+  if(m.indexOf("rate limit")>-1||m.indexOf("too many")>-1)return ct("errRate");
+  if(m.indexOf("signups not allowed")>-1||m.indexOf("signup is disabled")>-1)return ct("errSignupOff");
+  return ct("errGeneric");
+}
+function setContaMsg(tipo,texto){contaMsg={tipo:tipo,texto:texto}}
+function syncContaBtn(){
+  var btn=$("#accountBtn");
+  if(btn){
+    btn.innerHTML=ic("user")+"<span>"+esc(contaUser?contaNome():ct("enterBtn"))+"</span>";
+    btn.classList.toggle("on",!!contaUser);
+    btn.title=contaUser?(contaUser.email||""):ct("title");
+  }
+  var badge=$("#contaBadge");
+  if(badge){
+    badge.hidden=!(contaUser&&contaSalvas.length);
+    badge.textContent=contaSalvas.length;
+  }
+}
+function syncContaUI(){
+  syncContaBtn();
+  if(!appPronto)return;
+  renderConta();
+  renderInstant(renderBuilds);
+}
+function aplicarUsuario(user){
+  contaUser=user||null;
+  var salvas=contaMeta().builds_salvas;
+  contaSalvas=Array.isArray(salvas)?salvas.filter(function(id){return typeof id==="string"}):[];
+  syncContaUI();
+}
+function renderConta(){
+  var box=$("#contaContent");
+  if(!box)return;
+  var msgHTML=contaMsg?'<div class="conta-msg '+contaMsg.tipo+'" role="status">'+esc(contaMsg.texto)+'</div>':"";
+  var head='<div class="sec-head"><div><div class="kicker">'+ct("kicker")+'</div>'+
+    '<h2>'+ct("title")+'</h2>'+(contaUser?"":'<p>'+ct("subOut")+'</p>')+'</div></div>'+msgHTML;
+  if(!sbConta){
+    box.innerHTML=head+'<div class="empty">'+ct("unavailable")+'</div>';
+    return;
+  }
+  if(!contaUser){
+    box.innerHTML=head+
+    '<div class="conta-grid">'+
+      '<form class="panel conta-panel" id="loginForm" novalidate>'+
+        '<h3>'+ct("loginTitle")+'</h3><p class="sub">'+ct("loginSub")+'</p>'+
+        '<div class="conta-field"><label for="loginEmail">'+ic("mail")+ct("email")+'</label>'+
+        '<input id="loginEmail" type="email" autocomplete="email" required value="'+esc(contaEmailTemp)+'" placeholder="voce@email.com"></div>'+
+        '<div class="conta-field"><label for="loginSenha">'+ic("lock")+ct("password")+'</label>'+
+        '<input id="loginSenha" type="password" autocomplete="current-password" required placeholder="••••••••"></div>'+
+        '<button class="btn conta-submit" type="submit"'+(contaBusy?" disabled":"")+'>'+ic("key")+(contaBusy?ct("wait"):ct("loginBtn"))+'</button>'+
+        '<button class="conta-link" type="button" id="forgotBtn">'+ic("key")+ct("forgot")+'</button>'+
+      '</form>'+
+      '<form class="panel conta-panel conta-register" id="registerForm" novalidate>'+
+        '<span class="tag gold">★ '+ct("registerTitle")+'</span>'+
+        '<h3 style="margin-top:12px">'+ct("registerTitle")+'</h3><p class="sub">'+ct("registerSub")+'</p>'+
+        '<div class="conta-field"><label for="regNome">'+ic("user")+ct("agentName")+'</label>'+
+        '<input id="regNome" type="text" autocomplete="nickname" maxlength="40" placeholder="'+esc(ct("agentNamePh"))+'"></div>'+
+        '<div class="conta-field"><label for="regPlataforma">'+ic("gamepad")+ct("platform")+'</label>'+
+        '<select id="regPlataforma" autocomplete="off">'+plataformaOptions("")+'</select></div>'+
+        '<div class="conta-field"><label for="regEmail">'+ic("mail")+ct("email")+'</label>'+
+        '<input id="regEmail" type="email" autocomplete="email" required placeholder="voce@email.com"></div>'+
+        '<div class="conta-field"><label for="regSenha">'+ic("lock")+ct("password")+'</label>'+
+        '<input id="regSenha" type="password" autocomplete="new-password" required minlength="6" placeholder="••••••••"></div>'+
+        '<button class="btn conta-submit" type="submit"'+(contaBusy?" disabled":"")+'>'+ic("userPlus")+(contaBusy?ct("wait"):ct("registerBtn"))+'</button>'+
+        '<p class="conta-note">'+ct("registerNote")+'</p>'+
+      '</form>'+
+    '</div>'+
+    '<div class="panel conta-how"><h3>'+ct("howTitle")+'</h3>'+
+      '<ol class="prio">'+
+      '<li><span class="n">01</span><div><span>'+ct("step1")+'</span></div></li>'+
+      '<li><span class="n">02</span><div><span>'+ct("step2")+'</span></div></li>'+
+      '<li><span class="n">03</span><div><span>'+ct("step3")+'</span></div></li>'+
+      '</ol></div>';
+    $("#loginForm").addEventListener("submit",function(e){e.preventDefault();contaEntrar()});
+    $("#registerForm").addEventListener("submit",function(e){e.preventDefault();contaRegistrar()});
+    $("#forgotBtn").addEventListener("click",contaRecuperar);
+    return;
+  }
+  var salvas=contaSalvas.map(function(id){
+    return curBuilds().filter(function(b){return b.id===id})[0];
+  }).filter(Boolean);
+  box.innerHTML=head+
+  '<div class="panel conta-profile">'+
+    '<div class="conta-avatar" aria-hidden="true">'+esc((contaNome()||"?").charAt(0).toUpperCase())+'</div>'+
+    '<div class="conta-who"><div class="kicker">'+ct("hello")+'</div>'+
+    '<h3>'+esc(contaNome())+'</h3><p>'+esc(contaUser.email||"")+'</p>'+
+    (contaMeta().plataforma?'<p style="margin-top:8px"><span class="tag gold">'+ic("gamepad")+" "+esc(plataformaLabel(contaMeta().plataforma))+'</span></p>':"")+
+    '<div class="conta-field conta-platform-field"><label for="contaPlataforma">'+ic("gamepad")+ct("platform")+'</label>'+
+    '<select id="contaPlataforma">'+plataformaOptions(contaMeta().plataforma||"")+'</select></div></div>'+
+    '<div class="conta-profile-actions">'+
+      '<button class="btn ghost" type="button" id="contaSeeBuilds">'+ic("layers")+ct("seeBuilds")+'</button>'+
+      '<button class="btn ghost conta-logout" type="button" id="contaLogout">'+ic("logout")+ct("logout")+'</button>'+
+    '</div>'+
+  '</div>'+
+  '<div class="sec-head" style="margin-top:30px"><div>'+
+    '<h2 style="font-size:clamp(24px,3.4vw,34px)">★ '+ct("savedTitle")+' <span class="conta-count">'+salvas.length+'</span></h2>'+
+    '<p>'+ct("savedSub")+'</p></div></div>'+
+  (salvas.length
+    ? '<div class="build-grid">'+salvas.map(function(b){
+        return '<article class="panel build conta-saved">'+
+          '<div class="build-top"><div class="tags"><span class="tag gold">★ '+ct("savedTag")+'</span>'+
+          '<span class="tag cat-'+b.cat+'">'+b.catLabel+'</span><span class="tag">'+b.mode+'</span></div>'+
+          '<h3>'+esc(b.name)+'</h3></div>'+
+          '<div class="build-stats"><span class="s-dano">'+ui("statDamage")+' <b>'+b.ratings.dano+'</b></span>'+
+          '<span>'+ui("statSurvival")+' <b>'+b.ratings.sobrevivencia+'</b></span>'+
+          '<span>'+ui("statUtility")+' <b>'+b.ratings.utilidade+'</b></span></div>'+
+          '<div class="build-foot">'+
+            '<button class="btn loadout" type="button" data-conta-build="'+b.id+'">'+ic("layers")+ui("viewLoadoutShort")+'</button>'+
+            '<button class="btn ghost conta-remove" type="button" data-conta-remove="'+b.id+'">'+ic("trash")+ct("remove")+'</button>'+
+          '</div></article>';
+      }).join("")+'</div>'
+    : '<div class="empty">'+ct("savedEmpty")+'</div>');
+  $("#contaSeeBuilds").addEventListener("click",function(){gotoScreen("builds")});
+  $("#contaLogout").addEventListener("click",contaSair);
+  $("#contaPlataforma").addEventListener("change",function(){
+    var valor=this.value;
+    var dados={plataforma:valor,builds_salvas:contaSalvas};
+    if(contaMeta().nome)dados.nome=contaMeta().nome;
+    sbConta.auth.updateUser({data:dados}).then(function(res){
+      if(res.error)throw res.error;
+      if(res.data&&res.data.user)contaUser=res.data.user;
+      setContaMsg("ok",ct("platformSaved"));
+      renderConta();
+    }).catch(function(){
+      setContaMsg("erro",ct("saveError"));
+      renderConta();
+    });
+  });
+  box.querySelectorAll("[data-conta-build]").forEach(function(btn){
+    btn.addEventListener("click",function(){openBuild(btn.dataset.contaBuild)});
+  });
+  box.querySelectorAll("[data-conta-remove]").forEach(function(btn){
+    btn.addEventListener("click",function(){toggleSalvarBuild(btn.dataset.contaRemove)});
+  });
+}
+function contaEntrar(){
+  if(!sbConta||contaBusy)return;
+  var email=$("#loginEmail").value.trim(),senha=$("#loginSenha").value;
+  contaEmailTemp=email;
+  if(!email||!senha){setContaMsg("erro",ct("errInvalid"));renderConta();return}
+  contaBusy=true;contaMsg=null;renderConta();
+  sbConta.auth.signInWithPassword({email:email,password:senha}).then(function(res){
+    contaBusy=false;
+    if(res.error){setContaMsg("erro",contaErro(res.error));renderConta();return}
+    setContaMsg("ok",ct("welcome"));
+    aplicarUsuario(res.data.user);
+  }).catch(function(err){
+    contaBusy=false;setContaMsg("erro",contaErro(err));renderConta();
+  });
+}
+function contaRegistrar(){
+  if(!sbConta||contaBusy)return;
+  var nome=$("#regNome").value.trim(),email=$("#regEmail").value.trim(),senha=$("#regSenha").value,plataforma=$("#regPlataforma").value;
+  contaEmailTemp=email;
+  if(!email||senha.length<6){setContaMsg("erro",ct("errPassword"));renderConta();return}
+  contaBusy=true;contaMsg=null;renderConta();
+  sbConta.auth.signUp({email:email,password:senha,options:{data:{nome:nome,plataforma:plataforma,builds_salvas:[]}}})
+  .then(function(res){
+    contaBusy=false;
+    if(res.error){setContaMsg("erro",contaErro(res.error));renderConta();return}
+    if(res.data.session&&res.data.user){
+      setContaMsg("ok",ct("welcome"));aplicarUsuario(res.data.user);return;
+    }
+    var identidades=res.data.user&&res.data.user.identities;
+    setContaMsg("ok",(identidades&&identidades.length===0)?ct("already"):ct("confirmEmail"));
+    renderConta();
+    var loginEmail=$("#loginEmail");
+    if(loginEmail)loginEmail.focus({preventScroll:true});
+  }).catch(function(err){
+    contaBusy=false;setContaMsg("erro",contaErro(err));renderConta();
+  });
+}
+function contaRecuperar(){
+  if(!sbConta||contaBusy)return;
+  var email=$("#loginEmail").value.trim();
+  contaEmailTemp=email;
+  if(!email){setContaMsg("erro",ct("resetNeedEmail"));renderConta();return}
+  contaBusy=true;renderConta();
+  sbConta.auth.resetPasswordForEmail(email).then(function(res){
+    contaBusy=false;
+    setContaMsg(res.error?"erro":"ok",res.error?contaErro(res.error):ct("resetSent"));
+    renderConta();
+  }).catch(function(err){
+    contaBusy=false;setContaMsg("erro",contaErro(err));renderConta();
+  });
+}
+function contaSair(){
+  if(!sbConta)return;
+  sbConta.auth.signOut().then(function(){
+    setContaMsg("ok",ct("loggedOutMsg"));
+    aplicarUsuario(null);
+  });
+}
+function toggleSalvarBuild(id){
+  if(!contaUser||!sbConta){
+    setContaMsg("info",ct("needLogin"));
+    gotoScreen("conta");
+    renderConta();
+    var email=$("#loginEmail");
+    if(email)email.focus({preventScroll:true});
+    return;
+  }
+  var anterior=contaSalvas.slice();
+  contaSalvas=isSalva(id)
+    ? contaSalvas.filter(function(x){return x!==id})
+    : contaSalvas.concat([id]);
+  syncContaUI();
+  var dados={builds_salvas:contaSalvas};
+  if(contaMeta().nome)dados.nome=contaMeta().nome;
+  if(contaMeta().plataforma)dados.plataforma=contaMeta().plataforma;
+  sbConta.auth.updateUser({data:dados}).then(function(res){
+    if(res.error)throw res.error;
+    if(res.data&&res.data.user)contaUser=res.data.user;
+    syncContaBtn();
+  }).catch(function(){
+    contaSalvas=anterior;
+    setContaMsg("erro",ct("saveError"));
+    syncContaUI();
+  });
+  var btn=document.querySelector('[data-save="'+id+'"]');
+  if(btn&&document.querySelector("#screen-builds.active"))btn.focus({preventScroll:true});
+}
+$("#accountBtn").addEventListener("click",function(){gotoScreen("conta")});
+if(sbConta){
+  sbConta.auth.onAuthStateChange(function(evento,session){
+    if(evento==="SIGNED_OUT"){aplicarUsuario(null);return}
+    if(session&&session.user)aplicarUsuario(session.user);
+  });
+  /* Busca o perfil atualizado no servidor: builds salvas em outro
+     aparelho aparecem aqui sem precisar sair e entrar de novo. */
+  sbConta.auth.getUser().then(function(res){
+    if(res.data&&res.data.user)aplicarUsuario(res.data.user);
+  }).catch(function(){});
+}
+
+return Object.freeze({
+  texto: ct,
+  renderizar: renderConta,
+  sincronizarBotao: syncContaBtn,
+  estaLogado: function () { return !!contaUser; },
+  estaSalva: isSalva,
+  alternarSalva: toggleSalvarBuild,
+  iniciar: function () {
+    appPronto = true;
+    renderConta();
+    syncContaBtn();
+  }
+});
+})();
+
+/* ================= BUSCA GLOBAL, COMPARAR E COMPARTILHAR =================
+   Busca única (botão no topo, no hub ou Ctrl+K) que acha build, item do
+   arsenal, raide e DLC de uma vez. Comparar coloca duas builds lado a
+   lado no modal. Compartilhar copia o link direto da build no site
+   publicado (?build=<id>); ao abrir um link desses, o terminal cai
+   direto na build.
+   Também é um módulo encapsulado: resultados da busca, builds em
+   comparação e textos internos não ficam acessíveis ao restante do app,
+   que só chama a interface retornada no fim desta seção. */
+const BuscaCompararCompartilhar = (function () {
+ICONS.search='<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>';
+ICONS.share='<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>';
+ICONS.compare='<path d="M8 7h12M16 3l4 4-4 4M16 17H4M8 13l-4 4 4 4"/>';
+ICONS.box='<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>';
+ICONS.shield='<path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/>';
+ICONS.flag='<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>';
+Object.freeze(ICONS);
+const SITE_URL="https://shd-tactical-terminal.vercel.app/";
+var F_TXT={
+pt:{search:"Buscar",searchTitle:"// Busca global",
+  searchPh:"Buscar build, arma, exótico, raid…",
+  searchFoot:"↑↓ navegar · Enter abrir · Esc fechar",
+  searchStart:"Digite para buscar em builds, arsenal, raides e DLCs. Sugestões:",
+  searchEmpty:"Nada encontrado para essa busca, agente. Confira o nome e tente de novo.",
+  gBuilds:"Builds",gArsenal:"Arsenal",gRaids:"Raides e conteúdo final",gDlcs:"DLCs e expansões",
+  compare:"Comparar",comparing:"Na comparação",compareNow:"Comparar agora",
+  compareTray:"Comparar builds",clear:"Limpar",
+  pickSecond:"Escolha mais uma build para comparar.",
+  compareTitle:"Comparar builds",role:"Papel",mode:"Modo",
+  share:"Compartilhar",linkCopied:"Link copiado!",
+  shareText:"Build de The Division 2 no SHD Tactical Terminal:",
+  shareModalTitle:"Link da build",shareModalSub:"Copie o link abaixo para compartilhar esta build:"},
+en:{search:"Search",searchTitle:"// Global search",
+  searchPh:"Search build, weapon, exotic, raid…",
+  searchFoot:"↑↓ navigate · Enter open · Esc close",
+  searchStart:"Type to search builds, arsenal, raids and DLCs. Suggestions:",
+  searchEmpty:"Nothing found for that search, agent. Check the name and try again.",
+  gBuilds:"Builds",gArsenal:"Arsenal",gRaids:"Raids & endgame",gDlcs:"DLCs & expansions",
+  compare:"Compare",comparing:"In comparison",compareNow:"Compare now",
+  compareTray:"Compare builds",clear:"Clear",
+  pickSecond:"Pick one more build to compare.",
+  compareTitle:"Compare builds",role:"Role",mode:"Mode",
+  share:"Share",linkCopied:"Link copied!",
+  shareText:"The Division 2 build on SHD Tactical Terminal:",
+  shareModalTitle:"Build link",shareModalSub:"Copy the link below to share this build:"}};
+function ft(k){return F_TXT[lang][k]||F_TXT.pt[k]||k}
+
+/* ---------- compartilhar build por link ---------- */
+function buildShareUrl(id){
+  return SITE_URL+"?build="+encodeURIComponent(id)+(lang==="en"?"&lang=en":"");
+}
+function mostrarLinkBuild(b,url){
+  $("#modalContent").innerHTML=
+    '<span class="tag orange">'+ic("share")+" "+ft("shareModalTitle")+'</span>'+
+    '<h3 id="modalTitle">'+esc(b.name)+'</h3>'+
+    '<p>'+ft("shareModalSub")+'</p>'+
+    '<div class="conta-field"><input id="shareLinkInput" type="text" readonly value="'+esc(url)+'"></div>';
+  $("#modalBack").classList.add("show");
+  var input=$("#shareLinkInput");
+  input.focus();input.select();
+}
+function copiarLinkBuild(b,url,btn,originalHTML){
+  function ok(){
+    if(!btn)return;
+    btn.innerHTML=ic("check")+ft("linkCopied");btn.classList.add("copy-ok");
+    setTimeout(function(){btn.innerHTML=originalHTML;btn.classList.remove("copy-ok")},2200);
+  }
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=url;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    var copiou=false;
+    try{copiou=document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);
+    if(copiou)ok();else mostrarLinkBuild(b,url);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(ok).catch(fallback);
+  }else fallback();
+}
+function shareBuild(id,btn){
+  var b=curBuilds().filter(function(x){return x.id===id})[0];
+  if(!b)return;
+  var url=buildShareUrl(id);
+  var originalHTML=btn?btn.innerHTML:"";
+  if(navigator.share){
+    navigator.share({title:b.name+" — SHD Tactical Terminal",
+      text:ft("shareText")+" "+b.name,url:url})
+      .catch(function(err){
+        if(err&&err.name==="AbortError")return;
+        copiarLinkBuild(b,url,btn,originalHTML);
+      });
+    return;
+  }
+  copiarLinkBuild(b,url,btn,originalHTML);
+}
+function abrirBuildDoLink(){
+  try{
+    var params=new URLSearchParams(window.location.search);
+    var id=params.get("build");
+    if(!id&&window.location.hash.indexOf("build=")>-1)
+      id=new URLSearchParams(window.location.hash.replace(/^#/,"")).get("build");
+    if(params.get("lang")==="en"&&lang!=="en")setLang("en");
+    if(id&&curBuilds().some(function(b){return b.id===id}))
+      setTimeout(function(){openBuild(id)},350);
+  }catch(e){}
+}
+
+/* ---------- comparar builds (duas, lado a lado) ---------- */
+var compareIds=[];
+function isComparing(id){return compareIds.indexOf(id)>-1}
+function buildById(id){return curBuilds().filter(function(b){return b.id===id})[0]}
+function renderCompareTray(){
+  var tray=$("#compareTray");
+  if(!tray)return;
+  tray.hidden=!compareIds.length;
+  $("#compareTrayLabel").innerHTML=ic("compare")+" "+ft("compareTray");
+  $("#compareChips").innerHTML=compareIds.map(function(id){
+    var b=buildById(id);
+    return '<span class="compare-chip">'+esc(b?b.name:id)+
+      '<button type="button" data-compare-remove="'+id+'" aria-label="✕">✕</button></span>';
+  }).join("")+(compareIds.length===1
+    ? '<span class="compare-hint">'+ft("pickSecond")+'</span>' : "");
+  $("#compareClear").textContent=ft("clear");
+  var now=$("#compareNow");
+  now.innerHTML=ic("compare")+ft("compareNow")+" ("+compareIds.length+"/2)";
+  now.disabled=compareIds.length<2;
+  tray.querySelectorAll("[data-compare-remove]").forEach(function(btn){
+    btn.addEventListener("click",function(){toggleCompare(btn.dataset.compareRemove)});
+  });
+}
+function toggleCompare(id){
+  if(isComparing(id))compareIds=compareIds.filter(function(x){return x!==id});
+  else{
+    compareIds.push(id);
+    if(compareIds.length>2)compareIds.shift(); /* terceira escolha troca a mais antiga */
+  }
+  renderInstant(renderBuilds);
+  renderCompareTray();
+  var btn=document.querySelector('[data-compare="'+id+'"]');
+  if(btn&&document.querySelector("#screen-builds.active"))btn.focus({preventScroll:true});
+}
+function compareRatingRow(label,a,b){
+  function cell(v,other){
+    var win=v>other;
+    return '<td class="'+(win?"cmp-win":"")+'"><b>'+v+(win?" ▲":"")+'</b>'+
+      '<span class="bar'+(win?"":" cy")+'"><i style="width:'+v+'%"></i></span></td>';
+  }
+  return '<tr><th>'+label+'</th>'+cell(a,b)+cell(b,a)+'</tr>';
+}
+function openCompare(){
+  if(compareIds.length<2)return;
+  var A=buildById(compareIds[0]),B=buildById(compareIds[1]);
+  if(!A||!B)return;
+  function head(b){
+    return '<th class="cmp-head"><span class="tag cat-'+b.cat+'">'+b.catLabel+'</span>'+
+      '<h4>'+esc(b.name)+'</h4>'+
+      '<button class="mini-btn" type="button" data-share="'+b.id+'">'+ic("share")+ft("share")+'</button></th>';
+  }
+  var gearRows=A.gear.map(function(g,i){
+    return '<tr><th>'+esc(g[0])+'</th><td>'+esc(g[1])+'</td><td>'+
+      esc(B.gear[i]?B.gear[i][1]:"—")+'</td></tr>';
+  }).join("");
+  function listRow(label,a,b){
+    return '<tr><th>'+label+'</th><td>'+a.map(function(x){return "• "+esc(x)}).join("<br>")+
+      '</td><td>'+b.map(function(x){return "• "+esc(x)}).join("<br>")+'</td></tr>';
+  }
+  $("#modalContent").innerHTML=
+    '<span class="tag orange">'+ic("compare")+" "+ft("compareTitle")+'</span>'+
+    '<h3 id="modalTitle">'+ft("compareTitle")+'</h3>'+
+    '<div class="cmp-scroll"><table class="cmp-table"><thead><tr><th></th>'+
+      head(A)+head(B)+'</tr></thead><tbody>'+
+      '<tr><th>'+ft("role")+'</th><td>'+esc(A.catLabel)+'</td><td>'+esc(B.catLabel)+'</td></tr>'+
+      '<tr><th>'+ft("mode")+'</th><td>'+esc(A.mode)+'</td><td>'+esc(B.mode)+'</td></tr>'+
+      '<tr><th>'+ui("difficulty")+'</th><td>'+esc(A.diff)+'</td><td>'+esc(B.diff)+'</td></tr>'+
+      compareRatingRow(ui("damage"),A.ratings.dano,B.ratings.dano)+
+      compareRatingRow(ui("survival"),A.ratings.sobrevivencia,B.ratings.sobrevivencia)+
+      compareRatingRow(ui("utility"),A.ratings.utilidade,B.ratings.utilidade)+
+      gearRows+
+      listRow(ui("weapons"),A.weapons,B.weapons)+
+      listRow(ui("skills"),A.skills,B.skills)+
+    '</tbody></table></div>';
+  document.querySelector(".modal").classList.add("compare-modal");
+  $("#modalBack").classList.add("show");
+  $("#modalContent").querySelectorAll("[data-share]").forEach(function(btn){
+    btn.addEventListener("click",function(){shareBuild(btn.dataset.share,btn)});
+  });
+  $("#modalClose").focus();
+}
+$("#compareClear").addEventListener("click",function(){
+  compareIds=[];renderInstant(renderBuilds);renderCompareTray();
+});
+$("#compareNow").addEventListener("click",openCompare);
+
+/* ---------- busca global ---------- */
+var searchResults=[],searchActive=0,searchOpener=null;
+function searchIndex(){
+  var out=[];
+  curBuilds().forEach(function(b){
+    out.push({group:"gBuilds",icon:"layers",title:b.name,
+      sub:b.catLabel+" · "+b.mode,
+      hay:norm(b.name+" "+b.catLabel+" "+b.mode+" "+b.desc+" "+
+        b.gear.map(function(g){return g[1]}).join(" ")+" "+b.weapons.join(" ")),
+      open:function(){openBuild(b.id)}});
+  });
+  ARSENAL_CATS.forEach(function(cat){
+    arsenalItems(cat.id).forEach(function(x){
+      out.push({group:"gArsenal",icon:"box",title:x.name,
+        sub:ui(cat.labelKey)+(x.kind?" · "+x.kind:"")+(x.talent?" · "+x.talent:""),
+        hay:norm([x.name,x.alt,x.kind,x.talent,x.brand,x.focus,x.src].join(" ")),
+        open:function(){
+          arsenalCat=cat.id;arsenalSub="all";exoQuery="";arsenalShown=ARSENAL_PAGE;
+          $("#exoSearch").value="";
+          renderExotics();gotoScreen("arsenal");openArsenalItem(x);
+        }});
+    });
+  });
+  curRaids().forEach(function(r,i){
+    out.push({group:"gRaids",icon:"shield",title:r.name,
+      sub:r.type+" · "+r.where,
+      hay:norm(r.name+" "+r.type+" "+r.where+" "+
+        r.bosses.map(function(b){return b[0]}).join(" ")+" "+r.loot.join(" ")),
+      open:function(){
+        gotoScreen("raids");
+        var cards=document.querySelectorAll(".raid");
+        cards.forEach(function(c,j){
+          c.classList.toggle("open",j===i);
+          var h=c.querySelector("[data-raid]");
+          if(h)h.setAttribute("aria-expanded",j===i);
+        });
+        if(cards[i])setTimeout(function(){
+          cards[i].scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"});
+        },80);
+      }});
+  });
+  (DADOS["dlcs"][lang]||[]).forEach(function(d){
+    out.push({group:"gDlcs",icon:"flag",title:d.name,sub:d.type+" · "+d.where,
+      hay:norm(d.name+" "+d.type+" "+d.where),
+      open:function(){
+        gotoScreen("raids");
+        setTimeout(function(){
+          var el=$("#dlcList");
+          if(el)el.scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"});
+        },80);
+      }});
+  });
+  return out;
+}
+function renderSearchResults(){
+  var q=norm($("#globalSearchInput").value);
+  var box=$("#globalSearchResults");
+  var idx=searchIndex();
+  var groups=["gBuilds","gArsenal","gRaids","gDlcs"];
+  var limits={gBuilds:6,gArsenal:8,gRaids:4,gDlcs:2};
+  if(!q){
+    searchResults=idx.filter(function(r){return r.group==="gBuilds"}).slice(0,4);
+    box.innerHTML='<div class="search-start">'+ft("searchStart")+'</div>';
+  }else{
+    var tokens=q.split(" ");
+    var scored=idx.map(function(r){
+      var title=norm(r.title);
+      if(!tokens.every(function(t){return r.hay.indexOf(t)>-1}))return null;
+      var score=0;
+      tokens.forEach(function(t){
+        if(title.indexOf(t)===0)score+=4;
+        else if(title.indexOf(t)>-1)score+=2;
+        else score+=1;
+      });
+      return {r:r,score:score};
+    }).filter(Boolean).sort(function(a,b){return b.score-a.score});
+    searchResults=[];
+    groups.forEach(function(g){
+      scored.filter(function(s){return s.r.group===g})
+        .slice(0,limits[g])
+        .forEach(function(s){searchResults.push(s.r)});
+    });
+    box.innerHTML=searchResults.length?"":'<div class="search-start">'+ft("searchEmpty")+'</div>';
+  }
+  searchActive=0;
+  var lastGroup=null;
+  searchResults.forEach(function(r,i){
+    if(r.group!==lastGroup){
+      lastGroup=r.group;
+      box.innerHTML+='<div class="search-group">'+ft(r.group)+'</div>';
+    }
+    box.innerHTML+='<button type="button" class="search-result'+(i===0?" active":"")+
+      '" data-search-idx="'+i+'">'+ic(r.icon)+
+      '<span class="sr-main"><b>'+esc(r.title)+'</b><span>'+esc(r.sub)+'</span></span>'+
+      '<span class="sr-go">→</span></button>';
+  });
+  box.querySelectorAll("[data-search-idx]").forEach(function(btn){
+    btn.addEventListener("click",function(){openSearchResult(+btn.dataset.searchIdx)});
+    btn.addEventListener("mousemove",function(){setSearchActive(+btn.dataset.searchIdx)});
+  });
+}
+function setSearchActive(i){
+  if(!searchResults.length)return;
+  searchActive=(i+searchResults.length)%searchResults.length;
+  document.querySelectorAll("[data-search-idx]").forEach(function(btn){
+    var on=+btn.dataset.searchIdx===searchActive;
+    btn.classList.toggle("active",on);
+    if(on)btn.scrollIntoView({block:"nearest"});
+  });
+}
+function openSearchResult(i){
+  var r=searchResults[i];
+  if(!r)return;
+  closeGlobalSearch();
+  r.open();
+}
+function syncSearchTexts(){
+  $("#searchTitle").textContent=ft("searchTitle");
+  $("#globalSearchInput").placeholder=ft("searchPh");
+  $("#globalSearchInput").setAttribute("aria-label",ft("searchTitle"));
+  $("#searchFoot").textContent=ft("searchFoot");
+  var btn=$("#globalSearchBtn");
+  btn.setAttribute("aria-label",ft("searchTitle")+" (Ctrl+K)");
+  var span=btn.querySelector("span");
+  if(span)span.textContent=ft("search");
+}
+function openGlobalSearch(opener){
+  searchOpener=opener||null;
+  syncSearchTexts();
+  $("#searchBack").hidden=false;
+  renderSearchResults();
+  var input=$("#globalSearchInput");
+  input.focus();input.select();
+}
+function closeGlobalSearch(){
+  $("#searchBack").hidden=true;
+  if(searchOpener&&searchOpener.focus)searchOpener.focus({preventScroll:true});
+}
+$("#globalSearchBtn").addEventListener("click",function(){openGlobalSearch(this)});
+$("#heroSearchBtn").addEventListener("click",function(){openGlobalSearch(this)});
+$("#searchClose").addEventListener("click",closeGlobalSearch);
+$("#searchBack").addEventListener("click",function(e){if(e.target===this)closeGlobalSearch()});
+$("#globalSearchInput").addEventListener("input",renderSearchResults);
+$("#globalSearchInput").addEventListener("keydown",function(e){
+  if(e.key==="ArrowDown"){e.preventDefault();setSearchActive(searchActive+1)}
+  else if(e.key==="ArrowUp"){e.preventDefault();setSearchActive(searchActive-1)}
+  else if(e.key==="Enter"){e.preventDefault();openSearchResult(searchActive)}
+  else if(e.key==="Escape"){e.preventDefault();closeGlobalSearch()}
+});
+document.addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="k"){
+    e.preventDefault();
+    if($("#searchBack").hidden)openGlobalSearch(document.activeElement);
+    else closeGlobalSearch();
+  }
+});
+
+return Object.freeze({
+  texto: ft,
+  compartilhar: shareBuild,
+  abrirBuildDoLink: abrirBuildDoLink,
+  estaComparando: isComparing,
+  alternarComparacao: toggleCompare,
+  renderizarBandejaComparacao: renderCompareTray,
+  sincronizarTextosBusca: syncSearchTexts
+});
+})();
 
 /* ================= ANIMAÇÕES =================
    Entrada escalonada dos cards (IntersectionObserver: anima ao abrir
@@ -187,6 +959,7 @@ function gotoScreen(name){
   document.querySelectorAll(".navbtn").forEach(function(el){el.classList.toggle("active",el.dataset.screen===name)});
   window.scrollTo({top:0,behavior:reducedMotion?"auto":"smooth"});
   if(name==="hub")typeHeroKicker();
+  if(name==="conta")Conta.renderizar();
 }
 document.querySelectorAll(".navbtn").forEach(function(b){b.addEventListener("click",function(){gotoScreen(b.dataset.screen)})});
 document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){gotoScreen(b.dataset.goto)})});
@@ -687,6 +1460,7 @@ function goToBuildPage(p){
   }
 }
 function buildInCat(b,cat){
+  if(cat==="saved")return Conta.estaSalva(b.id);
   return cat==="all"||b.cat===cat||(b.modes||[]).indexOf(cat)>-1;
 }
 function renderBuilds(){
@@ -706,7 +1480,9 @@ function renderBuilds(){
   var pageStart=(buildPage-1)*BUILDS_PER_PAGE;
   var pageList=list.slice(pageStart,pageStart+BUILDS_PER_PAGE);
   $("#buildEmpty").hidden=list.length>0;
-  $("#buildEmpty").textContent=(buildCat==="pvp"&&!q)?ui("buildsEmptyPvp"):ui("buildsEmpty");
+  $("#buildEmpty").textContent=(buildCat==="saved"&&!q)
+    ?(Conta.estaLogado()?Conta.texto("emptySaved"):Conta.texto("emptySavedLogin"))
+    :(buildCat==="pvp"&&!q)?ui("buildsEmptyPvp"):ui("buildsEmpty");
   $("#buildCount").innerHTML=list.length
     ?"<b>"+(pageStart+1)+"–"+(pageStart+pageList.length)+"</b> "+ui("buildsShowing")+" "+list.length+" "+ui("buildsWord")
     :"<b>0</b> "+ui("buildsShowing")+" "+all.length+" "+ui("buildsWord");
@@ -718,7 +1494,7 @@ function renderBuilds(){
   renderBuildPager(totalPages);
   $("#buildGrid").innerHTML=pageList.map(function(b){
     var farm=buildFarm(b),hasTarget=buildHasTarget(b);
-    var protoOpen=protoOpenId===b.id,loadoutOpen=loadoutOpenId===b.id;
+    var protoOpen=protoOpenId===b.id,loadoutOpen=loadoutOpenId===b.id,salva=Conta.estaSalva(b.id);
     return '<article class="panel build'+(b.highlight?" raid-only":"")+'" id="build-'+b.id+'">'+
       '<div class="build-top"><div class="tags">'+
       (b.highlight?'<span class="tag raid-only">'+esc(b.highlight)+'</span>':"")+
@@ -728,7 +1504,8 @@ function renderBuilds(){
       ((b.modes||[]).indexOf("incursion")>-1&&b.cat!=="incursion"?'<span class="tag cat-incursion">'+(lang==="en"?"INCURSIONS":"INCURSÕES")+'</span>':"")+
       '<span class="tag">'+b.mode+'</span><span class="tag" title="'+ui("difficulty")+'">'+b.diff+'</span>'+
       (farm.direct.length?'<span class="tag green">◎ '+ui("farmable")+'</span>':"")+
-      (hasTarget?'<span class="tag gold">◎ '+ui("yourTarget")+'</span>':"")+'</div>'+
+      (hasTarget?'<span class="tag gold">◎ '+ui("yourTarget")+'</span>':"")+
+      (salva?'<span class="tag gold">★ '+Conta.texto("savedTag")+'</span>':"")+'</div>'+
       '<h3>'+esc(b.name)+'</h3></div>'+
       '<div class="build-stats">'+
         '<span class="s-dano">'+ui("statDamage")+' <b>'+b.ratings.dano+'</b></span>'+
@@ -739,10 +1516,15 @@ function renderBuilds(){
         '<button class="btn loadout" data-toggle="'+b.id+'" aria-expanded="'+loadoutOpen+'" aria-controls="loadoutFloat" aria-label="'+ui("viewLoadout")+' — '+esc(b.name)+'">'+(loadoutOpen?ui("closeShort"):ui("viewLoadoutShort"))+'</button>'+
         (hasProto(b.id)?'<button class="btn proto" data-proto="'+b.id+'" aria-expanded="'+protoOpen+'" aria-controls="protoFloat">'+
           (protoOpen?"◆ "+ui("closeShort"):DADOS["prototipos"]["comum"][lang]["button"])+'</button>':"")+
+        '<button class="btn save-build'+(salva?" on":"")+'" data-save="'+b.id+'" aria-pressed="'+salva+'">'+ic("bookmark")+(salva?Conta.texto("savedBtn"):Conta.texto("saveBtn"))+'</button>'+
+        '<div class="build-utils compare-share-row">'+
+          '<button class="mini-btn compare'+(BuscaCompararCompartilhar.estaComparando(b.id)?" on":"")+'" data-compare="'+b.id+'" aria-pressed="'+BuscaCompararCompartilhar.estaComparando(b.id)+'">'+ic("compare")+(BuscaCompararCompartilhar.estaComparando(b.id)?BuscaCompararCompartilhar.texto("comparing"):BuscaCompararCompartilhar.texto("compare"))+'</button>'+
+          '<button class="mini-btn share" data-share="'+b.id+'">'+ic("share")+BuscaCompararCompartilhar.texto("share")+'</button>'+
+        '</div>'+
         '<div class="build-utils">'+
-          '<button class="mini-btn target'+(hasTarget?" on":"")+'" data-target-toggle="'+esc(b.name)+'">'+(hasTarget?"◎ "+ui("targetOn"):"＋ "+ui("targetAdd"))+'</button>'+
-          '<button class="mini-btn" data-copy="'+b.id+'" title="'+ui("copySummary")+'">'+ui("copyShort")+'</button>'+
-          '<button class="mini-btn" data-card="'+b.id+'" title="'+ui("downloadCard")+'">▣ PNG</button>'+
+          '<button class="mini-btn target'+(hasTarget?" on":"")+'" data-target-toggle="'+esc(b.name)+'">'+ic("crosshair")+(hasTarget?ui("targetOn"):ui("targetAdd"))+'</button>'+
+          '<button class="mini-btn" data-copy="'+b.id+'" title="'+ui("copySummary")+'">'+ic("copy")+ui("copyShort")+'</button>'+
+          '<button class="mini-btn" data-card="'+b.id+'" title="'+ui("downloadCard")+'">'+ic("image")+'PNG</button>'+
         '</div>'+
       '</div></article>';
   }).join("");
@@ -757,6 +1539,15 @@ function renderBuilds(){
       if(protoOpenId===btn.dataset.proto)closeProto(true);
       else openProto(btn.dataset.proto);
     });
+  });
+  document.querySelectorAll("[data-save]").forEach(function(btn){
+    btn.addEventListener("click",function(){Conta.alternarSalva(btn.dataset.save)});
+  });
+  document.querySelectorAll("[data-compare]").forEach(function(btn){
+    btn.addEventListener("click",function(){BuscaCompararCompartilhar.alternarComparacao(btn.dataset.compare)});
+  });
+  document.querySelectorAll("[data-share]").forEach(function(btn){
+    btn.addEventListener("click",function(){BuscaCompararCompartilhar.compartilhar(btn.dataset.share,btn)});
   });
   document.querySelectorAll("[data-card]").forEach(function(btn){
     btn.addEventListener("click",function(){
@@ -776,8 +1567,8 @@ function renderBuilds(){
         (farm.direct.length?"\n◎ "+ui("farmable")+": "+farm.direct.map(function(d){
           return srcName(d.src)+" — "+srcWhere(d.src)}).join(" | "):"")+
         "\n— SHD Tactical Terminal";
-      function done(){btn.textContent="✓ "+ui("copied");btn.classList.add("copy-ok");
-        setTimeout(function(){btn.textContent=ui("copyShort");btn.classList.remove("copy-ok")},2000);}
+      function done(){btn.innerHTML=ic("check")+ui("copied");btn.classList.add("copy-ok");
+        setTimeout(function(){btn.innerHTML=ic("copy")+ui("copyShort");btn.classList.remove("copy-ok")},2000);}
       if(navigator.clipboard&&navigator.clipboard.writeText){
         navigator.clipboard.writeText(txt).then(done).catch(function(){fallback()});
       }else fallback();
@@ -1159,7 +1950,7 @@ function openArsenalItem(x){
   if(go)go.addEventListener("click",function(){closeModal();gotoScreen("builds")});
   $("#modalClose").focus();
 }
-function closeModal(){$("#modalBack").classList.remove("show")}
+function closeModal(){$("#modalBack").classList.remove("show");document.querySelector(".modal").classList.remove("compare-modal")}
 $("#modalClose").addEventListener("click",closeModal);
 $("#modalBack").addEventListener("click",function(e){if(e.target===this)closeModal()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
@@ -1726,8 +2517,13 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Tab"){e.preventDefault();$("#anoNovoFechar").focus()}
 });
 
+Conta.iniciar();
+BuscaCompararCompartilhar.sincronizarTextosBusca();
+BuscaCompararCompartilhar.renderizarBandejaComparacao();
+BuscaCompararCompartilhar.abrirBuildDoLink();
 calc();
 armReveals();
 typeHeroKicker();
 mostrarAnoNovo();
 }
+})();

@@ -1,0 +1,70 @@
+name: Publicar SHD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publicar-shd.yml']
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair e publicar
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, shutil, zipfile, sys
+          root = pathlib.Path('.')
+          old = (root / 'assets/js/app.js').read_text(encoding='utf-8', errors='ignore')
+          m = re.search(r'AIza[0-9A-Za-z_-]{35}', old)
+          if not m:
+              m = re.search(r"(?i)(?:youtube|api[_-]?key)[^'\"]*['\"]([^'\"]{10,})['\"]", old)
+          if not m:
+              sys.exit('Chave atual nao encontrada')
+          key = m.group(1) if m.lastindex else m.group(0)
+          print(f'::add-mask::{key}')
+          tmp = pathlib.Path('/tmp/shd')
+          if tmp.exists():
+              shutil.rmtree(tmp)
+          tmp.mkdir(parents=True)
+          with zipfile.ZipFile(root / 'shd-tactical-terminal.zip') as z:
+              names = z.namelist()
+              if 'index.html' not in names:
+                  tops = {n.split('/')[0] for n in names if '/' in n}
+                  assert len(tops) == 1, 'Estrutura inesperada do zip'
+                  prefix = tops.pop() + '/'
+              else:
+                  prefix = ''
+              for n in names:
+                  if n.endswith('/'):
+                      continue
+                  rel = n[len(prefix):] if prefix and n.startswith(prefix) else n
+                  if not rel or rel == 'admin.html' or rel.startswith('.github/'):
+                      continue
+                  dest = tmp / rel
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  dest.write_bytes(z.read(n))
+          app = tmp / 'assets/js/app.js'
+          txt = app.read_text(encoding='utf-8')
+          if 'COLE_SUA_CHAVE_AQUI' not in txt:
+              sys.exit('Placeholder nao encontrado')
+          app.write_text(txt.replace('COLE_SUA_CHAVE_AQUI', key), encoding='utf-8')
+          for src in tmp.rglob('*'):
+              if src.is_file():
+                  rel = src.relative_to(tmp)
+                  dest = root / rel
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src, dest)
+          (root / 'shd-tactical-terminal.zip').unlink()
+          (root / '.github/workflows/publicar-shd.yml').unlink()
+          print('Placeholder substituido:', 'COLE_SUA_CHAVE_AQUI' not in (root / 'assets/js/app.js').read_text(encoding='utf-8'))
+          PY
+      - name: Commit final
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Liberando acesso"
+          git push

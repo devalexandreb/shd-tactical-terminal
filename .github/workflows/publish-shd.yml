@@ -1,0 +1,40 @@
+name: Publicar SHD (temporario)
+on:
+  push:
+    branches: [main]
+    paths: ["shd-tactical-terminal.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair zip preservando chave e admin
+        run: |
+          set -euo pipefail
+          test -f shd-tactical-terminal.zip
+          CHAVE=$(grep -oP 'YOUTUBE_API_KEY\s*=\s*"\K[^"]+' assets/js/app.js | head -n1)
+          test -n "$CHAVE"
+          test "$CHAVE" != "COLE_SUA_CHAVE_AQUI"
+          echo "::add-mask::$CHAVE"
+          cp admin.html /tmp/admin.html.bak
+          unzip -o shd-tactical-terminal.zip -d .
+          rm -rf __MACOSX
+          find . -name .DS_Store -delete
+          cp /tmp/admin.html.bak admin.html
+          grep -q "COLE_SUA_CHAVE_AQUI" assets/js/app.js
+          CHAVE="$CHAVE" perl -i -pe 's/COLE_SUA_CHAVE_AQUI/$ENV{CHAVE}/g' assets/js/app.js
+          ! grep -q "COLE_SUA_CHAVE_AQUI" assets/js/app.js
+          grep -qF "$CHAVE" assets/js/app.js
+          git diff --quiet -- admin.html
+          rm -f shd-tactical-terminal.zip .github/workflows/publish-shd.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "Sem alteracoes"; exit 0; fi
+          git commit -m "Criador de build e alertas"
+          git push origin HEAD:main

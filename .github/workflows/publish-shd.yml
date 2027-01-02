@@ -21,31 +21,89 @@ jobs:
           set -euo pipefail
           test -f shd-tactical-terminal.zip
           test -f index.html
-          KEY=$(grep -m 1 -oE 'AIza[0-9A-Za-z_-]{20,}' index.html || true)
-          if [ -z "$KEY" ]; then echo 'Chave real nao localizada no index atual.'; exit 1; fi
-          echo "::add-mask::$KEY"
           rm -rf /tmp/shd-pacote
           mkdir -p /tmp/shd-pacote
           unzip -q shd-tactical-terminal.zip -d /tmp/shd-pacote
           echo 'Arquivos do pacote:'
-          find /tmp/shd-pacote -maxdepth 3 -type f -printf '%P\n' | sort
+          find /tmp/shd-pacote -maxdepth 3 -type f | sort
           SRC=/tmp/shd-pacote
           if [ ! -f "$SRC/index.html" ]; then
             CANDIDATE=$(find "$SRC" -mindepth 2 -maxdepth 3 -name index.html -print -quit)
             if [ -z "$CANDIDATE" ]; then echo 'index.html nao localizado no pacote.'; exit 1; fi
             SRC=$(dirname "$CANDIDATE")
           fi
-          echo "Origem do pacote: ${SRC#/tmp/shd-pacote/}"
-          grep -RIl --exclude=admin.html 'COLE_SUA_CHAVE_AQUI' "$SRC" > /tmp/shd-placeholder.txt || true
-          echo 'Arquivos com placeholder:'
-          cat /tmp/shd-placeholder.txt
-          if [ ! -s /tmp/shd-placeholder.txt ]; then echo 'Placeholder nao localizado no pacote.'; exit 1; fi
-          while IFS= read -r arquivo; do
-            KEY="$KEY" python3 -c 'import os,pathlib,sys; p=pathlib.Path(sys.argv[1]); p.write_text(p.read_text(encoding="utf-8", errors="strict").replace("COLE_SUA_CHAVE_AQUI", os.environ["KEY"]), encoding="utf-8")' "$arquivo"
-          done < /tmp/shd-placeholder.txt
-          if grep -RIl --exclude=admin.html 'COLE_SUA_CHAVE_AQUI' "$SRC" > /tmp/restante.txt && [ -s /tmp/restante.txt ]; then
-            echo 'Placeholder ainda presente apos a substituicao:'; cat /tmp/restante.txt; exit 1
-          fi
+          export SRC
+          python3 - <<'PY'
+          import os, pathlib, re, sys
+          src = pathlib.Path(os.environ['SRC'])
+          placeholder = 'COLE_SUA_CHAVE_AQUI'
+          targets = []
+          variables = []
+          for path in sorted(src.rglob('*')):
+              if not path.is_file() or path.name == 'admin.html':
+                  continue
+              try:
+                  text = path.read_text(encoding='utf-8')
+              except Exception:
+                  continue
+              if placeholder in text:
+                  targets.append(path)
+                  for match in re.finditer(r'.{0,70}' + placeholder + r'.{0,20}', text):
+                      print('Contexto do placeholder em', path.relative_to(src), ':', match.group(0).replace(chr(10), ' '))
+                  for match in re.finditer(r'([A-Za-z_$][A-Za-z0-9_$]*)\s*[:=]\s*[\'"`][^\'"`]*' + placeholder, text):
+                      if match.group(1) not in variables:
+                          variables.append(match.group(1))
+          print('Arquivos com placeholder:', [str(p.relative_to(src)) for p in targets])
+          print('Variaveis do placeholder:', variables)
+          if not targets:
+              print('Placeholder nao localizado no pacote.')
+              sys.exit(1)
+          old_files = []
+          for pattern in ('index.html', 'admin.html', '*.html', '*.js', 'assets/*.js'):
+              for path in sorted(pathlib.Path('.').glob(pattern)):
+                  if path.is_file() and path not in old_files:
+                      old_files.append(path)
+          key = ''
+          source = ''
+          for variable in variables:
+              pattern = re.compile(re.escape(variable) + r'\s*[:=]\s*[\'"`]([^\'"`]{8,})[\'"`]')
+              for path in old_files:
+                  text = path.read_text(encoding='utf-8', errors='ignore')
+                  for match in pattern.finditer(text):
+                      value = match.group(1).strip()
+                      if value and placeholder not in value and len(value) > len(key):
+                          key = value
+                          source = str(path) + ' variavel ' + variable
+          if not key:
+              patterns = [r'AIza[0-9A-Za-z_-]{20,}', r'sb_publishable_[0-9A-Za-z_-]{10,}', r'eyJ[0-9A-Za-z_-]{20,}\.[0-9A-Za-z_-]{10,}\.[0-9A-Za-z_-]{10,}']
+              for raw in patterns:
+                  pattern = re.compile(raw)
+                  for path in old_files:
+                      match = pattern.search(path.read_text(encoding='utf-8', errors='ignore'))
+                      if match:
+                          key = match.group(0)
+                          source = str(path) + ' padrao conhecido'
+                          break
+                  if key:
+                      break
+          if not key:
+              names = set()
+              for path in old_files:
+                  text = path.read_text(encoding='utf-8', errors='ignore')
+                  for match in re.finditer(r'([A-Za-z_$][A-Za-z0-9_$]*(?:KEY|Key|key|TOKEN|Token|token|CHAVE|Chave|chave)[A-Za-z0-9_$]*)\s*[:=]', text):
+                      names.add(str(path) + ':' + match.group(1))
+              print('Chave real nao localizada. Variaveis candidatas:', sorted(names))
+              sys.exit(1)
+          print('::add-mask::' + key)
+          print('Chave localizada em', source, 'com', len(key), 'caracteres; valor mascarado.')
+          for path in targets:
+              text = path.read_text(encoding='utf-8')
+              path.write_text(text.replace(placeholder, key), encoding='utf-8')
+              if placeholder in path.read_text(encoding='utf-8'):
+                  print('Placeholder ainda presente em', path)
+                  sys.exit(1)
+          print('Placeholder substituido sem expor a chave.')
+          PY
           rm -f "$SRC/admin.html"
           rm -rf "$SRC/.github" "$SRC/__MACOSX"
           cp -a "$SRC"/. .
@@ -55,7 +113,6 @@ jobs:
           if grep -RIl --exclude=admin.html --exclude-dir=.git 'COLE_SUA_CHAVE_AQUI' . > /tmp/restante-repo.txt && [ -s /tmp/restante-repo.txt ]; then
             echo 'Placeholder ainda presente no repositorio:'; cat /tmp/restante-repo.txt; exit 1
           fi
-          grep -qE 'AIza[0-9A-Za-z_-]{20,}' index.html
           echo 'Validacao concluida sem expor a chave.'
       - name: Commit direto na main
         shell: bash

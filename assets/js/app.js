@@ -25,7 +25,7 @@
    ===================================================================== */
 (function () {
 "use strict";
-const YOUTUBE_API_KEY = "AIzaSyA6vpwAQEw7ziVKjk42-wFdfDfNDGCe0P4";
+const YOUTUBE_API_KEY = "sb_publishable_H1JGFPYzS7elxmC8vQ-Vhw_iCbblrk4";
 const YOUTUBE_CHANNEL_HANDLE = "@Deathstroke_PS";
 const YOUTUBE_MAX_VIDEOS = 6;
 
@@ -3280,7 +3280,7 @@ document.addEventListener("keydown",function(e){
    (exóticos, nomeados, conjuntos, marcas e armas base dos JSON),
    com núcleo/atributos/mod por peça, leitura automática (perfil,
    bônus de conjunto, regra 1 exótico de arma + 1 de equipamento,
-   sugestões), montagem automática por perfil, link compartilhável,
+   sugestões), link compartilhável,
    PNG, rascunho neste navegador e salvamento na conta do agente
    (user_metadata.criador_builds, via módulo Conta).
    Os itens são guardados por fonte+índice nos JSON PT/EN (listas
@@ -3339,8 +3339,7 @@ var T = {
     kicker: "// Monte a sua configuração", titulo: "Criador de Build",
     sub: "Escolha as 3 armas e as 6 peças direto do Arsenal do terminal, defina núcleo, atributos e mods — o terminal lê a build ao vivo, avisa o que falta e salva na sua conta.",
     nome: "Nome da build", nomePh: "Ex.: Minha Striker de raid",
-    spec: "Especialização", modelo: "Começar de uma meta build", modeloVazio: "Build do zero…",
-    carregarModelo: "Carregar modelo", montaPraMim: "Monta pra mim:",
+    spec: "Especialização",
     armas: "// Armas", equip: "// Equipamentos", habilidades: "// Habilidades e notas",
     slot: { w1: "Arma principal", w2: "Arma secundária", pistol: "Pistola", mask: "Máscara", chest: "Colete", backpack: "Mochila", gloves: "Luvas", holster: "Coldre", kneepads: "Joelheiras" },
     escolher: "Escolher", trocar: "Trocar", limparSlot: "Limpar",
@@ -3383,18 +3382,13 @@ var T = {
     livrePh: "Ou escreva o nome da peça…", usarLivre: "Usar texto livre",
     grupos: { exo: "Exóticos", nomeada: "Armas nomeadas", equipNomeado: "Equipamentos nomeados", conjunto: "Conjuntos verdes", marca: "Marcas", base: "Armas base" },
     tags: { exo: "Exótico", nomeada: "Nomeada", equipNomeado: "Nomeado", conjunto: "Conjunto", marca: "Marca", base: "Base", livre: "Texto livre" },
-    autoDps: "DPS", autoTanque: "Tanque", autoHab: "Habilidade",
-    autoNome: { dps: "DPS montada pelo terminal", tanque: "Tanque montado pelo terminal", habilidade: "Habilidade montada pelo terminal" },
-    autoMsg: "Monte uma base pra você, agente. Troca o que não curtir.",
-    modeloMsg: "Modelo carregado como texto livre — troque as peças pelo Arsenal quando quiser.",
     linkMsg: "Build carregada do link compartilhado."
   },
   en: {
     kicker: "// Build your loadout", titulo: "Build Creator",
     sub: "Pick your 3 weapons and 6 gear pieces straight from the terminal's Arsenal, set cores, attributes and mods — the terminal reads the build live, flags what's missing and saves it to your account.",
     nome: "Build name", nomePh: "E.g.: My raid Striker",
-    spec: "Specialization", modelo: "Start from a meta build", modeloVazio: "Build from scratch…",
-    carregarModelo: "Load template", montaPraMim: "Build it for me:",
+    spec: "Specialization",
     armas: "// Weapons", equip: "// Gear", habilidades: "// Skills and notes",
     slot: { w1: "Primary weapon", w2: "Secondary weapon", pistol: "Pistol", mask: "Mask", chest: "Chest", backpack: "Backpack", gloves: "Gloves", holster: "Holster", kneepads: "Kneepads" },
     escolher: "Choose", trocar: "Change", limparSlot: "Clear",
@@ -3437,10 +3431,6 @@ var T = {
     livrePh: "Or type the piece name…", usarLivre: "Use free text",
     grupos: { exo: "Exotics", nomeada: "Named weapons", equipNomeado: "Named gear", conjunto: "Gear sets", marca: "Brands", base: "Base weapons" },
     tags: { exo: "Exotic", nomeada: "Named", equipNomeado: "Named", conjunto: "Set", marca: "Brand", base: "Base", livre: "Free text" },
-    autoDps: "DPS", autoTanque: "Tank", autoHab: "Skill",
-    autoNome: { dps: "DPS built by the terminal", tanque: "Tank built by the terminal", habilidade: "Skill build by the terminal" },
-    autoMsg: "Built you a starting point, agent. Swap whatever you don't like.",
-    modeloMsg: "Template loaded as free text — swap pieces from the Arsenal whenever you want.",
     linkMsg: "Build loaded from the shared link."
   }
 };
@@ -3573,83 +3563,6 @@ function leitura() {
   return { cores: cores, escolhidas: escolhidas, conjuntos: conjuntos, marcas: marcas,
            exArma: exArma, exEquip: exEquip, perfil: perfil,
            dano: dano, sobrev: sobrev, util: util, avisos: avisos, sugestoes: sugestoes };
-}
-
-/* ---------- montagem automática por perfil ---------- */
-function acharItem(src, nomePt) {
-  var lista = src === "exo" ? DADOS["exoticos"].pt : DADOS["arsenal"].pt[SRC_CHAVE[src]];
-  for (var i = 0; i < lista.length; i++) if (lista[i].name === nomePt) return { src: src, idx: i };
-  return null;
-}
-function montarAutomatica(perfil) {
-  var e = estadoVazio();
-  function por(slot, item, nucleo, attr1, attr2) {
-    if (!item) return;
-    e.slots[slot].item = item;
-    if (nucleo) e.slots[slot].nucleo = nucleo;
-    if (attr1 != null) e.slots[slot].attr1 = attr1;
-    if (attr2 != null) e.slots[slot].attr2 = attr2;
-  }
-  if (perfil === "dps") {
-    por("w1", acharItem("exo", "Motor de Santo Elmo"));
-    por("w2", acharItem("nomeada", "Portador da Escuridão"));
-    por("pistol", acharItem("nomeada", "TDI 'Kard' Custom"));
-    ["mask", "holster", "backpack", "kneepads"].forEach(function (s) {
-      por(s, acharItem("conjunto", "Equipamento de Atacante"), "vermelho", 0, 1);
-    });
-    por("chest", acharItem("equipNomeado", "O Sacrifício"), "vermelho", 0, 1);
-    por("gloves", acharItem("marca", "Grupo Sombra S.A."), "vermelho", 0, 1);
-    e.spec = 3; e.skill1 = 0; e.skill2 = 1;
-  } else if (perfil === "tanque") {
-    por("w1", acharItem("base", "M4 Policial"));
-    por("w2", acharItem("base", "MP7"));
-    por("pistol", acharItem("base", "M1911"));
-    ["mask", "chest", "backpack", "kneepads"].forEach(function (s) {
-      por(s, acharItem("conjunto", "Bastião da Fundição"), "azul", 7, 8);
-    });
-    por("gloves", acharItem("marca", "Gila Guard"), "azul", 7, 8);
-    por("holster", acharItem("marca", "Gila Guard"), "azul", 7, 9);
-    e.spec = 5; e.skill1 = 6; e.skill2 = 0;
-  } else {
-    por("w1", acharItem("base", "M4 Policial"));
-    por("w2", acharItem("nomeada", "Portador da Escuridão"));
-    por("pistol", acharItem("nomeada", "TDI 'Kard' Custom"));
-    ["mask", "chest", "backpack", "kneepads"].forEach(function (s) {
-      por(s, acharItem("conjunto", "Protocolo Eclipse"), "amarelo", 12, 10);
-    });
-    por("gloves", acharItem("marca", "Empress International"), "amarelo", 11, 10);
-    por("holster", acharItem("marca", "Empress International"), "amarelo", 11, 13);
-    e.spec = 4; e.skill1 = 11; e.skill2 = 3;
-  }
-  e.nome = T[lang].autoNome[perfil];
-  estado = e;
-  msg = ct2("autoMsg");
-  salvarRascunho(); render();
-}
-
-/* ---------- modelo a partir de uma meta build ---------- */
-function carregarModelo(buildId) {
-  var b = curBuilds().filter(function (x) { return x.id === buildId; })[0];
-  if (!b) return;
-  var e = estadoVazio();
-  e.nome = b.name;
-  var ordemGear = { "Máscara": "mask", "Mask": "mask", "Colete": "chest", "Chest": "chest",
-    "Coldre": "holster", "Holster": "holster", "Mochila": "backpack", "Backpack": "backpack",
-    "Luvas": "gloves", "Gloves": "gloves", "Joelheiras": "kneepads", "Kneepads": "kneepads" };
-  (b.gear || []).forEach(function (g) {
-    var slot = ordemGear[g[0]];
-    if (slot) e.slots[slot].item = { custom: g[1] };
-  });
-  var armas = (b.weapons || []).filter(function (w) {
-    return !/^(Sugestão|Alternative)/i.test(w);
-  });
-  ["w1", "w2", "pistol"].forEach(function (slot, i) {
-    if (armas[i]) e.slots[slot].item = { custom: armas[i].replace(/^(Pistola|Pistol):\s*/i, "") };
-  });
-  e.notas = [(b.attrs || []).join(" • "), (b.skills || []).join(" • ")].filter(Boolean).join("\n");
-  estado = e;
-  msg = ct2("modeloMsg");
-  salvarRascunho(); render();
 }
 
 /* ---------- resumo em texto / link / PNG ---------- */
@@ -3852,9 +3765,6 @@ function salvasHTML() {
 function render() {
   var box = $("#criadorContent");
   if (!box) return;
-  var modelos = curBuilds().map(function (b) {
-    return '<option value="' + esc(b.id) + '">' + esc(b.name) + "</option>";
-  }).join("");
   box.innerHTML =
     '<div class="sec-head"><div><div class="kicker">' + esc(ct2("kicker")) + "</div>" +
     "<h2>" + esc(ct2("titulo")) + "</h2><p>" + esc(ct2("sub")) + "</p></div></div>" +
@@ -3868,16 +3778,7 @@ function render() {
         return '<option value="' + i + '"' + (String(estado.spec) === String(i) ? " selected" : "") + ">" +
           esc(s[lang === "en" ? 1 : 0]) + "</option>";
       }).join("") + "</select></div>" +
-      '<div class="criador-campo"><label for="criadorModelo">' + esc(ct2("modelo")) + "</label>" +
-      '<div class="criador-modelo"><select id="criadorModelo">' +
-      '<option value="">' + esc(ct2("modeloVazio")) + "</option>" + modelos + "</select>" +
-      '<button class="btn ghost" type="button" id="criadorModeloBtn" style="flex:none">' + esc(ct2("carregarModelo")) + "</button></div></div>" +
     "</div>" +
-    '<div class="chips" style="margin-bottom:18px"><span class="criador-slot-label" style="align-self:center">' +
-      esc(ct2("montaPraMim")) + "</span>" +
-      '<button class="chip" type="button" data-criador-auto="dps">' + esc(ct2("autoDps")) + "</button>" +
-      '<button class="chip" type="button" data-criador-auto="tanque">' + esc(ct2("autoTanque")) + "</button>" +
-      '<button class="chip" type="button" data-criador-auto="habilidade">' + esc(ct2("autoHab")) + "</button></div>" +
     '<div class="criador-layout"><div>' +
       '<div class="criador-grupo">' + esc(ct2("armas")) + '</div><div class="criador-slots">' +
       SLOTS.filter(function (s) { return s.grupo === "armas"; }).map(slotHTML).join("") + "</div>" +
@@ -3909,13 +3810,6 @@ function ligarEventos() {
   });
   $("#criadorSpec").addEventListener("change", function () {
     var v = this.value; atualizar(function () { estado.spec = v; });
-  });
-  $("#criadorModeloBtn").addEventListener("click", function () {
-    var id = $("#criadorModelo").value;
-    if (id) carregarModelo(id);
-  });
-  box.querySelectorAll("[data-criador-auto]").forEach(function (btn) {
-    btn.addEventListener("click", function () { montarAutomatica(btn.dataset.criadorAuto); });
   });
   box.querySelectorAll("[data-criador-escolher]").forEach(function (btn) {
     btn.addEventListener("click", function () { abrirPicker(btn.dataset.criadorEscolher); });

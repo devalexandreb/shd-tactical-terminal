@@ -1237,7 +1237,7 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
 }
 
 /* ---------- criador de build ---------- */
-.criador-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-bottom:16px}
+.criador-top{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:16px}
 .criador-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
 .criador-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .criador-grupo{font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.22em;color:var(--orange2);text-transform:uppercase;margin:18px 0 10px}
@@ -1318,7 +1318,4 @@ footer .copyright a{padding:0;font-size:inherit;color:var(--orange2);text-decora
 #screen-criador .criador-resumo .kicker{color:#d9b3ff}
 .criador-escolher{display:flex;width:100%;align-self:stretch}
 .criador-skills{grid-template-columns:repeat(2,minmax(0,1fr))}
-.criador-modelo{display:flex;gap:8px;flex-wrap:wrap}
-.criador-modelo select{flex:1 1 160px;min-width:0}
-.criador-modelo .btn{flex:1 1 160px;justify-content:center}
 @media(max-width:560px){.criador-skills{grid-template-columns:1fr}}

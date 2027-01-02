@@ -245,6 +245,14 @@
   .setup-steps strong{color:var(--txt)}
   .sql-box{min-height:220px;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:12.5px;line-height:1.5}
   @media(max-width:560px){.agent-meta .l{display:none}}
+  /* editores de conteúdo (notícias, ajuda, mapa) */
+  .rep-card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+  .rep-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .rep-head h3{margin:0;font-size:17px;flex:1;min-width:140px;overflow-wrap:anywhere}
+  .rep-head .btn{min-height:36px;padding:4px 11px}
+  .setup-box{border:1px solid rgba(232,185,62,.55);border-radius:12px;padding:16px 18px;margin-bottom:16px;background:var(--panel)}
+  .setup-box h2{margin:0 0 4px;font-size:21px;text-transform:uppercase;letter-spacing:.04em}
+  .setup-box .desc{color:var(--mut);margin:0 0 12px}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -283,7 +291,7 @@
       <div class="brand-mark" aria-hidden="true">◆</div>
       <div>
         <h1>SHD <span>Admin</span></h1>
-        <div class="sub">Dashboard, builds, arsenal, loot e agentes</div>
+        <div class="sub">Dashboard, builds, arsenal, loot, notícias, ajuda, mapa e agentes</div>
       </div>
       <div class="spacer"></div>
       <div class="save-state"><span id="saveDot" class="dot"></span><span id="saveText">Conectado ao banco</span></div>
@@ -298,6 +306,9 @@
       <button type="button" class="tab" role="tab" id="tab-builds" aria-selected="false" data-tab="builds">Builds</button>
       <button type="button" class="tab" role="tab" id="tab-arsenal" aria-selected="false" data-tab="arsenal">Arsenal</button>
       <button type="button" class="tab" role="tab" id="tab-loot" aria-selected="false" data-tab="loot">Loot da semana</button>
+      <button type="button" class="tab" role="tab" id="tab-noticias" aria-selected="false" data-tab="noticias">Notícias</button>
+      <button type="button" class="tab" role="tab" id="tab-ajuda" aria-selected="false" data-tab="ajuda">Ajuda / FAQ</button>
+      <button type="button" class="tab" role="tab" id="tab-mapa" aria-selected="false" data-tab="mapa">Mapa de loot</button>
       <button type="button" class="tab" role="tab" id="tab-agentes" aria-selected="false" data-tab="agentes">Agentes</button>
       <button type="button" class="tab" role="tab" id="tab-json" aria-selected="false" data-tab="json">Exportar / Importar</button>
     </nav>
@@ -316,6 +327,9 @@
         <button type="button" class="btn primary" id="dashNewBuild">+ Nova build</button>
         <button type="button" class="btn" id="dashNewArs">+ Novo item do arsenal</button>
         <button type="button" class="btn" data-goto="loot">Editar loot da semana</button>
+        <button type="button" class="btn" data-goto="noticias">Editar notícias</button>
+        <button type="button" class="btn" data-goto="ajuda">Editar Ajuda / FAQ</button>
+        <button type="button" class="btn" data-goto="mapa">Editar loot do mapa</button>
         <button type="button" class="btn" id="dashExport">⬇ Exportar backup JSON</button>
       </div>
 
@@ -704,6 +718,114 @@
       </form>
     </section>
 
+    <!-- ===== NOTÍCIAS ===== -->
+    <section id="view-noticias" role="tabpanel" aria-labelledby="tab-noticias" hidden>
+      <div class="conteudo-setup"></div>
+      <form id="noticiasForm" class="panel" autocomplete="off">
+        <h2>Notícias</h2>
+        <p class="desc">As notícias do Division (manchetes da Ubisoft) e as novidades do
+        terminal. Edite em português e em inglês, salve no banco e/ou baixe o
+        <span class="mono">novidades.json</span> no formato do site.</p>
+        <div class="lang-toggle" role="group" aria-label="Idioma das notícias">
+          <button type="button" class="tab" data-clang="noticias:pt" aria-selected="true">Português</button>
+          <button type="button" class="tab" data-clang="noticias:en" aria-selected="false">English</button>
+        </div>
+        <div class="form-grid two">
+          <div>
+            <label for="nFonte">Fonte (texto sob o título)</label>
+            <input id="nFonte" type="text" placeholder="Ex.: Fonte: Ubisoft · atualizado em 02/01/2027">
+          </div>
+          <div>
+            <label for="nDescricao">Descrição da seção</label>
+            <input id="nDescricao" type="text">
+          </div>
+        </div>
+        <p class="section-title">Notícias do Division</p>
+        <div id="nDivisionList"></div>
+        <button type="button" id="btnAddDivision" class="btn">+ Nova notícia do Division</button>
+        <p class="section-title">Novidades do terminal</p>
+        <div id="nTerminalList"></div>
+        <button type="button" id="btnAddTerminal" class="btn">+ Nova novidade do terminal</button>
+        <p id="noticiasError" class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Salvar no banco</button>
+          <button type="button" class="btn" data-download="noticias">⬇ Baixar novidades.json</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== AJUDA / FAQ ===== -->
+    <section id="view-ajuda" role="tabpanel" aria-labelledby="tab-ajuda" hidden>
+      <div class="conteudo-setup"></div>
+      <form id="ajudaForm" class="panel" autocomplete="off">
+        <h2>Ajuda / FAQ</h2>
+        <p class="desc">Grupos, perguntas e respostas da tela de ajuda, em português e em
+        inglês. Salve no banco e/ou baixe o <span class="mono">ajuda.json</span> no formato do site.
+        O formulário de contato continua como está.</p>
+        <div class="lang-toggle" role="group" aria-label="Idioma da ajuda">
+          <button type="button" class="tab" data-clang="ajuda:pt" aria-selected="true">Português</button>
+          <button type="button" class="tab" data-clang="ajuda:en" aria-selected="false">English</button>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label for="ajDescricao">Descrição da tela de ajuda</label>
+            <textarea id="ajDescricao" style="min-height:66px"></textarea>
+          </div>
+        </div>
+        <div id="ajGrupos" style="margin-top:16px"></div>
+        <button type="button" id="btnAddGrupo" class="btn">+ Novo grupo</button>
+        <p id="ajudaError" class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Salvar no banco</button>
+          <button type="button" class="btn" data-download="ajuda">⬇ Baixar ajuda.json</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== MAPA DE LOOT ===== -->
+    <section id="view-mapa" role="tabpanel" aria-labelledby="tab-mapa" hidden>
+      <div class="conteudo-setup"></div>
+      <form id="mapaForm" class="panel" autocomplete="off">
+        <h2>Mapa de loot do dia</h2>
+        <p class="desc">O saque selecionado de cada distrito, missão, fortaleza e Zona Cega,
+        por região. Gira todo dia no reinício das 08:00 UTC. Salve no banco e/ou baixe o
+        <span class="mono">mapa-loot.json</span> para publicar no site.</p>
+        <div class="lang-toggle" role="group" aria-label="Idioma do mapa">
+          <button type="button" class="tab" data-clang="mapa:pt" aria-selected="true">Português</button>
+          <button type="button" class="tab" data-clang="mapa:en" aria-selected="false">English</button>
+        </div>
+        <div class="form-grid two">
+          <div>
+            <label for="mData">Data do saque (texto)</label>
+            <input id="mData" type="text" placeholder="Ex.: 02/01/2027">
+          </div>
+          <div>
+            <label for="mRegiao">Região</label>
+            <select id="mRegiao"></select>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-top:14px">
+          <div>
+            <label for="mDistritos">Distritos e saque do dia</label>
+            <textarea id="mDistritos" style="min-height:170px"></textarea>
+            <p class="hint">Um por linha: <span class="mono">Distrito | Loot</span> — acrescente
+            <span class="mono">| prioridade</span> no fim para destacar com ★. Mantenha os nomes
+            dos distritos como estão: é por eles que o loot é marcado no mapa.</p>
+          </div>
+          <div id="mGrupos"></div>
+          <div>
+            <label for="mNota">Observação da região (opcional)</label>
+            <textarea id="mNota" style="min-height:60px"></textarea>
+          </div>
+        </div>
+        <p id="mapaError" class="form-error" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Salvar no banco</button>
+          <button type="button" class="btn" data-download="mapa">⬇ Baixar mapa-loot.json</button>
+        </div>
+      </form>
+    </section>
+
     <!-- ===== AGENTES ===== -->
     <section id="view-agentes" role="tabpanel" aria-labelledby="tab-agentes" hidden>
       <div id="agentesSetup" class="panel" style="margin-bottom:16px" hidden>
@@ -770,7 +892,8 @@
     <section id="view-json" role="tabpanel" aria-labelledby="tab-json" hidden>
       <div class="panel">
         <h2>Exportar / Importar</h2>
-        <p class="desc">O JSON guarda tudo que está no banco: builds, arsenal e loot.
+        <p class="desc">O JSON guarda tudo que está no banco: builds, arsenal, loot,
+        notícias, ajuda/FAQ e mapa de loot.
         Exporte para fazer backup. Importar grava os itens do arquivo no banco
         (atualiza os que já existem e cria os novos; não apaga nada).</p>
 
@@ -822,7 +945,8 @@
   var TIPO_PLURAL = { base:"Armas base", nomeadas:"Armas nomeadas", equipNomeados:"Equip. nomeados",
                       exoticos:"Exóticos", marcas:"Marcas", conjuntos:"Conjuntos" };
 
-  var state = { builds:[], arsenal:[], loot:null, agentes:null, adminEmail:"" };
+  var state = { builds:[], arsenal:[], loot:null, agentes:null, adminEmail:"",
+                conteudo:{ noticias:null, ajuda:null, mapa:null }, conteudoAtivo:null };
   var PLATAFORMA_LABEL = { playstation:"PlayStation (PS4 / PS5)", xbox:"Xbox (One / Series X|S)",
                            pc:"PC", multi:"Mais de uma plataforma" };
   var selBuildId = null, selArsId = null, lootLang = "pt", loaded = false;
@@ -912,7 +1036,7 @@
     tabs.forEach(function(t){
       t.setAttribute("aria-selected", t.getAttribute("data-tab") === name ? "true" : "false");
     });
-    ["dashboard","builds","arsenal","loot","agentes","json"].forEach(function(n){
+    ["dashboard","builds","arsenal","loot","noticias","ajuda","mapa","agentes","json"].forEach(function(n){
       $("view-"+n).hidden = (n !== name);
     });
     if (name === "json") refreshJsonBox();
@@ -957,7 +1081,8 @@
   $("btnLogout").addEventListener("click", function(){
     sb.auth.signOut().then(function(){
       loaded = false;
-      state = { builds:[], arsenal:[], loot:null, agentes:null, adminEmail:"" };
+      state = { builds:[], arsenal:[], loot:null, agentes:null, adminEmail:"",
+                conteudo:{ noticias:null, ajuda:null, mapa:null }, conteudoAtivo:null };
       showLogin();
       toast("Você saiu do painel.");
     });
@@ -1001,6 +1126,7 @@
       loaded = true;
       renderAll();
       loadAgentes(false);
+      loadConteudo(false);
       setStatus("Conectado ao banco", false);
       if (announce) toast("Dados recarregados do banco.");
     }).catch(function(err){
@@ -2071,12 +2197,419 @@
     renderBuildList(); fillBuildForm(); switchTab("builds");
   });
 
+  /* ---------- CONTEÚDO: NOTÍCIAS, AJUDA/FAQ E MAPA DE LOOT ----------
+     No site, esses três vivem em assets/dados/*.json (novidades.json,
+     ajuda.json e o bloco "mapa" do semanal.json). Aqui eles são editados
+     no mesmo formato: salvar grava na tabela public.conteudo do Supabase
+     (leitura pública, escrita só do admin — ativação única pelo código
+     abaixo, igual à lista de agentes) e o botão de baixar gera o JSON
+     pronto para publicar. Sem a tabela ativada, editar e baixar já
+     funciona; os campos abrem com o conteúdo atual do site. */
+  var CONTEUDO_PADRAO = {"noticias":{"pt":{"kicker":"// Transmissões do terminal","titulo":"Atualizações e Novidades","descricao":"Temporada, atualizações, eventos e as melhorias do próprio terminal — o que mudou no jogo e aqui, sem enrolação.","todas":"Todas","terminalKicker":"// Do terminal","division":{"kicker":"// Notícias do Division","titulo":"Notícias do Division","descricao":"As manchetes oficiais mais recentes de The Division 2. Toque em uma notícia para ler a matéria completa no site da Ubisoft.","fonte":"Fonte: Ubisoft · atualizado em 02/01/2027","verTodas":"Ver todas na Ubisoft ↗","verTodasUrl":"https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates","ler":"Ler matéria ↗","hubBotao":"Ver notícias →","itens":[{"data":"17/12/2026","titulo":"Echoes of Central Park ganha novos desafios e desconto por tempo limitado","texto":"A DLC recebeu dificuldade Lendária no mundo aberto, em The Hunt e em Containment, uma nova arma exótica e ameaças escondidas no Upper West Side. A Ubisoft também colocou a DLC com até 40% de desconto por tempo limitado.","link":"https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3LLDq9Yg50neq8igZpQUsq/the-division-2-echoes-of-central-park-gets-new-challenges-and-a-limitedtime-discount"},{"data":"16/12/2026","titulo":"[TUY8S4.1] Evento Polar Light, novidades no Central Park e mais","texto":"As notas da atualização Y8S4.1 detalham o evento de inverno Polar Light em Lower Manhattan, os ajustes em Echoes of Central Park, eventos multiplicadores, melhorias e correções.","link":"https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-polar-light-event-central-park-updates-more"},{"data":"08/12/2026","titulo":"Survive Fest está de volta","texto":"O evento Survive Fest 2026 está de volta, com recompensas exclusivas para os agentes que participarem.","link":"https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/2Hb68bOM0WcYoynpff1ubU/survive-fest-returns"},{"data":"25/11/2026","titulo":"The Division 2: Spearfall — a nova temporada","texto":"Natalya Sokolova faz o próximo movimento: Spearfall chegou em 26 de novembro com a White Tusk nas ruas de Washington, nova dificuldade Lendária e grandes mudanças na Escalada e no equipamento Protótipo.","link":"https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3PTrbamgqs4rzoxSJ3bKQd/the-division-2-spearfall"},{"data":"25/11/2026","titulo":"Recompensas de Veterano de volta até 6 de janeiro","texto":"As Recompensas de Veterano voltaram de 26 de novembro a 6 de janeiro: o rifle The Quartermaster e até três skins de arma para celebrar seu tempo em The Division.","link":"https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/7lCywjM0kOmdl90EI9dweB/celebrating-our-agents-with-veteran-rewards"}]},"itens":[{"data":"30/12/2026","categoria":"Site","titulo":"Builds ligadas ao loot da semana, alvos, imagem e vídeos","texto":"As builds agora mostram o selo Farmável esta semana cruzando peças com a Escalada e os vendedores. Dá para marcar itens em Meus alvos e ser avisado quando aparecem, baixar uma imagem PNG de cada build para compartilhar e assistir aos vídeos do canal DEATHSTROKE dentro dos guias."},{"data":"30/12/2026","categoria":"Temporada","titulo":"Temporada Y8S4 Spearfall em andamento","texto":"A temporada atual é a Y8S4 Spearfall, com caçada ativa. Confira a seção Loot da Semana para farmar as missões da Escalada e os itens dos vendedores antes do próximo reinício."},{"data":"30/12/2026","categoria":"Evento","titulo":"Reinício semanal toda terça, 08:00 UTC","texto":"Vendedores, projetos e missões da Escalada renovam toda terça às 08:00 UTC (05:00 de Brasília). O saque selecionado das missões gira todo dia no mesmo horário — as contagens regressivas estão na seção Loot da Semana."},{"data":"30/12/2026","categoria":"Site","titulo":"Loot da Semana entrou no terminal","texto":"Missões da Escalada ativas com o saque selecionado do dia, reservas dos vendedores, destaques nomeados da semana e contagem regressiva para os reinícios diário e semanal."},{"data":"30/12/2026","categoria":"Site","titulo":"Calculadora de DPS mais fiel","texto":"A calculadora agora separa DPS instantâneo e DPS sustentado, contando tamanho do pente, tempo de recarga, dano a alvo fora de cobertura, dano a armadura e % de acerto — bem mais perto do alvo de treino."},{"data":"30/12/2026","categoria":"Site","titulo":"Terminal em português e inglês","texto":"Seletor PT/EN no topo: central, builds, guias, arsenal, loot da semana e ferramentas traduzidos por completo."},{"data":"30/12/2026","categoria":"Site","titulo":"Lançamento do SHD Tactical Terminal","texto":"O terminal estreou com central de prioridades, 8 meta builds peça por peça, guias das raids Terra de Cego (Dark Hours) e Iron Horse, da incursão Paradise Lost e dos modos O Ápice (Summit), Contagem Regressiva (Countdown) e A Descida (Descent), além do arsenal com 16 exóticos."}]},"en":{"kicker":"// Terminal transmissions","titulo":"Updates & News","descricao":"Season, patches, events and improvements to the terminal itself — what changed in the game and here, no fluff.","todas":"All","terminalKicker":"// From the terminal","division":{"kicker":"// Division news","titulo":"Division News","descricao":"The latest official The Division 2 headlines. Tap a story to read the full article on Ubisoft's site.","fonte":"Source: Ubisoft · updated Jan 2, 2027","verTodas":"See all on Ubisoft ↗","verTodasUrl":"https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates","ler":"Read article ↗","hubBotao":"See the news →","itens":[{"data":"Dec 17, 2026","titulo":"The Division 2: Echoes of Central Park Gets New Challenges and a Limited-Time Discount","texto":"The DLC adds Legendary difficulty across the open world, The Hunt and Containment, a new exotic weapon and hidden threats beneath the Upper West Side — plus up to 40% off the DLC for a limited time.","link":"https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3LLDq9Yg50neq8igZpQUsq/the-division-2-echoes-of-central-park-gets-new-challenges-and-a-limitedtime-discount"},{"data":"Dec 16, 2026","titulo":"[TUY8S4.1] Polar Light Event, Central Park Updates & More","texto":"The Y8S4.1 patch notes cover the Polar Light winter event in Lower Manhattan, Echoes of Central Park updates, multiplier events, improvements and fixes.","link":"https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-polar-light-event-central-park-updates-more"},{"data":"Dec 8, 2026","titulo":"Survive Fest Returns","texto":"Survive Fest 2026 is back, with exclusive rewards for agents who jump in.","link":"https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/2Hb68bOM0WcYoynpff1ubU/survive-fest-returns"},{"data":"Nov 25, 2026","titulo":"The Division 2: Spearfall","texto":"Natalya Sokolova is making her next move: Spearfall launched November 26, bringing White Tusk to D.C.'s streets, new Legendary difficulty, and major updates to Escalation and Prototype Gear.","link":"https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3PTrbamgqs4rzoxSJ3bKQd/the-division-2-spearfall"},{"data":"Nov 25, 2026","titulo":"Celebrating Our Agents With Veteran Rewards","texto":"Veteran Rewards are back from November 26 to January 6, with The Quartermaster rifle and up to three weapon skins celebrating your time with The Division.","link":"https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/7lCywjM0kOmdl90EI9dweB/celebrating-our-agents-with-veteran-rewards"}]},"itens":[{"data":"Dec 30, 2026","categoria":"Site","titulo":"Builds linked to weekly loot, targets, share cards and videos","texto":"Builds now show a Farmable this week badge by matching gear pieces against Escalation and vendor stock. You can track items in My Targets and get flagged when they show up, download a PNG card of any build to share, and watch DEATHSTROKE channel videos inside the guides."},{"data":"Dec 30, 2026","categoria":"Season","titulo":"Season Y8S4 Spearfall is live","texto":"The current season is Y8S4 Spearfall, with an active manhunt. Check the Weekly Loot section to farm the Escalation missions and vendor items before the next reset."},{"data":"Dec 30, 2026","categoria":"Event","titulo":"Weekly reset every Tuesday, 08:00 UTC","texto":"Vendors, projects and Escalation missions refresh every Tuesday at 08:00 UTC. Mission targeted loot rotates daily at the same time — countdowns live in the Weekly Loot section."},{"data":"Dec 30, 2026","categoria":"Site","titulo":"Weekly Loot joined the terminal","texto":"Active Escalation missions with today's targeted loot, vendor caches, the week's named highlights and countdowns to the daily and weekly resets."},{"data":"Dec 30, 2026","categoria":"Site","titulo":"A more faithful DPS calculator","texto":"The calculator now splits burst DPS and sustained DPS, counting magazine size, reload time, DTTOOC, damage to armor and hit % — much closer to the training target."},{"data":"Dec 30, 2026","categoria":"Site","titulo":"Terminal in Portuguese and English","texto":"PT/EN toggle at the top: hub, builds, guides, arsenal, weekly loot and tools fully translated."},{"data":"Dec 30, 2026","categoria":"Site","titulo":"SHD Tactical Terminal launches","texto":"The terminal debuted with a priorities hub, 8 meta builds piece by piece, guides for the Dark Hours and Iron Horse raids, the Paradise Lost incursion and the Summit, Countdown and Descent modes, plus an arsenal of 16 exotics."}]}},"ajuda":{"pt":{"buscaLabel":"Buscar na ajuda","buscaPlaceholder":"Buscar na ajuda… ex.: salvar build, senha, loot","descricao":"Respostas rápidas sobre como usar o terminal: builds, loot da semana, conta, vídeos e ferramentas. Não achou o que procurava? Use a busca abaixo ou manda uma mensagem no formulário de contato do card de Suporte, no fim desta página.","grupos":[{"itens":[{"pergunta":"O que é o SHD Tactical Terminal?","resposta":"É um site de fã de The Division 2, feito para decidir rápido e jogar melhor: builds meta peça por peça, guias de raid e incursão, o arsenal completo do jogo, o loot da semana, os vídeos de The Division 2 e uma calculadora de DPS. Não tem afiliação com a Ubisoft."},{"pergunta":"Preciso criar conta para usar o site?","resposta":"Não. Todas as seções são abertas, sem login. A conta serve só para salvar as suas builds favoritas e encontrá-las depois em qualquer aparelho, no filtro ★ Minhas salvas."},{"pergunta":"Como mudo o idioma do site?","resposta":"Nos botões PT e EN no topo da página. O terminal inteiro troca de idioma na hora: menus, builds, arsenal, loot e esta ajuda."}],"titulo":"Começando"},{"itens":[{"goto":"builds","gotoLabel":"Abrir Meta Builds →","pergunta":"Como encontro a build certa para mim?","resposta":"Na seção Meta Builds, use a busca pelo nome da build ou da arma, ou filtre por papel: DPS, Médico / Suporte, Habilidade, Tanque, PVP, RAIDS e Incursões. Também dá para buscar no site inteiro com o botão Buscar no topo (ou Ctrl + K no teclado)."},{"pergunta":"Qual a diferença entre Configuração e ◆ Protótipo?","resposta":"Configuração mostra a build completa peça por peça: armas, equipamentos, atributos, talentos e habilidades. ◆ Protótipo mostra a mesma build na qualidade protótipo, acima de High-End, nomeado e conjunto: teto de atributo até 1,5× o normal e um augment por peça. As duas abrem em janela flutuante, sem sair da lista de builds."},{"pergunta":"Como salvo uma build?","resposta":"Toque em ☆ Salvar no card da build. Se você ainda não estiver logado, o terminal leva para a tela de login; depois de entrar, a build fica salva na sua conta e aparece no filtro ★ Minhas salvas. Para remover, toque na estrela de novo."},{"pergunta":"Posso comparar e compartilhar builds?","resposta":"Pode. Toque em Comparar em até duas builds e depois em Comparar agora para ver as duas lado a lado. O botão Compartilhar copia o link direto da build, e também dá para baixar a imagem PNG da build para mandar no WhatsApp ou no Discord."}],"titulo":"Builds"},{"itens":[{"goto":"weekly","gotoLabel":"Abrir Loot da Semana →","pergunta":"Quando o loot da semana atualiza?","resposta":"Toda terça-feira, às 05:00 de Brasília, no reinício semanal do jogo: vendedores, projetos e missões da Escalada renovam. O saque selecionado das missões gira todo dia, também às 05:00. A seção Loot da Semana mostra o que vale farmar antes do próximo reinício."},{"goto":"weekly","gotoLabel":"Ver Meus alvos →","pergunta":"O que são os Meus alvos?","resposta":"É a sua lista de caça: marque o item, conjunto ou marca que você procura e o terminal destaca quando ele aparece no loot da Escalada, nas reservas ou nos vendedores da semana, inclusive com aviso no hub. Os alvos ficam salvos neste navegador."},{"goto":"arsenal","gotoLabel":"Abrir Arsenal →","pergunta":"Onde consigo um exótico específico?","resposta":"No Arsenal, busque pelo nome do item e abra a ficha: ela mostra onde conseguir, o que o talento faz e em quais builds ele brilha. Se o item estiver farmável na semana, a ficha avisa onde farmar."}],"titulo":"Loot da semana e arsenal"},{"itens":[{"goto":"conta","gotoLabel":"Abrir tela de login →","pergunta":"Esqueci minha senha. E agora?","resposta":"Na tela de login, use a opção de recuperar a senha: o terminal envia um e-mail para você criar uma nova. Confira também a caixa de spam se o e-mail demorar."},{"pergunta":"Minhas builds salvas somem se eu trocar de aparelho?","resposta":"Não. As builds salvas ficam na sua conta, não no aparelho. É só entrar com o mesmo e-mail e senha no celular, no computador ou onde for, que a lista ★ Minhas salvas está lá."}],"titulo":"Conta"},{"itens":[{"goto":"videos","gotoLabel":"Abrir Vídeos →","pergunta":"Por que a seção Vídeos só mostra The Division 2?","resposta":"Os vídeos são filtrados para mostrar só The Division 2, sem outros jogos no meio. Toque em um vídeo para assistir sem sair do terminal."},{"goto":"tools","gotoLabel":"Abrir Ferramentas →","pergunta":"A calculadora de DPS é exata?","resposta":"É uma estimativa bem próxima: considera crítico, tiro na cabeça, dano a alvo fora de cobertura, dano a armadura, % de acerto, tamanho do pente e tempo de recarga. Ela não inclui talentos de empilhamento (como os acúmulos do Agressor) nem bônus de grupo, então no jogo o número pode passar do calculado."}],"titulo":"Vídeos e ferramentas"},{"itens":[{"contato":true,"pergunta":"Achei um erro ou tenho uma sugestão. Como aviso?","resposta":"É só preencher o formulário de contato aqui mesmo, logo abaixo: a mensagem cai direto no meu e-mail. Diga em qual seção e em qual build ou item você viu o problema que a correção entra nas próximas atualizações do terminal."}],"titulo":"Suporte"}],"kicker":"// Suporte ao agente","titulo":"Ajuda / FAQ","vazio":"NENHUMA RESPOSTA ENCONTRADA PARA ESSA BUSCA. TENTE OUTRA PALAVRA, AGENTE.","contato":{"kicker":"// Fale comigo","titulo":"Entrar em contato","descricao":"Achou um erro, tem uma sugestão de build ou quer falar sobre o terminal? Manda a mensagem aqui que ela cai direto no meu e-mail. Respondo assim que der, agente.","nome":"Seu nome","nomePh":"Ex.: Agente Silva","email":"Seu e-mail","emailPh":"voce@email.com","assunto":"Assunto (opcional)","assuntoPh":"Ex.: Sugestão de build","mensagem":"Mensagem","mensagemPh":"Escreva sua mensagem…","enviar":"Enviar mensagem","enviando":"Enviando…","sucesso":"Mensagem enviada! Valeu pelo contato, agente — respondo no e-mail que você deixou.","erro":"Não consegui enviar agora. Confira a conexão e tente de novo em instantes."}},"en":{"buscaLabel":"Search the help","buscaPlaceholder":"Search the help… e.g.: save build, password, loot","descricao":"Quick answers on how to use the terminal: builds, weekly loot, account, videos and tools. Can't find what you need? Use the search below or send a message through the contact form in the Support card at the bottom of this page.","grupos":[{"itens":[{"pergunta":"What is the SHD Tactical Terminal?","resposta":"A fan-made The Division 2 site, built to decide fast and play better: meta builds piece by piece, raid and incursion guides, the full game arsenal, the weekly loot, The Division 2 videos and a DPS calculator. It is not affiliated with Ubisoft."},{"pergunta":"Do I need an account to use the site?","resposta":"No. Every section is open, no login required. The account only saves your favorite builds so you can find them later on any device, under the ★ My saved filter."},{"pergunta":"How do I change the site language?","resposta":"Use the PT and EN buttons at the top of the page. The whole terminal switches language instantly: menus, builds, arsenal, loot and this help page."}],"titulo":"Getting started"},{"itens":[{"goto":"builds","gotoLabel":"Open Meta Builds →","pergunta":"How do I find the right build for me?","resposta":"In the Meta Builds section, search by build or weapon name, or filter by role: DPS, Medic / Support, Skill, Tank, PVP, RAIDS and Incursions. You can also search the whole site with the Search button at the top (or Ctrl + K on the keyboard)."},{"pergunta":"What's the difference between Loadout and ◆ Prototype?","resposta":"Loadout shows the full build piece by piece: weapons, gear, attributes, talents and skills. ◆ Prototype shows the same build at prototype quality, above High-End, named and gear set: attribute caps up to 1.5× the normal ceiling and one augment per piece. Both open in a floating window, without leaving the build list."},{"pergunta":"How do I save a build?","resposta":"Tap ☆ Save on the build card. If you're not logged in yet, the terminal takes you to the login screen; once you're in, the build is saved to your account and shows up under the ★ My saved filter. Tap the star again to remove it."},{"pergunta":"Can I compare and share builds?","resposta":"Yes. Tap Compare on up to two builds, then Compare now to see them side by side. The Share button copies a direct link to the build, and you can also download a PNG image of the build to send on WhatsApp or Discord."}],"titulo":"Builds"},{"itens":[{"goto":"weekly","gotoLabel":"Open Weekly Loot →","pergunta":"When does the weekly loot update?","resposta":"Every Tuesday at 08:00 UTC, at the game's weekly reset: vendors, projects and Escalation missions refresh. Targeted loot on missions rotates daily, also at 08:00 UTC. The Weekly Loot section shows what's worth farming before the next reset."},{"goto":"weekly","gotoLabel":"See My targets →","pergunta":"What are My targets?","resposta":"Your hunting list: mark the item, set or brand you're after and the terminal highlights it when it shows up in Escalation loot, caches or the week's vendors, with an alert on the hub too. Targets are saved in this browser."},{"goto":"arsenal","gotoLabel":"Open Arsenal →","pergunta":"Where do I get a specific exotic?","resposta":"In the Arsenal, search the item name and open its card: it shows where to get it, what the talent does and which builds it shines in. If the item is farmable this week, the card tells you where to farm it."}],"titulo":"Weekly loot and arsenal"},{"itens":[{"goto":"conta","gotoLabel":"Open login screen →","pergunta":"I forgot my password. Now what?","resposta":"On the login screen, use the password recovery option: the terminal emails you a link to create a new one. Check your spam folder too if the email takes a while."},{"pergunta":"Do my saved builds disappear if I switch devices?","resposta":"No. Saved builds live in your account, not on the device. Just log in with the same email and password on your phone, computer or anywhere else and the ★ My saved list is there."}],"titulo":"Account"},{"itens":[{"goto":"videos","gotoLabel":"Open Videos →","pergunta":"Why does the Videos section only show The Division 2?","resposta":"The videos are filtered to show The Division 2 only, with no other games mixed in. Tap a video to watch without leaving the terminal."},{"goto":"tools","gotoLabel":"Open Tools →","pergunta":"Is the DPS calculator exact?","resposta":"It's a close estimate: it accounts for critical hits, headshots, damage to targets out of cover, damage to armor, hit %, magazine size and reload time. It doesn't include stacking talents (like Striker stacks) or group bonuses, so in game the number can go above the calculated one."}],"titulo":"Videos and tools"},{"itens":[{"contato":true,"pergunta":"I found an error or have a suggestion. How do I report it?","resposta":"Just fill in the contact form right here, below: the message lands straight in my inbox. Say which section and which build or item has the problem, and the fix goes into the terminal's next updates."}],"titulo":"Support"}],"kicker":"// Agent support","titulo":"Help / FAQ","vazio":"NO ANSWERS FOUND FOR THAT SEARCH. TRY ANOTHER WORD, AGENT.","contato":{"kicker":"// Talk to me","titulo":"Get in touch","descricao":"Found an error, have a build suggestion or want to talk about the terminal? Send a message here and it lands straight in my inbox. I'll reply as soon as I can, agent.","nome":"Your name","nomePh":"E.g.: Agent Silva","email":"Your email","emailPh":"you@email.com","assunto":"Subject (optional)","assuntoPh":"E.g.: Build suggestion","mensagem":"Message","mensagemPh":"Write your message…","enviar":"Send message","enviando":"Sending…","sucesso":"Message sent! Thanks for reaching out, agent — I'll reply to the email you left.","erro":"Couldn't send right now. Check your connection and try again in a moment."}}},"mapa":{"pt":{"kicker":"// Saque selecionado por região","titulo":"Mapa de loot do dia","sub":"Escolha uma região na lista abaixo — Washington, Nova York, Brooklyn ou Central Park — e o mapa do jogo mostra o saque selecionado marcado em cada distrito e, logo abaixo, o das missões, fortalezas e Zonas Cegas da região. Gira todo dia no reinício diário (08:00 UTC).","regiaoLabel":"Escolha a região","dataLabel":"Saque de","data":"01/01/2027","prioridadeNota":"★ = loot prioritário do dia. No celular os distritos viram números no mapa — a legenda logo abaixo diz o saque de cada um.","rioHudson":"Rio Hudson","rioEast":"East River","legenda":"N ↑","regioes":[{"id":"washington","nome":"Washington, D.C.","distritos":[["West End","Grupo Sombra S.A.",""],["Downtown West","Concentrated Company","prioridade"],["Downtown East","Metralhadoras leves","prioridade"],["Judiciary Square","Measured Assembly",""],["Foggy Bottom","Douglas & Harding",""],["White House","Golan Gear Ltd.",""],["Federal Triangle","Badger Tuff",""],["East Mall","Ember Engine",""],["West Potomac Park","Rifles","prioridade"],["Constitution Hall","Alps Summit Armament",""],["Southwest","Uzina Getica",""]],"grupos":[{"titulo":"Fortalezas","itens":[["Prédio do Capitólio (Capitol Building)","Walker, Harris & Co.","prioridade"],["District Union Arena","Ongoing Directive","prioridade"],["Zoológico Nacional Manning (Manning National Zoo)","Palisade Steelworks",""],["Ilha Roosevelt (Roosevelt Island)","Ás e Oito (Aces & Eights)","prioridade"],["Bacia de Maré (Tidal Basin)","Agressor (Striker's Battlegear)","prioridade"]]},{"titulo":"Zonas Cegas","itens":[["Zona Cega Leste (Dark Zone East)","Airaldi Holdings","prioridade"],["Zona Cega Sul (Dark Zone South)","Bastião da Fundição (Foundry Bulwark)",""],["Zona Cega Oeste (Dark Zone West)","Ortiz: Exuro",""]]},{"titulo":"Missões","itens":[["Museu do Ar e Espaço (Air & Space Museum)","Empress International",""],["Museu de História Americana (American History Museum)","Zwiadowka Sp. z o.o.",""],["Sede do Banco (Bank Headquarters)","Quebra-Corações (Heartbreaker)","prioridade"],["Camp White Oak","Gila Guard",""],["Parque de Diversões de Coney Island (Coney Island Amusement Park)","Fenris Group AB",""],["Estádio de Coney Island (Coney Island Ballpark)","Mods de habilidade",""],["Laboratórios de Pesquisa DARPA (DARPA Research Labs)","Brazos de Arcabuz",""],["Sede do DCD (DCD Headquarters)","Česká Výroba s.r.o.","prioridade"],["Bunker Federal de Emergência (Federal Emergency Bunker)","Royal Works",""],["Grand Washington Hotel","Wyvern Wear",""],["Praça Jefferson (Jefferson Plaza)","Refactor",""],["Centro Comercial Jefferson (Jefferson Trade Center)","Habsburg Guard",""],["Memorial Lincoln (Lincoln Memorial)","Sokolov Concern",""],["Centro de Eventos Potomac (Potomac Event Center)","Máscaras",""],["Sede da Administração Espacial (Space Administration HQ)","Mods de equipamento",""],["Tens Nightclub: Zodiac","Ortiz: Reficere",""],["O Pentágono (The Pentagon)","Hana-U Corporation",""],["O Pentágono: O Diretor (The Pentagon: The Director)","Joelheiras",""],["United Ironworks: General Anderson","Murakami Industries",""],["Museu ViewPoint (ViewPoint Museum)","Patriota Verdadeiro (True Patriot)",""],["Aeroporto Nacional de Washington: Bobby Guzmán","Urban Lookout",""]]}]},{"id":"nova-york","nome":"Nova York (NY)","distritos":[["Civic Center","Dilema do Negociador (Negotiator's Dilemma)","prioridade"],["Two Bridges","Luvas",""],["Battery Park","Richter & Kaiser GmbH",""],["Financial District","Petrov Defense Group",""]],"grupos":[{"titulo":"Missões principais","itens":[["Ilha da Liberdade (Liberty Island)","Electrique",""],["Pathway Park","Imminence Armaments","prioridade"],["Navio-Tanque Encalhado (Stranded Tanker)","Unit Alloys","prioridade"],["As Tumbas (The Tombs)","Rigger",""],["Wall Street","Protocolo Eclipse (Eclipse Protocol)",""]]}]},{"id":"brooklyn","nome":"Brooklyn","distritos":[["DUMBO","Rifles de assalto",""],["Brooklyn Heights","Lengmo",""]],"grupos":[{"titulo":"Missões principais (fora do mapa)","itens":[["Army Terminal","Iniciativa Futura (Future Initiative)",""],["Refinaria H5 (H5 Refinery)","Fio Rígido (Hard Wired)",""],["Museu de Arte (The Art Museum)","Escopetas",""]]},{"titulo":"Missões repetíveis","itens":[["Píer do Bridge Park (Bridge Park Pier)","Shiny Monkey Gear",""],["Clínica CERA (CERA Clinic)","China Light Industries Corporation",""],["Clark Street","Overlord Armaments",""],["Pista de Skate do DUMBO (DUMBO Skate Park)","Tipping Scales","prioridade"]]}]},{"id":"central-park","nome":"Central Park","distritos":[["Dakota District","Rifles de precisão",""],["Lincoln Square","Submetralhadoras",""],["Central Park","Saque à sua escolha","escolha"]],"grupos":[{"titulo":"Missões principais","itens":[["Central Park","Cavalier",""],["Lincoln Center","General de Campo (Field General)",""],["Museu de História Natural de Nova York (Natural History Museum of New York)","Aegis",""],["One Columbus Circle","Providence Defense",""]]},{"titulo":"Missões repetíveis","itens":[["Matthew May College of Criminal Justice","Edelweiss GpZ",""],["The Apthorp","Coletes",""],["The Majestic","Fúria do Caçador (Hunter's Fury)","prioridade"]]}],"nota":"Na área do Central Park o saque selecionado é o que você escolher; a missão principal do parque gira todo dia."}],"ampliar":"Ampliar mapa","interativo":"Mapa interativo (SHD Intel)","fonte":"Imagem do mapa:","legendaTitulo":"Saque por distrito"},"en":{"kicker":"// Targeted loot by region","titulo":"Today's loot map","sub":"Choose a region from the list below — Washington, New York, Brooklyn or Central Park — and the in-game map shows each district's targeted loot marked on it and, right below, the loot for that region's missions, strongholds and Dark Zones. It rotates every day at the daily reset (08:00 UTC).","regiaoLabel":"Choose a region","dataLabel":"Loot for","data":"Jan 1, 2027","prioridadeNota":"★ = today's priority loot. On phones the districts become numbers on the map — the legend right below lists each one's loot.","rioHudson":"Hudson River","rioEast":"East River","legenda":"N ↑","regioes":[{"id":"washington","nome":"Washington, D.C.","distritos":[["West End","Grupo Sombra S.A.",""],["Downtown West","Concentrated Company","prioridade"],["Downtown East","Light Machine Guns","prioridade"],["Judiciary Square","Measured Assembly",""],["Foggy Bottom","Douglas & Harding",""],["White House","Golan Gear Ltd.",""],["Federal Triangle","Badger Tuff",""],["East Mall","Ember Engine",""],["West Potomac Park","Rifles","prioridade"],["Constitution Hall","Alps Summit Armament",""],["Southwest","Uzina Getica",""]],"grupos":[{"titulo":"Strongholds","itens":[["Capitol Building","Walker, Harris & Co.","prioridade"],["District Union Arena","Ongoing Directive","prioridade"],["Manning National Zoo","Palisade Steelworks",""],["Roosevelt Island","Aces & Eights","prioridade"],["Tidal Basin","Striker's Battlegear","prioridade"]]},{"titulo":"Dark Zones","itens":[["Dark Zone East","Airaldi Holdings","prioridade"],["Dark Zone South","Foundry Bulwark",""],["Dark Zone West","Ortiz: Exuro",""]]},{"titulo":"Missions","itens":[["Air & Space Museum","Empress International",""],["American History Museum","Zwiadowka Sp. z o.o.",""],["Bank Headquarters","Heartbreaker","prioridade"],["Camp White Oak","Gila Guard",""],["Coney Island Amusement Park","Fenris Group AB",""],["Coney Island Ballpark","Skill Mods",""],["DARPA Research Labs","Brazos de Arcabuz",""],["DCD Headquarters","Česká Výroba s.r.o.","prioridade"],["Federal Emergency Bunker","Royal Works",""],["Grand Washington Hotel","Wyvern Wear",""],["Jefferson Plaza","Refactor",""],["Jefferson Trade Center","Habsburg Guard",""],["Lincoln Memorial","Sokolov Concern",""],["Potomac Event Center","Masks",""],["Space Administration HQ","Gear Mods",""],["Tens Nightclub: Zodiac","Ortiz: Reficere",""],["The Pentagon","Hana-U Corporation",""],["The Pentagon: The Director","Kneepads",""],["United Ironworks: General Anderson","Murakami Industries",""],["ViewPoint Museum","True Patriot",""],["Washington National Airport: Bobby Guzmán","Urban Lookout",""]]}]},{"id":"nova-york","nome":"New York (NY)","distritos":[["Civic Center","Negotiator's Dilemma","prioridade"],["Two Bridges","Gloves",""],["Battery Park","Richter & Kaiser GmbH",""],["Financial District","Petrov Defense Group",""]],"grupos":[{"titulo":"Main missions","itens":[["Liberty Island","Electrique",""],["Pathway Park","Imminence Armaments","prioridade"],["Stranded Tanker","Unit Alloys","prioridade"],["The Tombs","Rigger",""],["Wall Street","Eclipse Protocol",""]]}]},{"id":"brooklyn","nome":"Brooklyn","distritos":[["DUMBO","Assault Rifles",""],["Brooklyn Heights","Lengmo",""]],"grupos":[{"titulo":"Off-site main missions","itens":[["Army Terminal","Future Initiative",""],["H5 Refinery","Hard Wired",""],["The Art Museum","Shotguns",""]]},{"titulo":"Replayable world missions","itens":[["Bridge Park Pier","Shiny Monkey Gear",""],["CERA Clinic","China Light Industries Corporation",""],["Clark Street","Overlord Armaments",""],["DUMBO Skate Park","Tipping Scales","prioridade"]]}]},{"id":"central-park","nome":"Central Park","distritos":[["Dakota District","Marksman Rifles",""],["Lincoln Square","Submachine Guns",""],["Central Park","Player-selected loot","escolha"]],"grupos":[{"titulo":"Main missions","itens":[["Central Park","Cavalier",""],["Lincoln Center","Field General",""],["Natural History Museum of New York","Aegis",""],["One Columbus Circle","Providence Defense",""]]},{"titulo":"Replayable world missions","itens":[["Matthew May College of Criminal Justice","Edelweiss GpZ",""],["The Apthorp","Chest Pieces",""],["The Majestic","Hunter's Fury","prioridade"]]}],"nota":"In the Central Park area the targeted loot is whatever you select; the park's main mission rotates daily."}],"ampliar":"Enlarge map","interativo":"Interactive map (SHD Intel)","fonte":"Map image:","legendaTitulo":"Loot by district"}}};
+  var cLang = { noticias:"pt", ajuda:"pt", mapa:"pt" };
+  var mapaRegiaoId = "washington";
+  var CONTEUDO_ARQUIVO = { noticias:"novidades.json", ajuda:"ajuda.json", mapa:"mapa-loot.json" };
+  var CONTEUDO_NOME = { noticias:"Notícias", ajuda:"Ajuda / FAQ", mapa:"Mapa de loot" };
+
+  function conteudo(chave){
+    if (!state.conteudo[chave]) state.conteudo[chave] = clone(CONTEUDO_PADRAO[chave]);
+    return state.conteudo[chave];
+  }
+  function sqlConteudo(){
+    var email = (state.adminEmail || "seu-email-admin@exemplo.com").replace(/'/g, "''");
+    return [
+      "-- SHD Admin: ativa salvar Notícias, Ajuda/FAQ e Mapa de loot no banco.",
+      "-- Rodar uma vez no SQL Editor do Supabase. Leitura pública (o site pode",
+      "-- ler depois); só o e-mail abaixo consegue gravar.",
+      "",
+      "create table if not exists public.conteudo (",
+      "  chave text primary key,",
+      "  dados jsonb not null default '{}'::jsonb,",
+      "  atualizado_em timestamptz not null default now()",
+      ");",
+      "",
+      "alter table public.conteudo enable row level security;",
+      "grant select on public.conteudo to anon, authenticated;",
+      "grant insert, update on public.conteudo to authenticated;",
+      "",
+      "drop policy if exists \"leitura publica conteudo\" on public.conteudo;",
+      "create policy \"leitura publica conteudo\" on public.conteudo",
+      "  for select to anon, authenticated using (true);",
+      "",
+      "drop policy if exists \"admin grava conteudo\" on public.conteudo;",
+      "create policy \"admin grava conteudo\" on public.conteudo",
+      "  for insert to authenticated",
+      "  with check ((auth.jwt() ->> 'email') = '" + email + "');",
+      "",
+      "drop policy if exists \"admin atualiza conteudo\" on public.conteudo;",
+      "create policy \"admin atualiza conteudo\" on public.conteudo",
+      "  for update to authenticated",
+      "  using ((auth.jwt() ->> 'email') = '" + email + "')",
+      "  with check ((auth.jwt() ->> 'email') = '" + email + "');"
+    ].join("\n");
+  }
+  function renderConteudoSetup(){
+    document.querySelectorAll(".conteudo-setup").forEach(function(box){
+      if (state.conteudoAtivo !== false){ box.innerHTML = ""; return; }
+      box.innerHTML =
+        '<div class="setup-box"><h2>Ativar salvar no banco</h2>' +
+        '<p class="desc">Editar e baixar o JSON já funciona. Para o botão ' +
+        '“Salvar no banco” gravar Notícias, Ajuda/FAQ e Mapa de loot, falta um passo ' +
+        'único: rodar o código abaixo no <strong>SQL Editor</strong> do Supabase ' +
+        '(cria a tabela <span class="mono">conteudo</span>; só o seu e-mail grava). ' +
+        'Depois toque em “Já rodei — carregar”.</p>' +
+        '<div class="json-actions">' +
+        '<button type="button" class="btn primary" data-copy-conteudo>Copiar código</button>' +
+        '<button type="button" class="btn" data-load-conteudo>Já rodei — carregar</button></div>' +
+        '<label>Código para o SQL Editor do Supabase (já vem com o seu e-mail)' +
+        '<textarea class="sql-box" readonly spellcheck="false" data-sql-conteudo></textarea></label>' +
+        '<p class="hint" data-conteudo-msg></p></div>';
+      box.querySelector("[data-sql-conteudo]").value = sqlConteudo();
+    });
+  }
+  document.addEventListener("click", function(ev){
+    var copy = ev.target.closest("[data-copy-conteudo]");
+    var load = ev.target.closest("[data-load-conteudo]");
+    if (copy){
+      var text = sqlConteudo();
+      document.querySelectorAll("[data-sql-conteudo]").forEach(function(t){ t.value = text; });
+      var done = function(){ toast("Código copiado. Cole no SQL Editor do Supabase."); };
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(text).then(done, function(){ done(); });
+      else done();
+    }
+    if (load) loadConteudo(true);
+  });
+  function loadConteudo(announce){
+    sb.from("conteudo").select("*").then(function(res){
+      if (res.error) throw res.error;
+      state.conteudoAtivo = true;
+      (res.data || []).forEach(function(row){
+        if (CONTEUDO_NOME[row.chave] && row.dados && row.dados.pt && row.dados.en)
+          state.conteudo[row.chave] = row.dados;
+      });
+      renderConteudoSetup();
+      renderNoticias(); renderAjuda(); renderMapa();
+      if (announce) toast("Salvar no banco ativado.");
+    }).catch(function(err){
+      state.conteudoAtivo = false;
+      renderConteudoSetup();
+      if (announce)
+        document.querySelectorAll("[data-conteudo-msg]").forEach(function(el){
+          el.textContent = "Ainda não consegui ler a tabela (" + errText(err) + "). " +
+            "Confira se o código rodou até o fim no SQL Editor e tente de novo.";
+        });
+    });
+  }
+  function collectConteudo(chave){
+    if (chave === "noticias") collectNoticias();
+    else if (chave === "ajuda") collectAjuda();
+    else collectMapa();
+  }
+  function saveConteudo(chave, btn, errEl){
+    collectConteudo(chave);
+    errEl.textContent = "";
+    if (state.conteudoAtivo === false){
+      errEl.textContent = "Salvar no banco ainda não foi ativado (passo único no topo desta aba). " +
+        "Enquanto isso, baixe o JSON para não perder a edição.";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    busy(btn, true);
+    setStatus("Salvando no banco…", true);
+    sb.from("conteudo").upsert({
+      chave: chave, dados: conteudo(chave), atualizado_em: new Date().toISOString()
+    }, { onConflict: "chave" }).then(function(res){
+      busy(btn, false);
+      if (res.error){
+        setStatus("Erro ao salvar", false);
+        errEl.textContent = errText(res.error);
+        if (/conteudo|relation|schema cache/i.test(res.error.message || "")){
+          state.conteudoAtivo = false; renderConteudoSetup();
+        }
+        return;
+      }
+      state.conteudoAtivo = true;
+      renderConteudoSetup();
+      savedStatus();
+      toast(CONTEUDO_NOME[chave] + " salvo no banco.");
+    });
+  }
+  function downloadConteudo(chave){
+    collectConteudo(chave);
+    var blob = new Blob([JSON.stringify(conteudo(chave), null, 2) + "\n"],
+      { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = CONTEUDO_ARQUIVO[chave];
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    toast(CONTEUDO_ARQUIVO[chave] + " baixado, no formato do site.");
+  }
+  document.querySelectorAll("[data-download]").forEach(function(btn){
+    btn.addEventListener("click", function(){ downloadConteudo(btn.getAttribute("data-download")); });
+  });
+  document.querySelectorAll("[data-clang]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var parts = btn.getAttribute("data-clang").split(":");
+      var chave = parts[0], lang = parts[1];
+      if (cLang[chave] === lang) return;
+      collectConteudo(chave);
+      cLang[chave] = lang;
+      document.querySelectorAll('[data-clang^="' + chave + ':"]').forEach(function(b){
+        b.setAttribute("aria-selected",
+          b.getAttribute("data-clang") === chave + ":" + lang ? "true" : "false");
+      });
+      if (chave === "noticias") renderNoticias();
+      else if (chave === "ajuda") renderAjuda();
+      else renderMapa();
+    });
+  });
+  function repHead(titulo, act, i, total, extra){
+    extra = extra || "";
+    return '<div class="rep-head"><h3>' + esc(titulo) + '</h3>' +
+      '<button type="button" class="btn ghost small" data-act="' + act + '-up" data-i="' + i + '"' + extra +
+      (i === 0 ? " disabled" : "") + ' aria-label="Mover para cima">↑</button>' +
+      '<button type="button" class="btn ghost small" data-act="' + act + '-down" data-i="' + i + '"' + extra +
+      (i === total - 1 ? " disabled" : "") + ' aria-label="Mover para baixo">↓</button>' +
+      '<button type="button" class="btn danger small" data-act="' + act + '-del" data-i="' + i + '"' + extra + '>Excluir</button></div>';
+  }
+  function moveItem(arr, act, i){
+    if (act.endsWith("-up") && i > 0){ var t = arr[i-1]; arr[i-1] = arr[i]; arr[i] = t; }
+    else if (act.endsWith("-down") && i < arr.length - 1){ var u = arr[i+1]; arr[i+1] = arr[i]; arr[i] = u; }
+    else if (act.endsWith("-del")) arr.splice(i, 1);
+  }
+
+  /* ----- Notícias ----- */
+  function noticiasLang(){ return conteudo("noticias")[cLang.noticias]; }
+  function renderNoticias(){
+    var d = noticiasLang();
+    d.division = d.division || {};
+    d.division.itens = d.division.itens || [];
+    d.itens = d.itens || [];
+    $("nFonte").value = d.division.fonte || "";
+    $("nDescricao").value = d.division.descricao || "";
+    $("nDivisionList").innerHTML = d.division.itens.length ? d.division.itens.map(function(it, i){
+      return '<div class="rep-card" data-ndiv="' + i + '">' +
+        repHead(it.titulo || ("Notícia " + (i + 1)), "ndiv", i, d.division.itens.length) +
+        '<div class="form-grid two">' +
+        '<div><label>Data</label><input type="text" data-f="data" value="' + esc(it.data || "") + '" placeholder="Ex.: 17/12/2026"></div>' +
+        '<div><label>Link da matéria (Ubisoft)</label><input type="url" data-f="link" value="' + esc(it.link || "") + '" placeholder="https://www.ubisoft.com/…"></div>' +
+        '</div><div class="form-grid" style="margin-top:12px">' +
+        '<div><label>Título</label><input type="text" data-f="titulo" value="' + esc(it.titulo || "") + '"></div>' +
+        '<div><label>Texto</label><textarea data-f="texto" style="min-height:76px">' + esc(it.texto || "") + '</textarea></div>' +
+        '</div></div>';
+    }).join("") : '<div class="empty" style="margin-bottom:12px"><strong>Nenhuma notícia do Division</strong>Toque em “+ Nova notícia do Division”.</div>';
+    $("nTerminalList").innerHTML = d.itens.length ? d.itens.map(function(it, i){
+      return '<div class="rep-card" data-nterm="' + i + '">' +
+        repHead(it.titulo || ("Novidade " + (i + 1)), "nterm", i, d.itens.length) +
+        '<div class="form-grid two">' +
+        '<div><label>Data</label><input type="text" data-f="data" value="' + esc(it.data || "") + '" placeholder="Ex.: 30/12/2026"></div>' +
+        '<div><label>Categoria</label><input type="text" data-f="categoria" value="' + esc(it.categoria || "") + '" placeholder="Ex.: Site, Jogo, Evento"></div>' +
+        '</div><div class="form-grid" style="margin-top:12px">' +
+        '<div><label>Título</label><input type="text" data-f="titulo" value="' + esc(it.titulo || "") + '"></div>' +
+        '<div><label>Texto</label><textarea data-f="texto" style="min-height:76px">' + esc(it.texto || "") + '</textarea></div>' +
+        '</div></div>';
+    }).join("") : '<div class="empty" style="margin-bottom:12px"><strong>Nenhuma novidade do terminal</strong>Toque em “+ Nova novidade do terminal”.</div>';
+  }
+  function collectNoticias(){
+    var d = noticiasLang();
+    d.division = d.division || {};
+    d.division.fonte = $("nFonte").value.trim();
+    d.division.descricao = $("nDescricao").value.trim();
+    function readCards(sel){
+      var out = [];
+      document.querySelectorAll(sel).forEach(function(card){
+        var it = {};
+        card.querySelectorAll("[data-f]").forEach(function(el){
+          it[el.getAttribute("data-f")] = el.value.trim();
+        });
+        if (it.titulo || it.texto) out.push(it);
+      });
+      return out;
+    }
+    d.division.itens = readCards("[data-ndiv]");
+    d.itens = readCards("[data-nterm]");
+  }
+  $("noticiasForm").addEventListener("click", function(ev){
+    var btn = ev.target.closest("[data-act]");
+    if (!btn) return;
+    collectNoticias();
+    var d = noticiasLang();
+    var act = btn.getAttribute("data-act"), i = Number(btn.getAttribute("data-i"));
+    moveItem(act.indexOf("ndiv") === 0 ? d.division.itens : d.itens, act, i);
+    renderNoticias();
+  });
+  $("btnAddDivision").addEventListener("click", function(){
+    collectNoticias();
+    noticiasLang().division.itens.unshift({ data:"", titulo:"", texto:"", link:"" });
+    renderNoticias();
+    var first = document.querySelector('[data-ndiv="0"] [data-f="titulo"]');
+    if (first) first.focus();
+  });
+  $("btnAddTerminal").addEventListener("click", function(){
+    collectNoticias();
+    noticiasLang().itens.unshift({ data:"", categoria:"Site", titulo:"", texto:"" });
+    renderNoticias();
+    var first = document.querySelector('[data-nterm="0"] [data-f="titulo"]');
+    if (first) first.focus();
+  });
+  $("noticiasForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    saveConteudo("noticias", ev.target.querySelector('[type="submit"]'), $("noticiasError"));
+  });
+
+  /* ----- Ajuda / FAQ ----- */
+  var GOTO_OPCOES = [["","Sem botão"],["builds","Meta Builds"],["weekly","Loot da Semana"],
+                     ["arsenal","Arsenal"],["conta","Conta / login"],["videos","Vídeos"],
+                     ["tools","Ferramentas"]];
+  function ajudaLang(){ return conteudo("ajuda")[cLang.ajuda]; }
+  function renderAjuda(){
+    var d = ajudaLang();
+    d.grupos = d.grupos || [];
+    $("ajDescricao").value = d.descricao || "";
+    $("ajGrupos").innerHTML = d.grupos.length ? d.grupos.map(function(g, gi){
+      var itens = (g.itens || []).map(function(it, ii){
+        var opts = GOTO_OPCOES.map(function(o){
+          return '<option value="' + o[0] + '"' + (it.goto === o[0] ? " selected" : "") + '>' + o[1] + '</option>';
+        }).join("");
+        return '<div class="rep-card" data-ajitem="' + gi + ":" + ii + '"' +
+          (it.contato ? ' data-contato="1"' : "") + ' style="background:var(--panel)">' +
+          repHead(it.pergunta || ("Pergunta " + (ii + 1)), "ajitem", ii, (g.itens || []).length,
+                  ' data-g="' + gi + '"') +
+          '<div class="form-grid">' +
+          '<div><label>Pergunta</label><input type="text" data-f="pergunta" value="' + esc(it.pergunta || "") + '"></div>' +
+          '<div><label>Resposta</label><textarea data-f="resposta" style="min-height:86px">' + esc(it.resposta || "") + '</textarea></div>' +
+          '</div><div class="form-grid two" style="margin-top:12px">' +
+          '<div><label>Botão que abre uma tela</label><select data-f="goto">' + opts + '</select></div>' +
+          '<div><label>Texto do botão</label><input type="text" data-f="gotoLabel" value="' + esc(it.gotoLabel || "") + '" placeholder="Ex.: Abrir Meta Builds →"></div>' +
+          '</div>' + (it.contato ? '<p class="hint">Esta pergunta mostra o formulário de contato no site.</p>' : "") +
+          '</div>';
+      }).join("");
+      return '<div class="rep-card" data-ajgrupo="' + gi + '">' +
+        repHead(g.titulo || ("Grupo " + (gi + 1)), "ajgrupo", gi, d.grupos.length) +
+        '<div class="form-grid" style="margin-bottom:12px"><div><label>Título do grupo</label>' +
+        '<input type="text" data-grupo-titulo value="' + esc(g.titulo || "") + '"></div></div>' +
+        itens +
+        '<button type="button" class="btn small" data-add-pergunta="' + gi + '">+ Nova pergunta neste grupo</button>' +
+        '</div>';
+    }).join("") : '<div class="empty" style="margin-bottom:12px"><strong>Nenhum grupo</strong>Toque em “+ Novo grupo”.</div>';
+  }
+  function collectAjuda(){
+    var d = ajudaLang();
+    d.descricao = $("ajDescricao").value.trim();
+    var grupos = [];
+    document.querySelectorAll("[data-ajgrupo]").forEach(function(card){
+      var g = { titulo: card.querySelector("[data-grupo-titulo]").value.trim(), itens: [] };
+      card.querySelectorAll("[data-ajitem]").forEach(function(itemCard){
+        var it = {};
+        itemCard.querySelectorAll("[data-f]").forEach(function(el){
+          var v = el.value.trim();
+          if (v) it[el.getAttribute("data-f")] = v;
+        });
+        if (itemCard.hasAttribute("data-contato")) it.contato = true;
+        if (!it.goto) delete it.gotoLabel;
+        if (it.pergunta || it.resposta) g.itens.push(it);
+      });
+      if (g.titulo || g.itens.length) grupos.push(g);
+    });
+    d.grupos = grupos;
+  }
+  $("ajudaForm").addEventListener("click", function(ev){
+    var add = ev.target.closest("[data-add-pergunta]");
+    if (add){
+      collectAjuda();
+      var g = ajudaLang().grupos[Number(add.getAttribute("data-add-pergunta"))];
+      if (g){ g.itens.push({ pergunta:"", resposta:"" }); renderAjuda(); }
+      return;
+    }
+    var btn = ev.target.closest("[data-act]");
+    if (!btn) return;
+    collectAjuda();
+    var act = btn.getAttribute("data-act"), i = Number(btn.getAttribute("data-i"));
+    if (act.indexOf("ajitem") === 0){
+      var grupo = ajudaLang().grupos[Number(btn.getAttribute("data-g"))];
+      if (grupo) moveItem(grupo.itens, act, i);
+    } else moveItem(ajudaLang().grupos, act, i);
+    renderAjuda();
+  });
+  $("btnAddGrupo").addEventListener("click", function(){
+    collectAjuda();
+    ajudaLang().grupos.push({ titulo:"Novo grupo", itens:[{ pergunta:"", resposta:"" }] });
+    renderAjuda();
+  });
+  $("ajudaForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    saveConteudo("ajuda", ev.target.querySelector('[type="submit"]'), $("ajudaError"));
+  });
+
+  /* ----- Mapa de loot ----- */
+  function mapaLang(){ return conteudo("mapa")[cLang.mapa]; }
+  function mapaRegiao(){
+    var regioes = mapaLang().regioes || [];
+    return regioes.filter(function(r){ return r.id === mapaRegiaoId; })[0] || regioes[0] || null;
+  }
+  function renderMapa(){
+    var m = mapaLang();
+    m.regioes = m.regioes || [];
+    if (!mapaRegiao() && m.regioes.length) mapaRegiaoId = m.regioes[0].id;
+    var r = mapaRegiao();
+    $("mData").value = m.data || "";
+    $("mRegiao").innerHTML = m.regioes.map(function(x){
+      return '<option value="' + esc(x.id) + '"' + (r && x.id === r.id ? " selected" : "") + '>' +
+        esc(x.nome) + '</option>';
+    }).join("");
+    $("mDistritos").value = r ? rowsToText(r.distritos) : "";
+    $("mNota").value = (r && r.nota) || "";
+    $("mGrupos").innerHTML = r ? (r.grupos || []).map(function(g, i){
+      return '<div style="margin-bottom:14px">' +
+        '<label>Título da lista ' + (i + 1) + '</label>' +
+        '<input type="text" data-mgrupo-titulo="' + i + '" value="' + esc(g.titulo || "") + '" style="margin-bottom:8px">' +
+        '<textarea data-mgrupo="' + i + '" style="min-height:130px">' + esc(rowsToText(g.itens)) + '</textarea>' +
+        '<p class="hint">Um por linha: <span class="mono">Local | Loot</span> — acrescente ' +
+        '<span class="mono">| prioridade</span> no fim para destacar com ★.</p></div>';
+    }).join("") : "";
+  }
+  function collectMapa(){
+    var m = mapaLang();
+    m.data = $("mData").value.trim();
+    var r = mapaRegiao();
+    if (!r) return;
+    r.distritos = textToRows($("mDistritos").value, 3);
+    (r.grupos || []).forEach(function(g, i){
+      var titulo = document.querySelector('[data-mgrupo-titulo="' + i + '"]');
+      var itens = document.querySelector('[data-mgrupo="' + i + '"]');
+      if (titulo) g.titulo = titulo.value.trim();
+      if (itens) g.itens = textToRows(itens.value, 3);
+    });
+    var nota = $("mNota").value.trim();
+    if (nota) r.nota = nota; else delete r.nota;
+  }
+  $("mRegiao").addEventListener("change", function(){
+    collectMapa();
+    mapaRegiaoId = this.value;
+    renderMapa();
+  });
+  $("mapaForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    saveConteudo("mapa", ev.target.querySelector('[type="submit"]'), $("mapaError"));
+  });
+
+  renderNoticias(); renderAjuda(); renderMapa(); renderConteudoSetup();
+
   /* ---------- JSON ---------- */
   function exportData(){
+    collectConteudo("noticias"); collectConteudo("ajuda"); collectConteudo("mapa");
     return JSON.stringify({
-      app: "shd-admin", version: 2, exportedAt: new Date().toISOString(),
+      app: "shd-admin", version: 3, exportedAt: new Date().toISOString(),
       builds: state.builds, arsenal: state.arsenal,
-      loot_semanal: state.loot ? [state.loot] : []
+      loot_semanal: state.loot ? [state.loot] : [],
+      conteudo: ["noticias","ajuda","mapa"].map(function(chave){
+        return { chave: chave, dados: conteudo(chave) };
+      })
     }, null, 2);
   }
   function refreshJsonBox(){ $("jsonBox").value = exportData(); }
@@ -2136,14 +2669,16 @@
     var builds = Array.isArray(data.builds) ? data.builds : [];
     var arsenal = Array.isArray(data.arsenal) ? data.arsenal : [];
     var loot = Array.isArray(data.loot_semanal) ? data.loot_semanal : [];
-    if (!builds.length && !arsenal.length && !loot.length){
-      $("jsonError").textContent = "JSON válido, mas sem builds, arsenal ou loot do SHD Admin. Importe um arquivo exportado daqui.";
+    var conteudoRows = Array.isArray(data.conteudo) ? data.conteudo : [];
+    if (!builds.length && !arsenal.length && !loot.length && !conteudoRows.length){
+      $("jsonError").textContent = "JSON válido, mas sem builds, arsenal, loot, notícias, ajuda ou mapa do SHD Admin. Importe um arquivo exportado daqui.";
       return;
     }
     $("jsonError").textContent = "";
     confirmModal("Importar para o banco?",
       "Isso grava no banco " + builds.length + " build(s), " + arsenal.length +
-      " item(ns) do arsenal e " + loot.length + " semana(s) de loot do " + origin +
+      " item(ns) do arsenal, " + loot.length + " semana(s) de loot e " +
+      conteudoRows.length + " bloco(s) de conteúdo (notícias/ajuda/mapa) do " + origin +
       ". Itens que já existem são atualizados; nada é apagado.",
       "Sim, importar",
       function(){
@@ -2166,6 +2701,14 @@
         upsertChunks("builds", bRows)
           .then(function(){ return upsertChunks("arsenal", aRows); })
           .then(function(){ return upsertChunks("loot_semanal", lRows); })
+          .then(function(){
+            var cRows = conteudoRows.filter(function(r){
+              return r && CONTEUDO_NOME[r.chave] && r.dados;
+            }).map(function(r){
+              return { chave: r.chave, dados: r.dados, atualizado_em: new Date().toISOString() };
+            });
+            return cRows.length ? upsertChunks("conteudo", cRows) : null;
+          })
           .then(function(){
             savedStatus();
             toast("Importado para o banco.");
